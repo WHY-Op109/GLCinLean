@@ -13,7 +13,7 @@ weak.linter.mathlibStandardSet = true
 [[require]]
 name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti"
-rev = "5f49fed7a76a308a71dc56a85ee1835bfacf4fcc"
+rev = "77a90af234ef11fbb996e4f5288740449597ff54"
 
 # bridgekat/tracker @ c223b67, a git submodule: reads the plan in plans/ and the compiled code.
 [[require]]
