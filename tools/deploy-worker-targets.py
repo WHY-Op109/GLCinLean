@@ -5,7 +5,8 @@ usage: HOST_SSH='ssh <options> <account>@<host>' tools/deploy-worker-targets.py 
 
 Inputs, all under `docs/worker-targets/`:
   targets.md         the target list (the format of TauCetiWorker's `docs/target-lists.md`)
-  workers.tsv        one author worker per line: id, roadmap area, `on` or `off`
+  workers.tsv        one author worker per line: id, roadmap area, `on` or `off`, and optionally
+                     its agent (`claude` or `codex`; without it, `AGENT`)
   notes/<Area>.txt   what Tau Ceti main has for the area; it becomes the worker's `extra_roadmap_prompt`
 
 The script reads the host's `workers.toml`, writes one entry per line of `workers.tsv`, drops
@@ -16,7 +17,8 @@ and sets the model and pace of `repair` and `maintenance` as described below.
 `CLAUDE_EFFORT`) or `codex` (Codex at the Worker's default model and effort, so no `author_model`
 and no `author_effort`). `maintenance` runs Codex at the Worker's default model and effort.
 `reviewer` has no `agent`, so it uses the Worker's default agent (`auto`) and its default models.
-A Claude worker keeps the last 5% of the week (`PACE_CLAUDE`); a Codex worker runs until the
+A Claude worker follows the week's clock and leaves about 12% of the week to the session and its
+subagents (`PACE_CLAUDE`); a Codex worker runs until the
 provider's limit (`0:100`), and `reviewer` runs up to the Codex provider's limit (`pace_codex = "0:100"`).
 It checks the list with `tauceti _targets-inspect` and the settings with `tauceti workers apply
 --check` on the host, and only then replaces the two files and runs `tauceti workers apply`.
@@ -42,7 +44,7 @@ GITHUB_ACCOUNT = "WHY-Op109"
 AGENT = "claude"
 CLAUDE_MODEL = "claude-opus-5-5"
 CLAUDE_EFFORT = "medium"
-PACE_CLAUDE = "0:95,90:95"
+PACE_CLAUDE = "0:10,50:55,90:88"
 PROMPT_LIMIT = 4096
 
 
@@ -57,7 +59,7 @@ def host(command, data=None):
     return result.stdout
 
 
-def author_entry(worker, area, enabled, targets_path):
+def author_entry(worker, area, enabled, targets_path, agent):
     lines = [
         f'id = "{worker}"',
         f'github_account = "{GITHUB_ACCOUNT}"',
@@ -74,7 +76,7 @@ def author_entry(worker, area, enabled, targets_path):
         if len(text) > PROMPT_LIMIT:
             sys.exit(f"{notes}: {len(text)} characters, the limit is {PROMPT_LIMIT}")
         lines.append("extra_roadmap_prompt = " + json.dumps(text, ensure_ascii=False))
-    return "\n".join(lines + model_lines(AGENT)) + "\n"
+    return "\n".join(lines + model_lines(agent)) + "\n"
 
 
 def model_lines(agent):
@@ -104,13 +106,15 @@ def main():
     rows = []
     for line in (ROOT / "workers.tsv").read_text().splitlines():
         if line.strip() and not line.startswith("#"):
-            worker, area, state = line.split()
-            if not worker.startswith("author-") or state not in ("on", "off"):
+            fields = line.split()
+            worker, area, state = fields[:3]
+            agent = fields[3] if len(fields) == 4 else AGENT
+            if not worker.startswith("author-") or state not in ("on", "off") or len(fields) > 4 or agent not in ("claude", "codex"):
                 sys.exit(f"workers.tsv: bad line: {line}")
-            rows.append((worker, area, state == "on"))
+            rows.append((worker, area, state == "on", agent))
     targets = (ROOT / "targets.md").read_text()
     areas = set(re.findall(r"(?m)^## ([A-Za-z0-9_-]+)\s*$", targets))
-    for worker, area, enabled in rows:
+    for worker, area, enabled, _ in rows:
         if enabled and area not in areas:
             sys.exit(f"workers.tsv: {worker}: the target list has no area {area}")
 
@@ -119,7 +123,7 @@ def main():
     current = host(f"cat {REMOTE_DIR}/workers.toml")
     head, *blocks = re.split(r"(?m)^\[\[workers\]\]\n", current)
     kept = [b for b in blocks if not re.search(r'(?m)^id = "author-', b)]
-    entries = [retained_entry(b.rstrip("\n") + "\n") for b in kept] + [author_entry(w, a, e, targets_path) for w, a, e in rows]
+    entries = [retained_entry(b.rstrip("\n") + "\n") for b in kept] + [author_entry(w, a, e, targets_path, g) for w, a, e, g in rows]
     new = head + "".join("[[workers]]\n" + e + "\n" for e in entries)
 
     host(f"cat > {REMOTE_DIR}/targets.md.new", targets)
@@ -137,8 +141,8 @@ def main():
         " && mv workers.toml.new workers.toml"
     )
     print(host(f"{TAUCETI} workers apply 2>&1").strip().splitlines()[-1])
-    for worker, area, enabled in rows:
-        print(f"{worker}: {area}, {'on' if enabled else 'off'}")
+    for worker, area, enabled, agent in rows:
+        print(f"{worker}: {area}, {'on' if enabled else 'off'}, {agent}")
 
 
 if __name__ == "__main__":

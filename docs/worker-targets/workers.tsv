@@ -1,4 +1,4 @@
-# The author workers: id, roadmap area, on or off. `tools/deploy-worker-targets.py` puts them on the workers' host.
+# The author workers: id, roadmap area, on or off, and optionally the agent (claude or codex). `tools/deploy-worker-targets.py` puts them on the workers' host.
 # An area gets at most as many workers as it has targets that can start now and touch different files.
 author-infinity	SheafTheoreticSmithTheory	on
 author-stable	EnhancedDerivedSheaves	on
@@ -15,3 +15,8 @@ author-tannaka2	EnhancedDerivedSheaves	on
 author-groups	ReductiveGroups	on
 author-enhanced	SheafTheoreticSmithTheory	on
 author-kostant	ReductiveGroups	on
+author-cohom3	GeneralizedCohomology	on
+author-cohom4	GeneralizedCohomology	on	codex
+author-enhanced3	EnhancedDerivedSheaves	on
+author-stacks4	SchemeAndStackFoundations	on
+author-topology	AlgebraicTopology	on	codex
