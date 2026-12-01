@@ -12,11 +12,12 @@ The script reads the host's `workers.toml`, writes one entry per line of `worker
 unlisted `author-` entries and keeps the other workers. It sets `github_account` for every worker
 and sets the model and pace of `repair` and `maintenance` as described below.
 
-`AGENT` is the agent of the author workers and of `repair`: `claude` (Claude, `author_effort = "high"`)
-or `codex` (Codex at the Worker's default model and effort, so no `author_model` and no
-`author_effort`). With `codex`, the author workers, `repair` and `maintenance` run until the
-provider's limit (`pace = "0:100"`); with `claude`, they keep the last 5% of the week (`PACE`).
-`reviewer` runs up to the Codex provider's limit (`pace_codex = "0:100"`).
+`AGENT` is the agent of the author workers and of `repair`: `claude` (Claude `CLAUDE_MODEL` at
+`CLAUDE_EFFORT`) or `codex` (Codex at the Worker's default model and effort, so no `author_model`
+and no `author_effort`). `maintenance` runs Codex at the Worker's default model and effort.
+`reviewer` has no `agent`, so it uses the Worker's default agent (`auto`) and its default models.
+A Claude worker keeps the last 5% of the week (`PACE_CLAUDE`); a Codex worker runs until the
+provider's limit (`0:100`), and `reviewer` runs up to the Codex provider's limit (`pace_codex = "0:100"`).
 It checks the list with `tauceti _targets-inspect` and the settings with `tauceti workers apply
 --check` on the host, and only then replaces the two files and runs `tauceti workers apply`.
 A worker reads the list at the start of each round, and the Worker restarts a changed worker after
@@ -38,8 +39,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent / "docs" / "worker-targets
 REMOTE_DIR = "$HOME/.config/tauceti"
 TAUCETI = "$HOME/.local/bin/tauceti"
 GITHUB_ACCOUNT = "WHY-Op109"
-AGENT = "codex"
-PACE = "0:95,90:95" if AGENT == "claude" else "0:100"
+AGENT = "claude"
+CLAUDE_MODEL = "claude-opus-5-5"
+CLAUDE_EFFORT = "medium"
+PACE_CLAUDE = "0:95,90:95"
 PROMPT_LIMIT = 4096
 
 
@@ -76,7 +79,9 @@ def author_entry(worker, area, enabled, targets_path):
 
 def model_lines(agent):
     """The lines of a worker's entry that set its agent, its effort and its pace."""
-    return [f'agent = "{agent}"'] + (['author_effort = "high"'] if agent == "claude" else []) + [f'pace = "{PACE}"']
+    if agent == "claude":
+        return [f'agent = "{agent}"', f'author_model = "{CLAUDE_MODEL}"', f'author_effort = "{CLAUDE_EFFORT}"', f'pace = "{PACE_CLAUDE}"']
+    return [f'agent = "{agent}"', 'pace = "0:100"']
 
 
 def retained_entry(block):
@@ -85,7 +90,7 @@ def retained_entry(block):
     block = re.sub(r"(?m)^[ \t]*github_account[ \t]*=[^\n]*(?:\n|$)", "", block)
     block = f'github_account = "{GITHUB_ACCOUNT}"\n' + block
     if worker == "reviewer":
-        block = re.sub(r"(?m)^[ \t]*pace_codex[ \t]*=[^\n]*(?:\n|$)", "", block)
+        block = re.sub(r"(?m)^[ \t]*(pace_codex|agent|author_model|author_effort)[ \t]*=[^\n]*(?:\n|$)", "", block)
         return 'pace_codex = "0:100"\n' + block
     if worker not in ("repair", "maintenance"):
         return block

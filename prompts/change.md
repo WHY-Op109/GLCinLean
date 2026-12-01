@@ -11,7 +11,7 @@
 **Steps**
 1. The planner writes down the problem with its evidence: the Lean error or the lines of the paper, and the nodes it touches (`lake exe tracker show`).
 2. The planner works out the options, chooses one, and writes it on the branch: the plan nodes and any code. A checker checks the branch with `prompts/check.md`.
-3. Codex checks the branch independently: `codex exec`, read-only, with its most capable model at high reasoning effort, and a short prompt that names the branch, the problem, the sources and the criteria of "Agreement", and leaves out the planner's conclusion. Its full output is saved as `notes/checks/<topic>-codex-<round>.md` on the branch.
+3. Codex checks the branch independently: `codex exec -m gpt-6.2-astra -c model_reasoning_effort=ultra`, read-only, and a short prompt that names the branch, the problem, the sources and the criteria of "Agreement", and leaves out the planner's conclusion. Its full output is saved as `notes/checks/<topic>-codex-<round>.md` on the branch.
 4. The planner checks each finding of Codex against the files and the papers, fixes what is right, and answers the rest with evidence.
 5. Steps 3 and 4 repeat with the revised branch and the answers, until Codex has no open objection.
 6. The session applies the change or writes the question, and returns to the other work.
