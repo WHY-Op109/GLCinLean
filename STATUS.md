@@ -8,7 +8,7 @@ Mode: Claude (since 2026-12-01).
 
 - **Workers.** Resumed on 2026-12-01 at 17:17 UTC. The eighteen workers run under the systemd manager of `tauceti-workers.service` (enabled), with the proxy, the stack limit of 1 GiB and `RUST_MIN_STACK`. A manager started by hand at 05:48 UTC that day, with an unlimited stack, was stopped. The cron entries of `keep-workers-running` are restored. Since 2026-12-01 the author workers and `repair` run Claude Opus 5.5 at medium effort, `maintenance` Codex at the Worker's defaults, and `reviewer` the Worker's default agent ("Decisions taken", "The settings of the Tau Ceti workers").
 - **Codex allowance.** A reading of 2026-11-30 showed 0% of the weekly window used, with the next reset on 2026-12-07 at 06:49 UTC.
-- **Work in progress.** The two big changes and the small findings of the audit of 2026-11-30 are applied ("Decisions taken", "Audit"). `docs/worker-targets/targets.md` has items and notes that are not on the workers' host yet. Next: deploy the target list (`tools/deploy-worker-targets.py`).
+- **Work in progress.** The two big changes and the small findings of the audit of 2026-11-30 are applied ("Decisions taken", "Audit"), and the target list is deployed. Every line of work now waits for Tau Ceti: the workers write the items of the target list, and the session folds in what lands at the next pin move.
 
 ## Current state
 
@@ -45,7 +45,7 @@ Mode: Claude (since 2026-12-01).
 ### The workers
 
 - **Branch claim errors.** On 2026-11-27, the Worker logged `claim acquire ... errored (rc=2)` for #47447 and #47514. For #47514, `author-moduli2` continued without a claim, and `repair` checked out the same head `a610f3c4a632` four minutes later. The Worker's compare-and-swap check still guards publication to that branch. GitHub reports `WRITE` access to `TauCetiProject/tauceti-claims` for the account. The Worker discards the claim command's error output, so the cause of these failures is unverified.
-The deployed target list at the pin `77a90af2` (2026-12-01) has 170 items: 64 done, 22 in flight, 28 eligible and 56 blocked.
+The deployed target list at the pin `77a90af2` (2026-12-01) has 175 items: 64 done, 22 in flight, 28 eligible and 61 blocked.
 
 
 ### Our pull requests in Tau Ceti
