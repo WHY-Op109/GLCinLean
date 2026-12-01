@@ -4,7 +4,7 @@ desc = 'Perfect complexes and their determinant lines.'
 id = 'GLCinLean.Sheaves.PerfectComplex'
 kind = 'definition'
 desc = 'Perfect enhanced complexes and their local finite-projective models. Provider: here, by descent from `PerfectDerived` of roadmap EnhancedDerivedSheaves on classical schemes and from `Derived.affineModules`.'
-deps = ['GLCinLean.Sheaves.QCoh', 'GLCinLean.Infinity.compactObject', 'GLCinLean.Derived.affineModules', 'GLCinLean.Sheaves.schemeQCoh']
+deps = ['GLCinLean.Sheaves.QCoh', 'GLCinLean.Derived.Prestack', 'GLCinLean.Infinity.compactObject', 'GLCinLean.Derived.affineModules', 'GLCinLean.Sheaves.schemeQCoh']
 source = '[GLC1] §1.1.1; [IndCoh] §1.4'
 
 [[node]]

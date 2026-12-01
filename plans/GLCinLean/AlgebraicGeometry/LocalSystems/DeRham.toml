@@ -3,8 +3,8 @@ desc = 'The derived stack LS_H of de Rham local systems on the curve.'
 [[node]]
 id = 'GLCinLean.LocalSystems.DeRham'
 kind = 'definition'
-desc = 'For an affine algebraic group H, the derived mapping stack LS_H = Maps(X_dR, BH); families are H-bundles with flat connection, retaining derived structure. Provider: here.'
-deps = ['GLCinLean.Derived.DeRhamPrestack', 'GLCinLean.Stacks.ClassifyingStack', 'GLCinLean.Derived.MappingPrestack']
+desc = 'For an affine algebraic group H, the derived mapping stack LS_H = Maps(X_dR, BH); families are H-bundles with flat connection, retaining derived structure. Here X is the prestack of the curve (Derived.schemePrestack). LS_H is accessible (Derived.IsAccessible (3)): the prestack of the curve is accessible (Derived.schemePrestack (6)), and so are its de Rham prestack, BH, which is the étale sheafification of a small colimit of affine schemes, and the mapping prestack. The same holds for the powers X^I of the curve and their de Rham prestacks. So QCoh(LS_H) is presentable, and it is an object of Infinity.linearCategory. Provider: here.'
+deps = ['GLCinLean.Derived.DeRhamPrestack', 'GLCinLean.Derived.schemePrestack', 'GLCinLean.Stacks.ClassifyingStack', 'GLCinLean.Derived.MappingPrestack', 'GLCinLean.Derived.IsAccessible']
 source = '[ArinkinGaitsgory] §§10.1.1–10.1.2'
 
 

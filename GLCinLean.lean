@@ -122,6 +122,11 @@ comment records the difference with its reason.
   of two disjoint points is the disjoint union of the two discs, which is one affine scheme. For
   the constant functor with value a set of two elements the claim is false. [GLC2] §§B.3.2 and
   B.4.1 state the condition.
+* [GRQCoh] §1.1.3, a misprint: for a map `f : Y′ → Y` of prestacks, the last display of the
+  section (page 4 of the PDF) prints `f^* : QCoh(Y′) → QCoh(Y)`. The definition before it, a
+  functor on the opposite of the prestacks, and the formula of §1.1.4 give
+  `f^* : QCoh(Y) → QCoh(Y′)`, as [IndCoh] §0.6.7 has it. The plan node `Sheaves.QCoh` uses this
+  direction; its declaration does not exist yet.
 
 ## Not formalized
 

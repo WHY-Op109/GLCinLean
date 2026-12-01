@@ -1,15 +1,8 @@
-desc = 'Quasi-coherent sheaves on derived prestacks, and their global sections.'
-
-[[node]]
-id = 'GLCinLean.Sheaves.QCoh'
-kind = 'definition'
-desc = 'Enhanced quasicoherent sheaves: derived modules on affines, extended by descent; symmetric monoidal structure and pullbacks. Provider: here, by right Kan extension from `Derived.affineModules`. Roadmap EnhancedDerivedSheaves does not own QCoh on prestacks.'
-deps = ['GLCinLean.Derived.Prestack', 'GLCinLean.Infinity.linearCategory', 'GLCinLean.Infinity.rightKanExtension', 'GLCinLean.Derived.affineModules', 'GLCinLean.Sheaves.schemeQCoh']
-source = '[IndCoh] §0.6.7'
+desc = 'Derived global sections of quasi-coherent sheaves on derived prestacks. The functor QCoh is the roadmap node Sheaves.QCoh (`plans/Roadmap/AnalyticStacks/QCoh.toml`).'
 
 [[node]]
 id = 'GLCinLean.Sheaves.qcohGlobalSections'
 kind = 'definition'
-desc = 'Derived global sections as the mapping object from the tensor unit, with projection formula. Provider: here.'
-deps = ['GLCinLean.Sheaves.QCoh', 'GLCinLean.Infinity.rightAdjoint']
-source = '[GLC1] §1.4.6; [IndCoh] §0.6.7'
+desc = '''Derived global sections of quasi-coherent sheaves, as the mapping object from the tensor unit ([GLC1] §1.4.6 uses Γ(LS_Ǧ, −)). For a prestack Y over the base field k (Derived.Prestack) whose QCoh(Y) is presentable, which holds when Y is accessible (Derived.IsAccessible (2)): the functor Γ(Y, −) from QCoh(Y) to Vect_k that is right adjoint to the pullback p^* along p : Y → Spec k. It exists by Infinity.rightAdjoint, because p^* preserves small colimits and both categories are presentable. So Γ(Y, F) is the mapping object from the tensor unit to F: it is Infinity.internalHom of the k-linear category QCoh(Y), from O_Y = p^* k to F, because the adjunction that defines that mapping object is the one above, with V ⊗ O_Y ≃ p^* V. With it: (1) Γ(Y, −) is right-lax symmetric monoidal, as the right adjoint of a symmetric monoidal functor, which gives the projection formula map V ⊗ Γ(Y, F) → Γ(Y, p^* V ⊗ F) for V in Vect_k ([GRQCoh] §3.2.3, the map (3.5) for f = p); (2) this map is an equivalence when V is dualizable, that is, a perfect complex of vector spaces; (3) it is an equivalence for every V when Γ(Y, −) preserves small colimits, because both sides then preserve small colimits in V and agree for V = k (Sheaves.qcaGlobalSections_continuous gives this hypothesis for QCA stacks). The map is not an equivalence in general ([GRQCoh] §3.2.3: “In general, the map (3.5) is not an isomorphism”): for Y the disjoint union of countably many copies of Spec k, F = O_Y and V a vector space of countable infinite dimension, it is the map from (∏ k) ⊗ V to ∏ V, whose image holds only the sequences that lie in a subspace of finite dimension. The hypothesis on Y is needed: the disjoint union of copies of Spec k over a set that is not small is a prestack whose unit has the endomorphism ring ∏ k, which is not small, so no object of Vect_k is its Γ(Y, O_Y). For such a prestack this node defines nothing; no node of the plan uses global sections outside the hypothesis, and [GLC1] uses them for LS_Ǧ. The sources do not state the hypothesis, because their prestacks are the accessible functors ([AGKRRV] §0.9.6), while Derived.Prestack holds all functors. Provider: here, on the Tau Ceti functor of Sheaves.QCoh at R = k; this node defines no second copy of QCoh, of its pullbacks or of its unit. Roadmap AnalyticStacks has the direct image as a part of its six-functor formalism (§0.4: “every f* has a right adjoint f_*”) and names no target for the global sections of a prestack.'''
+deps = ['GLCinLean.Sheaves.QCoh', 'GLCinLean.Derived.Prestack', 'GLCinLean.Derived.IsAccessible', 'GLCinLean.Infinity.rightAdjoint', 'GLCinLean.Infinity.internalHom']
+source = '[GLC1] §1.4.6; [IndCoh] §0.6.7; [GRQCoh] §3.2.3'
