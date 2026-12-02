@@ -44,7 +44,7 @@ Mode: Claude (since 2026-12-01).
 
 ### The workers
 
-The deployed target list (2026-12-02) has 176 items: 76 done, 30 in flight, 13 eligible and 57 blocked. The Worker also counts an item as in flight when an open pull request carries its marker. An author worker whose area has no such item and no pull request to repair waits and starts no model.
+The deployed target list (2026-12-02) has 176 items: 76 done, 29 in flight, 14 eligible and 57 blocked. The Worker also counts an item as in flight when an open pull request carries its marker. An author worker whose area has no such item and no pull request to repair waits and starts no model.
 
 ### Our pull requests in Tau Ceti
 
@@ -54,12 +54,11 @@ Merged and at the pin, with their items of the target list in line: #46150, #472
 
 #51118 and #51128 carry the same target marker: two workers wrote the same target. Only one can land as it is; when the first one lands, the worker that repairs the other one drops the duplicated part or closes it.
 
-Open on GitHub on 2026-12-02 at 18:30 UTC (42). The plan node is the one that the item of the target list serves (`serves:`).
+Open on GitHub on 2026-12-02 at 19:20 UTC (41). The plan node is the one that the item of the target list serves (`serves:`).
 
 | Pull request | Target of the list | Plan node |
 |---|---|---|
 | #45827 | `pullback-tensorpow-iso` | `LineBundle.Root` |
-| #45853 | `dqcoh-affineequiv` | `Sheaves.derivedQCoh`, `Sheaves.derivedQCoh_perfectGenerator` |
 | #46425 | `torsor-stack` | `Stacks.quotientStack`, `Stacks.groupTorsor`, `Stacks.classifyingAbelianGerbe` |
 | #46719 | `solvable-group-maximal-torus-decomposition` (partial) | `Groups.rootDatum`, `Groups.borelUnipotentRadical` |
 | #46768 | `mappingspace-comparison-weak-equivalence` | `Infinity.mappingSpaces` |
