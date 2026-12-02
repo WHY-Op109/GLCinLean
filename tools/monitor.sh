@@ -11,8 +11,9 @@
 #     every DISK_SECONDS): the session then runs prompts/clean.md;
 #   - the workers' host has less than MIN_HOST_MEM_GB of memory that can be freed, or its /tmp is
 #     more than MAX_HOST_TMP_PERCENT full (checked at each poll, only when HOST_SSH is set);
-#   - workers of Claude or of Codex begin to wait for the provider's week (QUOTA; "Quota" in
-#     docs/worker-targets/README.md says what the session then does);
+#   - 90% of the Claude week is used, by the Worker's last reading on the workers' host (only when
+#     HOST_SSH is set), or workers of Claude or of Codex begin to wait for the provider's week
+#     (QUOTA; "Quota" in docs/worker-targets/README.md says what the session then does);
 #   - no event happened for DAY_SECONDS (one day).
 # It runs no model. The state is kept in a file, so a new run reports only what changed.
 #
@@ -66,7 +67,8 @@ try:
 except Exception:
     old = None  # the first run records the state and reports no pull request
 new = {"workers": {}, "prs": {}, "watched": {}, "manager": True, "disk_low": False,
-       "disk_checked": 0, "host_mem_low": False, "host_tmp_low": False, "week_waits": []}
+       "disk_checked": 0, "host_mem_low": False, "host_tmp_low": False, "week_waits": [],
+       "claude_week_high": False}
 if old:
     new.update({k: old.get(k, new[k]) for k in new})
 events = []
@@ -221,6 +223,22 @@ try:
         if new["disk_low"] and not was_low:
             events.append(f"DISK free space is {free_gb:.0f} GB, below {min_gb:.0f} GB: "
                           "run prompts/clean.md")
+except Exception:
+    pass
+
+# The used part of the Claude week, from the newest usage reading that the Worker stores on the
+# host. The event is reported once, when the value reaches 90%.
+try:
+    host_ssh = shlex.split(os.environ.get("HOST_SSH", ""))
+    if host_ssh:
+        out = run(host_ssh + ["cat \"$(ls -t ~/.claude/.tauceti-quota/usage/quota-claude-*.json | "
+                              "head -1)\" | tr -d ' \\n' | "
+                              "grep -oE '\"seven_day\":[{]\"utilization\":[0-9.]+'"], 60)
+        used = float(out.strip().split(":")[-1])
+        was_high, new["claude_week_high"] = new["claude_week_high"], used >= 90
+        if new["claude_week_high"] and not was_high:
+            events.append(f"QUOTA {used:.0f}% of the Claude week is used: "
+                          "see docs/worker-targets/README.md")
 except Exception:
     pass
 
