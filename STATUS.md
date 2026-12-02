@@ -49,7 +49,7 @@ The deployed target list (2026-12-02) has 176 items: 76 done, 30 in flight, 13 e
 
 The session reads what landed from `git log` of Tau Ceti `main`, because Tau Ceti's queue lands a pull request as a commit on `main` and GitHub closes the pull request hours later with the title `[Merged by Bors] - …`.
 
-Merged after the pin and not yet folded into the plan: #46150, #47292, #47328, #47464, #47512, #48306 and #48438. The next pin move folds them in.
+Merged and at the pin, with their items of the target list in line: #46150, #47292, #47328, #47464, #47512, #48306 and #48438. A planner brings the plan's texts in line with them (branch of its worktree, started 2026-12-02); a checker checks its commit before the merge.
 
 #51118 and #51128 carry the same target marker: two workers wrote the same target. Only one can land as it is; when the first one lands, the worker that repairs the other one drops the duplicated part or closes it.
 
@@ -108,7 +108,7 @@ No node is held.
 
 ## Waiting for the owner
 
-Nothing waits for the owner.
+- **Update of TauCetiTools on the workers' host.** The Worker's environment has TauCetiTools `a2bc43e`, whose source guard refuses `set_option doc.verso true` in `TauCeti/Algebra/Lie/FullCartan.lean` of Tau Ceti `main`. So the full `tauceti-local-checks verify` fails on every current checkout, and some author agents stop before they open a pull request. TauCetiTools #434 fixes it. Proposal: install TauCetiTools `79da710` in that environment, without the Worker itself (`uv pip install --python ~/.local/share/uv/tools/tauceti/bin/python --no-deps --reinstall-package tauceti-tools "tauceti-tools @ git+https://github.com/TauCetiProject/TauCetiTools@79da710"`, with the proxy variables). The running rounds go on. The permission system of the session refused this command, so the owner runs it or allows it. The other lines of work do not wait for it. A full upgrade of the Worker (from `6917199f`) comes later, because all workers of a host must change version together; of the three local corrections only the one of `canonical_store.py` is still needed at `d7be2e60`.
 
 ## Waiting for Claude
 
