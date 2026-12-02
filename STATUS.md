@@ -7,7 +7,7 @@ Updated 2026-12-02.
 Mode: Claude (since 2026-12-01).
 
 - **Workers.** Resumed on 2026-12-01 at 17:17 UTC. The twenty-eight workers run under the systemd manager of `tauceti-workers.service` (enabled), with the proxy, the stack limit of 1 GiB and `RUST_MIN_STACK`. Since 2026-12-01 the author workers and `repair` run Claude Opus 5.5 at medium effort, `maintenance` Codex at the Worker's defaults, and `reviewer` the Worker's default agent ("Decisions taken", "The settings of the Tau Ceti workers").
-- **Work in progress.** #45827 is merged with `main` at the pin, head `2e9ba51` (2026-12-02): it keeps only `Functor.mapTensorPowIso` with its API and the coherence lemmas of `LineBundle/Power.lean`. The head `2e9ba51` adds the isomorphism-level forms of the naturality of `mapTensorPowIso` and of the identity and composition comparisons in `LineBundle/Power.lean`, which the review of `a9695f8` asked for under api-design. It waits for CI, a review and the merge queue. While the label `bors-staging` stays, the Worker skips #45827 in its normal rounds, and each repair needs `tauceti --github-account WHY-Op109 work --pr 45827 --only fix --agent claude --author-model claude-opus-5-5 --author-effort medium --ignore-quota`, with the environment of the workers' service. Every other line of work waits for Tau Ceti: the workers write the items of the target list and repair our open pull requests, and the session folds in what lands at the next pin move.
+- **Work in progress.** #45827 is merged with `main` at the pin, head `2e9ba51` (2026-12-02): it keeps only `Functor.mapTensorPowIso` with its API and the coherence lemmas of `LineBundle/Power.lean`. The head `2e9ba51` adds the isomorphism-level forms of the naturality of `mapTensorPowIso` and of the identity and composition comparisons in `LineBundle/Power.lean`, which the review of `a9695f8` asked for under api-design. Its CI has passed (2026-12-02); it waits for a review and the merge queue. While the label `bors-staging` stays, the Worker skips #45827 in its normal rounds, and each repair needs `tauceti --github-account WHY-Op109 work --pr 45827 --only fix --agent claude --author-model claude-opus-5-5 --author-effort medium --ignore-quota`, with the environment of the workers' service. Every other line of work waits for Tau Ceti: the workers write the items of the target list and repair our open pull requests, and the session folds in what lands at the next pin move.
 
 ## Current state
 
@@ -53,7 +53,7 @@ Merged after the pin and not yet folded into the plan: #46150, #47292, #47328, #
 
 #51118 and #51128 carry the same target marker: two workers wrote the same target. Only one can land as it is; when the first one lands, the worker that repairs the other one drops the duplicated part or closes it.
 
-Open on GitHub on 2026-12-02 at 15:10 UTC (42). The plan node is the one that the item of the target list serves (`serves:`).
+Open on GitHub on 2026-12-02 at 18:30 UTC (42). The plan node is the one that the item of the target list serves (`serves:`).
 
 | Pull request | Target of the list | Plan node |
 |---|---|---|
@@ -67,7 +67,6 @@ Open on GitHub on 2026-12-02 at 15:10 UTC (42). The plan node is the one that th
 | #47363 | `hopf-idempotent-finite-subalgebra-arbitrary-field` | `Tannaka.connected_iff_not_tensorClosed_hull` |
 | #47372 | `full-root-datum-chevalley-constants` (partial) | `Groups.splitReductiveGroup` |
 | #47374 | `lifting-gerbe-fibre` | `Stacks.schemeRootGerbe` |
-| #47386 | `full-kostant-pbw-rank-one` | `Groups.splitReductiveGroup` |
 | #47419 | `root-components-under-rationalization` | `Groups.splitReductiveGroup` |
 | #47426 | `coalgebra-bialgebra-coherence-from-comodules` | `Tannaka.neutralReconstruction` |
 | #47437 | `iwahori-coset-base-fibre` | `AffineGrassmannian.iwahoriStratification` |
@@ -99,6 +98,7 @@ Open on GitHub on 2026-12-02 at 15:10 UTC (42). The plan node is the one that th
 | #51258 | `tensor-aut-functor-of-comodules` | `Tannaka.neutralReconstruction`, `Tannaka.reconstructionMap` |
 | #51276 | `limit-mapping-space-criterion` | `Infinity.limits` |
 | #51361 | `stable-grassmannian-window-transition` | `AffineGrassmannian.LoopGrassmannian` |
+| #51425 | `cochain-projection-formula-kflat` | `Sheaves.derivedQCoh_perfectGenerator` |
 
 ## Held
 
