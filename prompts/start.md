@@ -4,7 +4,13 @@
 
 **Done when**
 - the target list `docs/worker-targets/targets.md` is in line with the plan and with Tau Ceti main: each roadmap node that is not held has its items, an item whose work is on main is marked done, an item that waited for a merged pull request of another contributor is open, and no item repeats an open pull request;
-- the author workers of `docs/worker-targets/workers.tsv` are spread over the areas as the roles table of `AGENTS.md` says, and `tools/deploy-worker-targets.py` has put the list and the workers on their host;
+- the author workers of `docs/worker-targets/workers.tsv` are spread over the areas as `docs/worker-targets/README.md` says, and `tools/deploy-worker-targets.py` has put the list and the workers on their host;
 - each merged Tau Ceti pull request that supplies a plan node is folded in ("Plan" in `AGENTS.md`);
 - each ready module here is written, checked with `prompts/check.md` and pushed, or its line of work is with `prompts/change.md`;
 - `STATUS.md` records the state.
+
+**The pin**
+- At the start of each session, check Tau Ceti's tags (`git ls-remote --tags https://github.com/TauCetiProject/TauCeti`) and the `lean-toolchain` of its `main`.
+- A session may move the Tau Ceti pin forward, to a newer `main` commit or tag, when the done check passes there. Prefer a tag: Tau Ceti's tag promises a full published cache. Mathlib moves to the commit that Tau Ceti names. The pin move is a commit of its own. After it, `python3 tools/check-upstream-names.py` shows the upstream declarations that the plan names and that are no longer in their module: the session corrects a name whose module only moved, and gives a declaration whose statement changed to a planner.
+- The Lean toolchain follows Tau Ceti's `main`, also onto a release candidate of Lean, so that a merged pull request of ours can be used here without a wait for a release. It changes with a pin move: first to Tau Ceti's tag of the new toolchain when that tag exists, and then to later `main` commits as the plan needs them.
+- If the tracker or this project fails to build at a new pin, keep the old pin and report the failure in `STATUS.md`.

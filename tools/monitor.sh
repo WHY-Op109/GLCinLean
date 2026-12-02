@@ -11,6 +11,8 @@
 #     every DISK_SECONDS): the session then runs prompts/clean.md;
 #   - the workers' host has less than MIN_HOST_MEM_GB of memory that can be freed, or its /tmp is
 #     more than MAX_HOST_TMP_PERCENT full (checked at each poll, only when HOST_SSH is set);
+#   - workers of Claude or of Codex begin to wait for the provider's week (QUOTA; "Quota" in
+#     docs/worker-targets/README.md says what the session then does);
 #   - no event happened for DAY_SECONDS (one day).
 # It runs no model. The state is kept in a file, so a new run reports only what changed.
 #
@@ -64,7 +66,7 @@ try:
 except Exception:
     old = None  # the first run records the state and reports no pull request
 new = {"workers": {}, "prs": {}, "watched": {}, "manager": True, "disk_low": False,
-       "disk_checked": 0, "host_mem_low": False, "host_tmp_low": False}
+       "disk_checked": 0, "host_mem_low": False, "host_tmp_low": False, "week_waits": []}
 if old:
     new.update({k: old.get(k, new[k]) for k in new})
 events = []
@@ -159,6 +161,14 @@ try:
                                                         fault_seconds)
         events.extend(found)
     new["workers"] = workers
+    new["week_waits"] = sorted({w["agent"] for w in d.get("workers", [])
+                                if w.get("agent") in ("claude", "codex")
+                                and w.get("actual") == "waiting-quota"
+                                and "weekly" in str(w.get("detail") or "")})
+    for agent in new["week_waits"]:
+        if agent not in (old or {}).get("week_waits", []):
+            events.append(f"QUOTA workers on {agent} wait for the week: "
+                          "see docs/worker-targets/README.md")
     new["manager"] = bool(d.get("manager"))
     if not new["manager"] and (old is None or old.get("manager", True)):
         events.append("MANAGER of the workers is offline")

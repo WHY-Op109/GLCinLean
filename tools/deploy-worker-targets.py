@@ -17,8 +17,9 @@ and sets the model and pace of `repair` and `maintenance` as described below.
 `CLAUDE_EFFORT`) or `codex` (Codex at the Worker's default model and effort, so no `author_model`
 and no `author_effort`). `maintenance` runs Codex at the Worker's default model and effort.
 `reviewer` has no `agent`, so it uses the Worker's default agent (`auto`) and its default models.
-A Claude worker (`PACE_CLAUDE`) and a Codex worker run until the provider's limit (`0:100`), and
-`reviewer` runs up to the Codex provider's limit (`pace_codex = "0:100"`).
+A Claude worker starts no round when 90% of a quota window is used (`PACE_CLAUDE`), a Codex worker
+runs until the provider's limit (`0:100`), and "Quota" in `docs/worker-targets/README.md` says when
+`AGENT` changes. `reviewer` runs up to the Codex provider's limit (`pace_codex = "0:100"`).
 It checks the list with `tauceti _targets-inspect` and the settings with `tauceti workers apply
 --check` on the host, and only then replaces the two files and runs `tauceti workers apply`.
 A worker reads the list at the start of each round, and the Worker restarts a changed worker after
@@ -43,7 +44,7 @@ GITHUB_ACCOUNT = "WHY-Op109"
 AGENT = "claude"
 CLAUDE_MODEL = "claude-opus-5-5"
 CLAUDE_EFFORT = "medium"
-PACE_CLAUDE = "0:100"
+PACE_CLAUDE = "0:90,100:90"
 PROMPT_LIMIT = 4096
 
 

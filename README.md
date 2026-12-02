@@ -24,7 +24,7 @@ Agents do the work. The owner starts a session on Fable 5.2, in auto mode, with 
 | [`check.md`](prompts/check.md) | a checker judges each commit against the papers and the rules before the push |
 | [`change.md`](prompts/change.md) | a big change of the plan: the planner proposes, Codex checks, and the change is applied when both agree |
 
-[`AGENTS.md`](AGENTS.md) holds the rules every session follows, for every agent ([`CLAUDE.md`](CLAUDE.md) imports it for Claude Code): Mathlib first, then Tau Ceti; parts on a Tau Ceti roadmap are contributed to Tau Ceti; Mathlib's style; and only one `sorry`, the proof of the main theorem.
+[`AGENTS.md`](AGENTS.md) holds the rules that every agent needs ([`CLAUDE.md`](CLAUDE.md) imports it for Claude Code): Mathlib first, then Tau Ceti; parts on a Tau Ceti roadmap are contributed to Tau Ceti; Mathlib's style; and only one `sorry`, the proof of the main theorem.
 
 ## Layout
 
@@ -49,7 +49,7 @@ Agents do the work. The owner starts a session on Fable 5.2, in auto mode, with 
 | `docs/references.bib` | the papers cited, with their arXiv versions |
 | `docs/papers.md` | one line per paper on what it covers, and how to search its TeX |
 | `docs/blueprint-providers.md` | the Mathlib, Tau Ceti and roadmap snapshot the plan was checked against |
-| `docs/worker-targets/` | the target list of the Tau Ceti workers (`targets.md`), the author workers and their areas (`workers.tsv`), and what Tau Ceti main has for each area (`notes/<Area>.txt`) |
+| `docs/worker-targets/` | the rules of the Tau Ceti workers (`README.md`), their target list (`targets.md`), the author workers and their areas (`workers.tsv`), and what Tau Ceti main has for each area (`notes/<Area>.txt`) |
 | `.lake-config/` | the Lake configuration that the builds use (`LAKE_CONFIG`): it names Tau Ceti's public build cache |
 | `notes/` | check and audit reports: `prompts/check.md` and `prompts/audit.md` create the folder, and it is deleted when the findings are applied |
 

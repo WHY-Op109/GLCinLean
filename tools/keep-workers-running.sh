@@ -1,5 +1,5 @@
 #!/bin/bash
-# Keeps the Tau Ceti workers running on the host where they run (AGENTS.md, "Workflow").
+# Keeps the Tau Ceti workers running on the host where they run (docs/worker-targets/README.md, "Host").
 # The Worker's manager restarts a worker that fails. This script starts the manager again when
 # it is not running, or when an enabled worker has no process, and writes one line per run to
 # its log. It also ends a Lean process of a worker that sleeps without end, ends a process of
