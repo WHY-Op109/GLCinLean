@@ -54,14 +54,13 @@ Merged and at the pin, with their items of the target list in line: #46150, #472
 
 Merged and at the pin since then, with their items of the target list in line: #46719, #46768, #47332, #47336, #47372, #47419, #47426, #47437, #47477, #47500, #47506, #47634, #48029, #48274, #48283, #48453, #48460, #50701, #50838, #50850, #50975, #51043 and #51126. The plan's texts are in line with them (checked, 2026-12-02).
 
-#51118 and #51128 carry the same target marker: two workers wrote the same target. Only one can land as it is; when the first one lands, the worker that repairs the other one drops the duplicated part or closes it.
+#51128 was closed on 2026-12-02 as a duplicate of the older open #51118 (the target `kostant-g2-collection-from-local-root-strings`). Its commit `84eafd2` was in the staging batch 1493 of the merge queue and its label `bors-staging` is still set, so it may still land: look for `(#51128)` in the next `git log` of `main`. If it landed, the item is done by it, and #51118 is the duplicate.
 
-Open on 2026-12-02 at 21:36 UTC and not yet on `main` (20). The plan node is the one that the item of the target list serves (`serves:`).
+Open on 2026-12-02 at 22:10 UTC and not yet on `main` (18). The plan node is the one that the item of the target list serves (`serves:`).
 
 | Pull request | Target of the list | Plan node |
 |---|---|---|
 | #45827 | `pullback-tensorpow-iso` | `LineBundle.Root` |
-| #46425 | `torsor-stack` | `Stacks.quotientStack`, `Stacks.groupTorsor`, `Stacks.classifyingAbelianGerbe` |
 | #47363 | `hopf-idempotent-finite-subalgebra-arbitrary-field` | `Tannaka.connected_iff_not_tensorClosed_hull` |
 | #47441 | `affine-tilde-free-kflat-resolution` | `Sheaves.derivedQCoh_perfectGenerator` |
 | #47498 | `tensor-matrix-coefficients-detect-colinearity` | `Tannaka.neutralReconstruction` |
@@ -70,7 +69,6 @@ Open on 2026-12-02 at 21:36 UTC and not yet on `main` (20). The plan node is the
 | #51116 | `groupoid-prestack-with-slice-restriction` | `Stacks.quotientStack` |
 | #51118 | `kostant-g2-collection-from-local-root-strings` | `Groups.splitReductiveGroup` |
 | #51122 | `simplicial-join-associator-iterated-slices` | `Infinity.enhancedDerivedCategory` |
-| #51128 | `kostant-g2-collection-from-local-root-strings` | `Groups.splitReductiveGroup` |
 | #51135 | `coalgebra-map-of-natural-tensor-coaction` | `Tannaka.neutralReconstruction` |
 | #51253 | `loop-grassmannian-fpqc-quotient` (partial) | `AffineGrassmannian.LoopGrassmannian` |
 | #51258 | `tensor-aut-functor-of-comodules` | `Tannaka.neutralReconstruction`, `Tannaka.reconstructionMap` |
