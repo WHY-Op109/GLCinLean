@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-01.
+Updated 2026-12-02.
 
 ## Handoff
 
@@ -8,7 +8,7 @@ Mode: Claude (since 2026-12-01).
 
 - **Workers.** Resumed on 2026-12-01 at 17:17 UTC. The eighteen workers run under the systemd manager of `tauceti-workers.service` (enabled), with the proxy, the stack limit of 1 GiB and `RUST_MIN_STACK`. A manager started by hand at 05:48 UTC that day, with an unlimited stack, was stopped. The cron entries of `keep-workers-running` are restored. Since 2026-12-01 the author workers and `repair` run Claude Opus 5.5 at medium effort, `maintenance` Codex at the Worker's defaults, and `reviewer` the Worker's default agent ("Decisions taken", "The settings of the Tau Ceti workers").
 - **Codex allowance.** A reading of 2026-11-30 showed 0% of the weekly window used, with the next reset on 2026-12-07 at 06:49 UTC.
-- **Work in progress.** The two big changes and the small findings of the audit of 2026-11-30 are applied ("Decisions taken", "Audit"), and the target list is deployed. Every line of work now waits for Tau Ceti: the workers write the items of the target list, and the session folds in what lands at the next pin move.
+- **Work in progress.** A planner folds the work that landed between the pins `77a90af2` and `1fb0789b` into the plan, the target list and the provider record, on the branch `fold-in/1fb0789b` (started 2026-12-02). A checker checks it before the merge. Every other line of work waits for Tau Ceti.
 
 ## Current state
 
@@ -20,8 +20,8 @@ Mode: Claude (since 2026-12-01).
 - **Plan of the proof.** `plans-proof/` holds the 195 nodes that only the proof of the main theorem needs (187 to be written here, 8 owned by five roadmaps), in 74 module plans. `plans-proof/README.md` says how it is used, names the two theorems that connect the statement with [GLC1], and holds the notes for the session that starts the proof.
 - **Checked commits.** Lean code: the last checked commit is `5b0bc7f` (2026-11-25), which adds to `GLCinLean/CategoryTheory/Monoidal/TensorPow.lean` the comparison with Tau Ceti's `tensorPowUnitIso` and `tensorPowTensorIso`. Statement: its code is unchanged since the checked commit `bf3b2fd`, its doc comments since the checked commit `e73241d` (2026-11-18), and each later entry of the module doc comment of `GLCinLean.lean` was checked with its change. Plan: the last checked commit is `ece22ec` (2026-12-01): the plan in line with the pull requests that landed up to the pin `77a90af2`, checked before its merge.
 - **Audit.** The last audit is of 2026-11-30 (commit `74738bd`, which holds its report): the roadmap side, against TauCetiRoadmap `5131b48b`, with the amendment of EnhancedDerivedSheaves (#1630); its Tau Ceti side is the fold-in up to the pin `77a90af2` (commit `ece22ec`). Its two big changes and its small findings S1 to S8 are applied. Its finding S9, the process points for `prompts/` and `tools/`, is not applied. The audit before it is of `e38e33d` (2026-11-25; its commit is `f5bfe9a`). It compared the plan with TauCetiRoadmap main `b24abdf7` and with Tau Ceti main `553f7926`. The roadmap SheafTheoreticSmithTheory merged on 2026-11-26 with the same text that this audit compared at the pull request's head, and the change that released its held nodes compared it again node by node ("Decisions taken", "The loop Grassmannian"); so the merge alone needs no second audit.
-- **Build checks.** Run on 2026-12-01 at the pins: `lake build` passes with only the main theorem's `sorry` warning (9,065 jobs), `lake lint` passes, and `lake env lean tools/check-statement-axioms.lean` shows `sorryAx` only for the main theorem. `lake exe tracker lint` has no errors; its 61 warnings are the superseded `desc` and `deps` of the declarations of the statement, which `plans/README.md` explains. `python3 tools/check-module-cycles.py` finds no cycle. `python3 tools/check-upstream-names.py` confirms all 709 declaration and module pairs.
-- **Pins.** Lean `v4.37.0-rc1`, Tau Ceti `77a90af234ef11fbb996e4f5288740449597ff54` (commit `4c1db46`, 2026-12-01; the done check passes there), and Mathlib `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`. The Tau Ceti revision has a published cache. Its newest tag is `v4.37.0-rc1` (`e0e414ce`).
+- **Build checks.** Run on 2026-12-02 at the pins: `lake build` passes with only the main theorem's `sorry` warning (9,195 jobs), `lake lint` passes, and `lake env lean tools/check-statement-axioms.lean` shows `sorryAx` only for the main theorem. `lake exe tracker lint` has no errors; its 61 warnings are the superseded `desc` and `deps` of the declarations of the statement, which `plans/README.md` explains. `python3 tools/check-module-cycles.py` finds no cycle. `python3 tools/check-upstream-names.py` confirms 706 of the 709 declaration and module pairs; the fold-in corrects the other three.
+- **Pins.** Lean `v4.37.0-rc1`, Tau Ceti `1fb0789b2d6f20cffded6f99a9f4739c45dbb791` (commit `f72cbb4`, 2026-12-02; the done check passes there), and Mathlib `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`. The Tau Ceti revision has a published cache. Its newest tag is `v4.37.0-rc1` (`e0e414ce`).
 - **Workers.** The Linux server has twenty-eight configured Tau Ceti workers ("Decisions taken", "Where the author workers run"): twenty-five author workers (four on Codex), `repair`, `maintenance` and `reviewer`. All twenty-eight run ("Handoff"). The installed Worker is its `main` of 2026-11-25 (commit `6917199f`), with the local corrections that "Where the author workers run" lists; their settings are in "Decisions taken", "The settings of the Tau Ceti workers".
   - **Shared accounts.** The session, its subagents and the workers share one Claude account and one GitHub account. The requests of the session and its subagents to GitHub count against the account's 5,000 requests an hour, which the workers need: a subagent that searches GitHub in a loop pauses between requests, and the session starts no more than one such subagent at a time. The session wakes for a fault, a closed pull request, a watched merge or after one day, and folds the merged pull requests into the plan together at one wake.
   - **Configuration.** On the session's host, `tauceti-server` (in `~/.local/bin`, with the server's address and the SSH key) runs a command of the Worker on the server, for example `tauceti-server workers`. `tools/deploy-worker-targets.py` writes the entries of the author workers in `~/.config/tauceti/workers.toml`, sets the agent settings and pace of `repair` and `maintenance`, and sets `github_account = "WHY-Op109"` for every worker. The Worker selects and verifies this login independently of the server's active `gh` login. `tauceti workers disable <id>` stops a worker at once. `tauceti status` of this version takes several minutes, because it reads the state of every open pull request.
@@ -45,21 +45,20 @@ Mode: Claude (since 2026-12-01).
 ### The workers
 
 - **Branch claim errors.** On 2026-11-27, the Worker logged `claim acquire ... errored (rc=2)` for #47447 and #47514. For #47514, `author-moduli2` continued without a claim, and `repair` checked out the same head `a610f3c4a632` four minutes later. The Worker's compare-and-swap check still guards publication to that branch. GitHub reports `WRITE` access to `TauCetiProject/tauceti-claims` for the account. The Worker discards the claim command's error output, so the cause of these failures is unverified.
-The deployed target list at the pin `77a90af2` (2026-12-01) has 175 items: 64 done, 22 in flight, 28 eligible and 61 blocked.
+The deployed target list (2026-12-02) has 176 items: 70 done, 19 in flight, 28 eligible and 59 blocked.
 
 
 ### Our pull requests in Tau Ceti
 
 The session reads what landed from `git log` of Tau Ceti `main`, because Tau Ceti's queue lands a pull request as a commit on `main` and GitHub closes the pull request hours later with the title `[Merged by Bors] - …`.
 
-Open on GitHub at the 2026-11-30 handoff (48). The queue labels showed 43 `awaiting-author` and one `awaiting-CI`. Four had neither an `awaiting-*` label nor `ready-to-merge`. The plan node is the one that the item of the target list serves (`serves:`).
+Open on GitHub on 2026-12-02 (42). At the pin `1fb0789b` and not yet folded into the plan: #46380, #47405, #47414, #47424, #47479, #47788, #47918, #48047 and #50685. The plan node is the one that the item of the target list serves (`serves:`).
 
 | Pull request | Target of the list | Plan node |
 |---|---|---|
 | #45827 | `pullback-tensorpow-iso` | `LineBundle.Root` |
 | #45853 | `dqcoh-affineequiv` | `Sheaves.derivedQCoh`, `Sheaves.derivedQCoh_perfectGenerator` |
 | #46150 | `torsor-contracted-product-abelian` | `Stacks.neutralGerbeEquiv` |
-| #46380 | `coalgebra-reconstruction` | `Tannaka.neutralReconstruction` |
 | #46425 | `torsor-stack` | `Stacks.quotientStack`, `Stacks.groupTorsor`, `Stacks.classifyingAbelianGerbe` |
 | #46719 | `solvable-group-maximal-torus-decomposition` (partial) | `Groups.rootDatum`, `Groups.borelUnipotentRadical` |
 | #46745 | `limit-mapping-space-criterion` | `Infinity.limits` |
@@ -73,16 +72,12 @@ Open on GitHub at the 2026-11-30 handoff (48). The queue labels showed 43 `await
 | #47372 | `full-root-datum-chevalley-constants` (partial) | `Groups.splitReductiveGroup` |
 | #47374 | `lifting-gerbe-fibre` | `Stacks.schemeRootGerbe` |
 | #47386 | `full-kostant-pbw-rank-one` | `Groups.splitReductiveGroup` |
-| #47405 | `coalgebra-map-of-natural-tensor-coaction` (partial) | `Tannaka.neutralReconstruction` |
-| #47414 | `stable-grassmannian-window-transition` (partial) | `AffineGrassmannian.LoopGrassmannian` |
 | #47419 | `root-components-under-rationalization` | `Groups.splitReductiveGroup` |
-| #47424 | `simplicial-join-associator-iterated-slices` (partial) | `Infinity.enhancedDerivedCategory` |
 | #47426 | `coalgebra-bialgebra-coherence-from-comodules` | `Tannaka.neutralReconstruction` |
 | #47437 | `iwahori-coset-base-fibre` | `AffineGrassmannian.iwahoriStratification` |
 | #47441 | `affine-tilde-free-kflat-resolution` | `Sheaves.derivedQCoh_perfectGenerator` |
 | #47464 | `lattice-coefficient-window-flag` | `AffineGrassmannian.LoopGrassmannian` |
 | #47477 | `dg-nerve-candidate-cone-squares` | `Infinity.enhancedDerivedCategory` |
-| #47479 | `ordered-integral-word-straightening` | `Groups.splitReductiveGroup` |
 | #47498 | `tensor-matrix-coefficients-detect-colinearity` | `Tannaka.neutralReconstruction` |
 | #47499 | `cocartesian-transport-base-change` | `Infinity.monoidalCategory`, `Infinity.moduleCategory` |
 | #47500 | `stackification-abelian-banding` | `Stacks.gerbeChangeOfBand` |
@@ -90,16 +85,19 @@ Open on GitHub at the 2026-11-30 handoff (48). The queue labels showed 43 `await
 | #47506 | `dg-nerve-left-mapping-space-model` (partial) | `Infinity.enhancedDerivedCategory` |
 | #47512 | `finite-projective-scheme-coproduct` | `AffineGrassmannian.LoopGrassmannian` |
 | #47634 | `stackingroupoids-limit` | `Stacks.algebraicStack` |
-| #47788 | `symmetric-operator-nerve-segal-fibres` | `Infinity.monoidalCategory`, `Infinity.symmetricMonoidalLocalization`, `Infinity.derivedVect` |
-| #47918 | `chevalley-simple-root-quotient-from-ordered-products` | `Groups.splitReductiveGroup`, `Groups.simpleRootCharacter` |
 | #48029 | `derived-tensor-comparison-from-cochain-map` | `Sheaves.derivedQCoh_perfectGenerator` |
-| #48047 | `regular-section-of-vector-extension` | `Groups.rootDatum`, `Groups.borelUnipotentRadical` |
 | #48274 | `symmetric-monoidal-infinity-operad` (partial) | `Infinity.monoidalCategory` |
 | #48283 | `cartan-binomial-filtered-span-from-common-expansion` | `Groups.splitReductiveGroup` |
 | #48306 | `relative-functors-fixed-restriction` | `Infinity.continuousLinearFunctor` |
 | #48438 | `change-band-prestack` (partial) | `Stacks.gerbeChangeOfBand` |
 | #48453 | `stackification-of-pseudofunctor` (partial) | `Stacks.stackification` |
 | #48460 | `quasicategory-localization-existence` (partial) | `Infinity.IsLocalization`, `Infinity.symmetricMonoidalLocalization` |
+| #50701 | `k-injective-dg-nerve-shift` | `Infinity.enhancedDerivedCategory` |
+| #50838 | `stable-grassmannian-varying-rank` | `AffineGrassmannian.LoopGrassmannian` |
+| #50850 | `bounded-lattices-stable-submodules` | `AffineGrassmannian.LoopGrassmannian` |
+| #50975 | `cartesian-edge-mapping-space-criterion` | `Infinity.mappingSpaces`, `Infinity.monoidalCategory` |
+| #51004 | `assoc-lm-operadic-nerve` | `Infinity.monoidalCategory` |
+| #51043 | `relative-simplicial-approximation` | `Infinity.mappingSpaces`, `Infinity.linearEquivalence` |
 
 ## Held
 
