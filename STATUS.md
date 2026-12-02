@@ -56,14 +56,13 @@ Merged and at the pin since then, with their items of the target list in line: #
 
 #51118 and #51128 carry the same target marker: two workers wrote the same target. Only one can land as it is; when the first one lands, the worker that repairs the other one drops the duplicated part or closes it.
 
-Open on GitHub on 2026-12-02 at 21:15 UTC (21). The plan node is the one that the item of the target list serves (`serves:`).
+Open on 2026-12-02 at 21:36 UTC and not yet on `main` (20). The plan node is the one that the item of the target list serves (`serves:`).
 
 | Pull request | Target of the list | Plan node |
 |---|---|---|
 | #45827 | `pullback-tensorpow-iso` | `LineBundle.Root` |
 | #46425 | `torsor-stack` | `Stacks.quotientStack`, `Stacks.groupTorsor`, `Stacks.classifyingAbelianGerbe` |
 | #47363 | `hopf-idempotent-finite-subalgebra-arbitrary-field` | `Tannaka.connected_iff_not_tensorClosed_hull` |
-| #47374 | `lifting-gerbe-fibre` | `Stacks.schemeRootGerbe` |
 | #47441 | `affine-tilde-free-kflat-resolution` | `Sheaves.derivedQCoh_perfectGenerator` |
 | #47498 | `tensor-matrix-coefficients-detect-colinearity` | `Tannaka.neutralReconstruction` |
 | #47499 | `cocartesian-transport-base-change` | `Infinity.monoidalCategory`, `Infinity.moduleCategory` |
