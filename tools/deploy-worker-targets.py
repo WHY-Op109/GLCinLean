@@ -17,9 +17,11 @@ and sets the model and pace of `repair` and `maintenance` as described below.
 `CLAUDE_EFFORT`) or `codex` (Codex at the Worker's default model and effort, so no `author_model`
 and no `author_effort`). `maintenance` runs Codex at the Worker's default model and effort.
 `reviewer` has no `agent`, so it uses the Worker's default agent (`auto`) and its default models.
-A Claude worker starts no round when 90% of a quota window is used (`PACE_CLAUDE`), a Codex worker
-runs until the provider's limit (`0:100`), and "Quota" in `docs/worker-targets/README.md` says when
-`AGENT` changes. `reviewer` runs up to the Codex provider's limit (`pace_codex = "0:100"`).
+Every worker but `reviewer` and `QUOTA_SIGNAL` has `ignore_quota = true`: it ignores its pace and
+the faults of the usage reading, and stops only at the provider's hard limit. On Claude,
+`QUOTA_SIGNAL` starts no round when 90% of a quota window is used (`PACE_CLAUDE`). "Quota" in
+`docs/worker-targets/README.md` says when `AGENT` changes. `reviewer` runs up to the Codex
+provider's limit (`pace_codex = "0:100"`).
 It checks the list with `tauceti _targets-inspect` and the settings with `tauceti workers apply
 --check` on the host, and only then replaces the two files and runs `tauceti workers apply`.
 A worker reads the list at the start of each round, and the Worker restarts a changed worker after
@@ -45,6 +47,7 @@ AGENT = "claude"
 CLAUDE_MODEL = "claude-opus-5-5"
 CLAUDE_EFFORT = "medium"
 PACE_CLAUDE = "0:90,100:90"
+QUOTA_SIGNAL = "author-enhanced"
 PROMPT_LIMIT = 4096
 
 
@@ -76,6 +79,8 @@ def author_entry(worker, area, enabled, targets_path, agent):
         if len(text) > PROMPT_LIMIT:
             sys.exit(f"{notes}: {len(text)} characters, the limit is {PROMPT_LIMIT}")
         lines.append("extra_roadmap_prompt = " + json.dumps(text, ensure_ascii=False))
+    if worker != QUOTA_SIGNAL:
+        lines.append("ignore_quota = true")
     return "\n".join(lines + model_lines(agent)) + "\n"
 
 
@@ -97,7 +102,8 @@ def retained_entry(block):
     if worker not in ("repair", "maintenance"):
         return block
     agent = AGENT if worker == "repair" else "codex"
-    lines = [l for l in block.rstrip("\n").split("\n") if not re.match(r"(agent|author_effort|author_model|pace) =", l)]
+    lines = [l for l in block.rstrip("\n").split("\n")
+             if not re.match(r"(agent|author_effort|author_model|pace|ignore_quota) =", l)] + ["ignore_quota = true"]
     return "\n".join(lines + model_lines(agent)) + "\n"
 
 

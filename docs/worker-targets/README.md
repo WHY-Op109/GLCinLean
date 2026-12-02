@@ -28,7 +28,7 @@ The session decides how many workers each area has, from the plan and the quota.
 
 ## Quota
 
-The author workers and `repair` run Claude, apart from those that `workers.tsv` puts on Codex. When the Claude workers wait because 90% of the week is used, and Codex has room, the session sets `AGENT = "codex"` in `tools/deploy-worker-targets.py` and deploys. When Codex runs out or the Claude week resets, it goes back to Claude if Claude has room. A wait for the five-hour window needs no switch. The monitor reports a wait for a week (`QUOTA`). In Codex mode `AGENT` stays `"codex"`.
+The author workers and `repair` run Claude, apart from those that `workers.tsv` puts on Codex. Every worker but `reviewer` and `author-enhanced` has `ignore_quota = true`, so it does not wait for its pace or for a failed usage reading, only for a hard limit of the provider. `author-enhanced` has the normal pace and is the signal (`QUOTA_SIGNAL` in `tools/deploy-worker-targets.py`): on Claude it waits when 90% of the week is used. When it waits for the week, and Codex has room, the session sets `AGENT = "codex"` in `tools/deploy-worker-targets.py` and deploys. When Codex runs out or the Claude week resets, it goes back to Claude if Claude has room. A wait for the five-hour window needs no switch. The monitor reports a wait for a week (`QUOTA`). In Codex mode `AGENT` stays `"codex"`.
 
 ## Host
 
