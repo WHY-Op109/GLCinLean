@@ -7,7 +7,7 @@ Updated 2026-12-02.
 Mode: Claude (since 2026-12-01).
 
 - **Workers.** Resumed on 2026-12-01 at 17:17 UTC. The twenty-eight workers run under the systemd manager of `tauceti-workers.service` (enabled), with the proxy, the stack limit of 1 GiB and `RUST_MIN_STACK`. Since 2026-12-01 the author workers and `repair` run Claude Opus 5.5 at medium effort, `maintenance` Codex at the Worker's defaults, and `reviewer` the Worker's default agent ("Decisions taken", "The settings of the Tau Ceti workers").
-- **Work in progress.** #45827 is merged with `main` at the pin, head `2e9ba51` (2026-12-02): it keeps only `Functor.mapTensorPowIso` with its API and the coherence lemmas of `LineBundle/Power.lean`. The head `2e9ba51` adds the isomorphism-level forms of the naturality of `mapTensorPowIso` and of the identity and composition comparisons in `LineBundle/Power.lean`, which the review of `a9695f8` asked for under api-design. Its CI has passed (2026-12-02); it waits for a review and the merge queue. While the label `bors-staging` stays, the Worker skips #45827 in its normal rounds, and each repair needs `tauceti --github-account WHY-Op109 work --pr 45827 --only fix --agent claude --author-model claude-opus-5-5 --author-effort medium --ignore-quota`, with the environment of the workers' service. Every other line of work waits for Tau Ceti: the workers write the items of the target list and repair our open pull requests, and the session folds in what lands at the next pin move.
+- **Work in progress.** #45827 is merged with `main` at the pin, head `2e9ba51` (2026-12-02): it keeps only `Functor.mapTensorPowIso` with its API and the coherence lemmas of `LineBundle/Power.lean`. The head `2e9ba51` adds the isomorphism-level forms of the naturality of `mapTensorPowIso` and of the identity and composition comparisons in `LineBundle/Power.lean`, which the review of `a9695f8` asked for under api-design. It is approved (`ready-to-merge`, 2026-12-02); it waits for the merge queue, with the label `needs-rebase`. While the label `bors-staging` stays, the Worker skips #45827 in its normal rounds, and each repair needs `tauceti --github-account WHY-Op109 work --pr 45827 --only fix --agent claude --author-model claude-opus-5-5 --author-effort medium --ignore-quota`, with the environment of the workers' service. Every other line of work waits for Tau Ceti: the workers write the items of the target list and repair our open pull requests, and the session folds in what lands at the next pin move.
 
 ## Current state
 
@@ -20,7 +20,7 @@ Mode: Claude (since 2026-12-01).
 - **Checked commits.** Lean code: the last checked commit is `5b0bc7f` (2026-11-25), which adds to `GLCinLean/CategoryTheory/Monoidal/TensorPow.lean` the comparison with Tau Ceti's `tensorPowUnitIso` and `tensorPowTensorIso`. Statement: its code is unchanged since the checked commit `bf3b2fd`, its doc comments since the checked commit `e73241d` (2026-11-18), and each later entry of the module doc comment of `GLCinLean.lean` was checked with its change. Plan: the last checked commit is `79528e1` (2026-12-02, merged as the commit "Plan: fold in the Tau Ceti work that landed up to the pin 0c703d54"), checked before its merge.
 - **Audit.** The last audit is of 2026-11-30 (commit `74738bd`, which holds its report): the roadmap side, against TauCetiRoadmap `5131b48b`, with the amendment of EnhancedDerivedSheaves (#1630); its Tau Ceti side is the fold-in up to the pin `77a90af2` (commit `ece22ec`). The later fold-in `be4c5d9` read the commits of other contributors up to `1fb0789b` by subject only. Its two big changes and its small findings S1 to S8 are applied. Its finding S9, the process points for `prompts/` and `tools/`, is not applied. The audit before it is of `e38e33d` (2026-11-25; its commit is `f5bfe9a`). It compared the plan with TauCetiRoadmap main `b24abdf7` and with Tau Ceti main `553f7926`. The roadmap SheafTheoreticSmithTheory merged on 2026-11-26 with the same text that this audit compared at the pull request's head, and the change that released its held nodes compared it again node by node ("Decisions taken", "The loop Grassmannian"); so the merge alone needs no second audit.
 - **Build checks.** Run on 2026-12-02 at the pins: `lake build` passes with only the main theorem's `sorry` warning (9,195 jobs), `lake lint` passes, and `lake env lean tools/check-statement-axioms.lean` shows `sorryAx` only for the main theorem. `lake exe tracker lint` has no errors; its 61 warnings are the superseded `desc` and `deps` of the declarations of the statement, which `plans/README.md` explains. `python3 tools/check-module-cycles.py` finds no cycle. `python3 tools/check-upstream-names.py` confirms all 753 declaration and module pairs.
-- **Pins.** Lean `v4.37.0-rc1`, Tau Ceti `0c703d54281890e99b303ac2f25914c965a19b0a` (2026-12-02; the done check passes there), and Mathlib `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`. The Tau Ceti revision has a published cache. Its newest tag is `v4.37.0-rc1` (`e0e414ce`).
+- **Pins.** Lean `v4.37.0-rc1`, Tau Ceti `177c994bb76a9acb0ab6690b6ff2fda8dae911bf` (2026-12-02; the done check passes there), and Mathlib `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`. The Tau Ceti revision has a published cache. Its newest tag is `v4.37.0-rc1` (`e0e414ce`).
 - **Workers.** The Linux server has twenty-eight configured Tau Ceti workers ("Decisions taken", "Where the author workers run"): twenty-five author workers (four on Codex), `repair`, `maintenance` and `reviewer`. All twenty-eight run ("Handoff"). The installed Worker is its `main` of 2026-11-25 (commit `6917199f`), with the local corrections that "Where the author workers run" lists; their settings are in "Decisions taken", "The settings of the Tau Ceti workers".
   - **Shared accounts.** The session, its subagents and the workers share one Claude account and one GitHub account. The requests of the session and its subagents to GitHub count against the account's 5,000 requests an hour, which the workers need: a subagent that searches GitHub in a loop pauses between requests, and the session starts no more than one such subagent at a time. The session wakes for a fault, a closed pull request, a watched merge or after one day, and folds the merged pull requests into the plan together at one wake.
   - **Configuration.** On the session's host, `tauceti-server` (in `~/.local/bin`, with the server's address and the SSH key) runs a command of the Worker on the server, for example `tauceti-server workers`. `tools/deploy-worker-targets.py` writes the entries of the author workers in `~/.config/tauceti/workers.toml`, sets the agent settings and pace of `repair` and `maintenance`, and sets `github_account = "WHY-Op109"` for every worker. The Worker selects and verifies this login independently of the server's active `gh` login. `tauceti workers disable <id>` stops a worker at once. `tauceti status` of this version takes several minutes, because it reads the state of every open pull request.
@@ -52,46 +52,25 @@ The session reads what landed from `git log` of Tau Ceti `main`, because Tau Cet
 
 Merged and at the pin, with their items of the target list in line: #46150, #47292, #47328, #47464, #47512, #48306 and #48438. The plan's texts are in line with them (checked, 2026-12-02).
 
+Merged and at the pin since then, with their items of the target list in line: #46719, #46768, #47332, #47336, #47372, #47419, #47426, #47437, #47477, #47500, #47506, #47634, #48029, #48274, #48283, #48453, #48460, #50701, #50838, #50850, #50975, #51043 and #51126. The fold-in of these into the plan's texts is with a planner.
+
 #51118 and #51128 carry the same target marker: two workers wrote the same target. Only one can land as it is; when the first one lands, the worker that repairs the other one drops the duplicated part or closes it.
 
-Open on GitHub on 2026-12-02 at 19:20 UTC (41). The plan node is the one that the item of the target list serves (`serves:`).
+Open on GitHub on 2026-12-02 at 21:15 UTC (21). The plan node is the one that the item of the target list serves (`serves:`).
 
 | Pull request | Target of the list | Plan node |
 |---|---|---|
 | #45827 | `pullback-tensorpow-iso` | `LineBundle.Root` |
 | #46425 | `torsor-stack` | `Stacks.quotientStack`, `Stacks.groupTorsor`, `Stacks.classifyingAbelianGerbe` |
-| #46719 | `solvable-group-maximal-torus-decomposition` (partial) | `Groups.rootDatum`, `Groups.borelUnipotentRadical` |
-| #46768 | `mappingspace-comparison-weak-equivalence` | `Infinity.mappingSpaces` |
-| #47332 | `tannakian-connected-criterion-transport` | `Tannaka.connected_iff_not_tensorClosed_hull` |
-| #47336 | `full-chevalley-lie-rational-decomposition` | `Groups.splitReductiveGroup` |
 | #47363 | `hopf-idempotent-finite-subalgebra-arbitrary-field` | `Tannaka.connected_iff_not_tensorClosed_hull` |
-| #47372 | `full-root-datum-chevalley-constants` (partial) | `Groups.splitReductiveGroup` |
 | #47374 | `lifting-gerbe-fibre` | `Stacks.schemeRootGerbe` |
-| #47419 | `root-components-under-rationalization` | `Groups.splitReductiveGroup` |
-| #47426 | `coalgebra-bialgebra-coherence-from-comodules` | `Tannaka.neutralReconstruction` |
-| #47437 | `iwahori-coset-base-fibre` | `AffineGrassmannian.iwahoriStratification` |
 | #47441 | `affine-tilde-free-kflat-resolution` | `Sheaves.derivedQCoh_perfectGenerator` |
-| #47477 | `dg-nerve-candidate-cone-squares` | `Infinity.enhancedDerivedCategory` |
 | #47498 | `tensor-matrix-coefficients-detect-colinearity` | `Tannaka.neutralReconstruction` |
 | #47499 | `cocartesian-transport-base-change` | `Infinity.monoidalCategory`, `Infinity.moduleCategory` |
-| #47500 | `stackification-abelian-banding` | `Stacks.gerbeChangeOfBand` |
-| #47506 | `dg-nerve-left-mapping-space-model` (partial) | `Infinity.enhancedDerivedCategory` |
-| #47634 | `stackingroupoids-limit` | `Stacks.algebraicStack` |
-| #48029 | `derived-tensor-comparison-from-cochain-map` | `Sheaves.derivedQCoh_perfectGenerator` |
-| #48274 | `symmetric-monoidal-infinity-operad` (partial) | `Infinity.monoidalCategory` |
-| #48283 | `cartan-binomial-filtered-span-from-common-expansion` | `Groups.splitReductiveGroup` |
-| #48453 | `stackification-of-pseudofunctor` (partial) | `Stacks.stackification` |
-| #48460 | `quasicategory-localization-existence` (partial) | `Infinity.IsLocalization`, `Infinity.symmetricMonoidalLocalization` |
-| #50701 | `k-injective-dg-nerve-shift` | `Infinity.enhancedDerivedCategory` |
-| #50838 | `stable-grassmannian-varying-rank` | `AffineGrassmannian.LoopGrassmannian` |
-| #50850 | `bounded-lattices-stable-submodules` | `AffineGrassmannian.LoopGrassmannian` |
-| #50975 | `cartesian-edge-mapping-space-criterion` | `Infinity.mappingSpaces`, `Infinity.monoidalCategory` |
 | #51004 | `assoc-lm-operadic-nerve` | `Infinity.monoidalCategory` |
-| #51043 | `relative-simplicial-approximation` | `Infinity.mappingSpaces`, `Infinity.linearEquivalence` |
 | #51116 | `groupoid-prestack-with-slice-restriction` | `Stacks.quotientStack` |
 | #51118 | `kostant-g2-collection-from-local-root-strings` | `Groups.splitReductiveGroup` |
 | #51122 | `simplicial-join-associator-iterated-slices` | `Infinity.enhancedDerivedCategory` |
-| #51126 | `big-site-slice-sheafification` | `Stacks.stackification`, `Stacks.gerbeChangeOfBand` |
 | #51128 | `kostant-g2-collection-from-local-root-strings` | `Groups.splitReductiveGroup` |
 | #51135 | `coalgebra-map-of-natural-tensor-coaction` | `Tannaka.neutralReconstruction` |
 | #51253 | `loop-grassmannian-fpqc-quotient` (partial) | `AffineGrassmannian.LoopGrassmannian` |
@@ -99,6 +78,9 @@ Open on GitHub on 2026-12-02 at 19:20 UTC (41). The plan node is the one that th
 | #51276 | `limit-mapping-space-criterion` | `Infinity.limits` |
 | #51361 | `stable-grassmannian-window-transition` | `AffineGrassmannian.LoopGrassmannian` |
 | #51425 | `cochain-projection-formula-kflat` | `Sheaves.derivedQCoh_perfectGenerator` |
+| #51534 | `full-kostant-pbw-rank-one` | `Groups.splitReductiveGroup` |
+| #51536 | `iwahori-weyl-group-root-datum` | `Groups.iwahoriWeylLength` |
+| #51539 | `change-band-prestack` | `Stacks.gerbeChangeOfBand` |
 
 ## Held
 
