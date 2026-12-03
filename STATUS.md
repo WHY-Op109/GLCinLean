@@ -6,19 +6,9 @@ Updated 2026-12-03.
 
 Mode: Claude (since 2026-12-01).
 
-- **Paused.** The owner paused the project on 2026-12-03 at 14:17 UTC. No monitor and no subagent runs.
-- **Workers.** All twenty-eight workers on the server are stopped (`enabled = false` since 14:21 UTC). The author workers are `off` in `docs/worker-targets/workers.tsv`, so a deployment of the target list starts none. The manager `tauceti-workers.service`, the cron script and the proxy still run; with no enabled worker they start nothing. Their settings are in "Decisions taken", "The settings of the Tau Ceti workers".
-- **Restart.**
-  1. Update Tau Ceti's `main` in `.lake/packages/TauCeti` and read what landed since the pin. Read the state of the pull requests in the table below, bring `docs/worker-targets/targets.md` and the table in line, and handle closed ones as fault 11 says.
-  2. Look at the saved work below and decide what of it the items of the list name.
-  3. Set the author workers to `on` in `docs/worker-targets/workers.tsv`, commit and deploy. Then run `tauceti-server workers enable <id>` for `repair`, `maintenance` and `reviewer`. The first round of each worker rebuilds `.lake` of its checkout from the shared cache `~/.cache/tauceti` and downloads what is missing.
-  4. Check the Claude and Codex logins of the server, then start the monitor ("Monitor" below).
-  5. Move the pin and fold in the landed work (#51731, #51733 and #51747 at least), then go on with "Workflow" in `AGENTS.md`.
-- **Saved work of the stopped rounds**, on the server in `~/.local/state/tauceti/paused-work-20261203/`. For each worker, `<worker>.base` names the commit and the branch, `<worker>.patch` holds the changes against that commit (`git apply --index`), and `<worker>.untracked.tgz` the new untracked files. A worker cleans its checkout at its next round, so these copies are the only ones that stay. The Worker does not read them.
-  - `author-stable` and `author-enhanced3`: two drafts with the same main file, `Quasicategory/Stable/Suspension.lean`, for `stable-suspension-loop`. No pull request is open for this item.
-  - `author-cohom4`, `author-infinity3`, `author-moduli` and `author-moduli2`: unfinished repairs of #51900, #52115, #52116 and #51765.
-  - `maintenance.bundle`: the merge of `main` into the branch of #51866, not pushed. `author-tannaka.bundle` belongs to #47363, which is at the pin.
-- **Two pull requests for one item.** #52345 and #52351 both write `chevalley-constants-sign-comparison`. The two workers of ReductiveGroups took the item in the same hour. At the restart, read the reviews and keep one in the item of the list.
+- **Running.** The owner restarted the project on 2026-12-03 at about 18:30 UTC, after a pause from 14:17 UTC. All twenty-eight workers are enabled again, and the monitor runs.
+- **Saved work of the stopped rounds**, on the server in `~/.local/state/tauceti/paused-work-20261203/`. For each worker, `<worker>.base` names the commit and the branch, `<worker>.patch` holds the changes against that commit (`git apply --index`), and `<worker>.untracked.tgz` the new untracked files. The item `stable-suspension-loop` names the two drafts for it (`author-stable` and `author-enhanced3`). The other files hold unfinished repairs of #51900, #52115, #52116 and #51765 (`author-cohom4`, `author-infinity3`, `author-moduli`, `author-moduli2`) and a merge of `main` into the branch of #51866 (`maintenance.bundle`); the workers repair these pull requests again from their branches. The folder is deleted when `stable-suspension-loop` is in flight.
+- **Two pull requests for one item.** #52345 and #52351 both write `chevalley-constants-sign-comparison`. #52345 is older and its last review asks only for one doc comment; #52351 asks for three changes of proofs. Both stay in flight; the one that lands first completes the item, and the other then conflicts with it.
 
 ## Current state
 
@@ -30,8 +20,8 @@ Mode: Claude (since 2026-12-01).
 - **Plan of the proof.** `plans-proof/` holds the 195 nodes that only the proof of the main theorem needs (187 to be written here, 8 owned by five roadmaps), in 74 module plans. `plans-proof/README.md` says how it is used, names the two theorems that connect the statement with [GLC1], and holds the notes for the session that starts the proof.
 - **Checked commits.** Lean code: the last checked commit is `35c371c` (2026-12-03, merged as the commit "TensorPow: build tensorPowFunctorCompIso on Tau Ceti's mapTensorPowIso"; the merge adds one example and rewords one doc comment as the check proposed). Statement: its code is unchanged since the checked commit `bf3b2fd`, its doc comments since the checked commit `e73241d` (2026-11-18), and each later entry of the module doc comment of `GLCinLean.lean` was checked with its change. Plan: the last checked commit is `ec4535e2` (2026-12-03, merged as the commit "Plan: the limits of quasicategories are supplied by Tau Ceti; a node for final maps" with the corrections of the check), checked before its merge.
 - **Audit.** The last audit is of 2026-11-30 (commit `74738bd`, which holds its report): the roadmap side, against TauCetiRoadmap `5131b48b`, with the amendment of EnhancedDerivedSheaves (#1630); its Tau Ceti side is the fold-in up to the pin `77a90af2` (commit `ece22ec`). The later fold-in `be4c5d9` read the commits of other contributors up to `1fb0789b` by subject only. Its two big changes and its small findings S1 to S8 are applied. Its finding S9, the process points for `prompts/` and `tools/`, is not applied. The audit before it is of `e38e33d` (2026-11-25; its commit is `f5bfe9a`). It compared the plan with TauCetiRoadmap main `b24abdf7` and with Tau Ceti main `553f7926`. The roadmap SheafTheoreticSmithTheory merged on 2026-11-26 with the same text that this audit compared at the pull request's head, and the change that released its held nodes compared it again node by node ("Decisions taken", "The loop Grassmannian"); so the merge alone needs no second audit.
-- **Build checks.** Run on 2026-12-03 at the pins: `lake build` passes with only the main theorem's `sorry` warning (9,779 jobs), `lake lint` passes, and `lake env lean tools/check-statement-axioms.lean` shows `sorryAx` only for the main theorem. `lake exe tracker lint` has no errors; its 61 warnings are the superseded `desc` and `deps` of the declarations of the statement, which `plans/README.md` explains. `python3 tools/check-module-cycles.py` finds no cycle. `python3 tools/check-upstream-names.py` confirms all 1,046 declaration and module pairs.
-- **Pins.** Lean `v4.37.0-rc1`, Tau Ceti `c1cbf6a9d63f5a80c7184decb358e427c6314ae2` (2026-12-03; the done check passes there), and Mathlib `9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52`. The Tau Ceti revision has a published cache. Its newest tag is `v4.37.0-rc1` (`e0e414ce`).
+- **Build checks.** Run on 2026-12-03 at the pins: `lake build` passes with only the main theorem's `sorry` warning (9,825 jobs), `lake lint` passes, and `lake env lean tools/check-statement-axioms.lean` shows `sorryAx` only for the main theorem. `lake exe tracker lint` has no errors; its 61 warnings are the superseded `desc` and `deps` of the declarations of the statement, which `plans/README.md` explains. `python3 tools/check-module-cycles.py` finds no cycle. `python3 tools/check-upstream-names.py` confirms all 1,047 declaration and module pairs.
+- **Pins.** Lean `v4.37.0-rc1`, Tau Ceti `7b3ce440d4b5527d402e3419c7119c83820ceca3` (2026-12-03; the done check passes there), and Mathlib `9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52`. The Tau Ceti revision has a published cache. Its newest tag is `v4.37.0-rc1` (`e0e414ce`).
 - **Workers.** The Linux server has twenty-eight configured Tau Ceti workers ("Decisions taken", "Where the author workers run"): twenty-five author workers (four on Codex), `repair`, `maintenance` and `reviewer`. All twenty-eight are stopped ("Handoff"). The installed Worker is its `main` of 2026-11-25 (commit `6917199f`), with the local corrections that "Where the author workers run" lists; their settings are in "Decisions taken", "The settings of the Tau Ceti workers".
   - **Shared accounts.** The session, its subagents and the workers share one Claude account and one GitHub account. The requests of the session and its subagents to GitHub count against the account's 5,000 requests an hour, which the workers need: a subagent that searches GitHub in a loop pauses between requests, and the session starts no more than one such subagent at a time. The session wakes for a fault, a closed pull request, a watched merge or after one day, and folds the merged pull requests into the plan together at one wake.
   - **Configuration.** On the session's host, `tauceti-server` (in `~/.local/bin`, with the server's address and the SSH key) runs a command of the Worker on the server, for example `tauceti-server workers`. `tools/deploy-worker-targets.py` writes the entries of the author workers in `~/.config/tauceti/workers.toml`, sets the agent settings and pace of `repair` and `maintenance`, and sets `github_account = "WHY-Op109"` for every worker. The Worker selects and verifies this login independently of the server's active `gh` login. `tauceti workers disable <id>` stops a worker at once. `tauceti status` of this version takes several minutes, because it reads the state of every open pull request.
@@ -56,7 +46,7 @@ Mode: Claude (since 2026-12-01).
 
 ### The workers
 
-The deployed target list (2026-12-03) has 179 items: 111 done, 22 in flight, 2 eligible and 44 blocked. The eligible items are `stable-suspension-loop` and `tensor-matrix-coefficients-detect-colinearity`, which has #47498 open. The Worker also counts an item as in flight when an open pull request carries its marker. An author worker whose area has no such item and no pull request to repair waits and starts no model.
+The deployed target list (2026-12-03, 18:30 UTC) has 179 items: 121 done, 12 in flight, 7 eligible and 39 blocked. The Worker also counts an item as in flight when an open pull request carries its marker. An author worker whose area has no such item and no pull request to repair waits and starts no model.
 
 ### Our pull requests in Tau Ceti
 
@@ -64,32 +54,21 @@ The session reads what landed from `git log` of Tau Ceti `main`, because Tau Cet
 
 Every pull request of ours that merged up to the pin `c1cbf6a9` has its item of the target list in line, and the plan's texts are in line with it (checked, 2026-12-03). `Groups.iwahoriWeylLength` lacks only its check for PGL₂. The rest of `loop-grassmannian-fpqc-quotient` waits for #50902 of another contributor, under "Notes" of the target list. GitHub can still show a landed pull request as open.
 
-Merged after the pin `c1cbf6a9`, with their items of the target list in line: #51731 (a part of `stable-grassmannian-varying-rank`), #51733 and #51747. The plan is not yet in line with them.
+Merged between the pins `c1cbf6a9` and `7b3ce440`, with their items of the target list in line, and the plan not yet in line with them: #47498, #51731 (a part of `stable-grassmannian-varying-rank`), #51733, #51743, #51747, #51757, #51767 (a part of `relative-simplicial-approximation`), #51780, #51813, #51865, #51985, #52089, #52104 and #52124.
 
-Open on 2026-12-03 at 14:22 UTC and not yet on `main` (24). Ready to merge and in the queue: #51743, #51767, #51813, #51865, #52089 and #52124. #47498 is ready to merge and needs a rebase. The plan node is the one that the item of the target list serves (`serves:`).
+Open on 2026-12-03 at 18:30 UTC and not yet on `main` (13); the review of each asks for changes. The plan node is the one that the item of the target list serves (`serves:`).
 
 | Pull request | Target of the list | Plan node |
 |---|---|---|
-| #47498 | `tensor-matrix-coefficients-detect-colinearity` | `Tannaka.neutralReconstruction` |
 | #51539 | `change-band-prestack` | `Stacks.gerbeChangeOfBand` |
 | #51652 | `dg-nerve-mapping-cone-model` | `Infinity.enhancedDerivedCategory` |
-| #51743 | `quasicategory-localization-existence` | `Infinity.IsLocalization` |
-| #51757 | `stackification-of-pseudofunctor` | `Stacks.stackification` |
 | #51765 | `solvable-group-maximal-torus-decomposition` | `Groups.rootDatum`, `Groups.borelUnipotentRadical` |
-| #51767 | `relative-simplicial-approximation` (partial) | `Infinity.mappingSpaces`, `Infinity.linearEquivalence` |
-| #51780 | `torsor-stack` | `Stacks.quotientStack`, `Stacks.groupTorsor`, `Stacks.classifyingAbelianGerbe` |
-| #51813 | `symmetric-monoidal-category-nerve` | `Infinity.monoidalCategory`, `Infinity.symmetricMonoidalLocalization`, `Infinity.derivedVect` |
 | #51819 | `monoidal-quasicategory` | `Infinity.monoidalCategory` |
 | #51849 | `quotient-stack` | `Stacks.quotientStack` |
-| #51865 | `line-bundle-root-groupoid` | `LineBundle.Root`, `Stacks.schemeRootGerbe` |
 | #51866 | `dqcoh-affineequiv` | `Sheaves.derivedQCoh`, `Sheaves.derivedQCoh_perfectGenerator` |
 | #51900 | `symmetric-monoidal-infinity-operad` | `Infinity.monoidalCategory` |
-| #51985 | `open-restriction-kflat` | `Sheaves.derivedQCoh_perfectGenerator` |
-| #52089 | `right-mapping-space-postcomp-equivalence` | `Infinity.mappingSpaces` |
-| #52104 | `simplicial-join-one-sided-anodyne` | `Infinity.enhancedDerivedCategory` |
 | #52115 | `right-kan-extension` | `Infinity.rightKanExtension` |
 | #52116 | `lifting-fibre-restriction` | `Stacks.schemeRootGerbe` |
-| #52124 | `full-kostant-integral-straightening` | `Groups.splitReductiveGroup` |
 | #52345, #52351 | `chevalley-constants-sign-comparison` | `Groups.splitReductiveGroup` |
 | #52369 | `stable-grassmannian-varying-rank` (partial) | `AffineGrassmannian.LoopGrassmannian` |
 | #52404 | `final-map-colimit-restriction` | `Infinity.isColimit_iff_restriction_of_isFinal` |
