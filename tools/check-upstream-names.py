@@ -85,6 +85,10 @@ def declared_names(path):
                 names.add(short[len("_root_."):])
             else:
                 names.add(".".join(namespaces + [short]))
+    # `@[to_dual]` declares the dual under the name that a hint such as
+    # `to_dual_name_hint Chain Cochain` gives.
+    for old, new in re.findall(r"^to_dual_name_hint (\w+) (\w+)", source, flags=re.M):
+        names |= {name.replace(old, new) for name in names}
     return names
 
 
