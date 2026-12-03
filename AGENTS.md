@@ -5,7 +5,7 @@ A Lean library for geometric representation theory, on which a faithful statemen
 ## Writing
 
 - Use plain, understandable, structured words in all text. Use one term for each concept.
-- This file holds the rules that every agent needs. The rules for the Tau Ceti workers are in `docs/worker-targets/README.md`, and those for one task in its prompt. `CLAUDE.md` only imports this file for Claude Code, with the line `@AGENTS.md`: write no rule there.
+- This file holds the rules that every agent needs. The rules for the Tau Ceti workers are in `docs/worker-targets/README.md`, and those for one task in its prompt.
 - In text that agents read (`AGENTS.md`, `prompts/`, `.claude/agents/`, `STATUS.md`, the plan, `docs/`, and the briefs given to subagents), state the current facts, the actions to take, and the reasons needed to act. Leave out who the text is for or not for, what it replaces, how it came about, and what changed since an earlier version. In `STATUS.md`, keep the state that "Workflow" lists.
 - In Lean doc comments and comments, follow Mathlib's [documentation style](https://mathlib.org/contribute/doc.html), and:
   - every definition has a doc comment;
@@ -26,11 +26,11 @@ A Lean library for geometric representation theory, on which a faithful statemen
   5. `prompts/change.md`: for each line of work where the plan is blocked or needs a big change, also when an audit finds it.
 - The session stops only when the first goal is reached, or when every remaining line of work is under "Waiting for the owner" in `STATUS.md`. While work waits only for Tau Ceti, the session waits for the monitor. At the end of each cycle the session records the state in `STATUS.md` and states in its reply: the number of placeholders left, the result of the done check, and each remaining line of work with what it waits for.
 - The plan says what to formalise: `lake exe tracker ready` lists the modules that can be written now, and `lake exe tracker show <module>` is the brief of one. A module under `GLCinLean.` is written here. A module under `Roadmap.<area>.` is a target of the Tau Ceti Worker. The nodes under "Held" in `STATUS.md` and the main theorem's module are left alone. `STATUS.md` records the state: the progress of the plan, the checked and audited commits, the last build checks, the pins, the workers and their pull requests, the held nodes, the open items, the questions for the owner, and the decisions in force.
-- The roles are in the table. The owner starts the session on Fable 5.2 at high effort. The definitions in `.claude/agents/` set the model and the effort of each subagent, so the session passes neither when it starts one.
+- The roles are in the table. The definitions in `.claude/agents/` set the model and the effort of each subagent, so the session passes neither when it starts one.
 
   | Role | Model, effort | Task |
   |---|---|---|
-  | Session | Fable 5.2, high; in Codex mode GPT-6.2 Sol, high | Coordinates: chooses the work, starts the other roles, merges their results and keeps `STATUS.md` current. It writes no module itself. |
+  | Session | Opus 5.5, high; in Codex mode GPT-6.2 Sol, high | Coordinates: chooses the work, starts the other roles, merges their results and keeps `STATUS.md` current. It writes no module itself. |
   | Planner | Fable 5.2, high | Solves a problem that a writer hands over, proposes a big change (`prompts/change.md`), and runs the audit. |
   | Writer | Opus 5.5, high | Writes one ready module of this repository. Modules that do not depend on each other have writers in parallel. A writer that fails twice on the same goal returns the goal. The session then starts a second writer on that goal. When this writer fails too, the problem goes to the planner. |
   | Checker | Fable 5.2, high | Checks one commit or branch with `prompts/check.md`. |
