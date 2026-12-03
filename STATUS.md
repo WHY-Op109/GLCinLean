@@ -45,7 +45,7 @@ Mode: Claude (since 2026-12-01).
 
 ### The workers
 
-The deployed target list (2026-12-03) has 178 items: 109 done, 21 in flight, 4 eligible and 44 blocked. One of the eligible items, `tensor-matrix-coefficients-detect-colinearity`, has #47498 open. The Worker also counts an item as in flight when an open pull request carries its marker. An author worker whose area has no such item and no pull request to repair waits and starts no model.
+The deployed target list (2026-12-03) has 179 items: 111 done, 19 in flight, 5 eligible and 44 blocked. One of the eligible items, `tensor-matrix-coefficients-detect-colinearity`, has #47498 open. The Worker also counts an item as in flight when an open pull request carries its marker. An author worker whose area has no such item and no pull request to repair waits and starts no model.
 
 ### Our pull requests in Tau Ceti
 
@@ -59,17 +59,16 @@ Merged and at the pin `759adc0d`, with their items of the target list in line: #
 
 Merged and at the pin `c1cbf6a9`, with their items of the target list in line: #51122, #51258, #51276, #51361, #51425, #51534, #51536, #51645, #51678, #51734, #51738 and #51831. The plan's texts are in line with them (checked, 2026-12-03). `Infinity.limits` is removed: the pin supplies it in full, and the nodes that used it name the upstream declarations. `Groups.iwahoriWeylLength` lacks only its check for PGL₂.
 
-Open on 2026-12-03 at 10:57 UTC and not yet on `main` (22). The plan node is the one that the item of the target list serves (`serves:`).
+Merged after the pin `c1cbf6a9`, with their items of the target list in line: #51731 (a part of `stable-grassmannian-varying-rank`), #51733 and #51747. The plan is not yet in line with them.
+
+Open on 2026-12-03 at 12:34 UTC and not yet on `main` (20). The plan node is the one that the item of the target list serves (`serves:`).
 
 | Pull request | Target of the list | Plan node |
 |---|---|---|
 | #47498 | `tensor-matrix-coefficients-detect-colinearity` | `Tannaka.neutralReconstruction` |
 | #51539 | `change-band-prestack` | `Stacks.gerbeChangeOfBand` |
 | #51652 | `dg-nerve-mapping-cone-model` | `Infinity.enhancedDerivedCategory` |
-| #51731 | `stable-grassmannian-varying-rank` (partial) | `AffineGrassmannian.LoopGrassmannian` |
-| #51733 | `bounded-lattices-stable-submodules` | `AffineGrassmannian.LoopGrassmannian` |
 | #51743 | `quasicategory-localization-existence` | `Infinity.IsLocalization` |
-| #51747 | `full-root-datum-chevalley-constants` | `Groups.splitReductiveGroup` |
 | #51757 | `stackification-of-pseudofunctor` | `Stacks.stackification` |
 | #51765 | `solvable-group-maximal-torus-decomposition` | `Groups.rootDatum`, `Groups.borelUnipotentRadical` |
 | #51767 | `relative-simplicial-approximation` (partial) | `Infinity.mappingSpaces`, `Infinity.linearEquivalence` |
@@ -85,6 +84,7 @@ Open on 2026-12-03 at 10:57 UTC and not yet on `main` (22). The plan node is the
 | #52104 | `simplicial-join-one-sided-anodyne` | `Infinity.enhancedDerivedCategory` |
 | #52115 | `right-kan-extension` | `Infinity.rightKanExtension` |
 | #52116 | `lifting-fibre-restriction` | `Stacks.schemeRootGerbe` |
+| #52124 | `full-kostant-integral-straightening` | `Groups.splitReductiveGroup` |
 
 ## Held
 
