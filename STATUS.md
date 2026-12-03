@@ -44,7 +44,7 @@ Mode: Claude (since 2026-12-01).
 
 ### The workers
 
-The deployed target list (2026-12-03) has 175 items: 97 done, 21 in flight, 8 eligible and 49 blocked. The Worker also counts an item as in flight when an open pull request carries its marker. An author worker whose area has no such item and no pull request to repair waits and starts no model.
+The deployed target list (2026-12-03) has 175 items: 100 done, 25 in flight, 2 eligible and 48 blocked. The two eligible items are taken: `tensor-matrix-coefficients-detect-colinearity` has #47498 open, and a worker has claimed `open-restriction-kflat`. The Worker also counts an item as in flight when an open pull request carries its marker. An author worker whose area has no such item and no pull request to repair waits and starts no model.
 
 ### Our pull requests in Tau Ceti
 
@@ -56,16 +56,15 @@ Merged and at the pin since then, with their items of the target list in line: #
 
 Merged and at the pin `759adc0d`, with their items of the target list in line: #45827, #47363, #47441, #47499, #51004, #51116, #51128, #51135 and #51253 (a part of `loop-grassmannian-fpqc-quotient`; the rest waits for #50902 of another contributor, under "Notes" of the target list). The plan's texts are in line with them (checked, 2026-12-03). GitHub can still show a landed pull request as open.
 
-Open on 2026-12-03 at 01:53 UTC and not yet on `main` (22). The plan node is the one that the item of the target list serves (`serves:`).
+Landed on `main` after the pin, with their items marked as done; the pin and the plan's texts do not have them yet: #51258, #51361 and #51425.
+
+Open on 2026-12-03 at 07:30 UTC and not yet on `main` (26). The plan node is the one that the item of the target list serves (`serves:`).
 
 | Pull request | Target of the list | Plan node |
 |---|---|---|
 | #47498 | `tensor-matrix-coefficients-detect-colinearity` | `Tannaka.neutralReconstruction` |
 | #51122 | `simplicial-join-associator-iterated-slices` | `Infinity.enhancedDerivedCategory` |
-| #51258 | `tensor-aut-functor-of-comodules` | `Tannaka.neutralReconstruction`, `Tannaka.reconstructionMap` |
 | #51276 | `limit-mapping-space-criterion` | `Infinity.limits` |
-| #51361 | `stable-grassmannian-window-transition` | `AffineGrassmannian.LoopGrassmannian` |
-| #51425 | `cochain-projection-formula-kflat` | `Sheaves.derivedQCoh_perfectGenerator` |
 | #51534 | `full-kostant-pbw-rank-one` | `Groups.splitReductiveGroup` |
 | #51536 | `iwahori-weyl-group-root-datum` | `Groups.iwahoriWeylLength` |
 | #51539 | `change-band-prestack` | `Stacks.gerbeChangeOfBand` |
@@ -82,6 +81,13 @@ Open on 2026-12-03 at 01:53 UTC and not yet on `main` (22). The plan node is the
 | #51765 | `solvable-group-maximal-torus-decomposition` | `Groups.rootDatum`, `Groups.borelUnipotentRadical` |
 | #51767 | `relative-simplicial-approximation` (partial) | `Infinity.mappingSpaces`, `Infinity.linearEquivalence` |
 | #51780 | `torsor-stack` | `Stacks.quotientStack`, `Stacks.groupTorsor`, `Stacks.classifyingAbelianGerbe` |
+| #51813 | `symmetric-monoidal-category-nerve` | `Infinity.monoidalCategory`, `Infinity.symmetricMonoidalLocalization`, `Infinity.derivedVect` |
+| #51819 | `monoidal-quasicategory` | `Infinity.monoidalCategory` |
+| #51831 | `affine-tilde-derived-tensor-compatibility` | `Sheaves.derivedQCoh_perfectGenerator` |
+| #51849 | `quotient-stack` | `Stacks.quotientStack` |
+| #51865 | `line-bundle-root-groupoid` | `LineBundle.Root`, `Stacks.schemeRootGerbe` |
+| #51866 | `dqcoh-affineequiv` | `Sheaves.derivedQCoh`, `Sheaves.derivedQCoh_perfectGenerator` |
+| #51900 | `symmetric-monoidal-infinity-operad` | `Infinity.monoidalCategory` |
 
 ## Held
 
