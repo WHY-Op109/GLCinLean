@@ -160,16 +160,16 @@ and Cor. 1.6.5 use this notion. -/
     C.toDGCat.Obj → Prop
 
 /-- The type of continuous functors C → D between DG categories over a field k, together with the
-fact that it is nonempty. A continuous functor is a 1-morphism of the ∞-category DGCat of DG
-categories: a functor that preserves colimits, with a compatibility with the module structures over
+fact that it is nonempty. A continuous functor is a 1-morphism of the ∞-category of DG categories
+over k: a functor that preserves colimits, with a compatibility with the module structures over
 Vect_k ([AGKRRV] §0.9.4). The nonemptiness is part of the constant. It holds for the type that the
 constant stands for, because the zero functor is continuous. -/
 @[placeholder] opaque DGFunCarrier (C D : DGCat k) : NonemptyType.{u + 2}
 
 /-- The type of continuous functors C → D between DG categories over a field k, that is, of
-1-morphisms of DGCat ([AGKRRV] §0.9.4): the underlying type of `DGFunCarrier C D`. [GLC1] Cor. 1.6.5
-is about such functors. A continuous functor is linear over Vect_k only: a linearity over another
-monoidal DG category is not part of it. -/
+1-morphisms of the ∞-category of DG categories over k ([AGKRRV] §0.9.4): the underlying type of
+`DGFunCarrier C D`. [GLC1] Cor. 1.6.5 is about such functors. A continuous functor is linear over
+Vect_k only: a linearity over another monoidal DG category is not part of it. -/
 @[placeholder] def DGFun (C D : DGCat k) : Type (u + 2) := (DGFunCarrier C D).type
 
 /-- The type of continuous functors C → D between DG categories over a field k is nonempty: this is
@@ -181,18 +181,20 @@ object c of C. -/
 @[placeholder] opaque DGFun.obj {C D : DGCat k} : DGFun C D → C.Obj → D.Obj
 
 /-- The composite G ∘ F : C → E of continuous functors F : C → D and G : D → E between DG categories
-over a field k, written `F.comp G`: the composition of 1-morphisms of DGCat ([AGKRRV] §0.9.4). -/
+over a field k, written `F.comp G`: the composition of 1-morphisms of the ∞-category of DG
+categories over k ([AGKRRV] §0.9.4). -/
 @[placeholder] opaque DGFun.comp {C D E : DGCat k} : DGFun C D → DGFun D E → DGFun C E
 
 /-- The identity functor id_C of a DG category C over a field k: the identity 1-morphism of C in
-DGCat ([AGKRRV] §0.9.4). -/
+the ∞-category of DG categories over k ([AGKRRV] §0.9.4). -/
 @[placeholder] opaque DGFun.id (C : DGCat k) : DGFun C C
 
 /-- The type of natural equivalences F ≃ G between continuous functors F, G : C → D of DG categories
-over a field k: the equivalences between F and G as 1-morphisms of DGCat ([AGKRRV] §0.9.4), which
-are compatible with the module structures over Vect_k. Not every two continuous functors are
-equivalent, so some of the types that the constant stands for are empty. The constant is opaque: the
-code proves neither that a type `DGNatIso F G` is empty nor that it has a term. -/
+over a field k: the equivalences between F and G as 1-morphisms of the ∞-category of DG categories
+over k ([AGKRRV] §0.9.4), which are compatible with the module structures over Vect_k. Not every two
+continuous functors are equivalent, so some of the types that the constant stands for are empty. The
+constant is opaque: the code proves neither that a type `DGNatIso F G` is empty nor that it has a
+term. -/
 @[placeholder] opaque DGNatIso {C D : DGCat k} : DGFun C D → DGFun C D → Type (u + 1)
 
 /-- For continuous functors H : B → C, J : B → D and T : C → D between DG categories over a field k,
@@ -211,7 +213,8 @@ adjunctions with left adjoint H and right adjoint T. -/
 
 /-- A continuous functor F : C → D between DG categories over a field k is an equivalence if there
 is a continuous functor G : D → C with natural equivalences G ∘ F ≃ id_C and F ∘ G ≃ id_D. This is
-an equivalence in DGCat ([AGKRRV] §0.9.4), the notion that [GLC1] Conj. 1.6.7 uses. -/
+an equivalence in the ∞-category of DG categories over k ([AGKRRV] §0.9.4), the notion that
+[GLC1] Conj. 1.6.7 uses. -/
 @[placeholder] def DGFun.IsEquivalence {C D : DGCat k} (F : DGFun C D) : Prop :=
   ∃ G : DGFun D C,
     Nonempty (DGNatIso (F.comp G) (DGFun.id C)) ∧

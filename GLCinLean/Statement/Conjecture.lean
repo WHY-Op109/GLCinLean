@@ -16,11 +16,13 @@ public import TauCeti.AlgebraicGeometry.Modules.Differentials.Basic
 /-!
 # The de Rham geometric Langlands statement
 
-Let k be an algebraically closed field of characteristic 0, X a smooth, proper and connected curve
-over k, G a connected reductive group over k, and Ǧ its Langlands dual group. [GLC1] Cor. 1.6.5
-states that there is a continuous functor 𝕃_G : Dmod_½(Bun_G) → IndCoh_Nilp(LS_Ǧ) with two
-properties, and that the two properties determine it. [GLC1] Conj. 1.6.7 states that 𝕃_G is an
-equivalence.
+Let k be a field of characteristic 0, X a smooth and complete curve over k, G a connected reductive
+group over k, and Ǧ its Langlands dual group ([GLC1] §0.1.1). [GLC1] Cor. 1.6.5 states that there is
+a continuous functor 𝕃_G : Dmod_½(Bun_G) → IndCoh_Nilp(LS_Ǧ) with two properties, and that the two
+properties determine it. [GLC1] Conj. 1.6.7 states that 𝕃_G is an equivalence. The statement of this
+file is for an algebraically closed field k and a connected curve X. The first is a restriction of
+[GLC1]: the section "The ground field" below gives the reason. The second is a reading of [GLC1]:
+the doc comment of `Setting` records it.
 
 This file states that a continuous functor with the two properties of `IsLanglandsFunctor` exists,
 and that every such functor is an equivalence. The first property of `IsLanglandsFunctor` is the
@@ -144,7 +146,7 @@ Differences from [GLC1]:
   image is a maximal torus of every geometric fibre of G; a Borel subgroup that contains this torus;
   and a generator of each simple root space;
 * a square root ω_X^{1/2} of the canonical line bundle of X: an invertible sheaf with an isomorphism
-  ω_X^{1/2} ⊗ ω_X^{1/2} ≅ Ω_{X/k}, as [GLC1] §1.3.2 fixes;
+  ω_X^{1/2} ⊗ ω_X^{1/2} ≅ Ω¹_{X/k}, as [GLC1] §1.3.2 fixes;
 * a connected reductive group Ǧ over k, given by its coordinate Hopf algebra, with a duality datum
   for G and Ǧ (`RootDatumDuality`): an isomorphism of based root data over a separable closure of k,
   not an isomorphism of groups. Over an algebraically closed field it makes Ǧ a Langlands dual group
@@ -202,8 +204,8 @@ Differences from [GLC1]:
   pinning : @TauCeti.Pinning k _ G.obj.obj _ G.property.smooth _ rank
   /-- The invertible sheaf ω_X^{1/2} on X ([GLC1] §1.3.2). -/
   sqrtOmega : TauCeti.AlgebraicGeometry.InvertibleSheaf X
-  /-- The isomorphism ω_X^{1/2} ⊗ ω_X^{1/2} ≅ Ω_{X/k} of 𝒪_X-modules, which makes ω_X^{1/2} a square
-  root of the canonical line bundle of X. -/
+  /-- The isomorphism ω_X^{1/2} ⊗ ω_X^{1/2} ≅ Ω¹_{X/k} of 𝒪_X-modules, which makes ω_X^{1/2} a
+  square root of the canonical line bundle of X. -/
   sqrtOmegaIso : (sqrtOmega.tensorProduct sqrtOmega).obj ≅ X.relativeDifferentials k
   /-- The coordinate Hopf algebra of the connected reductive group Ǧ. -/
   dualGroup : TauCeti.ReductiveCommHopfAlgCat k
@@ -330,7 +332,7 @@ gives the reason. -/
 * χ : Bun_{N,ρ(ω_X)} → 𝔾ₐ is the map of [GLC1] §1.3.6, defined with the generators of the simple
   root spaces of the pinning of `S`;
 * exp is the exponential D-module on 𝔾ₐ, normalized so that add^*(exp) ≃ exp ⊠ exp, that is,
-  exp ∈ Dmod(𝔾ₐ)^♥[-1] ([GLC1] §1.3.7);
+  exp ∈ (Dmod(𝔾ₐ)^♥)[-1] ([GLC1] §1.3.7);
 * 𝔭_! is defined on χ^*(exp), because this object is holonomic ([GLC1] §1.3.7).
 
 Restriction: k is algebraically closed, which [GLC1] §0.1.1 does not ask. The module doc comment

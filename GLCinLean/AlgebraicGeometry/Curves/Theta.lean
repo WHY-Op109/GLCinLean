@@ -14,9 +14,9 @@ public import TauCeti.AlgebraicGeometry.Modules.Differentials.Rank
 Let R be a commutative ring and X a scheme smooth of relative dimension one over Spec R. Its sheaf
 of relative differentials Ω¹_{X/R} is an invertible sheaf. A theta characteristic of X is a square
 root of Ω¹_{X/R}: an invertible sheaf M with an isomorphism φ : M^{⊗2} ≅ Ω¹_{X/R}, kept as data
-([GLC1] §1.3.2 and [GLC2] §1.1.1, where it is written ω_X^{⊗1/2}). The theta characteristics of X
-form a groupoid, the groupoid of square roots `TauCeti.AlgebraicGeometry.LineBundle.Root` of
-Ω¹_{X/R}.
+([GLC1] §1.3.2, where it is written ω_X^{1/2}, and [GLC2] §1.1.1, where it is written ω_X^{⊗1/2}).
+The theta characteristics of X form a groupoid, the groupoid of square roots
+`TauCeti.AlgebraicGeometry.LineBundle.Root` of Ω¹_{X/R}.
 
 In a root, M^{⊗2} is the tensor power `TauCeti.tensorPow M 2`, that is M ⊗ (M ⊗ 𝒪_X) in the monoidal
 category of invertible sheaves. The statement (`GLCinLean.Statement.Setting`) asks instead for an
