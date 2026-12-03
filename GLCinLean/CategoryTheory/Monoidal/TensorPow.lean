@@ -10,6 +10,7 @@ public import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
 public import Mathlib.CategoryTheory.Monoidal.Types.Basic
 public import TauCeti.CategoryTheory.Monoidal.Braided.TensorPow
 public import TauCeti.CategoryTheory.Monoidal.TensorPow.Basic
+public import TauCeti.CategoryTheory.Monoidal.TensorPow.MonoidalFunctor
 
 /-!
 # The tensor power functor
@@ -37,10 +38,11 @@ exchanges the middle factors by $β_{Y, X^{\otimes n}}^{-1}$, where $μ_{n+1}(X,
 $β_{X^{\otimes n}, Y}$. So when `C` is symmetric, $μ_n(X, Y)$ is the inverse of
 `TauCeti.tensorPowTensorIso X Y n`; when `C` is braided and not symmetric, the two can differ.
 
-The functor commutes with every braided monoidal functor `G : C ⥤ D`: there is an isomorphism
-$G(X^{\otimes n}) \cong G(X)^{\otimes n}$, natural in `X` and monoidal. It sends an object with a
-tensor inverse to an object with a tensor inverse, and $(X^{\otimes n})^{-1} \cong
-(X^{-1})^{\otimes n}$.
+The functor commutes with every monoidal functor `G : C ⥤ D`: the isomorphisms
+$G(X^{\otimes n}) \cong G(X)^{\otimes n}$ of `CategoryTheory.Functor.mapTensorPowIso` are the
+components of a natural isomorphism, which is monoidal when `C`, `D` and `G` are braided. When `C`
+is braided, the functor sends an object with a tensor inverse to an object with a tensor inverse,
+and $(X^{\otimes n})^{-1} \cong (X^{-1})^{\otimes n}$.
 
 [GLys] §1.4.2 uses the `n`-th tensor power of line bundles to define the gerbe of `n`-th roots of a
 line bundle `L`, whose values are the pairs of a line bundle `L'` and an isomorphism
@@ -65,8 +67,8 @@ dual of such pairs need.
   for `n + 1` is the pairing with the identity followed by the tensor product, and the functor for
   `1` is isomorphic to the identity functor; each is a monoidal isomorphism for a braided `C`.
 * `GLCinLean.CategoryTheory.tensorPowFunctorCompIso G n`: the isomorphism
-  `tensorPowFunctor C n ⋙ G ≅ G ⋙ tensorPowFunctor D n` for a monoidal functor `G`, monoidal when
-  `G` is braided.
+  `tensorPowFunctor C n ⋙ G ≅ G ⋙ tensorPowFunctor D n` for a monoidal functor `G`, with the
+  components `G.mapTensorPowIso X n`; it is monoidal when `C`, `D` and `G` are braided.
 * `GLCinLean.CategoryTheory.tensorPowTensorIsoUnit`: the functor sends an isomorphism
   `X ⊗ M ≅ 𝟙_ C` to an isomorphism `tensorPow X n ⊗ tensorPow M n ≅ 𝟙_ C`, so it preserves tensor
   inverses.
@@ -428,43 +430,15 @@ section Comp
 
 variable {C} {D : Type u₁} [Category.{v₁} D] [MonoidalCategory D] (G : C ⥤ D)
 
-section Monoidal
-
-variable [G.Monoidal]
-
-/-- For a monoidal functor `G : C ⥤ D`, the isomorphism $G(X^{\otimes n}) ≅ G(X)^{\otimes n}$,
-natural in `X`, by recursion on `n`: for `n = 0` it is the inverse of the unit comparison
-$𝟙 ≅ G(𝟙)$ of `G`, and for `n + 1` it is
-$G(X ⊗ X^{\otimes n}) ≅ G(X) ⊗ G(X^{\otimes n}) ≅ G(X) ⊗ G(X)^{\otimes n}$, the inverse of the
-tensor comparison of `G` followed by the isomorphism for `n`. When `C`, `D` and `G` are braided
+/-- For a monoidal functor `G : C ⥤ D`, the natural isomorphism
+`tensorPowFunctor C n ⋙ G ≅ G ⋙ tensorPowFunctor D n` whose component at `X` is
+`G.mapTensorPowIso X n`, $G(X^{\otimes n}) ≅ G(X)^{\otimes n}$. When `C`, `D` and `G` are braided
 it is a monoidal isomorphism (`isMonoidal_tensorPowFunctorCompIso_hom`). -/
-def tensorPowFunctorCompIso : (n : ℕ) → tensorPowFunctor C n ⋙ G ≅ G ⋙ tensorPowFunctor D n
-  | 0 => NatIso.ofComponents (fun _ ↦ (Functor.Monoidal.εIso G).symm) (by simp)
-  | n + 1 => NatIso.ofComponents
-      (fun X ↦ (Functor.Monoidal.μIso G X (tensorPow X n)).symm ≪≫
-        whiskerLeftIso (G.obj X) ((tensorPowFunctorCompIso n).app X))
-      (fun {X Y} f ↦ by
-        have h := (tensorPowFunctorCompIso n).hom.naturality f
-        dsimp at h ⊢
-        simp only [tensorPowMap_succ, Category.assoc, whiskerLeftIso_hom, Iso.app_hom,
-          ← id_tensorHom, tensorHom_comp_tensorHom, Category.id_comp]
-        rw [← δ_natural_assoc, tensorHom_comp_tensorHom, Category.comp_id, h])
-
-@[simp] lemma tensorPowFunctorCompIso_hom_app_zero (X : C) :
-    (tensorPowFunctorCompIso G 0).hom.app X = η G := rfl
-
-@[simp] lemma tensorPowFunctorCompIso_inv_app_zero (X : C) :
-    (tensorPowFunctorCompIso G 0).inv.app X = ε G := rfl
-
-@[simp] lemma tensorPowFunctorCompIso_hom_app_succ (n : ℕ) (X : C) :
-    (tensorPowFunctorCompIso G (n + 1)).hom.app X =
-      δ G X (tensorPow X n) ≫ G.obj X ◁ (tensorPowFunctorCompIso G n).hom.app X := rfl
-
-@[simp] lemma tensorPowFunctorCompIso_inv_app_succ (n : ℕ) (X : C) :
-    (tensorPowFunctorCompIso G (n + 1)).inv.app X =
-      G.obj X ◁ (tensorPowFunctorCompIso G n).inv.app X ≫ μ G X (tensorPow X n) := rfl
-
-end Monoidal
+@[simps!]
+def tensorPowFunctorCompIso [G.Monoidal] (n : ℕ) :
+    tensorPowFunctor C n ⋙ G ≅ G ⋙ tensorPowFunctor D n :=
+  NatIso.ofComponents (fun X ↦ G.mapTensorPowIso X n)
+    (fun f ↦ G.mapTensorPowIso_hom_naturality f n)
 
 section Braided
 
@@ -473,57 +447,35 @@ variable [BraidedCategory C] [BraidedCategory D] [G.Braided]
 /-- For a braided monoidal functor `G` between braided monoidal categories, the isomorphism
 $G(X)^{\otimes n} ≅ G(X^{\otimes n})$ is monoidal. -/
 instance isMonoidal_tensorPowFunctorCompIso_inv (n : ℕ) :
-    NatTrans.IsMonoidal (tensorPowFunctorCompIso G n).inv := by
-  induction n with
-  | zero =>
-    refine { unit := by simp, tensor X Y := ?_ }
-    simp only [Functor.comp_obj, tensorPowFunctor_obj, comp_μ, tensorPowFunctor_μ_zero,
-      tensorPowMap_zero, tensorPowFunctorCompIso_inv_app_zero, Category.comp_id]
-    rw [tensorHom_def', Category.assoc, ← Functor.LaxMonoidal.left_unitality,
-      leftUnitor_naturality]
-  | succ n ih =>
-    refine { unit := ?_, tensor X Y := ?_ }
-    · have h := ih.unit
-      simp only [comp_ε, Functor.comp_obj, tensorPowFunctor_obj, Category.assoc] at h
-      calc _ = (λ_ (𝟙_ D)).inv ≫ (ε G ⊗ₘ (ε (tensorPowFunctor D n) ≫
-            tensorPowMap (ε G) n ≫ (tensorPowFunctorCompIso G n).inv.app (𝟙_ C))) ≫
-              μ G (𝟙_ C) (tensorPow (𝟙_ C) n) := by
-            simp only [comp_ε, tensorPowFunctor_ε_succ, tensorPowFunctorCompIso_inv_app_succ,
-              Functor.comp_obj, tensorPowFunctor_obj, tensorPowMap_succ, Category.assoc,
-              ← id_tensorHom, tensorHom_comp_tensorHom_assoc, Category.id_comp,
-              Category.comp_id]
-        _ = (λ_ (𝟙_ D)).inv ≫ (ε G ⊗ₘ (ε G ≫ G.map (ε (tensorPowFunctor C n)))) ≫
-              μ G (𝟙_ C) (tensorPow (𝟙_ C) n) := by
-            rw [h]
-        _ = _ := by
-            rw [comp_ε, tensorPowFunctor_ε_succ, ← leftUnitor_inv_naturality, Functor.map_comp,
-              ← left_unitality_inv]
-            simp only [tensorHom_def', MonoidalCategory.whiskerLeft_comp, Category.assoc,
-              leftUnitor_inv_naturality_assoc]
-    · have h := ih.tensor X Y
-      simp only [comp_μ, Functor.comp_obj, tensorPowFunctor_obj, Category.assoc] at h
+    NatTrans.IsMonoidal (tensorPowFunctorCompIso G n).inv where
+  unit := by
+    simpa [tensorPowFunctor_ε] using
+      congrArg Iso.inv (G.mapTensorPowIso_unit_trans_tensorPowUnitIso n)
+  tensor X Y := by
+    simp only [comp_μ, Functor.comp_obj, tensorPowFunctor_obj,
+      tensorPowFunctorCompIso_inv_app, Category.assoc]
+    induction n with
+    | zero => simp [tensorHom_def']
+    | succ n ih =>
       calc _ = tensorμ (G.obj X) (tensorPow (G.obj X) n) (G.obj Y) (tensorPow (G.obj Y) n) ≫
             (μ G X Y ⊗ₘ (μ (tensorPowFunctor D n) (G.obj X) (G.obj Y) ≫
-              tensorPowMap (μ G X Y) n ≫ (tensorPowFunctorCompIso G n).inv.app (X ⊗ Y))) ≫
+              tensorPowMap (μ G X Y) n ≫ (G.mapTensorPowIso (X ⊗ Y) n).inv)) ≫
                 μ G (X ⊗ Y) (tensorPow (X ⊗ Y) n) := by
-            simp only [comp_μ, tensorPowFunctor_μ_succ, tensorPowFunctorCompIso_inv_app_succ,
-              Functor.comp_obj, tensorPowFunctor_obj, tensorPowMap_succ, Category.assoc,
-              ← id_tensorHom, tensorHom_comp_tensorHom_assoc, Category.id_comp,
-              Category.comp_id]
+            simp only [tensorPowFunctor_μ_succ, Functor.mapTensorPowIso_succ_inv,
+              tensorPowMap_succ, Category.assoc, ← id_tensorHom, tensorHom_comp_tensorHom_assoc,
+              Category.id_comp, Category.comp_id]
         _ = tensorμ (G.obj X) (tensorPow (G.obj X) n) (G.obj Y) (tensorPow (G.obj Y) n) ≫
-            (μ G X Y ⊗ₘ (((tensorPowFunctorCompIso G n).inv.app X ⊗ₘ
-              (tensorPowFunctorCompIso G n).inv.app Y) ≫ μ G (tensorPow X n) (tensorPow Y n) ≫
-                G.map (μ (tensorPowFunctor C n) X Y))) ≫
-                  μ G (X ⊗ Y) (tensorPow (X ⊗ Y) n) := by
-            rw [h]
+            (μ G X Y ⊗ₘ (((G.mapTensorPowIso X n).inv ⊗ₘ (G.mapTensorPowIso Y n).inv) ≫
+              μ G (tensorPow X n) (tensorPow Y n) ≫ G.map (μ (tensorPowFunctor C n) X Y))) ≫
+                μ G (X ⊗ Y) (tensorPow (X ⊗ Y) n) := by
+            rw [ih]
         _ = _ := by
           -- `G` is braided: Mathlib's coherence `tensorμ_comp_μ_tensorHom_μ_comp_μ`.
-          rw [comp_μ, tensorPowFunctor_μ_succ, tensorPowFunctorCompIso_inv_app_succ,
-            tensorPowFunctorCompIso_inv_app_succ, Functor.map_comp,
+          rw [tensorPowFunctor_μ_succ, Functor.mapTensorPowIso_succ_inv,
+            Functor.mapTensorPowIso_succ_inv, Functor.map_comp,
             ← tensorHom_comp_tensorHom_assoc, ← tensorμ_comp_μ_tensorHom_μ_comp_μ_assoc,
-            ← μ_natural_right, ← id_tensorHom (G.obj X), ← id_tensorHom (G.obj Y)]
-          simp only [Functor.comp_obj, tensorPowFunctor_obj]
-          rw [tensorμ_natural_assoc]
+            ← μ_natural_right, ← id_tensorHom (G.obj X), ← id_tensorHom (G.obj Y),
+            tensorμ_natural_assoc]
           simp only [← id_tensorHom, tensorHom_comp_tensorHom_assoc, Category.id_comp,
             Category.comp_id, id_tensorHom_id]
 
@@ -599,6 +551,10 @@ by the left unitor, is the identity of `𝟙_ C`. -/
 example [BraidedCategory C] {X M : C} (e : X ⊗ M ≅ 𝟙_ C) :
     (tensorPowInverseIso e 0 (λ_ (𝟙_ C))).hom = 𝟙 (𝟙_ C) := by
   simp [unitors_equal]
+
+/-- For the identity functor, the comparison `tensorPowFunctorCompIso` is the identity. -/
+example (n : ℕ) (X : C) : (tensorPowFunctorCompIso (𝟭 C) n).hom.app X = 𝟙 (tensorPow X n) := by
+  simp
 
 /-- A composite of tensor power functors of a symmetric monoidal category is braided. -/
 example [SymmetricCategory C] (m n : ℕ) :
