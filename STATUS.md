@@ -44,7 +44,7 @@ Mode: Claude (since 2026-12-01).
 
 ### The workers
 
-The deployed target list (2026-12-03) has 175 items: 97 done, 20 in flight, 9 eligible and 49 blocked. The Worker also counts an item as in flight when an open pull request carries its marker. An author worker whose area has no such item and no pull request to repair waits and starts no model.
+The deployed target list (2026-12-03) has 175 items: 97 done, 21 in flight, 8 eligible and 49 blocked. The Worker also counts an item as in flight when an open pull request carries its marker. An author worker whose area has no such item and no pull request to repair waits and starts no model.
 
 ### Our pull requests in Tau Ceti
 
@@ -56,7 +56,7 @@ Merged and at the pin since then, with their items of the target list in line: #
 
 Merged and at the pin `759adc0d`, with their items of the target list in line: #45827, #47363, #47441, #47499, #51004, #51116, #51128, #51135 and #51253 (a part of `loop-grassmannian-fpqc-quotient`; the rest waits for #50902 of another contributor, under "Notes" of the target list). The plan's texts are in line with them (checked, 2026-12-03). GitHub can still show a landed pull request as open.
 
-Open on 2026-12-03 at 01:10 UTC and not yet on `main` (21). The plan node is the one that the item of the target list serves (`serves:`).
+Open on 2026-12-03 at 02:10 UTC and not yet on `main` (22). The plan node is the one that the item of the target list serves (`serves:`).
 
 | Pull request | Target of the list | Plan node |
 |---|---|---|
@@ -81,6 +81,7 @@ Open on 2026-12-03 at 01:10 UTC and not yet on `main` (21). The plan node is the
 | #51757 | `stackification-of-pseudofunctor` | `Stacks.stackification` |
 | #51765 | `solvable-group-maximal-torus-decomposition` | `Groups.rootDatum`, `Groups.borelUnipotentRadical` |
 | #51767 | `relative-simplicial-approximation` (partial) | `Infinity.mappingSpaces`, `Infinity.linearEquivalence` |
+| #51780 | `torsor-stack` | `Stacks.quotientStack`, `Stacks.groupTorsor`, `Stacks.classifyingAbelianGerbe` |
 
 ## Held
 
