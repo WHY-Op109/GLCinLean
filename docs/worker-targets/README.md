@@ -10,7 +10,7 @@ The persistent workers of the Tau Ceti Worker on the workers' host. `STATUS.md` 
 
 ## Files
 
-- `targets.md`: the target list, in the format of the Worker's `docs/target-lists.md`: one item per pull request, with the items that must land first (`needs:`). A target that the roadmap's generated `STATUS.md` lists as done is already in Tau Ceti and is not a target.
+- `targets.md`: the target list, in the format of the Worker's `docs/target-lists.md`: one item per pull request, with the items that must land first (`needs:`). A target that the roadmap's generated `STATUS.md` lists as done is already in Tau Ceti and is not a target. The id of a new item is deterministic, as Tau Ceti's `COORDINATION.md` §4 asks, by the Worker's rule (`prompts/roadmap.md`): the declaration name of the roadmap target if it has one, else the key noun phrase of its statement, lowercased, with every run of other characters replaced by one `-`. An item that has started keeps its id.
 - `workers.tsv`: the author workers, their areas and, in the optional fourth column, their agent.
 - `notes/<Area>.txt`: what Tau Ceti main has for an area. It becomes the `extra_roadmap_prompt` of the area's workers.
 - A persistent worker is an entry of the Worker's `workers.toml`, with the fields `agent`, `only`, `roadmap_only`, `roadmap_targets`, `extra_roadmap_prompt`, `author_model`, `author_effort` and `pace` (the Worker's `docs/workers.md`) and `full_quality` (its README). `tauceti workers apply --check` validates the file.
@@ -22,7 +22,7 @@ The persistent workers of the Tau Ceti Worker on the workers' host. `STATUS.md` 
 | Author workers | Claude Opus 5.5, medium; on Codex (fourth column of `workers.tsv`, or `AGENT = "codex"`) the Worker's default model and effort | Each is pinned to one roadmap area. It repairs the open pull requests of its area first (`rebase`, `fix-ci`, `fix`) and writes a new target only when none needs repair (`roadmap`). It takes an open target of its area whose prerequisites are on Tau Ceti main. When the list offers none, it starts no model. |
 | `repair` | as the author workers without a fourth column | Only `rebase`, `fix-ci` and `fix`, for our pull requests of every area, so that a repair does not wait for an author worker that is busy or absent. |
 | `maintenance` | Codex, the Worker's default model and effort | The Worker's other phases for our pull requests (`rebase`, `bump`, `lint-repair`, `progress`, `fix-ci`, `fix`, `overlap-fix`). Its phase `progress` writes the generated status files of a roadmap area, which is the only kind of pull request of ours in the roadmap repository. |
-| `reviewer` | the Worker's default agent and models (no `agent`) | Only `review`: it reviews pull requests of other contributors. |
+| `reviewer` | Tau Ceti's official entry: the Worker's default agent and models, no other setting | Only `review`. The Worker also gives it the account's own pull requests. It is stopped (`enabled = false`): see "Handoff" in `STATUS.md`. |
 
 The session decides how many workers each area has, from the plan and the quota. An area gets at most as many workers as it has targets that can start now and touch different files, and the areas on the longest chains of the plan come first.
 

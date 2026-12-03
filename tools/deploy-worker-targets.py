@@ -19,8 +19,9 @@ and no `author_effort`). `maintenance` runs Codex at the Worker's default model 
 `reviewer` has no `agent`, so it uses the Worker's default agent (`auto`) and its default models.
 Every worker but `reviewer` has `ignore_quota = true`: it ignores its pace and the faults of the
 usage reading, and stops only at the provider's hard limit. "Quota" in
-`docs/worker-targets/README.md` says when `AGENT` changes. `reviewer` runs up to the Codex
-provider's limit (`pace_codex = "0:100"`).
+`docs/worker-targets/README.md` says when `AGENT` changes. `reviewer` keeps Tau Ceti's official
+entry (`id`, `enabled`, `only = ["review"]`, `github_account`): the script removes any other
+setting from it and leaves `enabled` as it is.
 It checks the list with `tauceti _targets-inspect` and the settings with `tauceti workers apply
 --check` on the host, and only then replaces the two files and runs `tauceti workers apply`.
 A worker reads the list at the start of each round, and the Worker restarts a changed worker after
@@ -94,8 +95,7 @@ def retained_entry(block):
     block = re.sub(r"(?m)^[ \t]*github_account[ \t]*=[^\n]*(?:\n|$)", "", block)
     block = f'github_account = "{GITHUB_ACCOUNT}"\n' + block
     if worker == "reviewer":
-        block = re.sub(r"(?m)^[ \t]*(pace_codex|agent|author_model|author_effort)[ \t]*=[^\n]*(?:\n|$)", "", block)
-        return 'pace_codex = "0:100"\n' + block
+        return re.sub(r"(?m)^[ \t]*(pace|pace_claude|pace_codex|agent|author_model|author_effort|ignore_quota|auto_refresh|env)[ \t]*=[^\n]*(?:\n|$)", "", block)
     if worker not in ("repair", "maintenance"):
         return block
     agent = AGENT if worker == "repair" else "codex"
