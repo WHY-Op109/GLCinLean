@@ -9,6 +9,7 @@ A Lean library for geometric representation theory, on which a faithful statemen
 - In text that agents read (`AGENTS.md`, `prompts/`, `.claude/agents/`, `STATUS.md`, the plan, `docs/`, and the briefs given to subagents), state the current facts, the actions to take, and the reasons needed to act. Leave out who the text is for or not for, what it replaces, how it came about, and what changed since an earlier version. In `STATUS.md`, keep the state that "Workflow" lists.
 - In Lean doc comments and comments, follow Mathlib's [documentation style](https://mathlib.org/contribute/doc.html), and:
   - every definition has a doc comment;
+  - mathematics is written in plain text with Unicode symbols, and LaTeX (`$ … $`) only for a formula that plain text cannot show clearly; Lean names are in backticks;
   - a doc comment that uses a paper cites its bracketed key of `docs/references.bib` and the paper's own numbering;
   - a doc comment states the mathematics so that it matches the Lean code exactly: every hypothesis, including type classes with mathematical content, the same strength of conclusion, the same order of quantifiers, and the same degenerate cases;
   - each difference from the paper is recorded in the declaration's doc comment, with its kind (correction, reading, restriction, reformulation or generalization) and the reason. The module doc comment of the root file `GLCinLean.lean` lists, one item each, every difference that affects the statement, including those in the library definitions that the statement uses;
