@@ -1,27 +1,27 @@
 # The author workers: id, roadmap area, on or off, and optionally the agent (claude or codex). `tools/deploy-worker-targets.py` puts them on the workers' host.
 # An area gets at most as many workers as it has targets that can start now and touch different files.
-author-infinity	SheafTheoreticSmithTheory	off
-author-stable	EnhancedDerivedSheaves	off
-author-infinity2	GeneralizedCohomology	off
-author-infinity3	GeneralizedCohomology	off
-author-stacks	SchemeAndStackFoundations	off
-author-torsors	ReductiveGroups	off
-author-dqcoh	SchemeAndStackFoundations	off
-author-moduli	AlgebraicModuliForArithmeticGeometry	off
-author-roots	SchemeAndStackFoundations	off
-author-moduli2	ReductiveGroups	off
-author-tannaka	MotivesAndAlgebraicCycles	off
-author-tannaka2	EnhancedDerivedSheaves	off
-author-groups	ReductiveGroups	off
-author-enhanced	AlgebraicModuliForArithmeticGeometry	off
-author-kostant	ReductiveGroups	off
-author-cohom3	GeneralizedCohomology	off
-author-cohom4	GeneralizedCohomology	off	codex
-author-enhanced3	EnhancedDerivedSheaves	off
-author-stacks4	SchemeAndStackFoundations	off
-author-topology	AlgebraicTopology	off	codex
-author-smith3	SheafTheoreticSmithTheory	off
-author-smith4	SheafTheoreticSmithTheory	off	codex
-author-smith5	SheafTheoreticSmithTheory	off	codex
-author-tannaka3	MotivesAndAlgebraicCycles	off
-author-tannaka4	MotivesAndAlgebraicCycles	off
+author-infinity	SheafTheoreticSmithTheory	on
+author-stable	EnhancedDerivedSheaves	on
+author-infinity2	GeneralizedCohomology	on
+author-infinity3	GeneralizedCohomology	on
+author-stacks	SchemeAndStackFoundations	on
+author-torsors	ReductiveGroups	on
+author-dqcoh	SchemeAndStackFoundations	on
+author-moduli	AlgebraicModuliForArithmeticGeometry	on
+author-roots	SchemeAndStackFoundations	on
+author-moduli2	ReductiveGroups	on
+author-tannaka	MotivesAndAlgebraicCycles	on
+author-tannaka2	EnhancedDerivedSheaves	on
+author-groups	ReductiveGroups	on
+author-enhanced	AlgebraicModuliForArithmeticGeometry	on
+author-kostant	ReductiveGroups	on
+author-cohom3	GeneralizedCohomology	on
+author-cohom4	GeneralizedCohomology	on	codex
+author-enhanced3	EnhancedDerivedSheaves	on
+author-stacks4	SchemeAndStackFoundations	on
+author-topology	AlgebraicTopology	on	codex
+author-smith3	SheafTheoreticSmithTheory	on
+author-smith4	SheafTheoreticSmithTheory	on	codex
+author-smith5	SheafTheoreticSmithTheory	on	codex
+author-tannaka3	MotivesAndAlgebraicCycles	on
+author-tannaka4	MotivesAndAlgebraicCycles	on
