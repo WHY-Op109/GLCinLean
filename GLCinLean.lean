@@ -5,6 +5,7 @@ Authors: The GLCinLean contributors, Claude Opus 5.5, GPT-6, Claude Fable 5.2
 -/
 module
 
+public import GLCinLean.AlgebraicGeometry.Curves.ProjectiveLine
 public import GLCinLean.AlgebraicGeometry.Curves.Theta
 public import GLCinLean.AlgebraicGeometry.LineBundle.Dual
 public import GLCinLean.AlgebraicGeometry.LineBundle.RootTensorProduct

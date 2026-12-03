@@ -29,6 +29,13 @@ its round. A worker that is no longer in `workers.tsv` stops at once, also in th
 set it to `off` first and drop its line when it is between rounds. With `--check` nothing on the
 host changes.
 
+On the host every worker but `reviewer` has the id `ID_PREFIX` + its name (`workers.tsv`, `repair`,
+`maintenance`), because Tau Ceti's `COORDINATION.md` §6 asks for globally unique owner ids and the
+Worker writes the worker's id as the owner of its claims. A worker whose entry still has its plain
+name and which is in a round keeps that entry, and its renamed entry is written switched off; a
+later run of the script, when the worker is between rounds, drops the old entry and switches the
+renamed one on as the old one was. So no round is lost.
+
 `HOST_SSH` is the command that runs a shell command on the host. It is not stored in the repository.
 """
 import json
@@ -43,6 +50,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent / "docs" / "worker-targets
 REMOTE_DIR = "$HOME/.config/tauceti"
 TAUCETI = "$HOME/.local/bin/tauceti"
 GITHUB_ACCOUNT = "WHY-Op109"
+ID_PREFIX = "why-op109-"
 AGENT = "claude"
 CLAUDE_MODEL = "claude-opus-5-5"
 CLAUDE_EFFORT = "medium"
@@ -61,9 +69,32 @@ def host(command, data=None):
     return result.stdout
 
 
+def host_id(name):
+    """The id on the host of the worker called `name` here."""
+    return name if name == "reviewer" else ID_PREFIX + name
+
+
+def base_name(worker_id):
+    """The name here of the worker with the id `worker_id` on the host."""
+    return worker_id.removeprefix(ID_PREFIX)
+
+
+def block_id(block):
+    return re.search(r'(?m)^id = "([^"]+)"', block).group(1)
+
+
+def is_enabled(block):
+    return not re.search(r"(?m)^enabled = false", block)
+
+
+def set_enabled(block, enabled):
+    block = re.sub(r"(?m)^enabled = [a-z]+\n", "", block)
+    return block.replace("\n", f"\nenabled = {'true' if enabled else 'false'}\n", 1)
+
+
 def author_entry(worker, area, enabled, targets_path, agent):
     lines = [
-        f'id = "{worker}"',
+        f'id = "{host_id(worker)}"',
         f'github_account = "{GITHUB_ACCOUNT}"',
         f"enabled = {'true' if enabled else 'false'}",
         'only = ["rebase", "fix-ci", "fix", "roadmap"]',
@@ -91,7 +122,7 @@ def model_lines(agent):
 
 def retained_entry(block):
     """Pin a retained worker's GitHub account and set its model or pace where specified."""
-    worker = re.search(r'(?m)^id = "([^"]+)"', block).group(1)
+    worker = base_name(block_id(block))
     block = re.sub(r"(?m)^[ \t]*github_account[ \t]*=[^\n]*(?:\n|$)", "", block)
     block = f'github_account = "{GITHUB_ACCOUNT}"\n' + block
     if worker == "reviewer":
@@ -125,8 +156,19 @@ def main():
     targets_path = f"{home}/.config/tauceti/targets.md"
     current = host(f"cat {REMOTE_DIR}/workers.toml")
     head, *blocks = re.split(r"(?m)^\[\[workers\]\]\n", current)
-    kept = [b for b in blocks if not re.search(r'(?m)^id = "author-', b)]
-    entries = [retained_entry(b.rstrip("\n") + "\n") for b in kept] + [author_entry(w, a, e, targets_path, g) for w, a, e, g in rows]
+    by_id = {block_id(b): b.rstrip("\n") + "\n" for b in blocks}
+    states = {w["id"]: w.get("state") for w in json.loads(host(f"{TAUCETI} workers status --json"))["workers"]}
+    # Entries under a plain name whose worker is in a round stay until a later run.
+    held = [i for i in by_id if i != host_id(base_name(i)) and states.get(i) == "running"]
+    entries = [by_id[i] for i in held]
+    for name in dict.fromkeys(base_name(i) for i in by_id if not base_name(i).startswith("author-")):
+        old = by_id.get(name) if name != host_id(name) else None
+        block = by_id.get(host_id(name)) or old
+        block = re.sub(r'(?m)^id = "[^"]+"', f'id = "{host_id(name)}"', block)
+        if old is not None:
+            block = set_enabled(block, is_enabled(old) and name not in held)
+        entries.append(retained_entry(block))
+    entries += [author_entry(w, a, e and w not in held, targets_path, g) for w, a, e, g in rows]
     new = head + "".join("[[workers]]\n" + e + "\n" for e in entries)
 
     host(f"cat > {REMOTE_DIR}/targets.md.new", targets)
@@ -145,7 +187,9 @@ def main():
     )
     print(host(f"{TAUCETI} workers apply 2>&1").strip().splitlines()[-1])
     for worker, area, enabled, agent in rows:
-        print(f"{worker}: {area}, {'on' if enabled else 'off'}, {agent}")
+        print(f"{host_id(worker)}: {area}, {'on' if enabled else 'off'}, {agent}")
+    if held:
+        print("in a round, kept under the old name until a later run:", ", ".join(held))
 
 
 if __name__ == "__main__":

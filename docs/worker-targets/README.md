@@ -6,6 +6,7 @@ The persistent workers of the Tau Ceti Worker on the workers' host. `STATUS.md` 
 
 - The Worker's README (https://github.com/TauCetiProject/TauCetiWorker) is the authority on its commands. `tauceti workers` shows the state of the workers.
 - The session changes the targets and the workers only through the files of this folder and `tools/deploy-worker-targets.py`, which validates them on the host and puts them there.
+- On the host every worker but `reviewer` has the id `why-op109-<name>`, so that the owners of its claims are globally unique (Tau Ceti's `COORDINATION.md` §6); this folder uses the names without the prefix.
 - The workers act as the owner's GitHub account. Every worker has `github_account = "WHY-Op109"`. Pass `--github-account WHY-Op109` to any manual `tauceti work` command on the host. The selected login governs GitHub requests, pushes and Git author and committer identity regardless of the active `gh` login.
 
 ## Files

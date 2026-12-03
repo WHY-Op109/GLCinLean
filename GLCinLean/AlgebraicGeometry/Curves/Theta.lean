@@ -117,6 +117,22 @@ lemma tensorProductIso_hom (θ : ThetaCharacteristic R X) :
           eqToHom (InvertibleSheaf.relativeDifferentials_obj R X) :=
   rfl
 
+/-- For an isomorphism χ : M ⊗ M ≅ Ω¹_{X/R} of 𝒪_X-modules on the monoidal tensor product of
+the underlying sheaves, the theta characteristic (M, φ) whose φ is the right unit isomorphism of
+M, whiskered on the left by M, followed by χ and the identification of
+`X.relativeDifferentials R` with the underlying sheaf of
+`InvertibleSheaf.relativeDifferentials R X`, has `tensorProductIso` equal to
+`TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProductObjIso M M` followed by χ. -/
+lemma tensorProductIso_mk_whiskerLeftIso_trans_isoMk (M : InvertibleSheaf X)
+    (χ : M.obj ⊗ M.obj ≅ X.relativeDifferentials R) :
+    tensorProductIso (R := R) (X := X)
+        (Root.mk M (whiskerLeftIso M (ρ_ M) ≪≫ ObjectProperty.isoMk _
+          (χ ≪≫ eqToIso (InvertibleSheaf.relativeDifferentials_obj R X).symm))) =
+      InvertibleSheaf.tensorProductObjIso M M ≪≫ χ := by
+  rw [tensorProductIso, GLCinLean.LineBundle.Root.squareIso_mk_whiskerLeftIso_trans_isoMk]
+  ext : 1
+  simp
+
 variable (R) in
 /-- The theta characteristic $(M, \varphi)$ given by an invertible sheaf $M$ on $X$ and an
 isomorphism $\psi : M \otimes M \cong \Omega^1_{X/R}$ of $\mathcal{O}_X$-modules in the form of

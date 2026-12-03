@@ -125,6 +125,18 @@ lemma squareIso_hom (S : Root L 2) :
         (S.lineBundle ◁ (ρ_ S.lineBundle).inv).hom ≫ S.powerIso.hom.hom :=
   rfl
 
+/-- For an isomorphism χ : M ⊗ M ≅ L of 𝒪_X-modules on the monoidal tensor product of the
+underlying sheaves, the square root (M, φ) whose φ is the right unit isomorphism of M, whiskered
+on the left by M, followed by χ has `squareIso` equal to
+`TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProductObjIso M M` followed by χ. -/
+lemma squareIso_mk_whiskerLeftIso_trans_isoMk (M : InvertibleSheaf X)
+    (χ : M.obj ⊗ M.obj ≅ L.obj) :
+    squareIso (Root.mk M (whiskerLeftIso M (ρ_ M) ≪≫ ObjectProperty.isoMk _ χ)) =
+      InvertibleSheaf.tensorProductObjIso M M ≪≫ χ := by
+  ext : 1
+  rw [squareIso_hom]
+  simp
+
 /-- The square root $(M, \varphi)$ of an invertible sheaf $L$ given by an invertible sheaf $M$
 and an isomorphism $\psi : M \otimes M \cong L$ of $\mathcal{O}_X$-modules, where $M \otimes M$
 is the underlying sheaf of `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProduct M M`. Its
