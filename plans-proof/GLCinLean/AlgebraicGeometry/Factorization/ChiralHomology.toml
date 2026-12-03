@@ -3,15 +3,15 @@ desc = 'Source-backed commutative chiral/factorization homology, with convenient
 [[node]]
 id = 'GLCinLean.Factorization.chiralHomology'
 kind = 'definition'
-desc = 'Construct unital chiral homology from the Chevalley–Cousin diagram on finite configurations and de Rham integration, with independence of the auxiliary resolutions and comparison to unital Ran factorization chains. Include its commutative algebra structure for a commutative D_X-algebra and central-module version as the degree-one part of the square-zero construction. Provider: here.'
-deps = ['GLCinLean.DModules.commutativeDAlgebra', 'GLCinLean.SpectralProof.factorizationGlobalization', 'GLCinLean.Ran', 'GLCinLean.DModules.deRhamPushforward', 'GLCinLean.Infinity.limits']
+desc = 'Construct unital chiral homology from the Chevalley–Cousin diagram on finite configurations and de Rham integration, with independence of the auxiliary resolutions and comparison to unital Ran factorization chains. Include its commutative algebra structure for a commutative D_X-algebra and central-module version as the degree-one part of the square-zero construction. Provider: here. Upstream declarations used: the limit cones and the colimit cocones of a diagram in a quasicategory, `SSet.slice.IsLimit` and `SSet.coslice.IsColimit` (`TauCeti.AlgebraicTopology.Quasicategory.Limit.Basic`).'
+deps = ['GLCinLean.DModules.commutativeDAlgebra', 'GLCinLean.SpectralProof.factorizationGlobalization', 'GLCinLean.Ran', 'GLCinLean.DModules.deRhamPushforward']
 source = '[BDChiral] §§4.1.1, 4.2.1–4.2.19 and 4.3.1–4.3.5; [GLC2] §§F.1–F.2'
 
 [[node]]
 id = 'GLCinLean.Factorization.chiralHomology_filtrationTensor'
 kind = 'theorem'
-desc = 'Prove compatibility of the chain construction with exhaustive nonnegative algebra/module filtrations and associated graded, and tensor compatibility for pairwise homotopically O_X-Tor-independent factors. For a free algebra use its polynomial-weight grading, so each relevant weight filtration is finite even for an unbounded cohomological complex. Use finite-weight comparisons and filtered colimits instead of an unproved spectral-sequence convergence assertion. Provider: here.'
-deps = ['GLCinLean.Factorization.chiralHomology', 'GLCinLean.DModules.commutativeDAlgebra_semifreeResolution', 'GLCinLean.Infinity.limits']
+desc = 'Prove compatibility of the chain construction with exhaustive nonnegative algebra/module filtrations and associated graded, and tensor compatibility for pairwise homotopically O_X-Tor-independent factors. For a free algebra use its polynomial-weight grading, so each relevant weight filtration is finite even for an unbounded cohomological complex. Use finite-weight comparisons and filtered colimits instead of an unproved spectral-sequence convergence assertion. Provider: here. Upstream declarations used: the colimit cocones of a diagram in a quasicategory, `SSet.coslice.IsColimit` (`TauCeti.AlgebraicTopology.Quasicategory.Limit.Basic`), for the filtered colimits.'
+deps = ['GLCinLean.Factorization.chiralHomology', 'GLCinLean.DModules.commutativeDAlgebra_semifreeResolution']
 source = '[BDChiral] §4.2.18, equations (4.2.18.1)–(4.2.18.3); Theorem 4.3.6 and its filtered remark'
 
 [[node]]

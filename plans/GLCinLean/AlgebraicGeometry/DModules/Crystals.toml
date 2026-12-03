@@ -10,15 +10,15 @@ source = '[Crystals] §§2.3.1–2.3.2; [IndCoh] §10.1.2'
 [[node]]
 id = 'GLCinLean.DModules.crystals_descent_of_classicallyFormallySmooth'
 kind = 'theorem'
-desc = 'For a classically formally smooth prestack Y locally almost of finite type, with Čech nerve Y^• of Y → Y_dR, pullback gives equivalences QCoh(Y_dR) ≃ Tot QCoh(Y^•) and IndCoh(Y_dR) ≃ Tot IndCoh(Y^•) for left and right crystals, compatible with Sheaves.upsilon. Smooth schemes are classically formally smooth, and so is the formal completion of a smooth scheme along a closed subscheme, by the fibre-product model of Derived.FormalCompletion. Provider: here.'
-deps = ['GLCinLean.Sheaves.upsilon', 'GLCinLean.Derived.DeRhamPrestack', 'GLCinLean.Derived.deRhamPrestack_locallyAlmostFiniteType', 'GLCinLean.Sheaves.QCoh', 'GLCinLean.Sheaves.IndCoh', 'GLCinLean.Infinity.limits', 'GLCinLean.Derived.FormalCompletion']
+desc = 'For a classically formally smooth prestack Y locally almost of finite type, with Čech nerve Y^• of Y → Y_dR, pullback gives equivalences QCoh(Y_dR) ≃ Tot QCoh(Y^•) and IndCoh(Y_dR) ≃ Tot IndCoh(Y^•) for left and right crystals, compatible with Sheaves.upsilon. Smooth schemes are classically formally smooth, and so is the formal completion of a smooth scheme along a closed subscheme, by the fibre-product model of Derived.FormalCompletion. Provider: here. Upstream declarations used: the limit cones of a diagram in a quasicategory, `SSet.slice.IsLimit` (`TauCeti.AlgebraicTopology.Quasicategory.Limit.Basic`), for the totalizations.'
+deps = ['GLCinLean.Sheaves.upsilon', 'GLCinLean.Derived.DeRhamPrestack', 'GLCinLean.Derived.deRhamPrestack_locallyAlmostFiniteType', 'GLCinLean.Sheaves.QCoh', 'GLCinLean.Sheaves.IndCoh', 'GLCinLean.Derived.FormalCompletion']
 source = '[Crystals] Lemmas 1.2.4, 2.1.7 and 2.3.11; [DGIndschemes] §8.4.2'
 
 [[node]]
 id = 'GLCinLean.DModules.rightCrystals_hDescent'
 kind = 'theorem'
-desc = 'Right crystals on affine schemes almost of finite type satisfy h-descent, through étale descent and proper surjective descent; in particular they satisfy smooth descent, which defines and computes them on algebraic stacks. Provider: here.'
-deps = ['GLCinLean.DModules.RightCrystals', 'GLCinLean.Sheaves.IndCoh', 'GLCinLean.Derived.DeRhamPrestack', 'GLCinLean.Infinity.limits']
+desc = 'Right crystals on affine schemes almost of finite type satisfy h-descent, through étale descent and proper surjective descent; in particular they satisfy smooth descent, which defines and computes them on algebraic stacks. Provider: here. Upstream declarations used: the limit cones of a diagram in a quasicategory, `SSet.slice.IsLimit` (`TauCeti.AlgebraicTopology.Quasicategory.Limit.Basic`), for the descent conditions.'
+deps = ['GLCinLean.DModules.RightCrystals', 'GLCinLean.Sheaves.IndCoh', 'GLCinLean.Derived.DeRhamPrestack']
 source = '[Crystals] Proposition 3.2.2'
 
 [[node]]

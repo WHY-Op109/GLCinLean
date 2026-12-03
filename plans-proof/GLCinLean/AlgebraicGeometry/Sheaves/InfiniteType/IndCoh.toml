@@ -3,15 +3,15 @@ desc = 'Distinct infinite-type IndCoh! and IndCoh* constructions. Ordinary local
 [[node]]
 id = 'GLCinLean.Sheaves.indcohBang'
 kind = 'definition'
-desc = 'On n-coconnective affines, left Kan extend finite-type IndCoh with !-pullback; compare successive n, then right Kan extend from eventually coconnective affines to prestacks. Include !-pullback, dualizing object and agreement with LAFT IndCoh. This left-then-right extension is distinct from directly applying the LAFT diagram to infinite-type opers. Provider: here.'
-deps = ['GLCinLean.Sheaves.indcohShriekOnSchemes', 'GLCinLean.Derived.Prestack', 'GLCinLean.Infinity.rightKanExtension', 'GLCinLean.Infinity.limits']
+desc = 'On n-coconnective affines, left Kan extend finite-type IndCoh with !-pullback; compare successive n, then right Kan extend from eventually coconnective affines to prestacks. Include !-pullback, dualizing object and agreement with LAFT IndCoh. This left-then-right extension is distinct from directly applying the LAFT diagram to infinite-type opers. Provider: here. Upstream declarations used: the limit cones and the colimit cocones of a diagram in a quasicategory, `SSet.slice.IsLimit` and `SSet.coslice.IsColimit` (`TauCeti.AlgebraicTopology.Quasicategory.Limit.Basic`), for the left and the right Kan extension.'
+deps = ['GLCinLean.Sheaves.indcohShriekOnSchemes', 'GLCinLean.Derived.Prestack', 'GLCinLean.Infinity.rightKanExtension']
 source = '[GLC2] §§A.4.1–A.4.7'
 
 [[node]]
 id = 'GLCinLean.Sheaves.indcohStar'
 kind = 'definition'
-desc = 'On eventually coconnective affines, define IndCoh* as continuous-linear dual of IndCoh! (equivalently the inverse limit of finite-stage IndCoh by pushforward). Extend covariantly to ind-affine indschemes by left Kan extension, computed as the colimit over closed affine pieces. Include pushforward and the LAFT comparison; no extension to all prestacks is asserted. Provider: here.'
-deps = ['GLCinLean.Sheaves.indcohBang', 'GLCinLean.Derived.IsIndscheme', 'GLCinLean.Infinity.internalHom', 'GLCinLean.Infinity.limits']
+desc = 'On eventually coconnective affines, define IndCoh* as continuous-linear dual of IndCoh! (equivalently the inverse limit of finite-stage IndCoh by pushforward). Extend covariantly to ind-affine indschemes by left Kan extension, computed as the colimit over closed affine pieces. Include pushforward and the LAFT comparison; no extension to all prestacks is asserted. Provider: here. Upstream declarations used: the limit cones and the colimit cocones of a diagram in a quasicategory, `SSet.slice.IsLimit` and `SSet.coslice.IsColimit` (`TauCeti.AlgebraicTopology.Quasicategory.Limit.Basic`), for the inverse limit and for the colimit over the closed affine pieces.'
+deps = ['GLCinLean.Sheaves.indcohBang', 'GLCinLean.Derived.IsIndscheme', 'GLCinLean.Infinity.internalHom']
 source = '[GLC2] §§A.5.1–A.5.9'
 
 [[node]]

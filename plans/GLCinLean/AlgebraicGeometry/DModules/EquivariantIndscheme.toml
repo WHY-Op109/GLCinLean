@@ -3,6 +3,6 @@ desc = 'Equivariant D-modules on an indscheme with a group action.'
 [[node]]
 id = 'GLCinLean.DModules.EquivariantIndscheme'
 kind = 'definition'
-desc = 'Equivariant enhanced D-modules on an indscheme as descent for its action groupoid and the compatible limit over finite-type charts; finite-support holonomic objects embed fully faithfully. This supplies LG/L+G equivariance rather than importing a topological category. Provider: here.'
-deps = ['GLCinLean.DModules.RightCrystals', 'GLCinLean.Derived.Prestack', 'GLCinLean.Infinity.limits', 'GLCinLean.Derived.IsIndscheme']
+desc = 'Equivariant enhanced D-modules on an indscheme as descent for its action groupoid and the compatible limit over finite-type charts; finite-support holonomic objects embed fully faithfully. This supplies LG/L+G equivariance rather than importing a topological category. Provider: here. Upstream declarations used: the limit cones of a diagram in a quasicategory, `SSet.slice.IsLimit` (`TauCeti.AlgebraicTopology.Quasicategory.Limit.Basic`), for the descent along the action groupoid and for the limit over the charts.'
+deps = ['GLCinLean.DModules.RightCrystals', 'GLCinLean.Derived.Prestack', 'GLCinLean.Derived.IsIndscheme']
 source = '[GLys] §§1.1, 9.1.1; [RaskinCPSI] §6.30'

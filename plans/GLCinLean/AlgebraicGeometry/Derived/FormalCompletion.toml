@@ -3,8 +3,8 @@ desc = 'Formal completion of a prestack along a map, and the Čech nerve of a fo
 [[node]]
 id = 'GLCinLean.Derived.FormalCompletion'
 kind = 'definition'
-desc = '''For a map Y → X of prestacks, the formal completion X^∧_Y = X ×_{X_dR} Y_dR: its S-points are the S-points of X together with a lift to Y of their reduced classical truncation, so it depends only on the map of reduced classical truncations. Prove its affine-test universal property and base-change compatibility, and that X^∧_Y → X is a monomorphism when the map of reduced classical truncations is one, for example for a closed embedding. Tau Ceti's ordinary Scheme.formalCompletion supplies adic thickening systems of a scheme and is not redefined. Provider: here.'''
-deps = ['GLCinLean.Derived.Prestack', 'GLCinLean.Derived.DeRhamPrestack', 'GLCinLean.Infinity.limits']
+desc = '''For a map Y → X of prestacks, the formal completion X^∧_Y = X ×_{X_dR} Y_dR: its S-points are the S-points of X together with a lift to Y of their reduced classical truncation, so it depends only on the map of reduced classical truncations. Prove its affine-test universal property and base-change compatibility, and that X^∧_Y → X is a monomorphism when the map of reduced classical truncations is one, for example for a closed embedding. Tau Ceti's ordinary Scheme.formalCompletion supplies adic thickening systems of a scheme and is not redefined. Provider: here. Upstream declarations used: the limit cones of a diagram in a quasicategory, `SSet.slice.IsLimit` (`TauCeti.AlgebraicTopology.Quasicategory.Limit.Basic`), for the fibre product.'''
+deps = ['GLCinLean.Derived.Prestack', 'GLCinLean.Derived.DeRhamPrestack']
 source = '[DGIndschemes] Definition 6.1.2 and §6.2; [OneAffineness] §4.1.2'
 
 [[node]]

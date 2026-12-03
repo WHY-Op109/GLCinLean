@@ -3,6 +3,6 @@ desc = 'Pseudo-proper maps of prestacks.'
 [[node]]
 id = 'GLCinLean.Derived.PseudoProper'
 kind = 'definition'
-desc = 'A morphism of classical prestacks is pseudo-proper when each base change by a finite-type scheme admits a small colimit presentation by schemes proper over that base. Give presentation independence and base-change stability; proper maps are examples, and the Ran theorem gives the nonrepresentable example. This geometric condition does not assert any conclusion about its sheaf functors. Provider: here. Upstream declarations used: `AlgebraicGeometry.IsProper` (`Mathlib.AlgebraicGeometry.Morphisms.Proper`).'
-deps = ['GLCinLean.Derived.Prestack', 'GLCinLean.Infinity.limits']
+desc = 'A morphism of classical prestacks is pseudo-proper when each base change by a finite-type scheme admits a small colimit presentation by schemes proper over that base. Give presentation independence and base-change stability; proper maps are examples, and the Ran theorem gives the nonrepresentable example. This geometric condition does not assert any conclusion about its sheaf functors. Provider: here. Upstream declarations used: `AlgebraicGeometry.IsProper` (`Mathlib.AlgebraicGeometry.Morphisms.Proper`), `SSet.coslice.IsColimit` (`TauCeti.AlgebraicTopology.Quasicategory.Limit.Basic`).'
+deps = ['GLCinLean.Derived.Prestack']
 source = '[GaitsgoryAtiyahBott] §§1.5.1, 1.5.3'

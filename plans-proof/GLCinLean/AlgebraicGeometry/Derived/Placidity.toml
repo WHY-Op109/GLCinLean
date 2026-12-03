@@ -3,8 +3,8 @@ desc = 'Placid and ind-placid presentations for infinite-type sheaf theory. Thes
 [[node]]
 id = 'GLCinLean.Derived.indPlacid'
 kind = 'definition'
-desc = 'Eventually coconnective placid affine schemes are cofiltered limits of finite-type affines with flat transition maps. An ind-affine DG indscheme is ind-placid when each coconnective truncation has a filtered closed-embedding presentation by placid affines with finite-presentation transitions. Include the presentation, cofinal refinement and truncation APIs. Provider: here.'
-deps = ['GLCinLean.Derived.IsIndscheme', 'GLCinLean.Derived.LocallyAlmostFiniteType', 'GLCinLean.Infinity.limits']
+desc = 'Eventually coconnective placid affine schemes are cofiltered limits of finite-type affines with flat transition maps. An ind-affine DG indscheme is ind-placid when each coconnective truncation has a filtered closed-embedding presentation by placid affines with finite-presentation transitions. Include the presentation, cofinal refinement and truncation APIs. Provider: here. Upstream declarations used: the limit cones and the colimit cocones of a diagram in a quasicategory, `SSet.slice.IsLimit` and `SSet.coslice.IsColimit` (`TauCeti.AlgebraicTopology.Quasicategory.Limit.Basic`), for the cofiltered limits and the filtered presentations.'
+deps = ['GLCinLean.Derived.IsIndscheme', 'GLCinLean.Derived.LocallyAlmostFiniteType']
 source = '[GLC2] §§A.9.1–A.9.8'
 
 [[node]]

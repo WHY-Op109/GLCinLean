@@ -3,8 +3,8 @@ desc = 'QCoh and IndCoh on the formal completion of a scheme along a closed subs
 [[node]]
 id = 'GLCinLean.Sheaves.qcoh_formalCompletion_localization'
 kind = 'theorem'
-desc = 'For a derived scheme X and a quasi-compact and quasi-separated closed subset Y of it that is locally the zero set of finitely many functions, with open complement U: pullback to the formal completion X^∧_Y (Derived.FormalCompletion, an indscheme under this hypothesis) identifies the full subcategory QCoh(X)_Y of objects supported on Y, the kernel of restriction to U, with QCoh(X^∧_Y). A closed subscheme of a scheme of finite type is an instance. Provider: here.'
-deps = ['GLCinLean.Derived.FormalCompletion', 'GLCinLean.Derived.IsIndscheme', 'GLCinLean.Sheaves.QCoh', 'GLCinLean.Infinity.limits']
+desc = 'For a derived scheme X and a quasi-compact and quasi-separated closed subset Y of it that is locally the zero set of finitely many functions, with open complement U: pullback to the formal completion X^∧_Y (Derived.FormalCompletion, an indscheme under this hypothesis) identifies the full subcategory QCoh(X)_Y of objects supported on Y, the kernel of restriction to U, with QCoh(X^∧_Y). A closed subscheme of a scheme of finite type is an instance. Provider: here. Upstream declarations used: the limit cones and the colimit cocones of a diagram in a quasicategory, `SSet.slice.IsLimit` and `SSet.coslice.IsColimit` (`TauCeti.AlgebraicTopology.Quasicategory.Limit.Basic`).'
+deps = ['GLCinLean.Derived.FormalCompletion', 'GLCinLean.Derived.IsIndscheme', 'GLCinLean.Sheaves.QCoh']
 source = '[DGIndschemes] Proposition 7.1.3, under the assumption of §6.6.1'
 
 [[node]]
@@ -17,6 +17,6 @@ source = '[DGIndschemes] Proposition 7.4.5 and §§7.4–7.5'
 [[node]]
 id = 'GLCinLean.Sheaves.formalCompletion_moduleSupport'
 kind = 'theorem'
-desc = 'For an almost finite type scheme S and closed T with quasi-compact open complement U: QCoh of the formal completion is the supported QCoh category by Sheaves.qcoh_formalCompletion_localization, which this node does not restate. For every QCoh(S)-module category D, identify the kernel of restriction D→D_U with extension of scalars to the completion. Construct the localization using the fiber of Id→j_*j^*; prove the continuous fully faithful adjoint and tensor-localization identities. This is a categorical support theorem, not an assertion about geometric fibers alone. Provider: here.'
-deps = ['GLCinLean.Sheaves.qcoh_formalCompletion_localization', 'GLCinLean.Derived.FormalCompletion', 'GLCinLean.Sheaves.QCoh', 'GLCinLean.Infinity.moduleCategory', 'GLCinLean.Infinity.rightAdjoint', 'GLCinLean.Infinity.limits']
+desc = 'For an almost finite type scheme S and closed T with quasi-compact open complement U: QCoh of the formal completion is the supported QCoh category by Sheaves.qcoh_formalCompletion_localization, which this node does not restate. For every QCoh(S)-module category D, identify the kernel of restriction D→D_U with extension of scalars to the completion. Construct the localization using the fiber of Id→j_*j^*; prove the continuous fully faithful adjoint and tensor-localization identities. This is a categorical support theorem, not an assertion about geometric fibers alone. Provider: here. Upstream declarations used: the limit cones and the colimit cocones of a diagram in a quasicategory, `SSet.slice.IsLimit` and `SSet.coslice.IsColimit` (`TauCeti.AlgebraicTopology.Quasicategory.Limit.Basic`).'
+deps = ['GLCinLean.Sheaves.qcoh_formalCompletion_localization', 'GLCinLean.Derived.FormalCompletion', 'GLCinLean.Sheaves.QCoh', 'GLCinLean.Infinity.moduleCategory', 'GLCinLean.Infinity.rightAdjoint']
 source = '[OneAffineness] Propositions 4.1.3, 4.1.5 and Lemma 4.1.6; [RaskinCPSI] Lemma 6.17.2'

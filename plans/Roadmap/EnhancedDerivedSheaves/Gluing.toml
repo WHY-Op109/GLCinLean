@@ -3,6 +3,6 @@ desc = 'Dualizability of a pullback along a localization. Owner: the Tau Ceti ro
 [[node]]
 id = 'GLCinLean.Infinity.localizationPullback_dualizable'
 kind = 'theorem'
-desc = 'For a cospan of dualizable presentable linear categories whose arrows have continuous right adjoints, with one right adjoint fully faithful, prove the pullback is dualizable and commutes with tensoring by every presentable category. Construct the lax glued category and its localization, as in the proof; no claim that arbitrary finite limits preserve compact generation. Provider: roadmap EnhancedDerivedSheaves, “Dualizable, compactly assembled and rigid categories”.'
-deps = ['GLCinLean.Infinity.dualizableCategory', 'GLCinLean.Infinity.limits', 'GLCinLean.Infinity.rightAdjoint', 'GLCinLean.Infinity.moduleCategory']
+desc = 'For a cospan of dualizable presentable linear categories whose arrows have continuous right adjoints, with one right adjoint fully faithful, prove the pullback is dualizable and commutes with tensoring by every presentable category. Construct the lax glued category and its localization, as in the proof; no claim that arbitrary finite limits preserve compact generation. Provider: roadmap EnhancedDerivedSheaves, “Dualizable, compactly assembled and rigid categories”. Upstream declarations used: the limit cones of a diagram in a quasicategory, `SSet.slice.IsLimit` (`TauCeti.AlgebraicTopology.Quasicategory.Limit.Basic`), and the pullback squares `SSet.IsPullbackSquare` (`TauCeti.AlgebraicTopology.Quasicategory.Stable`).'
+deps = ['GLCinLean.Infinity.dualizableCategory', 'GLCinLean.Infinity.rightAdjoint', 'GLCinLean.Infinity.moduleCategory']
 source = '[RaskinCPSI] Lemma A.2.1 and proof §§A.4–A.7'
