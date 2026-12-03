@@ -44,7 +44,7 @@ Mode: Claude (since 2026-12-01).
 
 ### The workers
 
-The deployed target list (2026-12-03) has 175 items: 100 done, 25 in flight, 2 eligible and 48 blocked. The two eligible items are taken: `tensor-matrix-coefficients-detect-colinearity` has #47498 open, and a worker has claimed `open-restriction-kflat`. The Worker also counts an item as in flight when an open pull request carries its marker. An author worker whose area has no such item and no pull request to repair waits and starts no model.
+The deployed target list (2026-12-03) has 175 items: 100 done, 26 in flight, 1 eligible and 48 blocked. The eligible item is taken: `tensor-matrix-coefficients-detect-colinearity` has #47498 open. The Worker also counts an item as in flight when an open pull request carries its marker. An author worker whose area has no such item and no pull request to repair waits and starts no model.
 
 ### Our pull requests in Tau Ceti
 
@@ -58,7 +58,7 @@ Merged and at the pin `759adc0d`, with their items of the target list in line: #
 
 Landed on `main` after the pin, with their items marked as done; the pin and the plan's texts do not have them yet: #51258, #51361 and #51425.
 
-Open on 2026-12-03 at 07:30 UTC and not yet on `main` (26). The plan node is the one that the item of the target list serves (`serves:`).
+Open on 2026-12-03 at 09:02 UTC and not yet on `main` (27). The plan node is the one that the item of the target list serves (`serves:`).
 
 | Pull request | Target of the list | Plan node |
 |---|---|---|
@@ -88,6 +88,7 @@ Open on 2026-12-03 at 07:30 UTC and not yet on `main` (26). The plan node is the
 | #51865 | `line-bundle-root-groupoid` | `LineBundle.Root`, `Stacks.schemeRootGerbe` |
 | #51866 | `dqcoh-affineequiv` | `Sheaves.derivedQCoh`, `Sheaves.derivedQCoh_perfectGenerator` |
 | #51900 | `symmetric-monoidal-infinity-operad` | `Infinity.monoidalCategory` |
+| #51985 | `open-restriction-kflat` | `Sheaves.derivedQCoh_perfectGenerator` |
 
 ## Held
 
