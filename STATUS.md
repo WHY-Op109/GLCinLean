@@ -19,7 +19,7 @@ Mode: Claude (since 2026-12-01).
 - **Plan of the proof.** `plans-proof/` holds the 195 nodes that only the proof of the main theorem needs (187 to be written here, 8 owned by five roadmaps), in 74 module plans. `plans-proof/README.md` says how it is used, names the two theorems that connect the statement with [GLC1], and holds the notes for the session that starts the proof.
 - **Checked commits.** Lean code: the last checked commit is `35c371c` (2026-12-03, merged as the commit "TensorPow: build tensorPowFunctorCompIso on Tau Ceti's mapTensorPowIso"; the merge adds one example and rewords one doc comment as the check proposed). Statement: its code is unchanged since the checked commit `bf3b2fd`, its doc comments since the checked commit `e73241d` (2026-11-18), and each later entry of the module doc comment of `GLCinLean.lean` was checked with its change. Plan: the last checked commit is `ce78032` (2026-12-03, merged as the commit "Plan: fold in the Tau Ceti work that landed up to the pin 759adc0d" with the wording corrections of the check), checked before its merge.
 - **Audit.** The last audit is of 2026-11-30 (commit `74738bd`, which holds its report): the roadmap side, against TauCetiRoadmap `5131b48b`, with the amendment of EnhancedDerivedSheaves (#1630); its Tau Ceti side is the fold-in up to the pin `77a90af2` (commit `ece22ec`). The later fold-in `be4c5d9` read the commits of other contributors up to `1fb0789b` by subject only. Its two big changes and its small findings S1 to S8 are applied. Its finding S9, the process points for `prompts/` and `tools/`, is not applied. The audit before it is of `e38e33d` (2026-11-25; its commit is `f5bfe9a`). It compared the plan with TauCetiRoadmap main `b24abdf7` and with Tau Ceti main `553f7926`. The roadmap SheafTheoreticSmithTheory merged on 2026-11-26 with the same text that this audit compared at the pull request's head, and the change that released its held nodes compared it again node by node ("Decisions taken", "The loop Grassmannian"); so the merge alone needs no second audit.
-- **Build checks.** Run on 2026-12-03 at the pins: `lake build` passes with only the main theorem's `sorry` warning (9,771 jobs), `lake lint` passes, and `lake env lean tools/check-statement-axioms.lean` shows `sorryAx` only for the main theorem. `lake exe tracker lint` has no errors; its 61 warnings are the superseded `desc` and `deps` of the declarations of the statement, which `plans/README.md` explains. `python3 tools/check-module-cycles.py` finds no cycle. `python3 tools/check-upstream-names.py` confirms all 921 declaration and module pairs.
+- **Build checks.** Run on 2026-12-03 at the pins: `lake build` passes with only the main theorem's `sorry` warning (9,779 jobs), `lake lint` passes, and `lake env lean tools/check-statement-axioms.lean` shows `sorryAx` only for the main theorem. `lake exe tracker lint` has no errors; its 61 warnings are the superseded `desc` and `deps` of the declarations of the statement, which `plans/README.md` explains. `python3 tools/check-module-cycles.py` finds no cycle. `python3 tools/check-upstream-names.py` confirms all 921 declaration and module pairs.
 - **Pins.** Lean `v4.37.0-rc1`, Tau Ceti `c1cbf6a9d63f5a80c7184decb358e427c6314ae2` (2026-12-03; the done check passes there), and Mathlib `9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52`. The Tau Ceti revision has a published cache. Its newest tag is `v4.37.0-rc1` (`e0e414ce`).
 - **Workers.** The Linux server has twenty-eight configured Tau Ceti workers ("Decisions taken", "Where the author workers run"): twenty-five author workers (four on Codex), `repair`, `maintenance` and `reviewer`. All twenty-eight run ("Handoff"). The installed Worker is its `main` of 2026-11-25 (commit `6917199f`), with the local corrections that "Where the author workers run" lists; their settings are in "Decisions taken", "The settings of the Tau Ceti workers".
   - **Shared accounts.** The session, its subagents and the workers share one Claude account and one GitHub account. The requests of the session and its subagents to GitHub count against the account's 5,000 requests an hour, which the workers need: a subagent that searches GitHub in a loop pauses between requests, and the session starts no more than one such subagent at a time. The session wakes for a fault, a closed pull request, a watched merge or after one day, and folds the merged pull requests into the plan together at one wake.
@@ -45,7 +45,7 @@ Mode: Claude (since 2026-12-01).
 
 ### The workers
 
-The deployed target list (2026-12-03) has 175 items: 109 done, 17 in flight, 5 eligible and 44 blocked. One of the eligible items, `tensor-matrix-coefficients-detect-colinearity`, has #47498 open. The Worker also counts an item as in flight when an open pull request carries its marker. An author worker whose area has no such item and no pull request to repair waits and starts no model.
+The deployed target list (2026-12-03) has 177 items: 109 done, 18 in flight, 6 eligible and 44 blocked. One of the eligible items, `tensor-matrix-coefficients-detect-colinearity`, has #47498 open. The Worker also counts an item as in flight when an open pull request carries its marker. An author worker whose area has no such item and no pull request to repair waits and starts no model.
 
 ### Our pull requests in Tau Ceti
 
@@ -57,9 +57,9 @@ Merged and at the pin since then, with their items of the target list in line: #
 
 Merged and at the pin `759adc0d`, with their items of the target list in line: #45827, #47363, #47441, #47499, #51004, #51116, #51128, #51135 and #51253 (a part of `loop-grassmannian-fpqc-quotient`; the rest waits for #50902 of another contributor, under "Notes" of the target list). The plan's texts are in line with them (checked, 2026-12-03). GitHub can still show a landed pull request as open.
 
-At the pin `c1cbf6a9`, with their items of the target list marked as done; the plan's texts do not have them yet: #51122, #51258, #51276, #51361, #51425, #51534, #51536, #51645, #51678, #51734, #51738 and #51831.
+Merged and at the pin `c1cbf6a9`, with their items of the target list in line: #51122, #51258, #51276, #51361, #51425, #51534, #51536, #51645, #51678, #51734, #51738 and #51831. The plan's texts are in line with them (checked, 2026-12-03). `Infinity.limits` has every part of its claim at the pin: it is a candidate for deletion in a commit of its own, after a check of its meaning with a blind reading against [IndCoh] §§0.6.2–0.6.4, and each of the nodes that use it then names the upstream declarations. `Groups.iwahoriWeylLength` lacks only its check for PGL₂.
 
-Open on 2026-12-03 at 09:34 UTC and not yet on `main` (18). The plan node is the one that the item of the target list serves (`serves:`).
+Open on 2026-12-03 at 10:20 UTC and not yet on `main` (19). The plan node is the one that the item of the target list serves (`serves:`).
 
 | Pull request | Target of the list | Plan node |
 |---|---|---|
@@ -81,6 +81,7 @@ Open on 2026-12-03 at 09:34 UTC and not yet on `main` (18). The plan node is the
 | #51866 | `dqcoh-affineequiv` | `Sheaves.derivedQCoh`, `Sheaves.derivedQCoh_perfectGenerator` |
 | #51900 | `symmetric-monoidal-infinity-operad` | `Infinity.monoidalCategory` |
 | #51985 | `open-restriction-kflat` | `Sheaves.derivedQCoh_perfectGenerator` |
+| #52089 | `right-mapping-space-postcomp-equivalence` | `Infinity.mappingSpaces` |
 
 ## Held
 
