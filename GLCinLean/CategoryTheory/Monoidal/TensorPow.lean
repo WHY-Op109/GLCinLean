@@ -9,6 +9,7 @@ public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
 public import Mathlib.CategoryTheory.Monoidal.Types.Basic
 public import TauCeti.CategoryTheory.Monoidal.Braided.TensorPow
+public import TauCeti.CategoryTheory.Monoidal.Rigid.Functor
 public import TauCeti.CategoryTheory.Monoidal.TensorPow.Basic
 public import TauCeti.CategoryTheory.Monoidal.TensorPow.MonoidalFunctor
 
@@ -65,7 +66,8 @@ monoidal structure of this file is what the tensor product and the dual of such 
   `1` is isomorphic to the identity functor; each is a monoidal isomorphism for a braided `C`.
 * `GLCinLean.CategoryTheory.tensorPowFunctorCompIso G n`: the isomorphism
   `tensorPowFunctor C n ⋙ G ≅ G ⋙ tensorPowFunctor D n` for a monoidal functor `G`, with the
-  components `G.mapTensorPowIso X n`; it is monoidal when `C`, `D` and `G` are braided.
+  components `G.mapTensorPowIso X n` (`tensorPowFunctorCompIso_app`); it is monoidal when `C`, `D`
+  and `G` are braided.
 * `GLCinLean.CategoryTheory.tensorPowTensorIsoUnit`: the functor sends an isomorphism
   `X ⊗ M ≅ 𝟙_ C` to an isomorphism `tensorPow X n ⊗ tensorPow M n ≅ 𝟙_ C`, so it preserves tensor
   inverses.
@@ -82,7 +84,10 @@ symmetric monoidal categories that the module uses:
 * `CategoryTheory.MonoidalCategory.isoOfTensorIsoUnit`: a left tensor inverse is isomorphic to a
   right tensor inverse;
 * `CategoryTheory.Functor.Monoidal.mapTensorIsoUnit`: a monoidal functor sends an isomorphism
-  `X ⊗ M ≅ 𝟙_ C` to an isomorphism `F.obj X ⊗ F.obj M ≅ 𝟙_ D`.
+  `X ⊗ M ≅ 𝟙_ C` to an isomorphism `F.obj X ⊗ F.obj M ≅ 𝟙_ D`; it is compatible with tensor
+  products of isomorphisms (`mapTensorIsoUnit_tensorIso_trans`), with the identity functor
+  (`mapTensorIsoUnit_id`), with composites of monoidal functors (`mapTensorIsoUnit_comp`) and
+  with monoidal isomorphisms of monoidal functors (`tensorIso_app_trans_mapTensorIsoUnit`).
 
 ## Implementation notes
 
@@ -185,6 +190,36 @@ endofunctors. -/
 def mapTensorIsoUnit (F : C ⥤ D) [F.Monoidal] {X M : C} (e : X ⊗ M ≅ 𝟙_ C) :
     F.obj X ⊗ F.obj M ≅ 𝟙_ D :=
   μIso F X M ≪≫ F.mapIso e ≪≫ (εIso F).symm
+
+/-- For isomorphisms `a : X ≅ X'`, `b : M ≅ M'` and `e : X' ⊗ M' ≅ 𝟙_ C`, the image under a
+monoidal functor `F` of `a ⊗ b` followed by `e` is F(a) ⊗ F(b) followed by the image of `e`. -/
+lemma mapTensorIsoUnit_tensorIso_trans (F : C ⥤ D) [F.Monoidal] {X X' M M' : C} (a : X ≅ X')
+    (b : M ≅ M') (e : X' ⊗ M' ≅ 𝟙_ C) :
+    mapTensorIsoUnit F ((a ⊗ᵢ b) ≪≫ e) = (F.mapIso a ⊗ᵢ F.mapIso b) ≪≫ mapTensorIsoUnit F e := by
+  ext
+  simp
+
+/-- The image of `e : X ⊗ M ≅ 𝟙_ C` under a composite `F ⋙ G` of monoidal functors is the image
+under `G` of the image under `F`. -/
+lemma mapTensorIsoUnit_comp {E : Type*} [Category E] [MonoidalCategory E] (F : C ⥤ D)
+    (G : D ⥤ E) [F.Monoidal] [G.Monoidal] {X M : C} (e : X ⊗ M ≅ 𝟙_ C) :
+    mapTensorIsoUnit (F ⋙ G) e = mapTensorIsoUnit G (mapTensorIsoUnit F e) := by
+  ext
+  simp
+
+/-- A monoidal isomorphism τ : F ≅ G of monoidal functors carries the image of `e : X ⊗ M ≅ 𝟙_ C`
+under `F` to its image under `G`: τ ⊗ τ followed by the image under `G` is the image under `F`. -/
+lemma tensorIso_app_trans_mapTensorIsoUnit {F G : C ⥤ D} [F.Monoidal] [G.Monoidal] (τ : F ≅ G)
+    [NatTrans.IsMonoidal τ.hom] {X M : C} (e : X ⊗ M ≅ 𝟙_ C) :
+    (τ.app X ⊗ᵢ τ.app M) ≪≫ mapTensorIsoUnit G e = mapTensorIsoUnit F e := by
+  ext
+  simpa using NatTrans.tensorHom_app_comp_μ_map_comp_η τ.hom e.hom
+
+/-- The image of `e : X ⊗ M ≅ 𝟙_ C` under the identity functor is `e`. -/
+@[simp]
+lemma mapTensorIsoUnit_id {X M : C} (e : X ⊗ M ≅ 𝟙_ C) : mapTensorIsoUnit (𝟭 C) e = e := by
+  ext
+  simp
 
 end Functor.Monoidal
 
@@ -439,6 +474,11 @@ def tensorPowFunctorCompIso [G.Monoidal] (n : ℕ) :
     tensorPowFunctor C n ⋙ G ≅ G ⋙ tensorPowFunctor D n :=
   NatIso.ofComponents (fun X ↦ G.mapTensorPowIso X n)
     (fun f ↦ G.mapTensorPowIso_hom_naturality f n)
+
+/-- The component of `tensorPowFunctorCompIso G n` at `X` is `G.mapTensorPowIso X n`. -/
+lemma tensorPowFunctorCompIso_app [G.Monoidal] (n : ℕ) (X : C) :
+    (tensorPowFunctorCompIso G n).app X = G.mapTensorPowIso X n :=
+  Iso.ext (tensorPowFunctorCompIso_hom_app G n X)
 
 section Braided
 

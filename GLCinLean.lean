@@ -8,7 +8,9 @@ module
 public import GLCinLean.AlgebraicGeometry.Curves.ProjectiveLine
 public import GLCinLean.AlgebraicGeometry.Curves.Theta
 public import GLCinLean.AlgebraicGeometry.LineBundle.Dual
+public import GLCinLean.AlgebraicGeometry.LineBundle.DualPullback
 public import GLCinLean.AlgebraicGeometry.LineBundle.RootTensorProduct
+public import GLCinLean.AlgebraicGeometry.LineBundle.RootTensorProductPullback
 public import GLCinLean.AlgebraicGeometry.LineBundle.RootTwo
 public import GLCinLean.CategoryTheory.Monoidal.Functor
 public import GLCinLean.CategoryTheory.Monoidal.InvertibleObject
