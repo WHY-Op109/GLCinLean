@@ -1,7 +1,5 @@
 # Codex setup
 
-Start Codex in this folder with `codex -m gpt-6.2-sol -c model_reasoning_effort=high`.
-
 **Goal.** Prepare this checkout and the workers' host so that Codex can run the session in Codex mode (`AGENTS.md`, "Codex mode"). The owner sets the goal of `prompts/codex-goal.md` after this setup replies "ready".
 
 You run the session for a time only: the owner returns to Claude Code when Claude's usage is free again. Leave every line of work so that a Claude session can take it up from `STATUS.md`.
