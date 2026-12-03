@@ -82,7 +82,10 @@ No node is held.
 
 ## Waiting for the owner
 
-Nothing waits for the owner.
+The check of the worker settings against Tau Ceti's rules (2026-12-03) left these points, which only the owner can settle:
+- **Intentions.** Tau Ceti's `README.md` (lines 286–287) and TauCetiRoadmap's `README.md` (lines 1105–1121) ask a contributor to register and claim an intention on the TauCetiRoadmap board before a substantial push; we have none for the eleven areas of our author workers. Agents may not open issues there.
+- **The reviewer.** It stays stopped: no official setting keeps it off our own pull requests, and TauCetiReview's `REVIEWING.md` (lines 198–201) calls a reviewer that runs all day on a subscription likely outside the subscription's terms.
+- **Smaller points.** The owners of our claims are plain worker names, where `COORDINATION.md` §6 asks for globally unique ids (no collision found); the server's `gh` store has a second login, `bridgekat`, that no worker uses; `auto_refresh` is safe only when nothing else uses the Claude credential file of the server account; three local corrections of the Worker remain until an upgrade to its `main`.
 
 ## Waiting for Claude
 
