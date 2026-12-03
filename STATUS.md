@@ -56,9 +56,7 @@ Merged and at the pin since then, with their items of the target list in line: #
 
 Merged and at the pin `759adc0d`, with their items of the target list in line, and not yet folded into the plan's texts: #45827, #47363, #47441, #47499, #51004, #51116, #51128, #51135 and #51253 (a part of `loop-grassmannian-fpqc-quotient`; the rest waits for #50902 of another contributor, under "Notes" of the target list). GitHub still shows most of them as open.
 
-#51128 landed, so its older duplicate #51118 (open, `awaiting-review`) has nothing left to add: the target `kostant-g2-collection-from-local-root-strings` is done.
-
-Open on 2026-12-03 at 01:10 UTC and not yet on `main` (21, without the duplicate #51118). The plan node is the one that the item of the target list serves (`serves:`).
+Open on 2026-12-03 at 01:10 UTC and not yet on `main` (21). The plan node is the one that the item of the target list serves (`serves:`).
 
 | Pull request | Target of the list | Plan node |
 |---|---|---|
