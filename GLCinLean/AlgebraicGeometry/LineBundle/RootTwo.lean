@@ -10,28 +10,25 @@ public import TauCeti.AlgebraicGeometry.LineBundle.Monoidal
 public import TauCeti.AlgebraicGeometry.LineBundle.Root.Basic
 
 /-!
-# Square roots of a line bundle as isomorphisms `M ⊗ M ≅ L`
+# Square roots of a line bundle as isomorphisms M ⊗ M ≅ L
 
-Let $L$ be an invertible sheaf on a scheme $X$. A square root of $L$ in the groupoid of roots
-`TauCeti.AlgebraicGeometry.LineBundle.Root L 2` is an invertible sheaf $M$ with an isomorphism
-$\varphi : M^{\otimes 2} \cong L$ of invertible sheaves, where $M^{\otimes 2}$ is the tensor
-power `TauCeti.tensorPow M 2` $= M \otimes (M \otimes \mathcal{O}_X)$ of the monoidal category of
-invertible sheaves. This file identifies such an isomorphism with an isomorphism
-$\psi : M \otimes M \cong L$ of $\mathcal{O}_X$-modules, where $M \otimes M$ is the underlying
-sheaf of `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProduct M M`, and so identifies the
-square roots of $L$ with the pairs $(M, \psi)$.
+Let L be an invertible sheaf on a scheme X. A square root of L in the groupoid of roots
+`TauCeti.AlgebraicGeometry.LineBundle.Root L 2` is an invertible sheaf M with an isomorphism
+φ : M^{⊗2} ≅ L of invertible sheaves, where M^{⊗2} is the tensor power
+`TauCeti.tensorPow M 2` = M ⊗ (M ⊗ 𝒪_X) of the monoidal category of invertible sheaves. This file
+identifies such an isomorphism with an isomorphism ψ : M ⊗ M ≅ L of 𝒪_X-modules, where M ⊗ M is the
+underlying sheaf of `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProduct M M`, and so identifies
+the square roots of L with the pairs (M, ψ).
 
 ## Main definitions
 
-* `GLCinLean.InvertibleSheaf.tensorPowTwoIsoTensorProduct M`: the isomorphism
-  $M^{\otimes 2} \cong M \otimes M$ of invertible sheaves.
+* `GLCinLean.InvertibleSheaf.tensorPowTwoIsoTensorProduct M`: the isomorphism M^{⊗2} ≅ M ⊗ M of
+  invertible sheaves.
 * `GLCinLean.InvertibleSheaf.tensorPowTwoIsoEquiv M L`: the bijection between isomorphisms
-  $M^{\otimes 2} \cong L$ of invertible sheaves and isomorphisms $M \otimes M \cong L$ of
-  $\mathcal{O}_X$-modules.
+  M^{⊗2} ≅ L of invertible sheaves and isomorphisms M ⊗ M ≅ L of 𝒪_X-modules.
 * `GLCinLean.LineBundle.Root.squareIso`, `GLCinLean.LineBundle.Root.ofSquareIso` and
-  `GLCinLean.LineBundle.Root.squareEquivSigma`: the conversion between square roots of $L$ and
-  pairs $(M, \psi)$ with $\psi : M \otimes M \cong L$.
--/
+  `GLCinLean.LineBundle.Root.squareEquivSigma`: the conversion between square roots of L and pairs
+  (M, ψ) with ψ : M ⊗ M ≅ L. -/
 
 @[expose] public section
 
@@ -47,11 +44,10 @@ namespace GLCinLean.InvertibleSheaf
 
 variable {X : Scheme.{u}}
 
-/-- For an invertible sheaf $M$ on a scheme $X$, the isomorphism
-$M^{\otimes 2} \cong M \otimes M$ of invertible sheaves from the tensor square
-`TauCeti.tensorPow M 2` $= M \otimes (M \otimes \mathcal{O}_X)$ of the monoidal category of
+/-- For an invertible sheaf M on a scheme X, the isomorphism M^{⊗2} ≅ M ⊗ M of invertible sheaves
+from the tensor square `TauCeti.tensorPow M 2` = M ⊗ (M ⊗ 𝒪_X) of the monoidal category of
 invertible sheaves to the tensor product `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProduct`.
-It is the right unit isomorphism of $M$, whiskered on the left by $M$, followed by the inverse of
+It is the right unit isomorphism of M, whiskered on the left by M, followed by the inverse of
 `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProductIsoTensor M M`. -/
 def tensorPowTwoIsoTensorProduct (M : InvertibleSheaf X) :
     TauCeti.tensorPow M 2 ≅ InvertibleSheaf.tensorProduct M M :=
@@ -69,31 +65,30 @@ lemma tensorPowTwoIsoTensorProduct_inv (M : InvertibleSheaf X) :
       (InvertibleSheaf.tensorProductIsoTensor M M).hom ≫ M ◁ (ρ_ M).inv :=
   rfl
 
-/-- For invertible sheaves $M$ and $L$ on a scheme $X$, the bijection between isomorphisms
-$M^{\otimes 2} \cong L$ of invertible sheaves, where $M^{\otimes 2}$ is `TauCeti.tensorPow M 2`,
-and isomorphisms $M \otimes M \cong L$ of $\mathcal{O}_X$-modules, where $M \otimes M$ is the
-underlying sheaf of `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProduct M M`. It sends
-$\varphi$ to $\varphi \circ e^{-1}$ on underlying sheaves, for the isomorphism
-$e$ = `tensorPowTwoIsoTensorProduct M`. -/
+/-- For invertible sheaves M and L on a scheme X, the bijection between isomorphisms M^{⊗2} ≅ L of
+invertible sheaves, where M^{⊗2} is `TauCeti.tensorPow M 2`, and isomorphisms M ⊗ M ≅ L of
+𝒪_X-modules, where M ⊗ M is the underlying sheaf of
+`TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProduct M M`. It sends φ to φ ∘ e⁻¹ on underlying
+sheaves, for the isomorphism e = `tensorPowTwoIsoTensorProduct M`. -/
 def tensorPowTwoIsoEquiv (M L : InvertibleSheaf X) :
     (TauCeti.tensorPow M 2 ≅ L) ≃ ((InvertibleSheaf.tensorProduct M M).obj ≅ L.obj) :=
   (Iso.isoCongrLeft (tensorPowTwoIsoTensorProduct M)).trans
     (ObjectProperty.fullyFaithfulι _).isoEquiv
 
-/-- The forward map of the image of $\varphi$ under `tensorPowTwoIsoEquiv M L`. -/
+/-- The forward map of the image of φ under `tensorPowTwoIsoEquiv M L`. -/
 lemma tensorPowTwoIsoEquiv_apply_hom (M L : InvertibleSheaf X)
     (φ : TauCeti.tensorPow M 2 ≅ L) :
     (tensorPowTwoIsoEquiv M L φ).hom = (tensorPowTwoIsoTensorProduct M).inv.hom ≫ φ.hom.hom :=
   rfl
 
-/-- The inverse map of the image of $\varphi$ under `tensorPowTwoIsoEquiv M L`. -/
+/-- The inverse map of the image of φ under `tensorPowTwoIsoEquiv M L`. -/
 lemma tensorPowTwoIsoEquiv_apply_inv (M L : InvertibleSheaf X)
     (φ : TauCeti.tensorPow M 2 ≅ L) :
     (tensorPowTwoIsoEquiv M L φ).inv = φ.inv.hom ≫ (tensorPowTwoIsoTensorProduct M).hom.hom :=
   rfl
 
-/-- The inverse of `tensorPowTwoIsoEquiv M L` sends $\psi$ to $\psi \circ e$, for the
-isomorphism $e$ = `tensorPowTwoIsoTensorProduct M`. -/
+/-- The inverse of `tensorPowTwoIsoEquiv M L` sends ψ to ψ ∘ e, for the isomorphism
+e = `tensorPowTwoIsoTensorProduct M`. -/
 lemma tensorPowTwoIsoEquiv_symm_apply (M L : InvertibleSheaf X)
     (ψ : (InvertibleSheaf.tensorProduct M M).obj ≅ L.obj) :
     (tensorPowTwoIsoEquiv M L).symm ψ =
@@ -109,16 +104,16 @@ open GLCinLean.InvertibleSheaf (tensorPowTwoIsoEquiv tensorPowTwoIsoTensorProduc
 
 variable {X : Scheme.{u}} {L : InvertibleSheaf X}
 
-/-- The isomorphism $\psi : M \otimes M \cong L$ of $\mathcal{O}_X$-modules of a square root
-$(M, \varphi)$ of an invertible sheaf $L$, where $M \otimes M$ is the underlying sheaf of
-`TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProduct M M`. It is the image of $\varphi$ under
+/-- The isomorphism ψ : M ⊗ M ≅ L of 𝒪_X-modules of a square root (M, φ) of an invertible sheaf L,
+where M ⊗ M is the underlying sheaf of
+`TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProduct M M`. It is the image of φ under
 `GLCinLean.InvertibleSheaf.tensorPowTwoIsoEquiv`. -/
 def squareIso (S : Root L 2) :
     (InvertibleSheaf.tensorProduct S.lineBundle S.lineBundle).obj ≅ L.obj :=
   tensorPowTwoIsoEquiv _ _ S.powerIso
 
 /-- The forward map of `squareIso`: the forward map of `tensorProductIsoTensor M M`, then the
-inverse of the right unit isomorphism of $M$ whiskered on the left by $M$, then $\varphi$. -/
+inverse of the right unit isomorphism of M whiskered on the left by M, then φ. -/
 lemma squareIso_hom (S : Root L 2) :
     (squareIso S).hom =
       (InvertibleSheaf.tensorProductIsoTensor S.lineBundle S.lineBundle).hom.hom ≫
@@ -137,11 +132,10 @@ lemma squareIso_mk_whiskerLeftIso_trans_isoMk (M : InvertibleSheaf X)
   rw [squareIso_hom]
   simp
 
-/-- The square root $(M, \varphi)$ of an invertible sheaf $L$ given by an invertible sheaf $M$
-and an isomorphism $\psi : M \otimes M \cong L$ of $\mathcal{O}_X$-modules, where $M \otimes M$
-is the underlying sheaf of `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProduct M M`. Its
-isomorphism $\varphi$ is the preimage of $\psi$ under
-`GLCinLean.InvertibleSheaf.tensorPowTwoIsoEquiv`. -/
+/-- The square root (M, φ) of an invertible sheaf L given by an invertible sheaf M and an
+isomorphism ψ : M ⊗ M ≅ L of 𝒪_X-modules, where M ⊗ M is the underlying sheaf of
+`TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProduct M M`. Its isomorphism φ is the preimage of
+ψ under `GLCinLean.InvertibleSheaf.tensorPowTwoIsoEquiv`. -/
 def ofSquareIso (M : InvertibleSheaf X)
     (ψ : (InvertibleSheaf.tensorProduct M M).obj ≅ L.obj) : Root L 2 :=
   Root.mk M ((tensorPowTwoIsoEquiv M L).symm ψ)
@@ -152,8 +146,8 @@ lemma lineBundle_ofSquareIso (M : InvertibleSheaf X)
     (ofSquareIso M ψ).lineBundle = M :=
   rfl
 
-/-- The isomorphism $\varphi$ of `ofSquareIso M ψ` is $\psi \circ e$, for the isomorphism
-$e$ = `GLCinLean.InvertibleSheaf.tensorPowTwoIsoTensorProduct M`. -/
+/-- The isomorphism φ of `ofSquareIso M ψ` is ψ ∘ e, for the isomorphism
+e = `GLCinLean.InvertibleSheaf.tensorPowTwoIsoTensorProduct M`. -/
 lemma powerIso_ofSquareIso (M : InvertibleSheaf X)
     (ψ : (InvertibleSheaf.tensorProduct M M).obj ≅ L.obj) :
     (ofSquareIso M ψ).powerIso = tensorPowTwoIsoTensorProduct M ≪≫ ObjectProperty.isoMk _ ψ :=
@@ -173,11 +167,10 @@ lemma ofSquareIso_squareIso (S : Root L 2) : ofSquareIso S.lineBundle (squareIso
   rfl
 
 variable (L) in
-/-- The square roots of an invertible sheaf $L$ are in bijection with the pairs $(M, \psi)$ of an
-invertible sheaf $M$ and an isomorphism $\psi : M \otimes M \cong L$ of $\mathcal{O}_X$-modules,
-where $M \otimes M$ is the underlying sheaf of
-`TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProduct M M`. It sends $(M, \varphi)$ to
-$(M, \psi)$ for $\psi$ = `squareIso`. -/
+/-- The square roots of an invertible sheaf L are in bijection with the pairs (M, ψ) of an
+invertible sheaf M and an isomorphism ψ : M ⊗ M ≅ L of 𝒪_X-modules, where M ⊗ M is the underlying
+sheaf of `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProduct M M`. It sends (M, φ) to (M, ψ)
+for ψ = `squareIso`. -/
 def squareEquivSigma :
     Root L 2 ≃ Σ M : InvertibleSheaf X, (InvertibleSheaf.tensorProduct M M).obj ≅ L.obj where
   toFun S := ⟨S.lineBundle, squareIso S⟩

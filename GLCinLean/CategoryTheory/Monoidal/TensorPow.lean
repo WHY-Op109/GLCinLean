@@ -16,38 +16,35 @@ public import TauCeti.CategoryTheory.Monoidal.TensorPow.MonoidalFunctor
 # The tensor power functor
 
 For a monoidal category `C` and `n : ℕ`, the `n`-th tensor power is a functor
-`GLCinLean.CategoryTheory.tensorPowFunctor C n : C ⥤ C`, which sends `X` to
-`TauCeti.tensorPow X n` and `f` to `TauCeti.tensorPowMap f n`. The tensor powers are nested to
-the right: $X^{\otimes 0} = 𝟙$ and $X^{\otimes (n+1)} = X \otimes X^{\otimes n}$.
+`GLCinLean.CategoryTheory.tensorPowFunctor C n : C ⥤ C`, which sends `X` to `TauCeti.tensorPow X n`
+and `f` to `TauCeti.tensorPowMap f n`. The tensor powers are nested to the right: X^{⊗0} = 𝟙 and
+X^{⊗(n+1)} = X ⊗ X^{⊗n}.
 
-When `C` is braided, the functor is monoidal, with unit comparison
-$ε_n : 𝟙 \to 𝟙^{\otimes n}$ and tensor comparison
-$μ_n : X^{\otimes n} \otimes Y^{\otimes n} \to (X \otimes Y)^{\otimes n}$. Both are defined by
-recursion on `n`: for `n = 0` the functor is the constant functor at `𝟙_ C`, with `ε₀ = 𝟙` and
-`μ₀` the left unitor of `𝟙_ C`; for `n + 1` the functor is the pairing of the identity functor
-with the functor for `n`, followed by the tensor product `tensor C : C × C ⥤ C`, which is monoidal
-for a braided `C` (`MonoidalCategory.tensorMonoidal`). This gives
-$$μ_{n+1}(X, Y) = \mathrm{tensorμ}(X, X^{\otimes n}, Y, Y^{\otimes n}) ≫ (X ⊗ Y) ◁ μ_n(X, Y),$$
-where `tensorμ` exchanges the two middle factors of $(X ⊗ X^{\otimes n}) ⊗ (Y ⊗ Y^{\otimes n})$
-by the braiding $β_{X^{\otimes n}, Y}$. When `C` is symmetric, the functor is braided.
+When `C` is braided, the functor is monoidal, with unit comparison εₙ : 𝟙 → 𝟙^{⊗n} and tensor
+comparison μₙ : X^{⊗n} ⊗ Y^{⊗n} → (X ⊗ Y)^{⊗n}. Both are defined by recursion on `n`: for `n = 0`
+the functor is the constant functor at `𝟙_ C`, with ε₀ = 𝟙 and μ₀ the left unitor of `𝟙_ C`; for
+`n + 1` the functor is the pairing of the identity functor with the functor for `n`, followed by the
+tensor product `tensor C : C × C ⥤ C`, which is monoidal for a braided `C`
+(`MonoidalCategory.tensorMonoidal`). This gives μₙ₊₁(X, Y) = `tensorμ`(X, X^{⊗n}, Y,
+Y^{⊗n}) ≫ (X ⊗ Y) ◁ μₙ(X, Y), where `tensorμ` exchanges the two middle factors of
+(X ⊗ X^{⊗n}) ⊗ (Y ⊗ Y^{⊗n}) by the braiding β_{X^{⊗n}, Y}. When `C` is symmetric, the functor is
+braided.
 
-The unit comparison $ε_n$ is the inverse of `TauCeti.tensorPowUnitIso n`. The tensor comparison
-$μ_n(X, Y)$ is the inverse of `TauCeti.tensorPowTensorIso X Y n` formed for the reverse braiding
+The unit comparison εₙ is the inverse of `TauCeti.tensorPowUnitIso n`. The tensor comparison μₙ(X,
+Y) is the inverse of `TauCeti.tensorPowTensorIso X Y n` formed for the reverse braiding
 `CategoryTheory.reverseBraiding C`, since the inverse of `TauCeti.tensorPowTensorIso X Y (n + 1)`
-exchanges the middle factors by $β_{Y, X^{\otimes n}}^{-1}$, where $μ_{n+1}(X, Y)$ uses
-$β_{X^{\otimes n}, Y}$. So when `C` is symmetric, $μ_n(X, Y)$ is the inverse of
-`TauCeti.tensorPowTensorIso X Y n`; when `C` is braided and not symmetric, the two can differ.
+exchanges the middle factors by β_{Y, X^{⊗n}}⁻¹, where μₙ₊₁(X, Y) uses β_{X^{⊗n}, Y}. So when `C` is
+symmetric, μₙ(X, Y) is the inverse of `TauCeti.tensorPowTensorIso X Y n`; when `C` is braided and
+not symmetric, the two can differ.
 
-The functor commutes with every monoidal functor `G : C ⥤ D`: the isomorphisms
-$G(X^{\otimes n}) \cong G(X)^{\otimes n}$ of `CategoryTheory.Functor.mapTensorPowIso` are the
-components of a natural isomorphism, which is monoidal when `C`, `D` and `G` are braided. When `C`
-is braided, the functor sends an object with a tensor inverse to an object with a tensor inverse,
-and $(X^{\otimes n})^{-1} \cong (X^{-1})^{\otimes n}$.
+The functor commutes with every monoidal functor `G : C ⥤ D`: the isomorphisms G(X^{⊗n}) ≅ G(X)^{⊗n}
+of `CategoryTheory.Functor.mapTensorPowIso` are the components of a natural isomorphism, which is
+monoidal when `C`, `D` and `G` are braided. When `C` is braided, the functor sends an object with a
+tensor inverse to an object with a tensor inverse, and (X^{⊗n})⁻¹ ≅ (X⁻¹)^{⊗n}.
 
 [GLys] §1.4.2 uses the `n`-th tensor power of line bundles to define the gerbe of `n`-th roots of a
-line bundle `L`, whose values are the pairs of a line bundle `L'` and an isomorphism
-$L'^{\otimes n} \cong L$. The monoidal structure of this file is what the tensor product and the
-dual of such pairs need.
+line bundle L, whose values are the pairs of a line bundle L′ and an isomorphism L′^{⊗n} ≅ L. The
+monoidal structure of this file is what the tensor product and the dual of such pairs need.
 
 ## Main definitions
 
@@ -72,8 +69,7 @@ dual of such pairs need.
 * `GLCinLean.CategoryTheory.tensorPowTensorIsoUnit`: the functor sends an isomorphism
   `X ⊗ M ≅ 𝟙_ C` to an isomorphism `tensorPow X n ⊗ tensorPow M n ≅ 𝟙_ C`, so it preserves tensor
   inverses.
-* `GLCinLean.CategoryTheory.tensorPowInverseIso`: the comparison
-  $(X^{\otimes n})^{-1} \cong (X^{-1})^{\otimes n}$.
+* `GLCinLean.CategoryTheory.tensorPowInverseIso`: the comparison (X^{⊗n})⁻¹ ≅ (X⁻¹)^{⊗n}.
 
 The first part of the file contains the general constructions on monoidal functors and
 symmetric monoidal categories that the module uses:
@@ -142,11 +138,10 @@ instance Monoidal.constTensorUnit : ((Functor.const C).obj (𝟙_ D)).Monoidal :
 
 end Functor
 
-/-- In a symmetric monoidal category, exchanging the middle factors of
-$(X_1 ⊗ X_2) ⊗ (Y_1 ⊗ Y_2)$ by `tensorμ` and then braiding $X_1$ with $Y_1$ and $X_2$ with $Y_2$
-equals braiding $X_1 ⊗ X_2$ with $Y_1 ⊗ Y_2$ and then exchanging the middle factors of
-$(Y_1 ⊗ Y_2) ⊗ (X_1 ⊗ X_2)$. The right side braids $X_1$ past $Y_2$ and then $Y_2$ past $X_1$;
-the proof uses that this double braiding is the identity. -/
+/-- In a symmetric monoidal category, exchanging the middle factors of (X₁ ⊗ X₂) ⊗ (Y₁ ⊗ Y₂) by
+`tensorμ` and then braiding X₁ with Y₁ and X₂ with Y₂ equals braiding X₁ ⊗ X₂ with Y₁ ⊗ Y₂ and then
+exchanging the middle factors of (Y₁ ⊗ Y₂) ⊗ (X₁ ⊗ X₂). The right side braids X₁ past Y₂ and then Y₂
+past X₁; the proof uses that this double braiding is the identity. -/
 @[reassoc]
 theorem SymmetricCategory.tensorμ_comp_braiding_tensorHom_braiding {C : Type u₁}
     [Category.{v₁} C] [MonoidalCategory C] [SymmetricCategory C] (X₁ X₂ Y₁ Y₂ : C) :
@@ -168,8 +163,8 @@ variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
 
 /-- **A left tensor inverse is isomorphic to a right tensor inverse.** For isomorphisms
 `e : X ⊗ M ≅ 𝟙_ C` and `f : N ⊗ X ≅ 𝟙_ C`, the isomorphism
-$N \cong N ⊗ 𝟙 \cong N ⊗ (X ⊗ M) \cong (N ⊗ X) ⊗ M \cong 𝟙 ⊗ M \cong M$ built from the unitors,
-the associator, `e` and `f`. -/
+N ≅ N ⊗ 𝟙 ≅ N ⊗ (X ⊗ M) ≅ (N ⊗ X) ⊗ M ≅ 𝟙 ⊗ M ≅ M built from the unitors, the associator, `e` and
+`f`. -/
 @[simps!]
 def isoOfTensorIsoUnit {X M N : C} (e : X ⊗ M ≅ 𝟙_ C) (f : N ⊗ X ≅ 𝟙_ C) : N ≅ M :=
   (ρ_ N).symm ≪≫ whiskerLeftIso N e.symm ≪≫ (α_ N X M).symm ≪≫ whiskerRightIso f M ≪≫ λ_ M
@@ -182,10 +177,10 @@ variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
   {D : Type u₂} [Category.{v₂} D] [MonoidalCategory D]
 
 /-- **A monoidal functor preserves tensor inverses.** For a monoidal functor `F : C ⥤ D` and an
-isomorphism `e : X ⊗ M ≅ 𝟙_ C`, the isomorphism
-$F(X) ⊗ F(M) \cong F(X ⊗ M) \cong F(𝟙) \cong 𝟙$ given by the tensor comparison of `F`, `F.mapIso e`
-and the inverse of the unit comparison of `F`. Mathlib's `CategoryTheory.unitOfTensorIsoUnit` is
-the same formula for a monoidal functor into a category of endofunctors. -/
+isomorphism `e : X ⊗ M ≅ 𝟙_ C`, the isomorphism F(X) ⊗ F(M) ≅ F(X ⊗ M) ≅ F(𝟙) ≅ 𝟙 given by the
+tensor comparison of `F`, `F.mapIso e` and the inverse of the unit comparison of `F`. Mathlib's
+`CategoryTheory.unitOfTensorIsoUnit` is the same formula for a monoidal functor into a category of
+endofunctors. -/
 @[simps!]
 def mapTensorIsoUnit (F : C ⥤ D) [F.Monoidal] {X M : C} (e : X ⊗ M ≅ 𝟙_ C) :
     F.obj X ⊗ F.obj M ≅ 𝟙_ D :=
@@ -207,9 +202,8 @@ variable (C : Type u) [Category.{v} C] [MonoidalCategory C]
 -- `Functor.mk *`, so instance search tries them on every functor that is a structure literal
 -- after reducible unfolding.
 /-- The `n`-th tensor power functor of a monoidal category `C`: it sends an object `X` to
-`TauCeti.tensorPow X n` and a morphism `f` to `TauCeti.tensorPowMap f n`, so that
-$X^{\otimes 0} = 𝟙$, $X^{\otimes (n+1)} = X ⊗ X^{\otimes n}$, $f^{\otimes 0} = 𝟙_{𝟙}$ and
-$f^{\otimes (n+1)} = f ⊗ f^{\otimes n}$. -/
+`TauCeti.tensorPow X n` and a morphism `f` to `TauCeti.tensorPowMap f n`, so that X^{⊗0} = 𝟙,
+X^{⊗(n+1)} = X ⊗ X^{⊗n}, f^{⊗0} = 𝟙_{𝟙} and f^{⊗(n+1)} = f ⊗ f^{⊗n}. -/
 @[reducible, simps]
 def tensorPowFunctor (n : ℕ) : C ⥤ C where
   obj X := tensorPow X n
@@ -263,22 +257,21 @@ def tensorPowFunctorMonoidal : (n : ℕ) → (tensorPowFunctor C n).Monoidal
 
 instance (n : ℕ) : (tensorPowFunctor C n).Monoidal := tensorPowFunctorMonoidal C n
 
-/-- The unit comparison $𝟙 → 𝟙^{\otimes 0}$ is the identity. -/
+/-- The unit comparison 𝟙 → 𝟙^{⊗0} is the identity. -/
 @[simp] lemma tensorPowFunctor_ε_zero : ε (tensorPowFunctor C 0) = 𝟙 (𝟙_ C) :=
   (Functor.Monoidal.transport_ε (tensorPowFunctorZeroIso C)).trans (by simp)
 
-/-- The inverse unit comparison $𝟙^{\otimes 0} → 𝟙$ is the identity. -/
+/-- The inverse unit comparison 𝟙^{⊗0} → 𝟙 is the identity. -/
 @[simp] lemma tensorPowFunctor_η_zero : η (tensorPowFunctor C 0) = 𝟙 (𝟙_ C) :=
   (Functor.Monoidal.transport_η (tensorPowFunctorZeroIso C)).trans (by simp)
 
-/-- The tensor comparison $X^{\otimes 0} ⊗ Y^{\otimes 0} → (X ⊗ Y)^{\otimes 0}$ is the left
-unitor of `𝟙_ C`. -/
+/-- The tensor comparison X^{⊗0} ⊗ Y^{⊗0} → (X ⊗ Y)^{⊗0} is the left unitor of `𝟙_ C`. -/
 @[simp] lemma tensorPowFunctor_μ_zero (X Y : C) :
     μ (tensorPowFunctor C 0) X Y = (λ_ (𝟙_ C)).hom :=
   (Functor.Monoidal.transport_μ (tensorPowFunctorZeroIso C) X Y).trans (by simp)
 
-/-- The inverse tensor comparison $(X ⊗ Y)^{\otimes 0} → X^{\otimes 0} ⊗ Y^{\otimes 0}$ is the
-inverse left unitor of `𝟙_ C`. -/
+/-- The inverse tensor comparison (X ⊗ Y)^{⊗0} → X^{⊗0} ⊗ Y^{⊗0} is the inverse left unitor of
+`𝟙_ C`. -/
 @[simp] lemma tensorPowFunctor_δ_zero (X Y : C) :
     δ (tensorPowFunctor C 0) X Y = (λ_ (𝟙_ C)).inv :=
   (Functor.Monoidal.transport_δ (tensorPowFunctorZeroIso C) X Y).trans (by simp)
@@ -294,16 +287,15 @@ lemma tensorPowFunctor_η_succ (n : ℕ) :
     η (tensorPowFunctor C (n + 1)) = 𝟙_ C ◁ η (tensorPowFunctor C n) ≫ (λ_ (𝟙_ C)).hom :=
   (Functor.Monoidal.transport_η (tensorPowFunctorSuccIso C n)).trans (by simp [tensorHom_def])
 
-/-- The tensor comparison for `n + 1`: exchange the middle factors of
-$(X ⊗ X^{\otimes n}) ⊗ (Y ⊗ Y^{\otimes n})$ by `tensorμ`, then apply the tensor comparison for
-`n` to $X^{\otimes n} ⊗ Y^{\otimes n}$. -/
+/-- The tensor comparison for `n + 1`: exchange the middle factors of (X ⊗ X^{⊗n}) ⊗ (Y ⊗ Y^{⊗n}) by
+`tensorμ`, then apply the tensor comparison for `n` to X^{⊗n} ⊗ Y^{⊗n}. -/
 lemma tensorPowFunctor_μ_succ (n : ℕ) (X Y : C) :
     μ (tensorPowFunctor C (n + 1)) X Y =
       tensorμ X (tensorPow X n) Y (tensorPow Y n) ≫ (X ⊗ Y) ◁ μ (tensorPowFunctor C n) X Y :=
   (Functor.Monoidal.transport_μ (tensorPowFunctorSuccIso C n) X Y).trans (by simp [tensorHom_def])
 
 /-- The inverse tensor comparison for `n + 1`: apply the inverse tensor comparison for `n` to
-$(X ⊗ Y)^{\otimes n}$, then exchange the middle factors back by `tensorδ`. -/
+(X ⊗ Y)^{⊗n}, then exchange the middle factors back by `tensorδ`. -/
 lemma tensorPowFunctor_δ_succ (n : ℕ) (X Y : C) :
     δ (tensorPowFunctor C (n + 1)) X Y =
       (X ⊗ Y) ◁ δ (tensorPowFunctor C n) X Y ≫ tensorδ X (tensorPow X n) Y (tensorPow Y n) :=
@@ -322,8 +314,7 @@ section Symmetric
 variable [SymmetricCategory C]
 
 /-- In a symmetric monoidal category, the tensor comparison of the `n`-th tensor power functor
-commutes with the braiding: $μ_n(X, Y) ≫ (β_{X,Y})^{\otimes n} =
-β_{X^{\otimes n}, Y^{\otimes n}} ≫ μ_n(Y, X)$. -/
+commutes with the braiding: μₙ(X, Y) ≫ (β_{X,Y})^{⊗n} = β_{X^{⊗n}, Y^{⊗n}} ≫ μₙ(Y, X). -/
 lemma tensorPowFunctor_μ_comp_map_braiding (n : ℕ) (X Y : C) :
     μ (tensorPowFunctor C n) X Y ≫ (tensorPowFunctor C n).map (β_ X Y).hom =
       (β_ (tensorPow X n) (tensorPow Y n)).hom ≫ μ (tensorPowFunctor C n) Y X := by
@@ -353,33 +344,32 @@ section Comparison
 
 variable [BraidedCategory C]
 
-/-- In a braided monoidal category, the unit comparison $ε_n : 𝟙 → 𝟙^{\otimes n}$ of the `n`-th
-tensor power functor is the inverse of `TauCeti.tensorPowUnitIso n : tensorPow (𝟙_ C) n ≅ 𝟙_ C`.
--/
+/-- In a braided monoidal category, the unit comparison εₙ : 𝟙 → 𝟙^{⊗n} of the `n`-th tensor power
+functor is the inverse of `TauCeti.tensorPowUnitIso n : tensorPow (𝟙_ C) n ≅ 𝟙_ C`. -/
 theorem tensorPowFunctor_ε (n : ℕ) : ε (tensorPowFunctor C n) = (tensorPowUnitIso n).inv := by
   induction n with
   | zero => simp
   | succ n ih =>
     rw [tensorPowFunctor_ε_succ, ih, tensorPowUnitIso_succ_inv, leftUnitor_inv_naturality]
 
-/-- In a braided monoidal category, the unit isomorphism $𝟙 ≅ 𝟙^{\otimes n}$ of the `n`-th tensor
-power functor is the inverse of `TauCeti.tensorPowUnitIso n`. -/
+/-- In a braided monoidal category, the unit isomorphism 𝟙 ≅ 𝟙^{⊗n} of the `n`-th tensor power
+functor is the inverse of `TauCeti.tensorPowUnitIso n`. -/
 theorem tensorPowFunctor_εIso (n : ℕ) :
     Functor.Monoidal.εIso (tensorPowFunctor C n) = (tensorPowUnitIso n).symm :=
   Iso.ext (tensorPowFunctor_ε C n)
 
-/-- In a braided monoidal category, the inverse unit comparison $η_n : 𝟙^{\otimes n} → 𝟙$ of the
-`n`-th tensor power functor is `TauCeti.tensorPowUnitIso n`. -/
+/-- In a braided monoidal category, the inverse unit comparison ηₙ : 𝟙^{⊗n} → 𝟙 of the `n`-th tensor
+power functor is `TauCeti.tensorPowUnitIso n`. -/
 theorem tensorPowFunctor_η (n : ℕ) : η (tensorPowFunctor C n) = (tensorPowUnitIso n).hom := by
   rw [← Functor.Monoidal.εIso_inv, tensorPowFunctor_εIso, Iso.symm_inv]
 
-/-- In a braided monoidal category `C`, the tensor comparison
-$μ_n(X, Y) : X^{\otimes n} ⊗ Y^{\otimes n} → (X ⊗ Y)^{\otimes n}$ of the `n`-th tensor power
-functor is the inverse of `TauCeti.tensorPowTensorIso X Y n` formed for the reverse braiding
-`CategoryTheory.reverseBraiding C`, whose braiding $X ⊗ Y ≅ Y ⊗ X$ is $β_{Y,X}^{-1}$. The reason:
-for `n + 1`, `μ` braids $X^{\otimes n}$ past `Y` by $β_{X^{\otimes n}, Y}$
-(`tensorPowFunctor_μ_succ`), while the inverse of `TauCeti.tensorPowTensorIso X Y (n + 1)` uses
-$β_{Y, X^{\otimes n}}^{-1}$ (`TauCeti.tensorPowTensorIso_succ_inv`). -/
+/-- In a braided monoidal category `C`, the tensor comparison μₙ(X,
+Y) : X^{⊗n} ⊗ Y^{⊗n} → (X ⊗ Y)^{⊗n} of the `n`-th tensor power functor is the inverse of
+`TauCeti.tensorPowTensorIso X Y n` formed for the reverse braiding
+`CategoryTheory.reverseBraiding C`, whose braiding X ⊗ Y ≅ Y ⊗ X is β_{Y,X}⁻¹. The reason: for
+`n + 1`, `μ` braids X^{⊗n} past `Y` by β_{X^{⊗n}, Y} (`tensorPowFunctor_μ_succ`), while the inverse
+of `TauCeti.tensorPowTensorIso X Y (n + 1)` uses β_{Y, X^{⊗n}}⁻¹
+(`TauCeti.tensorPowTensorIso_succ_inv`). -/
 theorem tensorPowFunctor_μ_eq_reverseBraiding_tensorPowTensorIso_inv (n : ℕ) (X Y : C) :
     μ (tensorPowFunctor C n) X Y =
       (@tensorPowTensorIso C _ _ (reverseBraiding C) X Y n).inv := by
@@ -395,33 +385,31 @@ section SymmetricComparison
 
 variable [SymmetricCategory C]
 
-/-- In a symmetric monoidal category, the tensor comparison
-$μ_n(X, Y) : X^{\otimes n} ⊗ Y^{\otimes n} → (X ⊗ Y)^{\otimes n}$ of the `n`-th tensor power
-functor is the inverse of `TauCeti.tensorPowTensorIso X Y n`.
+/-- In a symmetric monoidal category, the tensor comparison μₙ(X,
+Y) : X^{⊗n} ⊗ Y^{⊗n} → (X ⊗ Y)^{⊗n} of the `n`-th tensor power functor is the inverse of
+`TauCeti.tensorPowTensorIso X Y n`.
 
-In a braided monoidal category that is not symmetric, the two can differ: `μ_n(X, Y)` is the
-inverse of `TauCeti.tensorPowTensorIso X Y n` for the reverse braiding
-(`tensorPowFunctor_μ_eq_reverseBraiding_tensorPowTensorIso_inv`). For `n + 1`, the comparison
-`μ` uses the braiding $β_{X^{\otimes n}, Y}$, and the inverse of
-`TauCeti.tensorPowTensorIso X Y (n + 1)` uses $β_{Y, X^{\otimes n}}^{-1}$. The two are equal
-when `C` is symmetric. -/
+In a braided monoidal category that is not symmetric, the two can differ: μₙ(X, Y) is the inverse of
+`TauCeti.tensorPowTensorIso X Y n` for the reverse braiding
+(`tensorPowFunctor_μ_eq_reverseBraiding_tensorPowTensorIso_inv`). For `n + 1`, the comparison `μ`
+uses the braiding β_{X^{⊗n}, Y}, and the inverse of `TauCeti.tensorPowTensorIso X Y (n + 1)` uses
+β_{Y, X^{⊗n}}⁻¹. The two are equal when `C` is symmetric. -/
 theorem tensorPowFunctor_μ (n : ℕ) (X Y : C) :
     μ (tensorPowFunctor C n) X Y = (tensorPowTensorIso X Y n).inv := by
   rw [tensorPowFunctor_μ_eq_reverseBraiding_tensorPowTensorIso_inv,
     SymmetricCategory.reverseBraiding_eq]
 
-/-- In a symmetric monoidal category, the tensor isomorphism
-$X^{\otimes n} ⊗ Y^{\otimes n} ≅ (X ⊗ Y)^{\otimes n}$ of the `n`-th tensor power functor is the
-inverse of `TauCeti.tensorPowTensorIso X Y n`. As for `tensorPowFunctor_μ`, the two
-can differ when `C` is braided and not symmetric. -/
+/-- In a symmetric monoidal category, the tensor isomorphism X^{⊗n} ⊗ Y^{⊗n} ≅ (X ⊗ Y)^{⊗n} of the
+`n`-th tensor power functor is the inverse of `TauCeti.tensorPowTensorIso X Y n`. As for
+`tensorPowFunctor_μ`, the two can differ when `C` is braided and not symmetric. -/
 theorem tensorPowFunctor_μIso (n : ℕ) (X Y : C) :
     Functor.Monoidal.μIso (tensorPowFunctor C n) X Y = (tensorPowTensorIso X Y n).symm :=
   Iso.ext (tensorPowFunctor_μ C n X Y)
 
-/-- In a symmetric monoidal category, the inverse tensor comparison
-$δ_n(X, Y) : (X ⊗ Y)^{\otimes n} → X^{\otimes n} ⊗ Y^{\otimes n}$ of the `n`-th tensor power
-functor is `TauCeti.tensorPowTensorIso X Y n`. As for `tensorPowFunctor_μ`, the two
-can differ when `C` is braided and not symmetric. -/
+/-- In a symmetric monoidal category, the inverse tensor comparison δₙ(X,
+Y) : (X ⊗ Y)^{⊗n} → X^{⊗n} ⊗ Y^{⊗n} of the `n`-th tensor power functor is
+`TauCeti.tensorPowTensorIso X Y n`. As for `tensorPowFunctor_μ`, the two can differ when `C` is
+braided and not symmetric. -/
 theorem tensorPowFunctor_δ (n : ℕ) (X Y : C) :
     δ (tensorPowFunctor C n) X Y = (tensorPowTensorIso X Y n).hom := by
   rw [← Functor.Monoidal.μIso_inv, tensorPowFunctor_μIso, Iso.symm_inv]
@@ -429,7 +417,7 @@ theorem tensorPowFunctor_δ (n : ℕ) (X Y : C) :
 end SymmetricComparison
 
 /-- The first tensor power functor is isomorphic to the identity functor, by the right unitors
-$X ⊗ 𝟙 ≅ X$. For a braided `C` this is a monoidal isomorphism. -/
+X ⊗ 𝟙 ≅ X. For a braided `C` this is a monoidal isomorphism. -/
 @[simps!]
 def tensorPowFunctorOneIso : tensorPowFunctor C 1 ≅ 𝟭 C :=
   NatIso.ofComponents (fun X ↦ ρ_ X) (fun f ↦ by simp [tensorPowMap_succ])
@@ -444,8 +432,8 @@ variable {C} {D : Type u₁} [Category.{v₁} D] [MonoidalCategory D] (G : C ⥤
 
 /-- For a monoidal functor `G : C ⥤ D`, the natural isomorphism
 `tensorPowFunctor C n ⋙ G ≅ G ⋙ tensorPowFunctor D n` whose component at `X` is
-`G.mapTensorPowIso X n`, $G(X^{\otimes n}) ≅ G(X)^{\otimes n}$. When `C`, `D` and `G` are braided
-it is a monoidal isomorphism (`isMonoidal_tensorPowFunctorCompIso_hom`). -/
+`G.mapTensorPowIso X n`, G(X^{⊗n}) ≅ G(X)^{⊗n}. When `C`, `D` and `G` are braided it is a monoidal
+isomorphism (`isMonoidal_tensorPowFunctorCompIso_hom`). -/
 @[simps!]
 def tensorPowFunctorCompIso [G.Monoidal] (n : ℕ) :
     tensorPowFunctor C n ⋙ G ≅ G ⋙ tensorPowFunctor D n :=
@@ -457,7 +445,7 @@ section Braided
 variable [BraidedCategory C] [BraidedCategory D] [G.Braided]
 
 /-- For a braided monoidal functor `G` between braided monoidal categories, the isomorphism
-$G(X)^{\otimes n} ≅ G(X^{\otimes n})$ is monoidal. -/
+G(X)^{⊗n} ≅ G(X^{⊗n}) is monoidal. -/
 instance isMonoidal_tensorPowFunctorCompIso_inv (n : ℕ) :
     NatTrans.IsMonoidal (tensorPowFunctorCompIso G n).inv where
   unit := by
@@ -492,7 +480,7 @@ instance isMonoidal_tensorPowFunctorCompIso_inv (n : ℕ) :
             Category.comp_id, id_tensorHom_id]
 
 /-- For a braided monoidal functor `G` between braided monoidal categories, the isomorphism
-$G(X^{\otimes n}) ≅ G(X)^{\otimes n}$ is monoidal. -/
+G(X^{⊗n}) ≅ G(X)^{⊗n} is monoidal. -/
 instance isMonoidal_tensorPowFunctorCompIso_hom (n : ℕ) :
     NatTrans.IsMonoidal (tensorPowFunctorCompIso G n).hom :=
   have : NatTrans.IsMonoidal (tensorPowFunctorCompIso G n).symm.hom :=
@@ -508,31 +496,29 @@ section Inverse
 variable {C} [BraidedCategory C]
 
 /-- **The tensor power functor preserves tensor inverses.** For `e : X ⊗ M ≅ 𝟙_ C` in a braided
-monoidal category, the isomorphism $X^{\otimes n} ⊗ M^{\otimes n} ≅ 𝟙$ given by the monoidal
-structure of the tensor power functor (`Functor.Monoidal.mapTensorIsoUnit`): the tensor comparison
-$μ_n(X, M)$, then $e^{\otimes n}$, then the inverse of the unit comparison $ε_n$. For a two-sided
-inverse of `X`, with isomorphisms `X ⊗ M ≅ 𝟙_ C` and `M ⊗ X ≅ 𝟙_ C`, it gives a two-sided inverse
-`tensorPow M n` of `tensorPow X n` when applied to both isomorphisms. -/
+monoidal category, the isomorphism X^{⊗n} ⊗ M^{⊗n} ≅ 𝟙 given by the monoidal structure of the tensor
+power functor (`Functor.Monoidal.mapTensorIsoUnit`): the tensor comparison μₙ(X, M), then e^{⊗n},
+then the inverse of the unit comparison εₙ. For a two-sided inverse of `X`, with isomorphisms
+`X ⊗ M ≅ 𝟙_ C` and `M ⊗ X ≅ 𝟙_ C`, it gives a two-sided inverse `tensorPow M n` of `tensorPow X n`
+when applied to both isomorphisms. -/
 @[simps!]
 def tensorPowTensorIsoUnit {X M : C} (e : X ⊗ M ≅ 𝟙_ C) (n : ℕ) :
     tensorPow X n ⊗ tensorPow M n ≅ 𝟙_ C :=
   Functor.Monoidal.mapTensorIsoUnit (tensorPowFunctor C n) e
 
-/-- The comparison $(X^{\otimes n})^{-1} ≅ (X^{-1})^{\otimes n}$ in a braided monoidal category,
-for tensor inverses given by isomorphisms. For `e : X ⊗ M ≅ 𝟙_ C` and
-`f : N ⊗ tensorPow X n ≅ 𝟙_ C`, the isomorphism `N ≅ tensorPow M n` is
-`MonoidalCategory.isoOfTensorIsoUnit` of `tensorPowTensorIsoUnit e n` and `f`. The braiding
-enters only through the tensor comparison $μ_n$ of the tensor power functor. In any monoidal
-category, $X^{\otimes n}$ has the inverse $M^{\otimes n}$ by another isomorphism, built from `e`
-and the associators without the braiding; this one is chosen to be compatible with the monoidal
-structure of the functor. -/
+/-- The comparison (X^{⊗n})⁻¹ ≅ (X⁻¹)^{⊗n} in a braided monoidal category, for tensor inverses given
+by isomorphisms. For `e : X ⊗ M ≅ 𝟙_ C` and `f : N ⊗ tensorPow X n ≅ 𝟙_ C`, the isomorphism
+`N ≅ tensorPow M n` is `MonoidalCategory.isoOfTensorIsoUnit` of `tensorPowTensorIsoUnit e n` and
+`f`. The braiding enters only through the tensor comparison μₙ of the tensor power functor. In any
+monoidal category, X^{⊗n} has the inverse M^{⊗n} by another isomorphism, built from `e` and the
+associators without the braiding; this one is chosen to be compatible with the monoidal structure of
+the functor. -/
 def tensorPowInverseIso {X M N : C} (e : X ⊗ M ≅ 𝟙_ C) (n : ℕ) (f : N ⊗ tensorPow X n ≅ 𝟙_ C) :
     N ≅ tensorPow M n :=
   isoOfTensorIsoUnit (tensorPowTensorIsoUnit e n) f
 
-/-- The comparison $N ≅ M^{\otimes n}$ of `tensorPowInverseIso`, as a morphism: insert
-$𝟙 ≅ X^{\otimes n} ⊗ M^{\otimes n}$ on the right of `N`, reassociate, and contract
-$N ⊗ X^{\otimes n}$ by `f`. -/
+/-- The comparison N ≅ M^{⊗n} of `tensorPowInverseIso`, as a morphism: insert 𝟙 ≅ X^{⊗n} ⊗ M^{⊗n} on
+the right of `N`, reassociate, and contract N ⊗ X^{⊗n} by `f`. -/
 lemma tensorPowInverseIso_hom {X M N : C} (e : X ⊗ M ≅ 𝟙_ C) (n : ℕ)
     (f : N ⊗ tensorPow X n ≅ 𝟙_ C) :
     (tensorPowInverseIso e n f).hom =
@@ -541,7 +527,7 @@ lemma tensorPowInverseIso_hom {X M N : C} (e : X ⊗ M ≅ 𝟙_ C) (n : ℕ)
           (λ_ (tensorPow M n)).hom :=
   rfl
 
-/-- For `n = 0` the comparison $N ≅ 𝟙$ of `tensorPowInverseIso` is `f` after the right unitor. -/
+/-- For `n = 0` the comparison N ≅ 𝟙 of `tensorPowInverseIso` is `f` after the right unitor. -/
 @[simp]
 lemma tensorPowInverseIso_zero_hom {X M N : C} (e : X ⊗ M ≅ 𝟙_ C)
     (f : N ⊗ tensorPow X 0 ≅ 𝟙_ C) :
@@ -580,9 +566,9 @@ example {X Y : Type u} (f : X ⟶ Y) (a b : X) :
   rfl
 
 /-- In the category of types, the tensor comparison of the second tensor power interleaves the
-factors: $((x_1, x_2), (y_1, y_2)) \mapsto ((x_1, y_1), (x_2, y_2))$. This excludes a comparison
-that pairs the factors in another way. Since `Type` is symmetric, it cannot tell the braiding from
-its inverse; the direction of the braiding is fixed by `tensorPowFunctor_μ_succ`. -/
+factors: ((x₁, x₂), (y₁, y₂)) ↦ ((x₁, y₁), (x₂, y₂)). This excludes a comparison that pairs the
+factors in another way. Since `Type` is symmetric, it cannot tell the braiding from its inverse; the
+direction of the braiding is fixed by `tensorPowFunctor_μ_succ`. -/
 example (X Y : Type u) (x₁ x₂ : X) (y₁ y₂ : Y) :
     μ (tensorPowFunctor (Type u) 2) X Y ((x₁, x₂, PUnit.unit), (y₁, y₂, PUnit.unit)) =
       ((x₁, y₁), (x₂, y₂), PUnit.unit) := by
