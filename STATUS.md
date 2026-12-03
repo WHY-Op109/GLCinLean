@@ -56,7 +56,7 @@ Merged and at the pin since then, with their items of the target list in line: #
 
 Merged and at the pin `759adc0d`, with their items of the target list in line: #45827, #47363, #47441, #47499, #51004, #51116, #51128, #51135 and #51253 (a part of `loop-grassmannian-fpqc-quotient`; the rest waits for #50902 of another contributor, under "Notes" of the target list). The plan's texts are in line with them (checked, 2026-12-03). GitHub can still show a landed pull request as open.
 
-Open on 2026-12-03 at 02:10 UTC and not yet on `main` (22). The plan node is the one that the item of the target list serves (`serves:`).
+Open on 2026-12-03 at 01:53 UTC and not yet on `main` (22). The plan node is the one that the item of the target list serves (`serves:`).
 
 | Pull request | Target of the list | Plan node |
 |---|---|---|
