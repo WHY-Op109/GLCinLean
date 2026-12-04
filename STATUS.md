@@ -84,7 +84,20 @@ No node is held.
 
 The check of the worker settings against Tau Ceti's rules (2026-12-03) left these points, which only the owner can settle:
 - **Intentions.** Tau Ceti's `README.md` (lines 286–287) and TauCetiRoadmap's `README.md` (section "Coordinating work: intentions and claims") ask a contributor to register and claim an intention on the TauCetiRoadmap board before a substantial push; we have none for the areas of our author workers. An intention is an issue with the Intention template (the area, the targets in scope, notes), then a comment `claim`; a claim lasts 30 days by default and at most 90. Agents may not open issues there. Drafts for eight areas exist; the owner approves them before the session posts them.
-- **Making up for the reviewer's lenient reviews.** `notes/reviewer-impact.md` (2026-12-03): no merged statement is wrong or weaker, but 10 moderate and 48 minor problems that other reviewers asked to fix are still on Tau Ceti `main`, 8 of them moderate in #47538, #48029, #50960, #51128, #51550, #51757, #51962 and #52102 (#48029, #51128 and #51757 are ours). Proposed: items of the target list that fix our own #47464, #47634, #48029, #51128 and #51757 (improving merged code needs no roadmap entry in Tau Ceti), and one note of the owner to the Tau Ceti maintainers, with the merge-queue gap seen on #41517. The owner decides.
+- **Making up for the reviewer's lenient reviews.** The check of 2026-12-03 is `notes/reviewer-impact.md`. From 2026-11-25 to 2026-12-03 our reviewer was the only reviewer to approve the final commit of 188 merged pull requests, 26 of them ours. On 36 of these, another reviewer had asked for changes on that same commit, and our approval replaced the request or the pull request merged anyway. On Tau Ceti `main` today:
+  - *Serious (a wrong or weaker statement):* none. Every correctness request was made on an earlier commit and fixed before the merge. The nearest case is our #51128: a doc comment of `chainBotCoeff_eq_zero_comm` is false when the two roots are linearly dependent, but the theorem is true.
+  - *Moderate:* 10 problems in 8 pull requests, all missing generality or missing API: our #48029, #51128 and #51757, and the other contributors' #47538, #50960, #51550, #51962 and #52102.
+  - *Minor:* 48 problems, such as duplicated proof steps, missing `simp` attributes, placement and naming.
+  - *Unknown:* the other 152 merges that rested on our review alone; no second reviewer read their final commit.
+  - Tau Ceti caught almost none of this afterwards: no revert and no issue about our reviewer.
+
+  The options, of which the owner chooses (the session proposes 1 and 2):
+  1. *Fix our own pull requests first.* The moderate problems of #48029, #51128 and #51757 and the minor ones of #47464 and #47634, in about 3 to 5 small pull requests, written by our author workers from items of the target list. Tau Ceti's `AGENTS.md` says that improving merged code "is always in scope and needs no roadmap entry". After the owner chooses it, the session adds the items, so that they run first when the project resumes.
+  2. *One note of the owner to the Tau Ceti maintainers*, on Zulip or in one issue: the configuration error and its dates, the 188 merges that rested on our review, the 8 pull requests with moderate problems, and the gap in Tau Ceti's merge queue seen on #41517 (the queue took the pull request 22 seconds after our approval, and a change request 3 minutes later did not stop it). Only the owner can post it; the session drafts it on request.
+  3. *Offer fixes for the other contributors' moderate problems* (#47538, #50960, #51550, #51962, #52102). Optional; the maintainers and each author decide.
+  4. *Re-review the 152 unchecked merges in dry runs that post nothing*, with Tau Ceti's official review settings. Optional: about 20 of them cost roughly $10 to $40, all 152 a few hundred dollars; only if the maintainers ask.
+
+  The owner's reply to the contributor who reported the lenient reviews counts 38 pull requests of ours that our reviewer reviewed (not 28), of which 26 merged on its approval alone; #51962 of that contributor is one of the 8 with a moderate open problem.
 
 ## Waiting for Claude
 
