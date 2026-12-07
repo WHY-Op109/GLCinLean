@@ -13,6 +13,11 @@ Inputs, all under `docs/worker-targets/`:
                      `followups.md` (`only = ["roadmap"]`), with `notes/followups.txt` as its
                      `extra_roadmap_prompt`
 
+While a follow-up worker is on, the script also writes `author-followup-repair`: it runs only the
+stages `rebase`, `fix-ci` and `fix`, limited by the Worker's `TAUCETI_PR` to the open pull requests
+of `GITHUB_ACCOUNT` that carry the marker of an item of `followups.md`, read from GitHub at each
+run. Run the script again when new follow-up pull requests are open.
+
 The script reads the host's `workers.toml`, writes one entry per line of `workers.tsv`, drops
 unlisted `author-` entries and keeps the other workers. It sets `github_account` for every worker
 and sets the model and pace of `repair` and `maintenance` as described below.
@@ -117,6 +122,35 @@ def author_entry(worker, area, enabled, targets_path, agent, followup=False):
     return "\n".join(lines + model_lines(agent)) + "\n"
 
 
+def followup_repair_entry(prs):
+    """The worker that repairs the open follow-up pull requests `prs`, and nothing else."""
+    lines = [
+        f'id = "{host_id("author-followup-repair")}"',
+        f'github_account = "{GITHUB_ACCOUNT}"',
+        "enabled = true",
+        'only = ["rebase", "fix-ci", "fix"]',
+        "auto_refresh = true",
+        "full_quality = true",
+        "ignore_quota = true",
+        f'env = {{ TAUCETI_PR = "{",".join(map(str, prs))}" }}',
+    ]
+    return "\n".join(lines + model_lines(AGENT)) + "\n"
+
+
+def open_followup_prs(text):
+    """The open pull requests of `GITHUB_ACCOUNT` whose target marker names an item of `text`."""
+    slugs = set(re.findall(r"(?m)^- \[[ ~x]\] `([^`]+)`", text))
+    out = subprocess.run(
+        ["gh", "pr", "list", "-R", "TauCetiProject/TauCeti", "--author", GITHUB_ACCOUNT, "--state", "open",
+         "--limit", "200", "--json", "number,body"], capture_output=True, text=True, check=True).stdout
+    prs = []
+    for pr in json.loads(out):
+        m = re.search(r'tauceti-target:v1 (\{.*?\})-->', pr["body"] or "")
+        if m and json.loads(m.group(1)).get("id") in slugs:
+            prs.append(pr["number"])
+    return sorted(prs)
+
+
 def model_lines(agent):
     """The lines of a worker's entry that set its agent, its effort and its pace."""
     if agent == "claude":
@@ -178,6 +212,11 @@ def main():
             block = set_enabled(block, is_enabled(old) and name not in held)
         entries.append(retained_entry(block))
     entries += [author_entry(w, a, e and w not in held, paths[f], g, f) for w, a, e, g, f in rows]
+    repair_prs = []
+    if True in texts and any(e and f for _, _, e, _, f in rows):
+        repair_prs = open_followup_prs(texts[True])
+        if repair_prs:
+            entries.append(followup_repair_entry(repair_prs))
     new = head + "".join("[[workers]]\n" + e + "\n" for e in entries)
 
     for f, text in texts.items():
@@ -199,6 +238,8 @@ def main():
     print(host(f"{TAUCETI} workers apply 2>&1").strip().splitlines()[-1])
     for worker, area, enabled, agent, followup in rows:
         print(f"{host_id(worker)}: {area}, {'on' if enabled else 'off'}, {agent}{', follow-ups' if followup else ''}")
+    if repair_prs:
+        print(f"{host_id('author-followup-repair')}: repairs {', '.join(f'#{n}' for n in repair_prs)}")
     if held:
         print("in a round, kept under the old name until a later run:", ", ".join(held))
 
