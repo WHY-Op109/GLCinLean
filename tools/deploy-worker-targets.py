@@ -15,8 +15,12 @@ Inputs, all under `docs/worker-targets/`:
 
 While a follow-up worker is on, the script also writes `author-followup-repair`: it runs only the
 stages `rebase`, `fix-ci` and `fix`, limited by the Worker's `TAUCETI_PR` to the open pull requests
-of `GITHUB_ACCOUNT` that carry the marker of an item of `followups.md`, read from GitHub at each
-run. Run the script again when new follow-up pull requests are open.
+of `GITHUB_ACCOUNT` that carry the marker of an item of `followups.md` and are not in the merge
+queue (label `bors-staging`), read from GitHub at each run. The Worker treats a pull request named
+in `TAUCETI_PR` as explicitly requested, which overrides its guard for pull requests in the merge
+queue; a queued pull request is therefore left out of the list, and the worker is switched off when
+the list is empty, since an empty `TAUCETI_PR` means every pull request. Run the script again when
+the list changes.
 
 The script reads the host's `workers.toml`, writes one entry per line of `workers.tsv`, drops
 unlisted `author-` entries and keeps the other workers. It sets `github_account` for every worker
@@ -123,11 +127,11 @@ def author_entry(worker, area, enabled, targets_path, agent, followup=False):
 
 
 def followup_repair_entry(prs):
-    """The worker that repairs the open follow-up pull requests `prs`, and nothing else."""
+    """The worker that repairs the open follow-up pull requests `prs`, and nothing else; off when `prs` is empty."""
     lines = [
         f'id = "{host_id("author-followup-repair")}"',
         f'github_account = "{GITHUB_ACCOUNT}"',
-        "enabled = true",
+        f"enabled = {'true' if prs else 'false'}",
         'only = ["rebase", "fix-ci", "fix"]',
         "auto_refresh = true",
         "full_quality = true",
@@ -138,15 +142,16 @@ def followup_repair_entry(prs):
 
 
 def open_followup_prs(text):
-    """The open pull requests of `GITHUB_ACCOUNT` whose target marker names an item of `text`."""
+    """The open pull requests of `GITHUB_ACCOUNT` outside the merge queue whose target marker names an item of `text`."""
     slugs = set(re.findall(r"(?m)^- \[[ ~x]\] `([^`]+)`", text))
     out = subprocess.run(
         ["gh", "pr", "list", "-R", "TauCetiProject/TauCeti", "--author", GITHUB_ACCOUNT, "--state", "open",
-         "--limit", "200", "--json", "number,body"], capture_output=True, text=True, check=True).stdout
+         "--limit", "200", "--json", "number,body,labels"], capture_output=True, text=True, check=True).stdout
     prs = []
     for pr in json.loads(out):
         m = re.search(r'tauceti-target:v1 (\{.*?\})-->', pr["body"] or "")
-        if m and json.loads(m.group(1)).get("id") in slugs:
+        queued = any(label["name"].lower() == "bors-staging" for label in pr["labels"])
+        if m and json.loads(m.group(1)).get("id") in slugs and not queued:
             prs.append(pr["number"])
     return sorted(prs)
 
@@ -218,8 +223,7 @@ def main():
     repair_prs = []
     if True in texts and any(e and f for _, _, e, _, f in rows):
         repair_prs = open_followup_prs(texts[True])
-        if repair_prs:
-            entries.append(followup_repair_entry(repair_prs))
+        entries.append(followup_repair_entry(repair_prs))
     new = head + "".join("[[workers]]\n" + e + "\n" for e in entries)
 
     for f, text in texts.items():
@@ -243,8 +247,8 @@ def main():
         print(f"{host_id(worker)}: {area}, {'on' if enabled else 'off'}, {agent}{', follow-ups' if followup else ''}")
     if finishing:
         print("switched off, but in a round; kept on until a later run:", ", ".join(map(host_id, finishing)))
-    if repair_prs:
-        print(f"{host_id('author-followup-repair')}: repairs {', '.join(f'#{n}' for n in repair_prs)}")
+    if True in texts and any(e and f for _, _, e, _, f in rows):
+        print(f"{host_id('author-followup-repair')}: repairs {', '.join(f'#{n}' for n in repair_prs) or 'nothing (off)'}")
     if held:
         print("in a round, kept under the old name until a later run:", ", ".join(held))
 
