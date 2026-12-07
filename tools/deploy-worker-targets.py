@@ -8,6 +8,10 @@ Inputs, all under `docs/worker-targets/`:
   workers.tsv        one author worker per line: id, roadmap area, `on` or `off`, and optionally
                      its agent (`claude` or `codex`; without it, `AGENT`)
   notes/<Area>.txt   what Tau Ceti main has for the area; it becomes the worker's `extra_roadmap_prompt`
+  followups.md       a second target list: follow-up pull requests that improve merged code of ours
+  followups.tsv      the follow-up workers, in the format of `workers.tsv`; each authors only from
+                     `followups.md` (`only = ["roadmap"]`), with `notes/followups.txt` as its
+                     `extra_roadmap_prompt`
 
 The script reads the host's `workers.toml`, writes one entry per line of `workers.tsv`, drops
 unlisted `author-` entries and keeps the other workers. It sets `github_account` for every worker
@@ -92,18 +96,18 @@ def set_enabled(block, enabled):
     return block.replace("\n", f"\nenabled = {'true' if enabled else 'false'}\n", 1)
 
 
-def author_entry(worker, area, enabled, targets_path, agent):
+def author_entry(worker, area, enabled, targets_path, agent, followup=False):
     lines = [
         f'id = "{host_id(worker)}"',
         f'github_account = "{GITHUB_ACCOUNT}"',
         f"enabled = {'true' if enabled else 'false'}",
-        'only = ["rebase", "fix-ci", "fix", "roadmap"]',
+        'only = ["roadmap"]' if followup else 'only = ["rebase", "fix-ci", "fix", "roadmap"]',
         "auto_refresh = true",
         f'roadmap_only = "{area}"',
         f"roadmap_targets = {json.dumps(targets_path)}",
         "full_quality = true",
     ]
-    notes = ROOT / "notes" / f"{area}.txt"
+    notes = ROOT / "notes" / ("followups.txt" if followup else f"{area}.txt")
     if notes.exists():
         text = " ".join(notes.read_text().split())
         if len(text) > PROMPT_LIMIT:
@@ -138,22 +142,27 @@ def retained_entry(block):
 def main():
     check_only = "--check" in sys.argv[1:]
     rows = []
-    for line in (ROOT / "workers.tsv").read_text().splitlines():
-        if line.strip() and not line.startswith("#"):
-            fields = line.split()
-            worker, area, state = fields[:3]
-            agent = fields[3] if len(fields) == 4 else AGENT
-            if not worker.startswith("author-") or state not in ("on", "off") or len(fields) > 4 or agent not in ("claude", "codex"):
-                sys.exit(f"workers.tsv: bad line: {line}")
-            rows.append((worker, area, state == "on", agent))
-    targets = (ROOT / "targets.md").read_text()
-    areas = set(re.findall(r"(?m)^## ([A-Za-z0-9_-]+)\s*$", targets))
-    for worker, area, enabled, _ in rows:
+    for table, followup in (("workers.tsv", False), ("followups.tsv", True)):
+        path = ROOT / table
+        if not path.exists():
+            continue
+        for line in path.read_text().splitlines():
+            if line.strip() and not line.startswith("#"):
+                fields = line.split()
+                worker, area, state = fields[:3]
+                agent = fields[3] if len(fields) == 4 else AGENT
+                if not worker.startswith("author-") or state not in ("on", "off") or len(fields) > 4 or agent not in ("claude", "codex"):
+                    sys.exit(f"{table}: bad line: {line}")
+                rows.append((worker, area, state == "on", agent, followup))
+    lists = {False: "targets.md", True: "followups.md"}
+    texts = {f: (ROOT / name).read_text() for f, name in lists.items() if (ROOT / name).exists()}
+    for worker, area, enabled, _, followup in rows:
+        areas = set(re.findall(r"(?m)^## ([A-Za-z0-9_-]+)\s*$", texts.get(followup, "")))
         if enabled and area not in areas:
-            sys.exit(f"workers.tsv: {worker}: the target list has no area {area}")
+            sys.exit(f"{worker}: the list {lists[followup]} has no area {area}")
 
     home = host("printf %s \"$HOME\"")
-    targets_path = f"{home}/.config/tauceti/targets.md"
+    paths = {f: f"{home}/.config/tauceti/{name}" for f, name in lists.items()}
     current = host(f"cat {REMOTE_DIR}/workers.toml")
     head, *blocks = re.split(r"(?m)^\[\[workers\]\]\n", current)
     by_id = {block_id(b): b.rstrip("\n") + "\n" for b in blocks}
@@ -168,26 +177,28 @@ def main():
         if old is not None:
             block = set_enabled(block, is_enabled(old) and name not in held)
         entries.append(retained_entry(block))
-    entries += [author_entry(w, a, e and w not in held, targets_path, g) for w, a, e, g in rows]
+    entries += [author_entry(w, a, e and w not in held, paths[f], g, f) for w, a, e, g, f in rows]
     new = head + "".join("[[workers]]\n" + e + "\n" for e in entries)
 
-    host(f"cat > {REMOTE_DIR}/targets.md.new", targets)
+    for f, text in texts.items():
+        host(f"cat > {paths[f]}.new", text)
+        summary = json.loads(host(f"{TAUCETI} _targets-inspect --file {paths[f]}.new"))["summary"]
+        print(f"{lists[f]}:", summary)
     host(f"cat > {REMOTE_DIR}/workers.toml.new", new)
-    summary = json.loads(host(f"{TAUCETI} _targets-inspect --file {targets_path}.new"))["summary"]
-    print("target list:", summary)
     # No pipe here: `host` stops the script when the check refuses the settings.
     print(host(f"{TAUCETI} workers --config {REMOTE_DIR}/workers.toml.new apply --check 2>&1").strip().splitlines()[-1])
     if check_only:
-        host(f"rm -f {REMOTE_DIR}/targets.md.new {REMOTE_DIR}/workers.toml.new")
+        host(f"rm -f {REMOTE_DIR}/targets.md.new {REMOTE_DIR}/followups.md.new {REMOTE_DIR}/workers.toml.new")
         print("checked; nothing changed on the host")
         return
     host(
-        f"cd {REMOTE_DIR} && cp -p workers.toml workers.toml.before-deploy && mv targets.md.new targets.md"
-        " && mv workers.toml.new workers.toml"
+        f"cd {REMOTE_DIR} && cp -p workers.toml workers.toml.before-deploy"
+        + "".join(f" && mv {name}.new {name}" for f, name in lists.items() if f in texts)
+        + " && mv workers.toml.new workers.toml"
     )
     print(host(f"{TAUCETI} workers apply 2>&1").strip().splitlines()[-1])
-    for worker, area, enabled, agent in rows:
-        print(f"{host_id(worker)}: {area}, {'on' if enabled else 'off'}, {agent}")
+    for worker, area, enabled, agent, followup in rows:
+        print(f"{host_id(worker)}: {area}, {'on' if enabled else 'off'}, {agent}{', follow-ups' if followup else ''}")
     if held:
         print("in a round, kept under the old name until a later run:", ", ".join(held))
 
