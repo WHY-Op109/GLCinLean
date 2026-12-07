@@ -11,7 +11,7 @@ Inputs, all under `docs/worker-targets/`:
   followups.md       a second target list: follow-up pull requests that improve merged code of ours
   followups.tsv      the follow-up workers, in the format of `workers.tsv`; each authors only from
                      `followups.md` (`only = ["roadmap"]`), with `notes/followups.txt` as its
-                     `extra_roadmap_prompt`
+                     `extra_roadmap_prompt`; the area `*` lets the worker take items of every area
 
 While a follow-up worker is on, the script also writes `author-followup-repair`: it runs only the
 stages `rebase`, `fix-ci` and `fix`, limited by the Worker's `TAUCETI_PR` to the open pull requests
@@ -108,7 +108,7 @@ def author_entry(worker, area, enabled, targets_path, agent, followup=False):
         f"enabled = {'true' if enabled else 'false'}",
         'only = ["roadmap"]' if followup else 'only = ["rebase", "fix-ci", "fix", "roadmap"]',
         "auto_refresh = true",
-        f'roadmap_only = "{area}"',
+        f'roadmap_only = "{"" if area == "*" else area}"',
         f"roadmap_targets = {json.dumps(targets_path)}",
         "full_quality = true",
     ]
@@ -192,7 +192,7 @@ def main():
     texts = {f: (ROOT / name).read_text() for f, name in lists.items() if (ROOT / name).exists()}
     for worker, area, enabled, _, followup in rows:
         areas = set(re.findall(r"(?m)^## ([A-Za-z0-9_-]+)\s*$", texts.get(followup, "")))
-        if enabled and area not in areas:
+        if enabled and area != "*" and area not in areas:
             sys.exit(f"{worker}: the list {lists[followup]} has no area {area}")
 
     home = host("printf %s \"$HOME\"")
@@ -211,7 +211,10 @@ def main():
         if old is not None:
             block = set_enabled(block, is_enabled(old) and name not in held)
         entries.append(retained_entry(block))
-    entries += [author_entry(w, a, e and w not in held, paths[f], g, f) for w, a, e, g, f in rows]
+    # An author worker switched off while it is in a round stays on until a later run.
+    finishing = [w for w, _, e, _, _ in rows
+                 if not e and states.get(host_id(w)) == "running" and is_enabled(by_id.get(host_id(w), "enabled = false"))]
+    entries += [author_entry(w, a, (e or w in finishing) and w not in held, paths[f], g, f) for w, a, e, g, f in rows]
     repair_prs = []
     if True in texts and any(e and f for _, _, e, _, f in rows):
         repair_prs = open_followup_prs(texts[True])
@@ -238,6 +241,8 @@ def main():
     print(host(f"{TAUCETI} workers apply 2>&1").strip().splitlines()[-1])
     for worker, area, enabled, agent, followup in rows:
         print(f"{host_id(worker)}: {area}, {'on' if enabled else 'off'}, {agent}{', follow-ups' if followup else ''}")
+    if finishing:
+        print("switched off, but in a round; kept on until a later run:", ", ".join(map(host_id, finishing)))
     if repair_prs:
         print(f"{host_id('author-followup-repair')}: repairs {', '.join(f'#{n}' for n in repair_prs)}")
     if held:
