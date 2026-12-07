@@ -83,6 +83,8 @@ No node is held.
 
 ## Waiting for the owner
 
+- **Worker issue on closing pull requests in staging.** The Worker closed our approved fix pull request #55231 while it was in staging batch 1582: a pull request named in `TAUCETI_PR` bypasses the merge-queue checks, rounds that cannot push count as failed repairs, and the close rests on a counter on the host, against Tau Ceti `COORDINATION.md` Section 5. A check found no earlier report of this cause (related: TauCetiWorker #1229, #197). The draft issue is `notes/reviewer-impact/worker-issue-draft.md`. The owner decides: post it, approve that the session posts it from `WHY-Op109`, change it, or drop it. Before posting, the session checks whether #55231 has landed and updates the draft.
+
 The check of the worker settings against Tau Ceti's rules (2026-12-03) left these points, which only the owner can settle:
 - **Intentions.** Tau Ceti's `README.md` (lines 286–287) and TauCetiRoadmap's `README.md` (section "Coordinating work: intentions and claims") ask a contributor to register and claim an intention on the TauCetiRoadmap board before a substantial push; we have none for the areas of our author workers. An intention is an issue with the Intention template (the area, the targets in scope, notes), then a comment `claim`; a claim lasts 30 days by default and at most 90. Agents may not open issues there. Drafts for eight areas exist; the owner approves them before the session posts them.
 
