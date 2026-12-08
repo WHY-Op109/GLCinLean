@@ -1,6 +1,6 @@
 # The follow-up workers: id, roadmap area (`*` for every area), on or off, and optionally the agent. Each authors only from `followups.md`, with `only = ["roadmap"]` and `notes/followups.txt` as its extra prompt; `tools/deploy-worker-targets.py` puts them on the workers' host.
-author-followup-groups	*	on
-author-followup-stacks	*	on
+author-followup-groups	*	off
+author-followup-stacks	*	off
 author-followup-groups2	ReductiveGroups	off
 author-followup-stacks2	SchemeAndStackFoundations	off
 author-followup-smith	SheafTheoreticSmithTheory	off
