@@ -7,6 +7,7 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
+public import TauCeti.CategoryTheory.Monoidal.NaturalTransformation
 
 /-!
 # Monoidal functors on isomorphisms to fixed objects
@@ -29,31 +30,16 @@ up to the comparisons of `G` and `G'`.
 * `CategoryTheory.Functor.Monoidal.mapIso_leftUnitor_trans`
 * `CategoryTheory.Functor.Monoidal.mapIso_rightUnitor_trans`
 * `CategoryTheory.Functor.Monoidal.mapIso_braiding_trans`
-* `CategoryTheory.NatTrans.δ_comp_tensorHom_app`: a monoidal natural transformation
-  commutes with the inverse tensor comparisons.
 * `CategoryTheory.Functor.Monoidal.mapIso_μIso_symm_trans_tensorIso` and
   `CategoryTheory.Functor.Monoidal.mapIso_εIso_symm_trans_εIso_symm`: a monoidal square of monoidal
-  functors carries tensor products of pairs and the unit pair to the same.
+  functors carries tensor products of pairs and the unit pair to the same. The proof uses that a
+  monoidal natural transformation commutes with the inverse tensor comparisons, Tau Ceti's
+  `CategoryTheory.NatTrans.IsMonoidal.δ_comp_tensorHom_app`.
 -/
 
 @[expose] public section
 
 open CategoryTheory MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal
-
-namespace CategoryTheory.NatTrans
-
-variable {C D : Type*} [Category C] [MonoidalCategory C] [Category D] [MonoidalCategory D]
-
-/-- A monoidal natural transformation τ : F ⟶ G of monoidal functors commutes with the inverse
-tensor comparisons: δ_F followed by τ ⊗ τ is τ followed by δ_G. -/
-@[reassoc]
-lemma δ_comp_tensorHom_app {F G : C ⥤ D} [F.Monoidal] [G.Monoidal] (τ : F ⟶ G)
-    [NatTrans.IsMonoidal τ] (X Y : C) :
-    δ F X Y ≫ (τ.app X ⊗ₘ τ.app Y) = τ.app (X ⊗ Y) ≫ δ G X Y := by
-  rw [← cancel_epi (μ F X Y), Functor.Monoidal.μ_δ_assoc, NatTrans.IsMonoidal.tensor_assoc,
-    Functor.Monoidal.μ_δ, Category.comp_id]
-
-end CategoryTheory.NatTrans
 
 namespace CategoryTheory.Functor.Monoidal
 
@@ -122,7 +108,7 @@ the inverse tensor comparisons: τ⁻¹ at M ⊗ M', followed by the inverse ten
 lemma inv_app_tensor_comp_map_δ_comp_δ (M M' : C) :
     τ.inv.app (M ⊗ M') ≫ G'.map (δ F M M') ≫ δ G' (F.obj M) (F.obj M') =
       F'.map (δ G M M') ≫ δ F' (G.obj M) (G.obj M') ≫ (τ.inv.app M ⊗ₘ τ.inv.app M') := by
-  have h := NatTrans.δ_comp_tensorHom_app τ.inv M M'
+  have h := NatTrans.IsMonoidal.δ_comp_tensorHom_app τ.inv M M'
   rw [Functor.OplaxMonoidal.comp_δ, Functor.OplaxMonoidal.comp_δ, Category.assoc] at h
   exact h.symm
 

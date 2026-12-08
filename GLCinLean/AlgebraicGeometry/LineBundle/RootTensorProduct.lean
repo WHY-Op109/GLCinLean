@@ -384,7 +384,7 @@ def dual (L : InvertibleSheaf X) (n : ℕ) : Root L n ⥤ Root (InvertibleSheaf.
     rw [reassoc_of% this, ← TauCeti.tensorPowMap_comp_assoc,
       GLCinLean.InvertibleSheaf.tensorHom_dualCongr_hom_comp_tensorDualIsoTensorUnit_hom])
   map_id R := Root.hom_ext (by simp)
-  map_comp f g := Root.hom_ext (by simp [GLCinLean.InvertibleSheaf.dualCongr_trans])
+  map_comp f g := Root.hom_ext (by simp)
 
 @[simp]
 lemma dual_obj_lineBundle (R : Root L n) :

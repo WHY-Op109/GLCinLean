@@ -13,7 +13,8 @@ public import TauCeti.AlgebraicGeometry.LineBundle.Monoidal
 # The inverse of an invertible sheaf in the monoidal category of invertible sheaves
 
 Tau Ceti gives the dual `InvertibleSheaf.dual L` of an invertible sheaf `L` on a scheme `X`, the
-dual `InvertibleSheaf.dualCongr e` of an isomorphism `e`, and the evaluation L ⊗ L⁻¹ ≅ 𝒪.
+dual `InvertibleSheaf.dualCongr e` of an isomorphism `e`, with `InvertibleSheaf.dualCongr_refl`
+and `InvertibleSheaf.dualCongr_trans`, and the evaluation L ⊗ L⁻¹ ≅ 𝒪.
 This file states the evaluation as an isomorphism L ⊗ L⁻¹ ≅ 𝟙 of the monoidal category
 `InvertibleSheaf X`, shows that the dual of an isomorphism respects it and is characterized by
 this, and that `L ⊗ -` is fully faithful.
@@ -162,21 +163,6 @@ lemma eq_dualCongr_hom {L K : InvertibleSheaf X} (e : L ≅ K)
   rw [hl, hl, ← cancel_epi (e.hom ▷ _), ← cancel_mono (tensorDualIsoTensorUnit K).hom,
     Category.assoc, Category.assoc, ← tensorHom_def_assoc, ← tensorHom_def_assoc, h,
     tensorHom_dualCongr_hom_comp_tensorDualIsoTensorUnit_hom]
-
-/-- The dual of the identity of an invertible sheaf is the identity. -/
-@[simp]
-lemma dualCongr_refl (L : InvertibleSheaf X) :
-    InvertibleSheaf.dualCongr (Iso.refl L) = Iso.refl _ :=
-  Iso.ext (eq_dualCongr_hom _ _ (by simp)).symm
-
-/-- The dual of a composite of isomorphisms of invertible sheaves is the composite of the duals. -/
-lemma dualCongr_trans {L K N : InvertibleSheaf X} (e : L ≅ K) (f : K ≅ N) :
-    InvertibleSheaf.dualCongr (e ≪≫ f) =
-      InvertibleSheaf.dualCongr e ≪≫ InvertibleSheaf.dualCongr f :=
-  Iso.ext (eq_dualCongr_hom _ _ (by
-    rw [Iso.trans_hom, Iso.trans_hom, ← tensorHom_comp_tensorHom, Category.assoc,
-      tensorHom_dualCongr_hom_comp_tensorDualIsoTensorUnit_hom,
-      tensorHom_dualCongr_hom_comp_tensorDualIsoTensorUnit_hom])).symm
 
 /-- The isomorphism M ⊗ (M' ⊗ M⁻¹) ≅ M' for invertible sheaves `M` and `M'`: the associator,
 the braiding of `M` and `M'`, the associator, the evaluation M ⊗ M⁻¹ ≅ 𝟙
