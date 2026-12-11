@@ -27,4 +27,9 @@ Follow Mathlib's [documentation style](https://mathlib.org/contribute/doc.html),
 
 ## Errors found in papers
 
-- An error or a gap found in a paper, and a claim that is given up as too hard, is recorded in the module doc comment of the root file `GLCinLean.lean`: under "Differences from the sources" or "Not formalized", with the paper's key and number, what is wrong or missing, and the declaration it concerns once that exists. Its node is marked `wrong` as `prompts/rules-plan.md` says.
+- An error or a gap found in a paper, and a claim that is given up as too hard, is recorded in the module doc comment of the root file `GLCinLean.lean`, under "Errors and gaps found in the sources" or "Not formalized". Its node is marked `wrong` as `prompts/rules-plan.md` says.
+- An entry under "Errors and gaps found in the sources" has this form. Its first line gives the paper's key and number, the kind of the problem (a false claim, a missing proof or a misprint), and what the paper claims. Below it come these items, each only when it has content:
+  - "Problem": why the claim is false, or what is missing;
+  - "Counterexample": the smallest case where a false claim fails;
+  - "Repair": what this project uses instead, and the declaration it concerns once that exists.
+- A false claim on which a definition of the statement depends gets a counterexample in Lean once the objects it needs exist. The counterexample keeps every standing hypothesis of the paper, uses no junk value, and comes with the corrected statement, proved or planned. It lives with the examples of the definition it concerns, or goes to Tau Ceti when a roadmap covers that definition. The entry names it.
