@@ -15,7 +15,10 @@ with one of these checks:
                     git history is written `commit:path`
     formalization   formalization.yaml is valid for tools/formalization-v0.4.schema.json, has no key
                     that the schema does not know, and states the axioms and the `sorry` counts
-                    that the declaration check prints (ARG: the file with that output)
+                    that the declaration check prints (ARG: the file with that output); its map
+                    `alignment.statements` has one entry for each node of the plan of the
+                    statement (plans/GLCinLean/Statement/), with the node's source, its module and
+                    its status
     warnings        the build log ARG has no warning for a file of this repository, apart from the
                     one `sorry` of the main theorem
 
@@ -377,7 +380,39 @@ def check_formalization(root: str, declarations: str | None) -> list[str]:
         if status.get(key) != int(out[name]):
             failures.append(f"formalization.yaml: `status.{key}` is {status.get(key)}, but the declaration check "
                             f"counts {out[name]}. Write {out[name]}.")
+    failures += check_alignment(root, data, out)
     return failures
+
+
+def check_alignment(root: str, data: dict, out: dict) -> list[str]:
+    """`alignment.statements` lists each node of the statement's plan, in the plan's order, with its source,
+    the file of its module and its status: `in-progress` for the main theorem, whose proof is `sorry`,
+    `placeholder` for a placeholder, and `formalized` otherwise."""
+    import tomllib
+
+    placeholders = set(out.get("statement-placeholders", "").split())
+    want = []
+    plan_dir = os.path.join(root, "plans/GLCinLean/Statement")
+    for name in sorted(os.listdir(plan_dir)) if os.path.isdir(plan_dir) else []:
+        if not name.endswith(".toml"):
+            continue
+        plan = tomllib.load(open(os.path.join(plan_dir, name), "rb"))
+        for node in plan.get("node", []):
+            status = ("in-progress" if node["id"] == out["main-theorem"]
+                      else "placeholder" if node["id"] in placeholders else "formalized")
+            want.append({"source": node.get("source", ""), "lean": node["id"],
+                         "module": f"GLCinLean/Statement/{name[:-len('.toml')]}.lean", "status": status})
+    have = (data.get("alignment") or {}).get("statements") or []
+    keys = ("source", "lean", "module", "status")
+    if [{k: e.get(k) for k in keys} for e in have] == want:
+        return []
+    lines = []
+    for e in want:
+        lines.append(f'    - source: "{e["source"]}"')
+        lines += [f'      {k}: "{e[k]}"' for k in keys[1:]]
+    return ["formalization.yaml: `alignment.statements` does not list the nodes of plans/GLCinLean/Statement/ "
+            "with their source, module and status. Write these entries, in this order (a `note` may follow "
+            "an entry):\n" + "\n".join(lines)]
 
 
 # --- warnings -------------------------------------------------------------------------------------

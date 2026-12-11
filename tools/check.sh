@@ -8,13 +8,14 @@
 #   3. lint           `lake lint` passes
 #   4. declarations   tools/check-declarations.lean: the axioms of every declaration, no `sorry` in
 #                     the statement of the main theorem, the placeholder rules, the form of the
-#                     counterexamples, and the examples that the statement requires
+#                     counterexamples, the examples that the statement requires, and no trivial
+#                     property in the statement
 #   5. plan           `lake exe tracker lint` has no error
 #   6. cycles         tools/check-module-cycles.py finds no cycle between the modules of the plan
 #   7. source         tools/check-repo.py source, hidden, imports and paths: the Lean source, hidden
 #                     characters, the imports of GLCinLean.lean, the paths in the Markdown files
-#   8. formalization  tools/check-repo.py formalization: formalization.yaml against its schema and
-#                     the output of step 4
+#   8. formalization  tools/check-repo.py formalization: formalization.yaml against its schema, the
+#                     output of step 4 and the plan of the statement
 # It then prints the number of placeholders left, from step 4.
 # Steps 2, 7 and 8 run Python with PyYAML and jsonschema through `uv`, which fetches them once and
 # then runs offline.

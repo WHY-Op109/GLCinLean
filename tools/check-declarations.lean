@@ -31,13 +31,21 @@ checks fails:
    because a total function takes a junk value.
 5. Examples that the statement requires (`prompts/goal-statement.md`): each name of
    `statementExamples` is a theorem of `GLCinLean` with no hypotheses.
+6. No trivial property: no definition of this library or of Tau Ceti that the statement uses,
+   whose declared type ends in `Prop`, unfolds to `True` or `False`, or to `True` under its
+   binders; and no such inductive type has no constructor, or, without indices, one constructor
+   without fields.
 
 It prints, one per line: the main theorem, the number of declarations, the number of declarations
 and of definitions that use `sorryAx`, the number of placeholders, the axioms that all declarations
 use together, and the axioms of the main theorem. `tools/check-repo.py` compares them with
-`formalization.yaml`. The last line, `statement-modules`, names the modules of this library and of
-Tau Ceti whose declarations the statement uses (`statementModules`): `tools/check-scope.sh` names a
-changed file among them, and the checker of a pin move reads the Tau Ceti diff of these files.
+`formalization.yaml`. Three lines follow. `statement-placeholders` names every placeholder, which
+`tools/check-repo.py` compares with the map of `formalization.yaml`. `prop-fields` names the fields
+with values in `Prop` of the structures of this library and of Tau Ceti that the statement uses:
+the checker reads each against the paper (`prompts/task-check.md`). The last line,
+`statement-modules`, names the modules of this library and of Tau Ceti whose declarations the
+statement uses (`statementModules`): `tools/check-scope.sh` names a changed file among them, and
+the checker of a pin move reads the Tau Ceti diff of these files.
 
 This file is not a `module`. A module would see only the public part of the imported modules,
 and the checks need every declaration and every proof.
@@ -102,27 +110,73 @@ def directUses (env : Environment) (ci : ConstantInfo) : NameSet := Id.run do
         s := cc.type.getUsedConstants.foldl (·.insert ·) s
   return s
 
-/-- The modules of this library and of Tau Ceti whose declarations the statement of the main
-theorem uses: the constants of its type, and, through each definition, inductive type or
-structure among them, the constants of its type and value; of a theorem only its statement counts,
-since its proof does not change what the statement means. -/
-def statementModules (env : Environment) (main : ConstantInfo) : Array Name := Id.run do
+/-- The constants that the statement of the main theorem uses: the constants of its type, and,
+through each definition, inductive type or structure among them, the constants of its type and
+value; of a theorem only its statement counts, since its proof does not change what the statement
+means. -/
+def statementConstants (env : Environment) (main : ConstantInfo) : NameSet := Id.run do
   let mut seen : NameSet := {}
   let mut todo : Array Name := main.type.getUsedConstants
-  let mut mods : NameSet := {}
   while h : todo.size > 0 do
     let n := todo[todo.size - 1]
     todo := todo.pop
     if seen.contains n then continue
     seen := seen.insert n
     let some ci := env.find? n | continue
-    if let some i := env.getModuleIdxFor? n then
-      let m := env.header.moduleNames[i.toNat]!
-      if (`GLCinLean).isPrefixOf m || (`TauCeti).isPrefixOf m then mods := mods.insert m
     let next := if ci matches .thmInfo _ then ci.type.getUsedConstantsAsSet else directUses env ci
     for u in next do
       unless seen.contains u do todo := todo.push u
-  return mods.toArray.qsort Name.lt
+  return seen
+
+/-- The module of `n`, when it is a module of this library or of Tau Ceti. -/
+def ownOrTauCetiModule? (env : Environment) (n : Name) : Option Name := do
+  let i ← env.getModuleIdxFor? n
+  let m := env.header.moduleNames[i.toNat]!
+  if (`GLCinLean).isPrefixOf m || (`TauCeti).isPrefixOf m then some m else none
+
+/-- The modules of this library and of Tau Ceti that hold the constants `used`. -/
+def statementModules (env : Environment) (used : NameSet) : Array Name :=
+  let mods := used.foldl (init := ({} : NameSet)) fun s n =>
+    match ownOrTauCetiModule? env n with
+    | some m => s.insert m
+    | none => s
+  mods.toArray.qsort Name.lt
+
+open Meta in
+/-- `some "True"` or `some "False"` when `ci`, whose declared type ends in `Prop` (so a set or a
+relation does not count), is trivially that proposition: a definition whose value unfolds to `True`
+or `False`, or to `True` under its binders; an inductive type with no constructor, or one without
+indices and with one constructor without fields. -/
+def trivialProp (env : Environment) (ci : ConstantInfo) : MetaM (Option String) := do
+  let isPropValued ← forallTelescope ci.type fun _ b => return b.isProp
+  unless isPropValued do return none
+  match ci with
+  | .defnInfo _ =>
+    forallTelescopeReducing ci.type fun xs _ => do
+      let body ← whnf (mkAppN (mkConst ci.name (ci.levelParams.map mkLevelParam)) xs)
+      if body.isConstOf ``True then return some "True"
+      if body.isConstOf ``False then return some "False"
+      forallTelescopeReducing body fun _ concl => do
+        return if (← whnf concl).isConstOf ``True then some "True" else none
+  | .inductInfo v =>
+    if v.ctors.isEmpty then return some "False"
+    if let [c] := v.ctors then
+      if v.numIndices != 0 then return none
+      if let some (.ctorInfo cv) := env.find? c then
+        if cv.numFields == 0 then return some "True"
+    return none
+  | _ => return none
+
+open Meta in
+/-- The projections of the fields with values in `Prop` of the structure `n`. -/
+def propFields (env : Environment) (n : Name) : MetaM (Array Name) := do
+  let mut out := #[]
+  for f in getStructureFields env n do
+    let some proj := getProjFnForField? env n f | continue
+    let some pci := env.find? proj | continue
+    if ← forallTelescopeReducing pci.type fun _ b => return (← inferType b).isProp then
+      out := out.push proj
+  return out
 
 /-- What a constant depends on, through everything it uses: its axioms and its placeholders. -/
 structure Deps where
@@ -241,6 +295,7 @@ run_cmd do
   let mut count := 0
   let mut sorryDecls := 0
   let mut sorryDefs := 0
+  let mut placeholderNames : NameSet := {}
   let mineSet : NameSet := mine.foldl (fun s (c, _) => s.insert c) {}
   for (c, m) in mine do
     let some ci := env.find? c | continue
@@ -260,6 +315,7 @@ run_cmd do
     let tagged := placeholderAttr.hasTag env c
     if tagged then
       count := count + 1
+      placeholderNames := placeholderNames.insert c
       unless inStatement do
         failures := failures.push s!"{c} (module {m}) has the tag `placeholder`: placeholders \
           live only in GLCinLean/Statement/; define it, or move it there"
@@ -300,6 +356,19 @@ run_cmd do
           state it on a concrete object"
     | _ => failures := failures.push s!"the example {e} of the statement is missing or is not \
           a theorem: write it, or restore it"
+  -- 6. No trivial property.
+  let statementUsed := statementConstants env mainInfo
+  let mut fields : NameSet := {}
+  for n in statementUsed do
+    let some ci := env.find? n | continue
+    if (ownOrTauCetiModule? env n).isNone then continue
+    let triv ← liftTermElabM <| try trivialProp env ci catch _ => pure none
+    if let some t := triv then
+      failures := failures.push s!"{n}, which the statement uses, is trivially `{t}`: a property \
+        of the statement must say what the paper says"
+    if isStructure env n then
+      let fs ← liftTermElabM <| try propFields env n catch _ => pure #[]
+      fields := fs.foldl (·.insert ·) fields
   -- 2. The main theorem's statement.
   let mut typeDeps : Deps := {}
   for u in mainInfo.type.getUsedConstants do
@@ -320,6 +389,8 @@ run_cmd do
   IO.println s!"placeholders: {count}"
   IO.println s!"axioms-used: {line used}"
   IO.println s!"main-theorem-axioms: {line mainAxioms}"
-  IO.println s!"statement-modules: {" ".intercalate ((statementModules env mainInfo).toList.map toString)}"
+  IO.println s!"statement-placeholders: {line placeholderNames}"
+  IO.println s!"prop-fields: {line fields}"
+  IO.println s!"statement-modules: {" ".intercalate ((statementModules env statementUsed).toList.map toString)}"
 
 end GLCinLeanDeclarationCheck

@@ -39,8 +39,8 @@ Agents do the work. The owner starts a session on Opus 5.5 at high effort, in au
 | `plans-proof/` | the nodes that only the proof of the main theorem needs, in the same format; the tracker does not read it |
 | `tools/tracker` | the tracker, a git submodule |
 | `tools/check.sh` | the done check: build, warnings, lint, the declaration check, plan checks, the repository check, and the number of placeholders left |
-| `tools/check-declarations.lean` | the declaration check, which `tools/check.sh` runs: the axioms of every declaration, no `sorry` in the statement of the main theorem, the placeholder rules, the form of the counterexamples, and the examples that the statement requires |
-| `tools/check-repo.py` | the repository check, which `tools/check.sh` runs: the Lean source, hidden characters, the imports of `GLCinLean.lean`, the paths in the Markdown files, `formalization.yaml`, and the build's warnings |
+| `tools/check-declarations.lean` | the declaration check, which `tools/check.sh` runs: the axioms of every declaration, no `sorry` in the statement of the main theorem, the placeholder rules, the form of the counterexamples, the examples that the statement requires, and no trivial property in the statement; it lists the fields in `Prop` that the statement uses, for the checker |
+| `tools/check-repo.py` | the repository check, which `tools/check.sh` runs: the Lean source, hidden characters, the imports of `GLCinLean.lean`, the paths in the Markdown files, `formalization.yaml` with its map from the papers to the statement's declarations, and the build's warnings |
 | `tools/formalization-v0.4.schema.json` | the schema of `formalization.yaml`, copied at a fixed commit of the standard |
 | `tools/pre-push.sh` | the git hook that runs the done check before a push to `main` |
 | `tools/check-scope.sh` | the check that a branch changes only the files of its brief and no protected file, before the session merges it |

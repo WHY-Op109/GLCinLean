@@ -111,8 +111,33 @@ noncomputable def zzChoice : Type := Classical.ofNonempty
 def zzOverPlaceholder : Type := GLCinLean.Statement.zzP
 /-- A library definition that reaches a placeholder through a mutual pair. -/
 def zzUseB : GLCinLean.Statement.ZB := .leaf
-/-- A main theorem whose statement contains `sorry`. -/
-theorem zzMain : (sorry : Prop) := sorry
+/-- A property that unfolds to `True`. -/
+def zzTrivT : Prop := True
+/-- A property that unfolds to `True` under a binder. -/
+def zzTrivAll (_n : Nat) : Prop := ∀ _m : Nat, True
+/-- A property that unfolds to `False`. -/
+def zzTrivF (_n : Nat) : Prop := False
+/-- A property with no constructor. -/
+inductive ZzEmpty : Prop
+/-- A property with one constructor without fields. -/
+inductive ZzUnit : Prop
+  | intro
+/-- A structure with a field in `Prop`. -/
+structure ZzS where
+  n : Nat
+  pos : 0 < n
+/-- A property that says something. -/
+def zzGood (n : Nat) : Prop := n = 0
+/-- An indexed property with one constructor without fields, which is not trivial. -/
+inductive ZzIsZero : Nat → Prop
+  | zero : ZzIsZero 0
+/-- Sets, as in Mathlib. -/
+def ZzSet (α : Type) : Type := α → Prop
+/-- A set equal to the whole type, which is not a property. -/
+def zzWhole : ZzSet Nat := fun _ => True
+/-- A main theorem whose statement contains `sorry` and the trivial properties above. -/
+theorem zzMain : (sorry : Prop) ∧ zzTrivT ∧ zzTrivAll 0 ∧ zzTrivF 0 ∧ ZzEmpty ∧ ZzUnit ∧
+    (∀ s : ZzS, s.n = s.n) ∧ zzGood 0 ∧ ZzIsZero 1 ∧ zzWhole 0 := sorry
 /-- A counterexample with a hypothesis. -/
 @[counterexample] theorem zzCexHyp (n : Nat) : ¬ (n + 1 = 0) := Nat.succ_ne_zero n
 /-- A counterexample that rests on a junk value. -/
@@ -149,13 +174,28 @@ for pair in \
   "a counterexample that rests on a junk value|the counterexample zzCexJunk uses the junk-value lemmas [Nat.div_zero]" \
   "a counterexample that rests on a junk value through a helper|the counterexample zzCexJunkHelper uses the junk-value lemmas [Nat.div_zero]" \
   "a missing example of the statement|the example zzMissingExample of the statement is missing" \
-  "an example of the statement with hypotheses|the example zzCexHyp of the statement has hypotheses"; do
+  "an example of the statement with hypotheses|the example zzCexHyp of the statement has hypotheses" \
+  "a property that unfolds to True|zzTrivT, which the statement uses, is trivially \`True\`" \
+  "a property that unfolds to True under a binder|zzTrivAll, which the statement uses, is trivially \`True\`" \
+  "a property that unfolds to False|zzTrivF, which the statement uses, is trivially \`False\`" \
+  "an inductive property without constructors|ZzEmpty, which the statement uses, is trivially \`False\`" \
+  "an inductive property with one constructor without fields|ZzUnit, which the statement uses, is trivially \`True\`"; do
   expect "${pair%%|*}" rejects "${pair#*|}" out "$tmp/decl.out" "$decl_code"
 done
 expect "the generated declarations of a recursive placeholder are not reported" accepts "ZT.brecOn" out "$tmp/decl.out" 0
 expect "a counterexample of the right form is not reported" accepts "zzCexGood" out "$tmp/decl.out" 0
+expect "a property that says something is not reported" accepts "zzGood, which" out "$tmp/decl.out" 0
+expect "an indexed property with one constructor is not reported" accepts "ZzIsZero, which" out "$tmp/decl.out" 0
+expect "a set equal to the whole type is not reported" accepts "zzWhole, which" out "$tmp/decl.out" 0
 expect "a theorem of the statement's examples without hypotheses is not reported" accepts "example zzSorry" out "$tmp/decl.out" 0
-expect "the declaration check passes on the library" accepts "" lake env lean tools/check-declarations.lean
+lake env lean tools/check-declarations.lean >"$tmp/lib.out" 2>&1
+lib_code=$?
+expect "the declaration check passes on the library" accepts "" out "$tmp/lib.out" "$lib_code"
+if grep -q '^prop-fields: .*TauCeti\.Pinning\.reductive' "$tmp/lib.out"; then
+  passed=$((passed + 1)); echo "ok    the report names a field in Prop of a structure that the statement uses"
+else
+  failed+=("prop-fields report"); echo "FAIL  the report does not name TauCeti.Pinning.reductive"
+fi
 remove_cases
 
 echo "== repository cases"
@@ -206,7 +246,9 @@ status:
     - declaration: "Test.main"
       axioms: ["propext"]
 EOF
-printf 'main-theorem: Test.main\nsorry-declarations: 1\nsorry-definitions: 0\naxioms-used: propext sorryAx\nmain-theorem-axioms: propext sorryAx\n' >"$f/decl.out"
+printf 'main-theorem: Test.main\nsorry-declarations: 1\nsorry-definitions: 0\naxioms-used: propext sorryAx\nmain-theorem-axioms: propext sorryAx\nstatement-placeholders: Test.P\n' >"$f/decl.out"
+mkdir -p "$f/plans/GLCinLean/Statement"
+printf '[[node]]\nid = "Test.P"\nsource = "[GLC1] §1"\n\n[[node]]\nid = "Test.main"\nsource = "[GLC1] Conj. 2"\n' >"$f/plans/GLCinLean/Statement/S.toml"
 git -C "$f" add -A
 printf 'Hidden \xe2\x80\xae in a new file.\n' >"$f/docs/new.md"
 source_out="$tmp/source.out"
@@ -241,6 +283,10 @@ expect "a path in an indented code block is not reported" accepts "in-a-block.py
 expect "a key that the schema does not know" rejects "the key \`project.relationshp\` is not in the schema" repo --root "$f" formalization "$f/decl.out"
 expect "axioms that differ from the build" rejects "\`status.axioms\` is ['propext']" repo --root "$f" formalization "$f/decl.out"
 expect "a sorry count that differs from the build" rejects "\`status.sorry_count\` is 0" repo --root "$f" formalization "$f/decl.out"
+repo --root "$f" formalization "$f/decl.out" >"$tmp/align.out" 2>&1; align_code=$?
+expect "a map without the nodes of the statement's plan" rejects "\`alignment.statements\` does not list the nodes" out "$tmp/align.out" "$align_code"
+expect "the map gives a placeholder's status" rejects 'status: "placeholder"' out "$tmp/align.out" "$align_code"
+expect "the map gives the main theorem's status" rejects 'status: "in-progress"' out "$tmp/align.out" "$align_code"
 lake env lean tools/check-declarations.lean >"$tmp/real.out" 2>&1
 expect "this repository's formalization.yaml agrees with its build" accepts "" repo formalization "$tmp/real.out"
 
