@@ -263,6 +263,14 @@ printf 'y\n' >>"$g/docs/x.md"
 git -C "$g" -c user.name=t -c user.email=t@t commit -qam outside
 expect "a branch that changes a file outside its brief" rejects "docs/x.md is outside the files of the brief" scope main work GLCinLean/
 
+# A commit object that changes a file of the statement, made without a branch or a checkout.
+idx="$tmp/scope-index"
+GIT_INDEX_FILE="$idx" git read-tree HEAD
+GIT_INDEX_FILE="$idx" git update-index --cacheinfo "100644,$(echo changed | git hash-object -w --stdin),GLCinLean/Statement/Enhanced.lean"
+stmt_commit=$(git commit-tree "$(GIT_INDEX_FILE="$idx" git write-tree)" -p HEAD -m "a scope case")
+expect "a branch that changes a file that the statement uses is named" rejects \
+  "GLCinLean/Statement/Enhanced.lean holds declarations that the statement uses" tools/check-scope.sh HEAD "$stmt_commit" GLCinLean/
+
 echo "== hook cases"
 h="$tmp/hook"
 git init -q --bare "$tmp/remote.git"

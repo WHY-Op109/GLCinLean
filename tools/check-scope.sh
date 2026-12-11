@@ -7,11 +7,14 @@
 # ALLOWED that ends with `/` allows a folder. The protected files below fail even when ALLOWED names
 # them: the checks themselves, the build files and the statement change only through the session's
 # own procedures (a big change, a move of the pin, a change of the checks), which pass --session.
+# It then names each changed file whose declarations the statement of the main theorem uses (the
+# line `statement-modules` of tools/check-declarations.lean, run on the main checkout). Such a file
+# does not fail the check: the session sends its definitions to the checker before the merge.
 set -uo pipefail
 PROTECTED=(
   tools/check.sh tools/check-declarations.lean tools/check-repo.py tools/check-scope.sh
   tools/check-module-cycles.py tools/pre-push.sh tools/test-checks.sh tools/formalization-v0.4.schema.json
-  tools/statement-lock.lean tools/statement-lock.txt tools/tracker .gitmodules
+  tools/tracker .gitmodules
   lakefile.toml lakefile.lean lake-manifest.json lean-toolchain .lake-config/
   GLCinLean/Statement/ GLCinLean/Placeholder.lean
 )
@@ -58,5 +61,21 @@ for f in "${files[@]}"; do
 done
 if [ $bad -eq 0 ]; then
   echo "check-scope: ${#files[@]} changed files, all within the brief"
+fi
+if [ -f tools/check-declarations.lean ]; then
+  if decl=$(lake env lean tools/check-declarations.lean 2>&1); then
+    mods=$(sed -n 's/^statement-modules: //p' <<<"$decl")
+    for f in "${files[@]}"; do
+      [[ "$f" == *.lean ]] || continue
+      m=${f%.lean}; m=${m//\//.}
+      if [[ " $mods " == *" $m "* ]]; then
+        echo "check-scope: $f holds declarations that the statement uses: the checker compares its changed definitions with the paper before the merge"
+      fi
+    done
+  else
+    echo "check-scope: the declaration check fails on this checkout, so the files that the statement uses are not known:"
+    tail -5 <<<"$decl"
+    bad=1
+  fi
 fi
 exit $bad

@@ -35,7 +35,9 @@ checks fails:
 It prints, one per line: the main theorem, the number of declarations, the number of declarations
 and of definitions that use `sorryAx`, the number of placeholders, the axioms that all declarations
 use together, and the axioms of the main theorem. `tools/check-repo.py` compares them with
-`formalization.yaml`.
+`formalization.yaml`. The last line, `statement-modules`, names the modules of this library and of
+Tau Ceti whose declarations the statement uses (`statementModules`): `tools/check-scope.sh` names a
+changed file among them, and the checker of a pin move reads the Tau Ceti diff of these files.
 
 This file is not a `module`. A module would see only the public part of the imported modules,
 and the checks need every declaration and every proof.
@@ -99,6 +101,28 @@ def directUses (env : Environment) (ci : ConstantInfo) : NameSet := Id.run do
       if let some cc := env.find? c then
         s := cc.type.getUsedConstants.foldl (·.insert ·) s
   return s
+
+/-- The modules of this library and of Tau Ceti whose declarations the statement of the main
+theorem uses: the constants of its type, and, through each definition, inductive type or
+structure among them, the constants of its type and value; of a theorem only its statement counts,
+since its proof does not change what the statement means. -/
+def statementModules (env : Environment) (main : ConstantInfo) : Array Name := Id.run do
+  let mut seen : NameSet := {}
+  let mut todo : Array Name := main.type.getUsedConstants
+  let mut mods : NameSet := {}
+  while h : todo.size > 0 do
+    let n := todo[todo.size - 1]
+    todo := todo.pop
+    if seen.contains n then continue
+    seen := seen.insert n
+    let some ci := env.find? n | continue
+    if let some i := env.getModuleIdxFor? n then
+      let m := env.header.moduleNames[i.toNat]!
+      if (`GLCinLean).isPrefixOf m || (`TauCeti).isPrefixOf m then mods := mods.insert m
+    let next := if ci matches .thmInfo _ then ci.type.getUsedConstantsAsSet else directUses env ci
+    for u in next do
+      unless seen.contains u do todo := todo.push u
+  return mods.toArray.qsort Name.lt
 
 /-- What a constant depends on, through everything it uses: its axioms and its placeholders. -/
 structure Deps where
@@ -296,5 +320,6 @@ run_cmd do
   IO.println s!"placeholders: {count}"
   IO.println s!"axioms-used: {line used}"
   IO.println s!"main-theorem-axioms: {line mainAxioms}"
+  IO.println s!"statement-modules: {" ".intercalate ((statementModules env mainInfo).toList.map toString)}"
 
 end GLCinLeanDeclarationCheck
