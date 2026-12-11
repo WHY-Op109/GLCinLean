@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml (v0.4): what this repository formalizes, how, and how faithfully.
+# The session keeps it current (prompts/task-session.md); tools/check.sh validates it.
+
+version: "v0.4"
+
+project:
+  name: "GLCinLean"
+  description: >-
+    A Lean library for geometric representation theory, on which a faithful statement of the
+    geometric Langlands conjecture is built: [GLC1] Conjecture 1.6.7, de Rham, characteristic 0,
+    over an algebraically closed field k. Its main result is the statement of the conjecture as a
+    Lean theorem; the proof is a later goal.
+  authors:
+    - "The GLCinLean contributors"
+  responsible_maintainers:
+    - "WHY-Op109 (GitHub)"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Proof of the geometric Langlands conjecture I: construction of the functor"
+    authors: ["Dennis Gaitsgory", "Sam Raskin"]
+    id: "arXiv:2405.03599v3"
+    type: "article"
+    location: "Conjecture 1.6.7, with Corollary 1.6.5 and Sections 0.1 and 1.1-1.6"
+    relationship: "formalizes"
+    note: "The statement of the main theorem. Only the statement is formalized; the proof is not."
+    author_endorsement: "not-contacted"
+  - title: "Proof of the geometric Langlands conjecture II: Kac-Moody localization and the FLE"
+    authors: ["D. Arinkin", "D. Beraldo", "J. Campbell", "L. Chen", "J. Faergeman", "D. Gaitsgory", "K. Lin", "S. Raskin", "N. Rozenblyum"]
+    id: "arXiv:2405.03648v3"
+    type: "article"
+    relationship: "background"
+    note: >-
+      One of the papers whose definitions the statement uses. docs/references.bib lists all of
+      them with their versions, and docs/papers.md says how they are read.
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+classification:
+  arxiv: ["math.AG", "math.RT"]
+  msc2020: ["14D24", "22E57"]
+
+status:
+  scope: >-
+    The first goal: the statement. Every definition that the statement of [GLC1] Conjecture 1.6.7
+    uses is replaced by a real, fully proved definition; until then some are placeholders, marked
+    `@[placeholder]` in GLCinLean/Statement/. The proof of the main theorem is the second goal.
+    STATUS.md gives the current state and the number of placeholders left.
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "GLCinLean.Statement.exists_isLanglandsFunctor_and_forall_isLanglandsFunctor_imp_isEquivalence"
+      file: "GLCinLean/Statement/Conjecture.lean"
+      axioms: ["propext", "Classical.choice", "Quot.sound", "sorryAx"]
+
+automation:
+  methods:
+    - method: "autonomous"
+      models: ["claude-opus-5-5", "claude-fable-5-2", "gpt-6.2-sol"]
+      framework: "Claude Code and Codex"
+      tool_setup: >-
+        A session runs cycles of the workflow in prompts/task-session.md. It gives work to
+        subagents with fixed roles (.claude/agents/, .codex/agents/): writers, a planner, checkers,
+        blind readers and searchers. The plan of definitions and theorems is kept in the format of
+        the tracker (tools/tracker). The Lean language server is available through lean-lsp-mcp.
+        tools/check.sh is the done check. Parts covered by a Tau Ceti roadmap are written in Tau
+        Ceti by its Worker (docs/worker-targets/README.md).
+      prompting_notes: "AGENTS.md and the files in prompts/ hold every rule and task prompt."
+  notes: "The owner sets the goals and takes the decisions that STATUS.md records under \"Decisions taken\"."
+
+fidelity:
+  divergences: >-
+    The ground field is algebraically closed, where [GLC1] takes a field of characteristic 0; no
+    functor 𝕃_G is chosen, and the uniqueness in [GLC1] Corollary 1.6.5 is not stated; some objects
+    are reformulated, read or corrected. The module doc comment of GLCinLean.lean lists every
+    difference from the sources with its kind and the declaration it concerns, and every error and
+    gap found in the sources.
+
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: >-
+    Each new or changed definition is checked by a checker agent against the papers' TeX, with a
+    blind reading of its Lean text (prompts/task-check.md). No human has reviewed the statement.
+
+alignment:
+  namespace: "GLCinLean.Statement"
+  statements:
+    - source: "[GLC1] Conjecture 1.6.7"
+      lean: "GLCinLean.Statement.exists_isLanglandsFunctor_and_forall_isLanglandsFunctor_imp_isEquivalence"
+      module: "GLCinLean/Statement/Conjecture.lean"
+      status: "in-progress"
+      note: "The statement exists; some definitions it uses are still placeholders, and the proof is sorry."
+
+acknowledgements: "Mathlib and Tau Ceti, on which the library is built."

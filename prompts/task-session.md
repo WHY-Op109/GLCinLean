@@ -22,6 +22,8 @@ The session repeats these steps in order, one cycle after another:
 
 `STATUS.md` records the state, and nothing else: the progress of the plan, the checked and audited commits, the last build checks, the pins, the workers and their pull requests, the held nodes, the open items, the questions for the owner, and the decisions in force.
 
+`formalization.yaml` describes the project in the format of its standard (v0.4): what it formalizes, how, and how faithfully. It holds no number that changes every cycle. The session updates it in the same commit when the sources, the models of the roles, the review status, the goal or the list of differences in `GLCinLean.lean` change in substance.
+
 ## Roles
 
 The definitions in `.claude/agents/` set the model and the effort of each subagent, so the session passes neither when it starts one.

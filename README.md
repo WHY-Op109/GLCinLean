@@ -48,6 +48,7 @@ Agents do the work. The owner starts a session on Opus 5.5 at high effort, in au
 | `tools/deploy-worker-targets.py` | validates the target list and the author workers of `docs/worker-targets/` on the workers' host and puts them there |
 | `tools/tex-locator.awk` | gives the paper's number (for example Conj. 1.6.7) of a line of its TeX |
 | `prompts/` | the rule files, the goal file and the task prompts (table above) |
+| `formalization.yaml` | the project's metadata in the format of the Mathlib Initiative's standard: sources, automation, fidelity, review status |
 | `AGENTS.md` | the goals, the map of the rule files and the rules that every agent needs |
 | `CLAUDE.md` | one line, `@AGENTS.md`: Claude Code reads `CLAUDE.md`, and this import gives it the same rules |
 | `STATUS.md` | the current state of the work |

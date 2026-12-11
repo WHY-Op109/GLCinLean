@@ -45,7 +45,8 @@ step "6. formalization.yaml"
 if [ -f formalization.yaml ]; then
   uvx --quiet check-jsonschema --schemafile "$SCHEMA" formalization.yaml
 else
-  echo "skipped: no formalization.yaml yet"
+  echo "formalization.yaml is missing"
+  exit 1
 fi
 
 step "placeholders"
