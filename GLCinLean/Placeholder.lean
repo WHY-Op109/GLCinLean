@@ -11,9 +11,9 @@ public meta import Lean
 # The attributes `placeholder` and `counterexample`
 
 `@[placeholder]` marks a declaration that stands for an object of the GLC statement that is not
-defined yet: an `opaque` constant, or a definition built over one. Placeholders appear only in
-the statement surface, never in the library, so that a statement resting on them is never
-mistaken for a finished one.
+defined yet: an `opaque` constant, a definition or structure built over one, or a definition whose
+value is an arbitrary choice. Placeholders appear only in `GLCinLean/Statement/`, never in the
+library, so that a statement resting on them is never mistaken for a finished one.
 
 `@[counterexample]` marks a theorem that refutes a false claim of a paper on a concrete object.
 `tools/check-declarations.lean` checks that such a theorem has no hypotheses and that its proof

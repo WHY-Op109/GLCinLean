@@ -6,7 +6,7 @@ The layout and the node format are those of `plans/`: `plans-proof/GLCinLean/` f
 
 - The tracker does not read this folder, so `lake exe tracker ready` and `lint` do not see these nodes. Their `deps` may name nodes of `plans/`; a node in `plans/` never depends on a node here.
 - Writers and the Tau Ceti workers work from `plans/` only.
-- When the proof starts, a node moves back into `plans/` together with the nodes here that it depends on, and `lake exe tracker lint` checks the move.
+- When the proof starts, a node moves back into `plans/` together with the nodes here that it depends on, and `lake exe tracker lint` checks the move. Neither check sees the module imports here: four cycles exist now (`Hecke/Representations` with `Spectral/Critical/Factorization`; `Spectral/Critical/FieldComparison`, `IndCoh` and `Opers`; `Spectral/DerivedSatake/Construction` with `Satake/Renormalized`; and twelve modules through `Spectral/Generation`), and `python3 tools/check-module-cycles.py` finds them once these nodes are in `plans/`.
 - `Infinity.moduleOverMonoidalLocalization` may be owned by EnhancedDerivedSheaves (E5:abstract.2, E5:presentability.4). Check that roadmap before the node is written here.
 - `Groups.chevalleyInvolution` may be owned by ReductiveGroupsPartII. Check that roadmap before the node is written here.
 

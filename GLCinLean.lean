@@ -33,9 +33,9 @@ theorem is about each setting (`GLCinLean.Statement.Setting`) over an algebraica
 characteristic 0: for each setting, a continuous functor with the two properties of
 `GLCinLean.Statement.IsLanglandsFunctor` exists, and every such functor is an equivalence.
 
-The objects of the statement have the attribute `placeholder`: each is an `opaque` constant or
-is built over opaque constants. The declarations construct no setting, so the theorem has no
-example here.
+The objects that `GLCinLean.Statement` declares have the attribute `placeholder`: each is an
+`opaque` constant or is built over opaque constants. The declarations construct no setting, so
+the theorem has no example here.
 
 ## Differences from the sources
 
@@ -114,10 +114,10 @@ plan node until it is written), and the repair: what this project uses instead.
   - Source location: `references/papers/1105.4857v7/src/IndCohtext.tex:4318`.
   - Problem: it is stated without proof. The symmetric monoidal structure of the !-tensor product
     rests on it.
-* [DG2] §§5.2.1–5.2.3, a missing proof: the de Rham direct image of D-modules along a quasi-compact
-  map of DG schemes locally almost of finite type, and the functor of ∞-categories on the
-  correspondences of schemes that holds the direct images, the !-pullbacks and their base change
-  together.
+* [DG2] §§5.2.1–5.2.3, a missing proof: the paper takes as known the de Rham direct image of
+  D-modules along a quasi-compact map of DG schemes locally almost of finite type, and the functor
+  of ∞-categories on the correspondences of schemes that holds the direct images, the !-pullbacks
+  and their base change together.
   - Source location: `references/papers/1108.5351v3/src/Finiteness.tex:4753` and `:4900`.
   - Problem: the direct image is quoted from the classical theory; the introduction of §5 calls this
     material well known at the level of triangulated categories. The functor on correspondences is
@@ -172,6 +172,14 @@ plan node until it is written), and the repair: what this project uses instead.
     for the full claim (`plans/GLCinLean/Counterexamples/GLys.toml`).
   - Repair: the condition that [GLC2] §§B.3.2 and B.4.1 state; planned as (3) of
     `GLCinLean.LoopGroups.RanLoopGroup` (`plans/GLCinLean/AlgebraicGeometry/LoopGroups/Ran.toml`).
+* [GLC1] §1.2.2, a misprint: the display (e:spec Loc) prints the spectral localization functor as
+  Loc_Ǧ^spec : Rep(Ǧ) → QCoh(LS_Ǧ).
+  - Source location: `references/papers/2405.03599v3/src/functor.tex:1440`.
+  - Problem: the next paragraph (`:1446`) says that its source Rep(Ǧ)_Ran is compactly generated,
+    Theorem 1.2.4 (`:1460`) lets the action of Rep(Ǧ)_Ran factor through it, and the cited
+    [GaitsgoryOutline] §4.3.3 (`references/papers/1302.2506v3/src/outline.tex:2968`) defines it on
+    QCoh((pt/Ǧ)_Ran) = Rep(Ǧ)_Ran.
+  - Repair: Loc_Ǧ^spec : Rep(Ǧ)_Ran → QCoh(LS_Ǧ), as `GLCinLean.Statement.Loc` has it.
 * [GRQCoh] §1.1.3, a misprint: for a map f : Y′ → Y of prestacks, the last display of the section
   (page 4 of the PDF) prints "f^* : QCoh(Y′) → QCoh(Y)".
   - Source location: `references/papers/GRQCoh-2016-01-08/src/QCohBook.tex:243`.

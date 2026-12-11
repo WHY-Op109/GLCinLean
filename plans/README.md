@@ -13,7 +13,7 @@ Every TOML file is a tracker module plan. Every node records a paper locator (`s
 
 When a roadmap node lands upstream, it is deleted as `prompts/rules-plan.md` says.
 
-On declarations that already exist (the statement's placeholders), `desc` and `deps` are kept although `lake exe tracker lint` reports them as superseded; `kind` is not kept, because Lean gives it. The reason: a placeholder has no real dependencies in Lean, so its suggested `deps` are the only link from the statement to the rest of the plan, and its `desc` records how it is to be replaced. Lean and its doc comments remain authoritative for the compiled object.
+On declarations of the statement that already exist (its placeholders, the main theorem, `isLanglandsFunctor_iff` and `DGFun.isEquivalence_iff`), `desc` and `deps` are kept although `lake exe tracker lint` reports them as superseded; `kind` is not kept, because Lean gives it. The reason: a placeholder has no real dependencies in Lean, so its suggested `deps` are the only link from the statement to the rest of the plan, and its `desc` records how it is to be replaced. Lean and its doc comments remain authoritative for the compiled object.
 
 The one upstream snapshot is in `docs/blueprint-providers.md`. `STATUS.md` holds the current state, the decisions and the nodes that are held back.
 

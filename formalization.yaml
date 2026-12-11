@@ -74,10 +74,13 @@ automation:
 fidelity:
   divergences: >-
     The ground field is algebraically closed, where [GLC1] takes a field of characteristic 0; no
-    functor 𝕃_G is chosen, and the uniqueness in [GLC1] Corollary 1.6.5 is not stated; some objects
-    are reformulated, read or corrected. The module doc comment of GLCinLean.lean lists every
-    difference from the sources with its kind and the declaration it concerns, and every error and
-    gap found in the sources.
+    functor 𝕃_G is chosen, and the uniqueness in [GLC1] Corollary 1.6.5 is not stated. The second
+    property of a Langlands functor is reformulated: it is an equivalence of mapping spaces with the
+    Hecke action of Rep(Ǧ)_Ran and the spectral localization, in place of Ψ ∘ F ≃ 𝕃_{G,coarse}, which
+    is equivalent to it by [GLC1] Theorem 1.2.4. Some other objects are reformulated, read or
+    corrected. The module doc comment of GLCinLean.lean lists every difference from the sources that
+    affects the statement, with its kind and the declaration it concerns, and every error and gap
+    found in the sources.
 
 review:
   status: "agent-reviewed"
