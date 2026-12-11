@@ -10,7 +10,7 @@ import GLCinLean
 
 Run with `lake env lean tools/check-statement-axioms.lean` after building. Every explicit
 statement declaration is listed; update the list when the statement changes. Only the main
-theorem may report `sorryAx`; all closures must stay within the axioms in `AGENTS.md`.
+theorem may report `sorryAx`; all closures must stay within the axioms in `prompts/rules-builds.md`.
 -/
 
 #print axioms GLCinLean.Statement.DGCatCarrier

@@ -71,7 +71,7 @@ One line per paper, to choose which one to search:
 ## Searching
 
 - Search one file with `grep -n`: by label (`\label{c:GLC dR}`), by the name of a theorem, or by a symbol's TeX macro (`\BL_G`, `\LS`). Labels are named `s:`, `ss:`, `sss:` (sections), `t:`, `p:`, `c:`, `l:` (results). Cross-references read `\thmref{t:...}`, `\propref{p:...}`.
-- The TeX does not contain the numbers of the compiled paper. To cite a line as AGENTS.md asks, for example [GLC1] Conj. 1.6.7, get its number with
+- The TeX does not contain the numbers of the compiled paper. To cite a line as `prompts/rules-lean.md` asks, for example [GLC1] Conj. 1.6.7, get its number with
 
       awk -v line=1861 -f tools/tex-locator.awk references/papers/2405.03599v3/src/functor.tex
 

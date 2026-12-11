@@ -1,10 +1,10 @@
 # Audit
 
-**Goal.** Judge whether the statement, the plan and the workflow still reach the project's goal (the first paragraph of `AGENTS.md`) in the simplest way.
+**Goal.** Judge whether the statement, the plan and the workflow still reach the project's goal ("Goals" in `AGENTS.md` and `prompts/goal-statement.md`) in the simplest way.
 
 **Done when**
 - Tau Ceti and its roadmaps are compared with the plan, from the last compared commit to the pin, and `docs/blueprint-providers.md` records the result in place: the current providers, each open pull request that supplies a plan node, competes with one or changes its owner, and the new last compared commit;
-- the report `notes/audit-<date>.md` answers the five questions below with reasons and exact references, ranks its findings by their effect on the goal, and marks each finding as a small or a big change ("Small and big changes" in `AGENTS.md`);
+- the report `notes/audit-<date>.md` answers the five questions below with reasons and exact references, ranks its findings by their effect on the goal, and marks each finding as a small or a big change ("Small and big changes" in `prompts/task-change.md`);
 - `STATUS.md` names the audit's commit, and the work is committed and pushed.
 
 **Questions**

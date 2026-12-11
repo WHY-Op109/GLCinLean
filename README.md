@@ -12,19 +12,23 @@ The statement is in `GLCinLean/Statement/`. Its main theorem says that a functor
 
 Agents do the work. The owner starts a session on Opus 5.5 at high effort, in auto mode, with one goal:
 
-    /goal Run the workflow of `AGENTS.md`. The goal is met when the session's reply shows either (a) that no `@[placeholder]` is left in `GLCinLean/Statement` and the done check passes, or (b) that every remaining line of work is under "Waiting for the owner" in `STATUS.md`.
+    /goal Run the workflow of `prompts/task-session.md`. The goal is met when the session's reply shows either (a) that no `@[placeholder]` is left in `GLCinLean/Statement` and the done check passes, or (b) that every remaining line of work is under "Waiting for the owner" in `STATUS.md`.
 
-"Workflow" in [`AGENTS.md`](AGENTS.md) gives the first goal, the order of the steps, the roles with their models, and when the session stops. Each step has a prompt in `prompts/`:
+[`AGENTS.md`](AGENTS.md) is short and read by every agent ([`CLAUDE.md`](CLAUDE.md) imports it for Claude Code): the goals, a map of the rule files, the writing rules, the sources of code (Mathlib first, then Tau Ceti; parts on a Tau Ceti roadmap are contributed to Tau Ceti), and what a big change is. The other rules are in `prompts/`, and each role reads only the files that its task needs; its definition in `.claude/agents/` names them. The names say what a file is:
 
-| Prompt | What it does |
+| Prompt | What it holds |
 |---|---|
-| [`audit.md`](prompts/audit.md) | when due, judge whether the statement, the plan and the workflow still reach the goal in the simplest way |
-| [`clean.md`](prompts/clean.md) | delete the files that are no longer needed, and keep `STATUS.md` thin |
-| [`start.md`](prompts/start.md) | bring the Tau Ceti workers in line with the plan, fold in merged upstream work, and write each ready module |
-| [`check.md`](prompts/check.md) | a checker judges each commit against the papers and the rules before the push |
-| [`change.md`](prompts/change.md) | a big change of the plan: the planner proposes, Codex checks, and the change is applied when both agree |
-
-[`AGENTS.md`](AGENTS.md) holds the rules that every agent needs ([`CLAUDE.md`](CLAUDE.md) imports it for Claude Code): Mathlib first, then Tau Ceti; parts on a Tau Ceti roadmap are contributed to Tau Ceti; Mathlib's style; and only one `sorry`, the proof of the main theorem.
+| [`goal-statement.md`](prompts/goal-statement.md) | the first goal: when it is reached, the statement, the placeholders |
+| [`rules-lean.md`](prompts/rules-lean.md) | doc comments, Lean code, and errors found in papers |
+| [`rules-plan.md`](prompts/rules-plan.md) | the plan and the tracker |
+| [`rules-builds.md`](prompts/rules-builds.md) | builds, worktrees and the done check |
+| [`task-session.md`](prompts/task-session.md) | the workflow of the session: the cycle of steps below, the roles with their models, briefs, merges, when to stop |
+| [`task-audit.md`](prompts/task-audit.md) | when due, judge whether the statement, the plan and the workflow still reach the goal in the simplest way |
+| [`task-clean.md`](prompts/task-clean.md) | delete the files that are no longer needed, and keep `STATUS.md` thin |
+| [`task-start.md`](prompts/task-start.md) | bring the Tau Ceti workers in line with the plan, fold in merged upstream work, and write each ready module |
+| [`task-check.md`](prompts/task-check.md) | a checker judges each commit against the papers and the rules before the push |
+| [`task-change.md`](prompts/task-change.md) | the small and the big changes; a big change of the plan: the planner proposes, Codex checks, and the change is applied when both agree |
+| [`codex-goal.md`](prompts/codex-goal.md), [`codex-setup.md`](prompts/codex-setup.md) | Codex mode |
 
 ## Layout
 
@@ -41,8 +45,8 @@ Agents do the work. The owner starts a session on Opus 5.5 at high effort, in au
 | `tools/keep-workers-running.sh` | runs on the host of the Tau Ceti workers every half hour: starts the Worker's manager when it is not running, starts it again when it runs without the host's proxy, ends a Lean process of a worker that sleeps without end, ends a process of the Worker that is in a loop without a pause, and removes the stale scratch files of the workers' agents from `/tmp` |
 | `tools/deploy-worker-targets.py` | validates the target list and the author workers of `docs/worker-targets/` on the workers' host and puts them there |
 | `tools/tex-locator.awk` | gives the paper's number (for example Conj. 1.6.7) of a line of its TeX |
-| `prompts/` | the prompts of the steps of the workflow |
-| `AGENTS.md` | the rules of the project, read by every agent |
+| `prompts/` | the rule files, the goal file and the task prompts (table above) |
+| `AGENTS.md` | the goals, the map of the rule files and the rules that every agent needs |
 | `CLAUDE.md` | one line, `@AGENTS.md`: Claude Code reads `CLAUDE.md`, and this import gives it the same rules |
 | `STATUS.md` | the current state of the work |
 | `.claude/agents/` | the subagent roles of the workflow, each with its model and effort |
@@ -51,7 +55,7 @@ Agents do the work. The owner starts a session on Opus 5.5 at high effort, in au
 | `docs/blueprint-providers.md` | the Mathlib, Tau Ceti and roadmap snapshot the plan was checked against |
 | `docs/worker-targets/` | the rules of the Tau Ceti workers (`README.md`), their target list (`targets.md`), the author workers and their areas (`workers.tsv`), and what Tau Ceti main has for each area (`notes/<Area>.txt`) |
 | `.lake-config/` | the Lake configuration that the builds use (`LAKE_CONFIG`): it names Tau Ceti's public build cache |
-| `notes/` | check and audit reports: `prompts/check.md` and `prompts/audit.md` create the folder, and it is deleted when the findings are applied |
+| `notes/` | check and audit reports: `prompts/task-check.md` and `prompts/task-audit.md` create the folder, and it is deleted when the findings are applied |
 
 ## Build
 
@@ -60,7 +64,7 @@ Agents do the work. The owner starts a session on Opus 5.5 at high effort, in au
     export LAKE_CONFIG=$PWD/.lake-config/lake-config.toml LAKE_CACHE_DIR=$PWD/.lake/cache
     lake exe cache get
     lake cache get --service tauceti-public --repo TauCetiProject/TauCeti --package TauCeti
-    lake build                   # the first build may compile some Tau Ceti modules (see AGENTS.md, "Builds")
+    lake build                   # the first build may compile some Tau Ceti modules (see `prompts/rules-builds.md`)
     lake exe tracker status      # progress against the plan
 
 ## Licence

@@ -1,5 +1,5 @@
 name = "checker"
-description = "Checks one commit or branch against the papers and AGENTS.md, and returns its report."
+description = "Checks one commit or branch against the papers and the project rules, and returns its report."
 model = "gpt-6.2-sol"
 model_reasoning_effort = "high"
 developer_instructions = """

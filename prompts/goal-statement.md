@@ -1,0 +1,14 @@
+# The first goal: the statement
+
+**The goal.** The faithful formalisation of the definitions: every placeholder of the statement is replaced by a real definition, and the done check (`prompts/rules-builds.md`) passes. The proof of the main theorem waits for the second goal.
+
+## The statement
+
+- The only `sorry` is the proof of the main theorem. Everything the statement uses (definitions, instances, lemmas, well-definedness) is fully proved. The conjecture is stated through the characterisation of `𝕃_G`: a functor with the two properties of [GLC1] Cor. 1.6.5 exists, and every such functor is an equivalence. The second property is stated with the Hecke action of `Rep(Ǧ)_Ran`, which needs no action of `QCoh(LS_Ǧ)`. By [GLC1] Thm. 1.2.4 it is the paper's property in an equivalent form for the underlying functors of ∞-categories.
+- A checker checks every new or changed definition, planned or helper, with `prompts/task-check.md`. A *mismatch* or *unsure* verdict is handled as `prompts/task-change.md` says.
+
+## Placeholders
+
+- An object not defined yet is a placeholder: an `opaque`, or a definition built over one, marked `@[placeholder]` (`GLCinLean/Placeholder.lean`); its doc comment follows `prompts/rules-lean.md`. Placeholders live only in the statement, never in the library or in code meant for Tau Ceti: library code must be real mathematics, or a gap would hide below the statement.
+- A placeholder is replaced only when every node below it is proved and none of them is a placeholder (`lake exe tracker show <id>`), and together with the examples of the plan that rule out a trivial reading.
+- The tracker counts a placeholder as proved, since it has no `sorry`. Remaining placeholders are found with `grep -rn '@\[placeholder\]' GLCinLean`.

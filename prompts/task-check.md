@@ -1,12 +1,12 @@
 # Check
 
-**Goal.** Judge independently whether one change means what the papers say and follows `AGENTS.md`. Return only the report.
+**Goal.** Judge independently whether one change means what the papers say and follows the rules of `AGENTS.md`, `prompts/rules-lean.md` and `prompts/goal-statement.md`. Return only the report.
 
 **Scope.** The commit or branch that the session names. In it: new or changed definitions (planned ones and helpers), the statement of the main theorem, theorems that serve as evidence for a definition (examples, characterisations, independence of a choice), upstream declarations that replace plan nodes, and changed plan nodes.
 
 **Done when** the report has, with the exact lines of the Lean code or the plan node and of the paper:
 - every *mismatch* and *unsure* at the top;
-- each breach of "Sources of code", "Lean code" and "Writing" in `AGENTS.md`;
+- each breach of "Sources of code" and "Writing" in `AGENTS.md` and of `prompts/rules-lean.md`;
 - a verdict for each item: *agree*, *same object, different presentation*, *mismatch* or *unsure*;
 - for each Lean item, a verdict that rests on a blind reading (below), and then a check that its doc comment matches the code;
 - for each definition that is not an `opaque`: whether a degenerate case (the zero category, an empty type, a trivial group) satisfies it and makes the main theorem empty or easy, and which example rules that case out.

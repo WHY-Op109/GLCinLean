@@ -1,5 +1,5 @@
 #!/bin/bash
-# The monitor of the workflow (AGENTS.md, "Workflow"): it watches the Tau Ceti workers, our pull
+# The monitor of the workflow (prompts/task-session.md): it watches the Tau Ceti workers, our pull
 # requests in Tau Ceti and the watched pull requests of others. It prints the events and exits
 # when one of these happens, and its exit wakes the session:
 #   - an enabled worker has a fault that persists, or has no process, or the Worker's manager is
@@ -8,7 +8,7 @@
 #   - a pull request of ours is opened, merged or closed, or its CI fails;
 #   - a watched pull request is merged or closed;
 #   - the free disk space of the volume that holds the repository falls below MIN_FREE_GB (checked
-#     every DISK_SECONDS): the session then runs prompts/clean.md;
+#     every DISK_SECONDS): the session then runs prompts/task-clean.md;
 #   - the workers' host has less than MIN_HOST_MEM_GB of memory that can be freed, or its /tmp is
 #     more than MAX_HOST_TMP_PERCENT full (checked at each poll, only when HOST_SSH is set);
 #   - 90% of the Claude week is used, by the Worker's last reading on the workers' host (only when
@@ -222,7 +222,7 @@ try:
         new["disk_low"], new["disk_checked"] = free_gb < min_gb, time.time()
         if new["disk_low"] and not was_low:
             events.append(f"DISK free space is {free_gb:.0f} GB, below {min_gb:.0f} GB: "
-                          "run prompts/clean.md")
+                          "run prompts/task-clean.md")
 except Exception:
     pass
 

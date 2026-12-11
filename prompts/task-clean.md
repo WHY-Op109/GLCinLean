@@ -5,7 +5,7 @@
 **Done when**
 - each file that is not needed is deleted, and the commit message names each one with its reason;
 - no file refers to a deleted file;
-- `STATUS.md` holds only the state that "Workflow" in `AGENTS.md` lists;
+- `STATUS.md` holds only the state that "The state" in `prompts/task-session.md` lists;
 - when the monitor reported low disk space: the free disk space of the session's host is above the limit of `tools/monitor.sh` (`MIN_FREE_GB`), or the reply names what takes the space and why each part is needed;
 - the work is committed and pushed, and the local workspace and the remote repository are in sync.
 
