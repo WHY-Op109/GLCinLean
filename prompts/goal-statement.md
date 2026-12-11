@@ -9,6 +9,6 @@
 
 ## Placeholders
 
-- An object not defined yet is a placeholder: an `opaque`, or a definition built over one, marked `@[placeholder]` (`GLCinLean/Placeholder.lean`); its doc comment follows `prompts/rules-lean.md`. Placeholders live only in the statement, never in the library or in code meant for Tau Ceti: library code must be real mathematics, or a gap would hide below the statement.
+- An object not defined yet is a placeholder: an `opaque`, a definition built over one, or a definition whose value is an arbitrary choice (`Classical.choice`, `Classical.ofNonempty` and the like), marked `@[placeholder]` (`GLCinLean/Placeholder.lean`); an instance on a placeholder is written by hand with the tag, not made by `deriving`. Its doc comment follows `prompts/rules-lean.md`. The declaration check (`tools/check-declarations.lean`) enforces these rules. Placeholders live only in the statement, never in the library or in code meant for Tau Ceti: library code must be real mathematics, or a gap would hide below the statement.
 - A placeholder is replaced only when every node below it is proved and none of them is a placeholder (`lake exe tracker show <id>`), and together with the examples of the plan that rule out a trivial reading.
-- The tracker counts a placeholder as proved, since it has no `sorry`. `tools/check.sh` prints the number of placeholders left, the matches of `@[placeholder]` in `GLCinLean/Statement/`.
+- The tracker counts a placeholder as proved, since it has no `sorry`. `tools/check.sh` prints the number of placeholders left, the declarations with the tag `placeholder`.

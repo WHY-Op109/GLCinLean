@@ -48,7 +48,9 @@ status:
     uses is replaced by a real, fully proved definition; until then some are placeholders, marked
     `@[placeholder]` in GLCinLean/Statement/. The proof of the main theorem is the second goal.
     STATUS.md gives the current state and the number of placeholders left.
-  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  axioms: ["propext", "Classical.choice", "Quot.sound", "sorryAx"]
+  sorry_count: 1
+  sorry_in_definitions: 0
   main_results:
     - declaration: "GLCinLean.Statement.exists_isLanglandsFunctor_and_forall_isLanglandsFunctor_imp_isEquivalence"
       file: "GLCinLean/Statement/Conjecture.lean"

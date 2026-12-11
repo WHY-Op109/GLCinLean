@@ -1,0 +1,297 @@
+#!/usr/bin/env bash
+# The tests of the checks (prompts/rules-builds.md). Run from the root of a built checkout:
+#   tools/test-checks.sh
+# Each case gives a check an input that the check must reject, or one that it must accept, so that a
+# check that stops working, or that rejects too much, is seen. The Lean cases build temporary modules
+# named `Zz…CheckCase` under GLCinLean/ and delete them, with their build files, at the end. The
+# other cases work in a temporary folder.
+set -uo pipefail
+cd "$(git rev-parse --show-toplevel)" || exit 2
+export LAKE_CONFIG="${LAKE_CONFIG:-$PWD/.lake-config/lake-config.toml}"
+export LAKE_CACHE_DIR="${LAKE_CACHE_DIR:-$PWD/.lake/cache}"
+root=$PWD
+tmp=$(mktemp -d)
+cases=(GLCinLean/ZzTypoCheckCase GLCinLean/ZzWarnCheckCase GLCinLean/ZzDeclCheckCase GLCinLean/Statement/ZzDeclCheckCase)
+remove_cases() {
+  for c in "${cases[@]}"; do
+    rm -f "$c.lean"
+    rm -f .lake/build/lib/lean/"$c".* .lake/build/ir/"$c".*
+    rm -rf .lake/build/lib/lean/"$c" .lake/build/ir/"$c"
+  done
+}
+trap 'remove_cases; rm -rf "$tmp"' EXIT
+trap 'exit 130' INT TERM
+passed=0
+failed=()
+uvflags=(--quiet --no-project --with pyyaml --with jsonschema)
+if uv run --offline "${uvflags[@]}" python3 -c 'import yaml, jsonschema' >/dev/null 2>&1; then
+  uvflags=(--offline "${uvflags[@]}")
+fi
+repo() { uv run "${uvflags[@]}" python3 "$root/tools/check-repo.py" "$@"; }
+
+# expect NAME rejects PATTERN COMMAND...: the command must exit non-zero and print PATTERN.
+# expect NAME accepts PATTERN COMMAND...: the command must exit zero and, if PATTERN is not empty,
+# must not print it.
+expect() {
+  local name=$1 want=$2 pattern=$3; shift 3
+  local out code ok=0
+  out=$("$@" 2>&1); code=$?
+  if [ "$want" = rejects ]; then
+    [ $code -ne 0 ] && grep -qF -- "$pattern" <<<"$out" && ok=1
+  else
+    [ $code -eq 0 ] && { [ -z "$pattern" ] || ! grep -qF -- "$pattern" <<<"$out"; } && ok=1
+  fi
+  if [ $ok -eq 1 ]; then
+    passed=$((passed + 1)); echo "ok    $name"
+  else
+    failed+=("$name"); echo "FAIL  $name: expected the check to $want (exit $code)"
+    sed 's/^/      /' <<<"$out" | tail -15
+  fi
+}
+# out FILE CODE: prints FILE and exits with CODE, to test a saved output and its exit code.
+out() { cat "$1"; return "$2"; }
+
+echo "== Lean cases"
+cat > GLCinLean/ZzTypoCheckCase.lean <<'EOF'
+import GLCinLean.Statement.Enhanced
+theorem zzTypo (n : Nat) (h : n = m) : n = n := rfl
+EOF
+expect "a misspelled name is an error, not a new implicit variable" rejects "Unknown identifier" \
+  lake build GLCinLean.ZzTypoCheckCase
+
+cat > GLCinLean/ZzWarnCheckCase.lean <<'EOF'
+import GLCinLean.Statement.Enhanced
+example : 1 = 2 := sorry
+EOF
+lake build GLCinLean.ZzWarnCheckCase >"$tmp/warn.log" 2>&1
+expect "a warning outside the main theorem fails the warning check" rejects "ZzWarnCheckCase.lean" \
+  repo warnings "$tmp/warn.log"
+printf 'warning: GLCinLean/Statement/Conjecture.lean:442:8: declaration uses `sorry`\n' >"$tmp/main.log"
+expect "the sorry of the main theorem passes the warning check" accepts "" repo warnings "$tmp/main.log"
+
+cat > GLCinLean/Statement/ZzDeclCheckCase.lean <<'EOF'
+import GLCinLean.Statement.Enhanced
+namespace GLCinLean.Statement
+/-- A placeholder of the test. -/
+@[placeholder] opaque zzP : Type
+/-- A definition of the statement built over a placeholder, without the tag. -/
+def zzStatementDef : Type := zzP × Nat
+/-- A private definition of the statement built over a placeholder, without the tag. -/
+private def zzPriv : Type := zzP × Nat
+/-- A recursive placeholder: Lean generates `brecOn.go` for it, which is not reported. -/
+@[placeholder] inductive ZT
+  | leaf : zzP → ZT
+  | node : ZT → ZT → ZT
+mutual
+/-- A mutual pair over a placeholder. -/
+@[placeholder] inductive ZA
+  | mk : zzP → ZB → ZA
+/-- The other half of the pair, without the tag. -/
+inductive ZB
+  | leaf : ZB
+  | node : ZA → ZB
+end
+end GLCinLean.Statement
+EOF
+cat > GLCinLean/ZzDeclCheckCase.lean <<'EOF'
+import GLCinLean.Statement.ZzDeclCheckCase
+/-- A theorem with a `sorry`. -/
+theorem zzSorry : 1 = 1 := sorry
+/-- An `opaque` constant without the tag. -/
+opaque zzOpaque : Nat
+/-- A `partial def`, which compiles to an `opaque` constant. -/
+partial def zzPartial (n : Nat) : Nat := zzPartial n
+/-- An `initialize` declaration, which compiles to an `opaque` constant. -/
+initialize zzFlag : Bool ← pure true
+/-- A placeholder outside the statement. -/
+@[placeholder] opaque zzLibP : Type
+/-- An arbitrary choice, which names no particular object. -/
+noncomputable def zzChoice : Type := Classical.ofNonempty
+/-- A library definition built over a placeholder. -/
+def zzOverPlaceholder : Type := GLCinLean.Statement.zzP
+/-- A library definition that reaches a placeholder through a mutual pair. -/
+def zzUseB : GLCinLean.Statement.ZB := .leaf
+/-- A main theorem whose statement contains `sorry`. -/
+theorem zzMain : (sorry : Prop) := sorry
+EOF
+lake build GLCinLean.ZzDeclCheckCase >"$tmp/decl-build.log" 2>&1 ||
+  { echo "FAIL  the temporary modules of the declaration cases do not build:"; tail -20 "$tmp/decl-build.log"; }
+perl -pe 's/^import GLCinLean$/import GLCinLean\nimport GLCinLean.ZzDeclCheckCase/;
+  s/`GLCinLean\.Statement\.exists_isLanglandsFunctor_and_forall_isLanglandsFunctor_imp_isEquivalence/`zzMain/' \
+  tools/check-declarations.lean >"$tmp/check-case.lean"
+lake env lean "$tmp/check-case.lean" >"$tmp/decl.out" 2>&1
+decl_code=$?
+for pair in \
+  "a sorry in a theorem other than the main theorem|zzSorry uses the axioms [sorryAx]" \
+  "an opaque constant without the tag|zzOpaque (module GLCinLean.ZzDeclCheckCase) is an opaque constant without the tag" \
+  "a partial def|zzPartial (module GLCinLean.ZzDeclCheckCase) is an opaque constant without the tag" \
+  "an initialize declaration|zzFlag (module GLCinLean.ZzDeclCheckCase) is an opaque constant without the tag" \
+  "a placeholder outside the statement|zzLibP (module GLCinLean.ZzDeclCheckCase) has the tag \`placeholder\`" \
+  "an arbitrary choice without the tag|zzChoice (module GLCinLean.ZzDeclCheckCase) is an arbitrary choice" \
+  "a library declaration over a placeholder|zzOverPlaceholder (module GLCinLean.ZzDeclCheckCase) depends on the placeholders" \
+  "a library declaration over a placeholder through a mutual pair|zzUseB (module GLCinLean.ZzDeclCheckCase) depends on the placeholders" \
+  "the untagged half of a mutual pair over a placeholder|GLCinLean.Statement.ZB depends on the placeholders" \
+  "an untagged definition of the statement over a placeholder|GLCinLean.Statement.zzStatementDef depends on the placeholders" \
+  "an untagged private definition of the statement over a placeholder|zzPriv depends on the placeholders" \
+  "a sorry in the statement of the main theorem|the statement of zzMain contains \`sorry\`"; do
+  expect "${pair%%|*}" rejects "${pair#*|}" out "$tmp/decl.out" "$decl_code"
+done
+expect "the generated declarations of a recursive placeholder are not reported" accepts "ZT.brecOn" out "$tmp/decl.out" 0
+expect "the declaration check passes on the library" accepts "" lake env lean tools/check-declarations.lean
+remove_cases
+
+echo "== repository cases"
+f="$tmp/repo"
+mkdir -p "$f/GLCinLean/Statement" "$f/docs" "$f/tools"
+git -C "$f" init -q
+cat > "$f/GLCinLean.lean" <<'EOF'
+public import GLCinLean.A
+public meta import GLCinLean.D
+-- set_option in a comment is not a command
+EOF
+cat > "$f/GLCinLean/A.lean" <<'EOF'
+/-- A doc comment may name `set_option` and `#exit`. -/
+theorem a : True := by
+  set_option maxHeartbeats 0 in trivial
+EOF
+printf 'theorem b : True := trivial\n' >"$f/GLCinLean/B.lean"
+printf 'infix:50 " = " => Nat.add\n' >"$f/GLCinLean/C.lean"
+cat > "$f/GLCinLean/D.lean" <<'EOF'
+def quote : Char := '"'
+def s : String := "/-"
+set_option maxHeartbeats 0 in
+theorem d : True := trivial
+open Nat in notation "∧" => Nat.add
+scoped[Nat] infix:50 " = " => Nat.add
+open Nat in macro_rules | `(¬ $p) => `($p)
+public initialize zzD : Bool ← pure true
+notation:65 a
+  " /\ " b => Nat.add a b
+notation "∧VARIATION" => Nat.mul
+EOF
+# The variation selector U+FE01 is written by escape, so that this file has no hidden character.
+perl -CSD -i -pe 's/VARIATION/\x{FE01}/' "$f/GLCinLean/D.lean"
+printf 'local notation "𝔾" => Nat\n' >"$f/GLCinLean/Statement/S.lean"
+printf 'scoped[Foo] notation "𝔾" => Nat\n' >"$f/GLCinLean/Statement/T.lean"
+printf '# Doc\n\nSee `tools/missing.py`, `deadbeef:tools/gone.py` and `GLCinLean/A.lean`.\nHidden \xe2\x80\xae here.\nA variation selector \xef\xb8\x8f here.\n\n  ```\n  `tools/in-a-block.py`\n  ```\n' >"$f/docs/x.md"
+cp tools/formalization-v0.4.schema.json "$f/tools/"
+cat > "$f/formalization.yaml" <<'EOF'
+version: "v0.4"
+project:
+  name: "Test"
+  relationshp: "misspelled"
+status:
+  axioms: ["propext"]
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "Test.main"
+      axioms: ["propext"]
+EOF
+printf 'main-theorem: Test.main\nsorry-declarations: 1\nsorry-definitions: 0\naxioms-used: propext sorryAx\nmain-theorem-axioms: propext sorryAx\n' >"$f/decl.out"
+git -C "$f" add -A
+printf 'Hidden \xe2\x80\xae in a new file.\n' >"$f/docs/new.md"
+source_out="$tmp/source.out"
+repo --root "$f" source >"$source_out" 2>&1; source_code=$?
+for pair in \
+  "set_option in the source|GLCinLean/A.lean:3: \`set_option\`" \
+  "set_option after a character literal that is a quote|GLCinLean/D.lean:3: \`set_option\`" \
+  "a notation for = in the source|GLCinLean/C.lean:1: a notation for the logical symbol =" \
+  "a notation after open ... in|GLCinLean/D.lean:5: a notation for the logical symbol ∧" \
+  "a notation in the scoped[NS] form|GLCinLean/D.lean:6: a notation for the logical symbol =" \
+  "macro_rules after open ... in|GLCinLean/D.lean:7: a new elaborator, syntax or macro rule" \
+  "public initialize|GLCinLean/D.lean:8: \`initialize\`" \
+  "a notation over two lines with an ASCII logical symbol|GLCinLean/D.lean:9: a notation for the logical symbol /\\" \
+  "a logical symbol with a variation selector|GLCinLean/D.lean:11: a notation for the logical symbol ∧" \
+  "a notation in the statement's files|GLCinLean/Statement/S.lean:1: the statement's files declare no notation" \
+  "a scoped[NS] notation in the statement's files|GLCinLean/Statement/T.lean:1: the statement's files declare no notation"; do
+  expect "${pair%%|*}" rejects "${pair#*|}" out "$source_out" "$source_code"
+done
+expect "set_option in a comment or doc comment is not reported" accepts "A.lean:1:" out "$source_out" 0
+expect "the comment of the root file is not reported" accepts "GLCinLean.lean:3:" out "$source_out" 0
+expect "a hidden character" rejects "docs/x.md:4: the hidden character U+202E" repo --root "$f" hidden
+expect "a variation selector" rejects "docs/x.md:5: the hidden character U+FE0F" repo --root "$f" hidden
+expect "a hidden character in a new file" rejects "docs/new.md:1: the hidden character U+202E" repo --root "$f" hidden
+expect "a module that GLCinLean.lean does not import" rejects "GLCinLean/B.lean: GLCinLean.lean does not import" repo --root "$f" imports
+repo --root "$f" imports >"$tmp/imports.out" 2>&1
+expect "a module imported with public meta import is seen" accepts "GLCinLean/D.lean:" out "$tmp/imports.out" 0
+expect "a path that does not exist" rejects "\`tools/missing.py\` does not exist" repo --root "$f" paths
+expect "a path in git history that does not exist" rejects "\`deadbeef:tools/gone.py\` is not in git history" repo --root "$f" paths
+repo --root "$f" paths >"$tmp/paths.out" 2>&1
+expect "an existing path is not reported" accepts "GLCinLean/A.lean\` does not exist" out "$tmp/paths.out" 0
+expect "a path in an indented code block is not reported" accepts "in-a-block.py" out "$tmp/paths.out" 0
+expect "a key that the schema does not know" rejects "the key \`project.relationshp\` is not in the schema" repo --root "$f" formalization "$f/decl.out"
+expect "axioms that differ from the build" rejects "\`status.axioms\` is ['propext']" repo --root "$f" formalization "$f/decl.out"
+expect "a sorry count that differs from the build" rejects "\`status.sorry_count\` is 0" repo --root "$f" formalization "$f/decl.out"
+lake env lean tools/check-declarations.lean >"$tmp/real.out" 2>&1
+expect "this repository's formalization.yaml agrees with its build" accepts "" repo formalization "$tmp/real.out"
+
+echo "== scope cases"
+g="$tmp/scope"
+mkdir -p "$g/tools" "$g/GLCinLean" "$g/docs"
+git -C "$g" init -q -b main
+printf 'x\n' >"$g/tools/check.sh"; printf 'x\n' >"$g/GLCinLean/Foo.lean"; printf 'x\n' >"$g/docs/x.md"
+git -C "$g" add -A && git -C "$g" -c user.name=t -c user.email=t@t commit -qm base
+scope() { (cd "$g" && "$root/tools/check-scope.sh" "$@"); }
+expect "a branch that is the base commit" rejects "are the same commit" scope main main GLCinLean/Foo.lean
+git -C "$g" checkout -qb work
+printf 'y\n' >>"$g/GLCinLean/Foo.lean"
+git -C "$g" -c user.name=t -c user.email=t@t commit -qam allowed
+expect "a branch within its brief" accepts "" scope main work GLCinLean/Foo.lean
+git -C "$g" mv tools/check.sh GLCinLean/Moved.lean
+git -C "$g" -c user.name=t -c user.email=t@t commit -qm rename
+expect "a branch that moves a check into an allowed folder" rejects "tools/check.sh is protected" scope main work GLCinLean/
+printf 'y\n' >>"$g/docs/x.md"
+git -C "$g" -c user.name=t -c user.email=t@t commit -qam outside
+expect "a branch that changes a file outside its brief" rejects "docs/x.md is outside the files of the brief" scope main work GLCinLean/
+
+echo "== hook cases"
+h="$tmp/hook"
+git init -q --bare "$tmp/remote.git"
+git init -q -b main "$h"
+mkdir -p "$h/tools"
+cp tools/pre-push.sh "$h/tools/"
+printf '#!/bin/sh\nexit 1\n' >"$h/tools/check.sh"; chmod +x "$h/tools/check.sh"
+git -C "$h" add -A && git -C "$h" -c user.name=t -c user.email=t@t commit -qm base
+git -C "$h" remote add origin "$tmp/remote.git"
+printf '#!/bin/sh\nh="$(git rev-parse --show-toplevel)/tools/pre-push.sh"\n[ -x "$h" ] || { echo "pre-push: $h is missing" >&2; exit 1; }\nexec "$h"\n' >"$h/.git/hooks/pre-push"
+chmod +x "$h/.git/hooks/pre-push"
+expect "a push to main when the done check fails" rejects "the push to main is refused" git -C "$h" push -q origin main
+expect "a push to another branch does not run the done check" accepts "" git -C "$h" push -q origin main:other
+printf '#!/bin/sh\nexit 0\n' >"$h/tools/check.sh"
+git -C "$h" -c user.name=t -c user.email=t@t commit -qam pass
+printf 'new\n' >"$h/new.txt"
+expect "a push to main from a checkout with a new file" rejects "new files that git does not ignore" git -C "$h" push -q origin main
+rm "$h/new.txt"
+expect "a push to main when the done check passes" accepts "" git -C "$h" push -q origin main
+git -C "$h" rm -q tools/pre-push.sh
+git -C "$h" -c user.name=t -c user.email=t@t commit -qm "remove the hook script"
+expect "a push to main when the hook script is missing" rejects "is missing" git -C "$h" push -q origin main
+
+echo "== plan and reader cases"
+p="$tmp/plan"
+mkdir -p "$p/plans"
+printf "[[node]]\nid = 'A.a'\ndeps = ['B.b']\n" >"$p/plans/A.toml"
+printf "[[node]]\nid = 'B.b'\ndeps = ['A.a']\n" >"$p/plans/B.toml"
+expect "two module plans that import each other" rejects "cycle:" bash -c 'cd "$1" && python3 "$2"' _ "$p" "$root/tools/check-module-cycles.py"
+cat > "$tmp/reader.lean" <<'EOF'
+/-- The first. -/
+@[simp]
+theorem first : 1 = 1 := by
+  rfl
+
+@[simp] lemma second : 2 = 2 := rfl
+theorem third : 3 = 3 := by
+  rfl
+EOF
+expect "the reader keeps a declaration after a one-line @[simp] lemma" accepts "" \
+  bash -c 'out=$(python3 "$1" "$2"); for n in first second third; do grep -qE "(theorem|lemma) $n " <<<"$out" || exit 1; done' _ \
+  "$root/tools/read-lean.py" "$tmp/reader.lean"
+
+echo
+if [ ${#failed[@]} -eq 0 ]; then
+  echo "All $passed cases pass."
+else
+  echo "${#failed[@]} cases fail: ${failed[*]}"
+  exit 1
+fi

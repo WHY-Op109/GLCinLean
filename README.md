@@ -38,8 +38,13 @@ Agents do the work. The owner starts a session on Opus 5.5 at high effort, in au
 | `plans/` | the plan, in the format of the [tracker](https://github.com/bridgekat/tracker): `plans/GLCinLean/` is written here, `plans/Roadmap/<area>/` belongs to a Tau Ceti roadmap |
 | `plans-proof/` | the nodes that only the proof of the main theorem needs, in the same format; the tracker does not read it |
 | `tools/tracker` | the tracker, a git submodule |
-| `tools/check.sh` | the done check: build, lint, axioms, plan checks, `formalization.yaml`, and the number of placeholders left |
-| `tools/check-axioms.lean` | the axiom check of every declaration of `GLCinLean`, which `tools/check.sh` runs |
+| `tools/check.sh` | the done check: build, warnings, lint, the declaration check, plan checks, the repository check, and the number of placeholders left |
+| `tools/check-declarations.lean` | the declaration check, which `tools/check.sh` runs: the axioms of every declaration, no `sorry` in the statement of the main theorem, the placeholder rules |
+| `tools/check-repo.py` | the repository check, which `tools/check.sh` runs: the Lean source, hidden characters, the imports of `GLCinLean.lean`, the paths in the Markdown files, `formalization.yaml`, and the build's warnings |
+| `tools/formalization-v0.4.schema.json` | the schema of `formalization.yaml`, copied at a fixed commit of the standard |
+| `tools/pre-push.sh` | the git hook that runs the done check before a push to `main` |
+| `tools/check-scope.sh` | the check that a branch changes only the files of its brief and no protected file, before the session merges it |
+| `tools/test-checks.sh` | the tests of the checks: a case that each check must reject |
 | `tools/read-lean.py` | prints a Lean file or module without its proofs: doc comments, signatures and definitions |
 | `tools/check-module-cycles.py` | checks that no module plan of `plans/` imports another in a cycle, which the tracker does not check |
 | `tools/check-upstream-names.py` | checks that each Mathlib or Tau Ceti declaration that the plan names is in the module it names, at the pins |

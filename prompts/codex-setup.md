@@ -11,7 +11,7 @@ You run the session for a time only: the owner returns to Claude Code when Claud
    - `set -a; . ./.env; set +a` gives `HOST_SSH` and `TAUCETI`; `.env` is local and git ignores it. Write neither value into a tracked file.
    - `gh auth status`, and `gh pr list -R TauCetiProject/TauCeti --author WHY-Op109 --state open`.
    - `$TAUCETI workers` shows the workers that "Workers" in `STATUS.md` lists; the author workers and `repair` show the agent `codex`.
-   - The done check `tools/check.sh` passes. It also needs `uvx` and the network, for the check of `formalization.yaml`.
+   - The done check `tools/check.sh` passes, and the hook `tools/pre-push.sh` is installed (`prompts/rules-builds.md`).
 4. Test the wait. Run `tools/monitor.sh` in the foreground with the settings of "Monitor" in `STATUS.md`, the variables of `.env`, and `DAY_SECONDS=300`; it must end by itself within about five minutes. If a command of yours cannot wait that long, find the longest wait that works and use it as `DAY_SECONDS` in `prompts/codex-goal.md`.
 5. Make the first line of "Handoff" in `STATUS.md` "Mode: Codex (since <date>)". Commit and push to `main`.
 

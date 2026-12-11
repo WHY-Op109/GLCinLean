@@ -14,15 +14,16 @@ Follow Mathlib's [documentation style](https://mathlib.org/contribute/doc.html),
 ## Lean code
 
 - Follow Mathlib's [style guide](https://mathlib.org/contribute/style.html) and [naming conventions](https://mathlib.org/contribute/naming.html). The `Authors:` line names the contributors and the AI models, as Tau Ceti does.
-- No warnings, apart from the `sorry` that the current goal allows (`prompts/goal-statement.md`).
+- No warnings, apart from the `sorry` that the current goal allows (`prompts/goal-statement.md`); the done check fails on any other.
+- The library uses no command that changes how Lean reads or checks the code; the done check rejects them (`tools/check-repo.py`, "source"): `set_option`, `#` commands, `native_decide`, `partial def`, `initialize`, `run_cmd`, a global or scoped `macro`, `syntax` or `elab`, and a notation for a logical symbol. The files of `GLCinLean/Statement/` declare no notation or macro at all, so that their text means what it says. A test is an `example` or a theorem; a proof that needs more time is split, and a file near the length limit is split.
 - Read every statement adversarially: check quantifiers, the direction of implications and degenerate cases (empty, zero). In the statement and in every definition it reaches, never move a conclusion into a hypothesis or a structure field, use a `True`-like stand-in, or weaken a statement to make it provable or to remove a placeholder: each of these makes the statement weaker than the paper's. A lemma used in a proof may be weaker than the paper's, as long as it still proves what it is used for. A new `Prop`-valued definition needs a theorem that uses it or an example where it holds non-trivially.
 - Use the natural generality: the weakest assumptions and the weakest structure the mathematics needs, the general result first and special cases from it. No unused or over-strong hypotheses or instances, and no abstraction that nothing uses.
 - Give each definition the API that lets other files use it without unfolding it, including its universal property where it has one. Bundle a named concept instead of repeating its assumptions, and instantiate the Mathlib structures that emerge (module, ring, topology).
 - Give each new definition examples or test lemmas that show it behaves as expected.
-- Put each declaration in its canonical home, in subject folders as in Mathlib: one concept per file, under 1,000 lines, with minimal imports (never `import Mathlib`).
+- Put each declaration in its canonical home, in subject folders as in Mathlib: one concept per file, at most 998 lines (the linter warns from 999), with minimal imports (never `import Mathlib`).
 - Prefer robust automation (`simp`, `grind`, `omega`) to long rewrite chains, and split long proofs into lemmas.
 - A theorem's name spells its conclusion. Never name a declaration after its source; the source goes in the doc comment.
-- A rename updates every use in the same commit, including the ids in `plans/`, the text in `docs/` and `prompts/`, and the name of the main theorem in `tools/check-axioms.lean` and `formalization.yaml`.
+- A rename updates every use in the same commit, including the ids in `plans/`, the text in `docs/` and `prompts/`, and the name of the main theorem in `tools/check-declarations.lean` and `formalization.yaml`.
 - Code meant for Tau Ceti also meets [Tau Ceti Review's rubrics](https://github.com/TauCetiProject/TauCetiReview/tree/main/rubrics).
 
 ## Errors found in papers

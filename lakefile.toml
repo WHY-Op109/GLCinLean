@@ -7,6 +7,12 @@ lintDriver = "batteries/runLinter"
 
 [leanOptions]
 weak.linter.mathlibStandardSet = true
+# A name that is not in scope is an error, not a new implicit variable.
+autoImplicit = false
+relaxedAutoImplicit = false
+# The length limit of prompts/rules-lean.md.
+weak.linter.style.longFile = 1000
+weak.linter.style.longFileDefValue = 1000
 
 # Tau Ceti at a fixed commit of its `main`; Mathlib and Lean come through Tau Ceti. The pin moves
 # as `prompts/task-start.md` ("The pin") says.

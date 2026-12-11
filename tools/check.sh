@@ -1,55 +1,100 @@
 #!/usr/bin/env bash
 # The done check (prompts/rules-builds.md). Run from the root of a checkout or a worktree:
 #   tools/check.sh
-# It stops at the first failed step and exits non-zero. The steps:
-#   1. lake build          the library builds
-#   2. lake lint           Mathlib's linters pass
-#   3. axiom check         every declaration of GLCinLean uses only propext, Classical.choice and
-#                          Quot.sound; the main theorem may also use sorryAx (tools/check-axioms.lean)
-#   4. plan check          `lake exe tracker lint` has no error
-#   5. cycle check         tools/check-module-cycles.py finds no cycle in the plan
-#   6. formalization.yaml  the file is valid for its standard (needs uvx and the network)
-# It then prints the number of placeholders left in GLCinLean/Statement/.
-set -euo pipefail
-cd "$(git rev-parse --show-toplevel)"
+# It runs every step, lists the failed steps at the end, and exits non-zero when one fails. The steps:
+#   1. build          `lake build` passes
+#   2. warnings       the build prints no warning for a file of this repository, apart from the
+#                     `sorry` of the main theorem
+#   3. lint           `lake lint` passes
+#   4. declarations   tools/check-declarations.lean: the axioms of every declaration, no `sorry` in
+#                     the statement of the main theorem, and the placeholder rules
+#   5. plan           `lake exe tracker lint` has no error
+#   6. cycles         tools/check-module-cycles.py finds no cycle between the modules of the plan
+#   7. source         tools/check-repo.py source, hidden, imports and paths: the Lean source, hidden
+#                     characters, the imports of GLCinLean.lean, the paths in the Markdown files
+#   8. formalization  tools/check-repo.py formalization: formalization.yaml against its schema and
+#                     the output of step 4
+# It then prints the number of placeholders left, from step 4.
+# Steps 2, 7 and 8 run Python with PyYAML and jsonschema through `uv`, which fetches them once and
+# then runs offline.
+set -uo pipefail
+cd "$(git rev-parse --show-toplevel)" || exit 2
 export LAKE_CONFIG="${LAKE_CONFIG:-$PWD/.lake-config/lake-config.toml}"
 export LAKE_CACHE_DIR="${LAKE_CACHE_DIR:-$PWD/.lake/cache}"
 
-# The schema of formalization.yaml, at a fixed commit of the standard; the schema reads the
-# version from the file.
-SCHEMA=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/formalization.schema.json
-
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+failed=()
 step() { printf '\n== %s\n' "$1"; }
-
-step "1. lake build"
-lake build
-
-step "2. lake lint"
-lake lint
-
-step "3. axiom check"
-lake env lean tools/check-axioms.lean
-
-step "4. plan check"
-lint_out=$(lake exe tracker lint 2>&1) || { echo "$lint_out"; exit 1; }
-if grep -q '^error' <<<"$lint_out"; then
-  grep '^error' <<<"$lint_out"
-  exit 1
+fail() { failed+=("$1"); }
+# Once uv has fetched PyYAML and jsonschema, it runs offline, so that the check needs no network.
+uvflags=(--quiet --no-project --with pyyaml --with jsonschema)
+if uv run --offline "${uvflags[@]}" python3 -c 'import yaml, jsonschema' >/dev/null 2>&1; then
+  uvflags=(--offline "${uvflags[@]}")
 fi
-echo "no error ($(grep -c '^warning' <<<"$lint_out" || true) warnings)"
+repo() { uv run "${uvflags[@]}" python3 tools/check-repo.py "$@"; }
 
-step "5. cycle check"
-python3 tools/check-module-cycles.py
-
-step "6. formalization.yaml"
-if [ -f formalization.yaml ]; then
-  uvx --quiet check-jsonschema --schemafile "$SCHEMA" formalization.yaml
+step "1. build"
+lake build >"$tmp/build.log" 2>&1
+build=$?
+if [ $build -eq 0 ]; then
+  grep -E '^warning|Build completed' "$tmp/build.log"
 else
-  echo "formalization.yaml is missing"
-  exit 1
+  cp "$tmp/build.log" .lake/check-build.log
+  tail -n 150 "$tmp/build.log"
+  echo "The full build log is in .lake/check-build.log. Fix the errors it shows."
+  fail "1. build"
+fi
+
+step "2. warnings"
+repo warnings "$tmp/build.log" || fail "2. warnings"
+
+step "3. lint"
+lake lint || fail "3. lint"
+
+step "4. declarations"
+if [ $build -eq 0 ] && lake env lean tools/check-declarations.lean >"$tmp/declarations.out" 2>&1; then
+  cat "$tmp/declarations.out"
+else
+  cat "$tmp/declarations.out" 2>/dev/null
+  fail "4. declarations"
+fi
+
+step "5. plan"
+lint_out=$(lake exe tracker lint 2>&1)
+if [ $? -ne 0 ] || grep -q '^error' <<<"$lint_out"; then
+  grep '^error' <<<"$lint_out" || echo "$lint_out"
+  fail "5. plan"
+else
+  echo "no error ($(grep -c '^warning' <<<"$lint_out") warnings)"
+fi
+
+step "6. cycles"
+python3 tools/check-module-cycles.py || fail "6. cycles"
+
+step "7. source"
+for c in source hidden imports paths; do repo "$c" || fail "7. source ($c)"; done
+
+step "8. formalization"
+if grep -q '^main-theorem:' "$tmp/declarations.out" 2>/dev/null; then
+  repo formalization "$tmp/declarations.out" || fail "8. formalization"
+else
+  repo formalization || true
+  echo "the axioms and sorry counts were not compared, since step 4 failed"
+  fail "8. formalization"
 fi
 
 step "placeholders"
-echo "$(grep -rho '@\[placeholder\]' GLCinLean/Statement | wc -l | tr -d ' ') left in GLCinLean/Statement/"
+if grep -q '^placeholders:' "$tmp/declarations.out" 2>/dev/null; then
+  echo "$(sed -n 's/^placeholders: //p' "$tmp/declarations.out") left in GLCinLean/Statement/"
+else
+  echo "unknown, since step 4 failed"
+fi
 
-printf '\nThe done check passes.\n'
+if [ ${#failed[@]} -eq 0 ]; then
+  printf '\nThe done check passes.\n'
+else
+  printf '\nThe done check fails. Failed steps: %s\n' "${failed[*]}"
+  printf 'Each failure above says what to do.\n'
+  exit 1
+fi

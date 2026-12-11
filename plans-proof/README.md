@@ -20,7 +20,7 @@ The layout and the node format are those of `plans/`: `plans-proof/GLCinLean/` f
 
 ## Obligations of the proof
 
-Two planned theorems in `GLCinLean/GeometricLanglands/Functor/Coarse.toml` connect the statement with [GLC1]:
+Two planned theorems in `plans-proof/GLCinLean/GeometricLanglands/Functor/Coarse.toml` connect the statement with [GLC1]:
 
 - `Langlands.isLanglandsFunctor_iff_comp_psi_iso_coarse`: the second property of `Statement.IsLanglandsFunctor` holds exactly when `Ψ ∘ F ≃ 𝕃_{G,coarse}` as functors of ∞-categories ([GLC1] Thm. 1.2.4).
 - `Langlands.isEquivalence_iff_of_isLanglandsFunctor`: two functors with the two properties are naturally equivalent as functors of ∞-categories, so one is an equivalence exactly when the other is. With the comparison theorem, `𝕃_G` of [GLC1] Cor. 1.6.5 is one such functor.
