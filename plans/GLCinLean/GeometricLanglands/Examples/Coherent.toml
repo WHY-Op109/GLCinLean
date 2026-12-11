@@ -1,0 +1,43 @@
+desc = 'Coherent and perfect complexes of quasi-coherent sheaves over ℂ: the skyscraper sheaf at the origin of the affine line, the Laurent polynomials on the affine line, and the residue field of the dual numbers. The holding and failing cases of Sheaves.Coherent, Sheaves.PerfectComplex and the roadmap predicate Sheaves.IsPerfectComplex.'
+
+[[node]]
+id = 'GLCinLean.Examples.mem_coherent_skyscraper_affineLine'
+kind = 'theorem'
+desc = 'Let 𝔸¹ = Spec ℂ[x] over ℂ, and let ℂ₀ be the quasi-coherent sheaf on 𝔸¹ of the ℂ[x]-module ℂ[x]/(x), the skyscraper sheaf at the origin, in cohomological degree 0, as an object of QCoh(𝔸¹) (Sheaves.QCoh). Then ℂ₀ is coherent (Sheaves.Coherent): it is bounded, and its one cohomology module ℂ[x]/(x) is finitely generated over the noetherian ring ℂ[x]. ℂ₀ is not zero and not a vector bundle, so the example is not the structure sheaf. With Examples.not_mem_coherent_laurentPolynomial_affineLine it shows that Sheaves.Coherent is neither all of QCoh nor empty. Provider: here. Upstream declarations used: `Polynomial` (`Mathlib.Algebra.Polynomial.Basic`), `AlgebraicGeometry.tilde` (`Mathlib.AlgebraicGeometry.Modules.Tilde`).'
+deps = ['GLCinLean.Sheaves.Coherent', 'GLCinLean.Sheaves.QCoh', 'GLCinLean.Derived.affineScheme']
+source = '[IndCoh] §§1.1.1–1.1.2'
+
+[[node]]
+id = 'GLCinLean.Examples.not_mem_coherent_laurentPolynomial_affineLine'
+kind = 'theorem'
+desc = 'Let 𝔸¹ = Spec ℂ[x] over ℂ, and let F be the quasi-coherent sheaf on 𝔸¹ of the ℂ[x]-module ℂ[x, x⁻¹] (`LaurentPolynomial ℂ`), the direct image of the structure sheaf of 𝔸¹ ∖ {0}, in cohomological degree 0, as an object of QCoh(𝔸¹) (Sheaves.QCoh). Then F is not coherent (¬ Sheaves.Coherent): it is bounded, but ℂ[x, x⁻¹] is not finitely generated over ℂ[x], since a finite set of elements has a bound on the order of the poles at 0 and x^{−n} lies beyond it for n large. F is bounded and in the heart, so the failure is the finiteness of the cohomology and not boundedness. Provider: here. Upstream declarations used: `Polynomial` (`Mathlib.Algebra.Polynomial.Basic`), `LaurentPolynomial` (`Mathlib.Algebra.Polynomial.Laurent`), `AlgebraicGeometry.tilde` (`Mathlib.AlgebraicGeometry.Modules.Tilde`).'
+deps = ['GLCinLean.Sheaves.Coherent', 'GLCinLean.Sheaves.QCoh', 'GLCinLean.Derived.affineScheme']
+source = '[IndCoh] §§1.1.1–1.1.2'
+
+[[node]]
+id = 'GLCinLean.Examples.isPerfectComplex_skyscraper_affineLine'
+kind = 'theorem'
+desc = 'Let 𝔸¹ = Spec ℂ[x] over ℂ, as a scheme, and let ℂ₀ be the sheaf of O_{𝔸¹}-modules of the ℂ[x]-module ℂ[x]/(x), in degree 0, as an object of `DerivedCategory (𝔸¹).Modules`. Then ℂ₀ is perfect (Sheaves.IsPerfectComplex): the Koszul complex 0 → O → O → 0, with the map multiplication by x in degrees −1 and 0, is a strictly perfect complex on all of 𝔸¹, with a quasi-isomorphism to ℂ₀. ℂ₀ is not locally free, so the example is not a vector bundle in degree 0, and it is not the check “O_X is perfect” of Sheaves.IsPerfectComplex. With Examples.not_isPerfectComplex_residueField_dualNumbers it shows that the predicate is neither always true nor always false on bounded complexes with coherent cohomology. Provider: here. Upstream declarations used: `Polynomial` (`Mathlib.Algebra.Polynomial.Basic`), `AlgebraicGeometry.tilde` (`Mathlib.AlgebraicGeometry.Modules.Tilde`), `DerivedCategory` (`Mathlib.Algebra.Homology.DerivedCategory.Basic`).'
+deps = ['GLCinLean.Sheaves.IsPerfectComplex']
+source = '[StacksProject] Definition 20.49.1 (tag 08CM)'
+
+[[node]]
+id = 'GLCinLean.Examples.not_isPerfectComplex_residueField_dualNumbers'
+kind = 'theorem'
+desc = 'Let D = Spec ℂ[ε]/(ε²), the scheme of the dual numbers over ℂ (`DualNumber ℂ`), and let ℂ be its residue field, as the sheaf of O_D-modules of the module ℂ[ε]/(ε²)/(ε), in degree 0, as an object of `DerivedCategory D.Modules`. Then ℂ is not perfect (¬ Sheaves.IsPerfectComplex). Proof: D has one point, so a perfect complex on D is quasi-isomorphic to a bounded complex of finite free ℂ[ε]/(ε²)-modules, and then Tor_i(ℂ, ℂ) over ℂ[ε]/(ε²) is zero for i large. But the free resolution ⋯ → ℂ[ε]/(ε²) → ℂ[ε]/(ε²) → ℂ, each map multiplication by ε, gives Tor_i(ℂ, ℂ) = ℂ for every i ≥ 0. The object is bounded, nonzero and has coherent cohomology, so the failure is the finite Tor-amplitude and not boundedness or finiteness. Provider: here. Upstream declarations used: `DualNumber` (`Mathlib.Algebra.DualNumber`), `AlgebraicGeometry.tilde` (`Mathlib.AlgebraicGeometry.Modules.Tilde`), `DerivedCategory` (`Mathlib.Algebra.Homology.DerivedCategory.Basic`).'
+deps = ['GLCinLean.Sheaves.IsPerfectComplex']
+source = '[StacksProject] Definition 20.49.1 (tag 08CM)'
+
+[[node]]
+id = 'GLCinLean.Examples.mem_perfectComplex_skyscraper_affineLine'
+kind = 'theorem'
+desc = 'Let 𝔸¹ and ℂ₀ be as in Examples.mem_coherent_skyscraper_affineLine, with ℂ₀ as an object of QCoh(𝔸¹) (Sheaves.QCoh). Then ℂ₀ is a perfect complex (Sheaves.PerfectComplex). Proof: 𝔸¹ is a quasi-compact quasi-separated classical scheme, so membership is `PerfectDerived` of Sheaves.schemeQCoh, which is equivalent to the roadmap predicate on the image of ℂ₀ (Sheaves.perfectDerived_iff_isPerfectComplex), and that holds by Examples.isPerfectComplex_skyscraper_affineLine. With Examples.not_mem_perfectComplex_residueField_dualNumbers it shows that Sheaves.PerfectComplex is neither all of QCoh nor empty. Provider: here.'
+deps = ['GLCinLean.Sheaves.PerfectComplex', 'GLCinLean.Sheaves.perfectDerived_iff_isPerfectComplex', 'GLCinLean.Examples.isPerfectComplex_skyscraper_affineLine', 'GLCinLean.Examples.mem_coherent_skyscraper_affineLine']
+source = '[StacksProject] Definition 20.49.1 (tag 08CM)'
+
+[[node]]
+id = 'GLCinLean.Examples.not_mem_perfectComplex_residueField_dualNumbers'
+kind = 'theorem'
+desc = 'Let D = Spec ℂ[ε]/(ε²) over ℂ and its residue field ℂ be as in Examples.not_isPerfectComplex_residueField_dualNumbers, with ℂ as an object of QCoh(D) (Sheaves.QCoh) for D as a derived affine scheme (Derived.affineScheme). Then ℂ is not a perfect complex (¬ Sheaves.PerfectComplex). Proof: D is a quasi-compact quasi-separated classical scheme, so membership is equivalent to the roadmap predicate on the image of ℂ (Sheaves.perfectDerived_iff_isPerfectComplex), which fails by Examples.not_isPerfectComplex_residueField_dualNumbers. The object ℂ is bounded and has coherent cohomology, so the failure is the finite Tor-amplitude and not a finiteness of the cohomology. Provider: here.'
+deps = ['GLCinLean.Sheaves.PerfectComplex', 'GLCinLean.Sheaves.perfectDerived_iff_isPerfectComplex', 'GLCinLean.Examples.not_isPerfectComplex_residueField_dualNumbers', 'GLCinLean.Derived.affineScheme']
+source = '[StacksProject] Definition 20.49.1 (tag 08CM)'

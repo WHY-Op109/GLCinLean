@@ -1,0 +1,64 @@
+desc = 'The DG category Vect_ℂ of complexes of complex vector spaces: compact objects, eventually coconnective objects, equivalences, natural equivalences and equivalences of mapping spaces, the properties that the statement uses for its DG categories. The examples are stated through the placeholders of `GLCinLean/Statement/Enhanced.lean`, so each can be proved only after the placeholders that it names are replaced.'
+
+[[node]]
+id = 'GLCinLean.Examples.isCompact_vectUnit'
+kind = 'theorem'
+desc = 'Let Vect_ℂ be the DG category of complexes of complex vector spaces (Infinity.derivedVect for the field ℂ), as a term of Statement.DGCat ℂ. The object ℂ, in cohomological degree 0, is compact (Statement.DGCat.IsCompact). Proof: Hom(ℂ, −) in the homotopy category is H⁰, which commutes with coproducts, so ℂ is compact by Infinity.compactObject_iff_homotopyCategory (ii); this is the check of that node, read through Statement.DGCat.IsCompact. Statement.DGCat and Statement.DGCat.IsCompact are placeholders, so the theorem can be proved only after they are replaced (by Infinity.linearCategory and Infinity.compactObject). With Examples.not_isCompact_vectSumNat it shows that Statement.DGCat.IsCompact is neither always true nor always false; Vect_ℂ is not the zero category and ℂ is not a zero object, so the example is not degenerate. Provider: here.'
+deps = ['GLCinLean.Statement.DGCat.IsCompact', 'GLCinLean.Infinity.derivedVect', 'GLCinLean.Infinity.compactObject_iff_homotopyCategory', 'GLCinLean.Infinity.linearCategory', 'GLCinLean.Infinity.compactObject']
+source = '[AGKRRV] §0.9.2'
+
+[[node]]
+id = 'GLCinLean.Examples.not_isCompact_vectSumNat'
+kind = 'theorem'
+desc = 'Let Vect_ℂ be as in Examples.isCompact_vectUnit. The coproduct ⊕_{n ∈ ℕ} ℂ of countably many copies of ℂ, in cohomological degree 0, is not compact (¬ Statement.DGCat.IsCompact): its identity map does not factor through a finite subsum, so Hom(⊕_ℕ ℂ, −) does not commute with coproducts (Infinity.compactObject_iff_homotopyCategory (ii)). It rules out the reading of compactness as always true, under which the first property of Statement.IsLanglandsFunctor would constrain every object, on a nonzero object of a nonzero category. The theorem can be proved only after Statement.DGCat and Statement.DGCat.IsCompact are replaced. Provider: here.'
+deps = ['GLCinLean.Statement.DGCat.IsCompact', 'GLCinLean.Infinity.derivedVect', 'GLCinLean.Infinity.compactObject_iff_homotopyCategory', 'GLCinLean.Infinity.linearCategory', 'GLCinLean.Infinity.compactObject']
+source = '[AGKRRV] §0.9.2'
+
+[[node]]
+id = 'GLCinLean.Examples.isEventuallyCoconnective_vectSumNegShift'
+kind = 'theorem'
+desc = 'Let Vect_ℂ (Infinity.derivedVect for the field ℂ) carry its standard t-structure (Infinity.enhancedDerivedCategoryTStructure), with cohomological indices, as a term of Statement.TStructuredDGCat ℂ. Let E = ⊕_{n ≥ 0} ℂ[−n], whose cohomology is ℂ in each degree n ≥ 0 and zero in negative degrees. Then E is eventually coconnective (Statement.TStructuredDGCat.IsEventuallyCoconnective), because it lies in Vect^{≥0}. E is not bounded above, so the example also shows that the condition bounds only one side, and it rules out a reading as “bounded” or “in the heart”. On the homotopy category the condition is `CategoryTheory.Triangulated.TStructure.plus`. The theorem can be proved only after Statement.TStructuredDGCat, Statement.TStructuredDGCat.toDGCat and Statement.TStructuredDGCat.IsEventuallyCoconnective are replaced (by Infinity.tStructure and Infinity.eventuallyCoconnective). Provider: here. Upstream declarations used: `CategoryTheory.Triangulated.TStructure.plus` (`Mathlib.CategoryTheory.Triangulated.TStructure.Basic`).'
+deps = ['GLCinLean.Statement.TStructuredDGCat.IsEventuallyCoconnective', 'GLCinLean.Infinity.derivedVect', 'GLCinLean.Infinity.enhancedDerivedCategoryTStructure', 'GLCinLean.Infinity.eventuallyCoconnective', 'GLCinLean.Infinity.tStructure']
+source = '[AGKRRV] §0.9.5; [GLC1] Cor. 1.6.5'
+
+[[node]]
+id = 'GLCinLean.Examples.not_isEventuallyCoconnective_vectSumShift'
+kind = 'theorem'
+desc = 'Let Vect_ℂ with its standard t-structure be as in Examples.isEventuallyCoconnective_vectSumNegShift. The object ⊕_{n ≥ 0} ℂ[n], whose cohomology is ℂ in each degree −n ≤ 0, is not eventually coconnective (¬ Statement.TStructuredDGCat.IsEventuallyCoconnective): for every integer m it has nonzero cohomology in a degree below −m, so it lies in no Vect^{≥−m}. It rules out the reading of the condition as always true. Together with Examples.isEventuallyCoconnective_vectSumNegShift it checks the direction of the cohomological indices: with homological indices the two answers would swap. The theorem can be proved only after the placeholders named in that node are replaced. Provider: here. Upstream declarations used: `CategoryTheory.Triangulated.TStructure.plus` (`Mathlib.CategoryTheory.Triangulated.TStructure.Basic`).'
+deps = ['GLCinLean.Statement.TStructuredDGCat.IsEventuallyCoconnective', 'GLCinLean.Infinity.derivedVect', 'GLCinLean.Infinity.enhancedDerivedCategoryTStructure', 'GLCinLean.Infinity.eventuallyCoconnective', 'GLCinLean.Infinity.tStructure']
+source = '[AGKRRV] §0.9.5; [GLC1] Cor. 1.6.5'
+
+[[node]]
+id = 'GLCinLean.Examples.isEquivalence_vectShift'
+kind = 'theorem'
+desc = 'Let Vect_ℂ (Infinity.derivedVect for the field ℂ) be a term of Statement.DGCat ℂ. The shift functor V ↦ V[1], as a continuous functor Vect_ℂ → Vect_ℂ (Statement.DGFun), is an equivalence (Statement.DGFun.IsEquivalence): the shift V ↦ V[−1] is an inverse, with natural equivalences of both composites with the identity functor (Statement.DGNatIso). The functor is not the identity, so the example is not the case of the identity functor, for which the property holds for a trivial reason. The shift functor of this node is also used by Examples.isEmpty_dgNatIso_id_vectShift and Examples.isEmpty_mapsEquiv_id_id_vectShift. The theorem can be proved only after Statement.DGFun, Statement.DGFun.comp, Statement.DGFun.id, Statement.DGNatIso and Statement.DGFun.IsEquivalence are replaced (by Infinity.continuousLinearFunctor and Infinity.linearEquivalence). Provider: here.'
+deps = ['GLCinLean.Statement.DGFun.IsEquivalence', 'GLCinLean.Infinity.derivedVect', 'GLCinLean.Infinity.continuousLinearFunctor', 'GLCinLean.Infinity.linearEquivalence']
+source = '[GLC1] Conj. 1.6.7; [AGKRRV] §0.9.4'
+
+[[node]]
+id = 'GLCinLean.Examples.not_isEquivalence_vectDouble'
+kind = 'theorem'
+desc = 'Let Vect_ℂ be as in Examples.isEquivalence_vectShift. The continuous functor V ↦ V ⊕ V from Vect_ℂ to Vect_ℂ is not an equivalence (¬ Statement.DGFun.IsEquivalence): an equivalence is essentially surjective, but ℂ is equivalent to no W ⊕ W, because the dimension of H⁰(W ⊕ W) = H⁰(W) ⊕ H⁰(W) is even or infinite, so it is never 1. It is a nonzero continuous functor between nonzero categories, so it rules out the reading of the conclusion of the main theorem as always true. The theorem can be proved only after the placeholders named in Examples.isEquivalence_vectShift are replaced. Provider: here.'
+deps = ['GLCinLean.Statement.DGFun.IsEquivalence', 'GLCinLean.Infinity.derivedVect', 'GLCinLean.Infinity.continuousLinearFunctor', 'GLCinLean.Infinity.linearEquivalence']
+source = '[GLC1] Conj. 1.6.7; [AGKRRV] §0.9.4'
+
+[[node]]
+id = 'GLCinLean.Examples.isEmpty_dgNatIso_id_vectShift'
+kind = 'theorem'
+desc = 'Let Vect_ℂ and the shift functor [1] : V ↦ V[1] be as in Examples.isEquivalence_vectShift. There is no natural equivalence between the identity functor of Vect_ℂ (Statement.DGFun.id) and [1]: the type Statement.DGNatIso (Statement.DGFun.id Vect_ℂ) [1] is empty. Its component at ℂ would be an equivalence ℂ ≃ ℂ[1], but H⁰(ℂ) = ℂ and H⁰(ℂ[1]) = 0, with cohomological indices. Together with the natural equivalences of Examples.isEquivalence_vectShift, between functors that are not both the identity, it shows that Nonempty (Statement.DGNatIso F G), which Statement.DGFun.IsEquivalence uses, is neither always true nor always false. The theorem can be proved only after Statement.DGFun, Statement.DGFun.id and Statement.DGNatIso are replaced (by Infinity.continuousLinearFunctor and its natural equivalences). Provider: here.'
+deps = ['GLCinLean.Statement.DGNatIso', 'GLCinLean.Statement.DGFun.id', 'GLCinLean.Infinity.derivedVect', 'GLCinLean.Infinity.continuousLinearFunctor', 'GLCinLean.Examples.isEquivalence_vectShift']
+source = '[AGKRRV] §0.9.4'
+
+[[node]]
+id = 'GLCinLean.Examples.nonempty_mapsEquiv_id_id_id_vect'
+kind = 'theorem'
+desc = 'Let Vect_ℂ be as in Examples.isEquivalence_vectShift and id its identity functor (Statement.DGFun.id). The type Statement.DGFun.MapsEquiv id id id has a term: the identity equivalences Maps(b, c) ≃ Maps(b, c), natural in b and c together, which are the adjunction of the identity functor with itself (Infinity.rightAdjoint). It is the holding case, on Vect_ℂ, of Nonempty (Statement.DGFun.MapsEquiv H J T), the form of the second property of Statement.IsLanglandsFunctor. With Examples.isEmpty_mapsEquiv_id_id_vectShift it shows that this condition is neither always true nor always false, before the objects of the statement are built. The theorem can be proved only after Statement.DGFun, Statement.DGFun.id and Statement.DGFun.MapsEquiv are replaced. Provider: here.'
+deps = ['GLCinLean.Statement.DGFun.MapsEquiv', 'GLCinLean.Statement.DGFun.id', 'GLCinLean.Infinity.derivedVect', 'GLCinLean.Infinity.rightAdjoint']
+source = '[AGKRRV] §0.9.2'
+
+[[node]]
+id = 'GLCinLean.Examples.isEmpty_mapsEquiv_id_id_vectShift'
+kind = 'theorem'
+desc = 'Let Vect_ℂ, its identity functor id and the shift functor [1] be as in Examples.isEquivalence_vectShift. The type Statement.DGFun.MapsEquiv id id [1] is empty: a term gives, at b = c = ℂ, an equivalence of spaces Maps(ℂ, ℂ) ≃ Maps(ℂ, ℂ[1]), whose sets of components are ℂ and Ext¹(ℂ, ℂ) = 0, which differ. This is the computation that Examples.trivialGroup_not_isLanglandsFunctor_shift makes inside the objects of the statement. The theorem can be proved only after Statement.DGFun, Statement.DGFun.id and Statement.DGFun.MapsEquiv are replaced. Provider: here.'
+deps = ['GLCinLean.Statement.DGFun.MapsEquiv', 'GLCinLean.Statement.DGFun.id', 'GLCinLean.Infinity.derivedVect', 'GLCinLean.Infinity.mappingSpaces', 'GLCinLean.Examples.isEquivalence_vectShift']
+source = '[AGKRRV] §0.9.2'

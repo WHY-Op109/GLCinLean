@@ -1,0 +1,8 @@
+desc = 'The Ran space of ℙ¹ over ℂ: a pseudo-proper map that is not representable.'
+
+[[node]]
+id = 'GLCinLean.Examples.pseudoProper_ran_projectiveLine'
+kind = 'theorem'
+desc = 'The map from Ran(ℙ¹) (GLCinLean.Ran, for the projective line over ℂ) to Spec ℂ is pseudo-proper (Derived.PseudoProper), by Ran.pseudoProper_of_isProper for the proper scheme ℙ¹ over ℂ. Ran(ℙ¹) is not a scheme, so the example is not the case of a proper map; it is the map whose pushforward Loc and the Hecke action use, as a theorem with no hypotheses. Provider: here. Upstream declarations used: `TauCeti.AlgebraicGeometry.projectiveLine` (`TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine.Basic`), `TauCeti.SymmetricAlgebra.instIsProperOver` (`TauCeti.AlgebraicGeometry.ProjectiveSpectrum.SymmetricAlgebra`).'
+deps = ['GLCinLean.Derived.PseudoProper', 'GLCinLean.Ran', 'GLCinLean.Ran.pseudoProper_of_isProper']
+source = '[GaitsgoryAtiyahBott] §1.5.1, Prop. 4.1.3'

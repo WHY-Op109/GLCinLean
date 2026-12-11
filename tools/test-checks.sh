@@ -113,11 +113,22 @@ def zzOverPlaceholder : Type := GLCinLean.Statement.zzP
 def zzUseB : GLCinLean.Statement.ZB := .leaf
 /-- A main theorem whose statement contains `sorry`. -/
 theorem zzMain : (sorry : Prop) := sorry
+/-- A counterexample with a hypothesis. -/
+@[counterexample] theorem zzCexHyp (n : Nat) : ¬ (n + 1 = 0) := Nat.succ_ne_zero n
+/-- A counterexample that rests on a junk value. -/
+@[counterexample] theorem zzCexJunk : ¬ ((1 : Nat) / 0 ≠ 0) := fun h => h (Nat.div_zero 1)
+/-- A helper that rests on a junk value. -/
+theorem zzJunkHelper : (1 : Nat) / 0 = 0 := Nat.div_zero 1
+/-- A counterexample that rests on a junk value through a helper. -/
+@[counterexample] theorem zzCexJunkHelper : ¬ ((1 : Nat) / 0 ≠ 0) := fun h => h zzJunkHelper
+/-- A counterexample of the right form. -/
+@[counterexample] theorem zzCexGood : ¬ ∀ n : Nat, n + 1 = 1 := fun h => absurd (h 1) (by decide)
 EOF
 lake build GLCinLean.ZzDeclCheckCase >"$tmp/decl-build.log" 2>&1 ||
   { echo "FAIL  the temporary modules of the declaration cases do not build:"; tail -20 "$tmp/decl-build.log"; }
 perl -pe 's/^import GLCinLean$/import GLCinLean\nimport GLCinLean.ZzDeclCheckCase/;
-  s/`GLCinLean\.Statement\.exists_isLanglandsFunctor_and_forall_isLanglandsFunctor_imp_isEquivalence/`zzMain/' \
+  s/`GLCinLean\.Statement\.exists_isLanglandsFunctor_and_forall_isLanglandsFunctor_imp_isEquivalence/`zzMain/;
+  s/^def statementExamples : List Name := \[\]/def statementExamples : List Name := [`zzMissingExample, `zzCexHyp, `zzSorry]/' \
   tools/check-declarations.lean >"$tmp/check-case.lean"
 lake env lean "$tmp/check-case.lean" >"$tmp/decl.out" 2>&1
 decl_code=$?
@@ -133,10 +144,17 @@ for pair in \
   "the untagged half of a mutual pair over a placeholder|GLCinLean.Statement.ZB depends on the placeholders" \
   "an untagged definition of the statement over a placeholder|GLCinLean.Statement.zzStatementDef depends on the placeholders" \
   "an untagged private definition of the statement over a placeholder|zzPriv depends on the placeholders" \
-  "a sorry in the statement of the main theorem|the statement of zzMain contains \`sorry\`"; do
+  "a sorry in the statement of the main theorem|the statement of zzMain contains \`sorry\`" \
+  "a counterexample with a hypothesis|zzCexHyp has the tag \`counterexample\` but is not a theorem without hypotheses" \
+  "a counterexample that rests on a junk value|the counterexample zzCexJunk uses the junk-value lemmas [Nat.div_zero]" \
+  "a counterexample that rests on a junk value through a helper|the counterexample zzCexJunkHelper uses the junk-value lemmas [Nat.div_zero]" \
+  "a missing example of the statement|the example zzMissingExample of the statement is missing" \
+  "an example of the statement with hypotheses|the example zzCexHyp of the statement has hypotheses"; do
   expect "${pair%%|*}" rejects "${pair#*|}" out "$tmp/decl.out" "$decl_code"
 done
 expect "the generated declarations of a recursive placeholder are not reported" accepts "ZT.brecOn" out "$tmp/decl.out" 0
+expect "a counterexample of the right form is not reported" accepts "zzCexGood" out "$tmp/decl.out" 0
+expect "a theorem of the statement's examples without hypotheses is not reported" accepts "example zzSorry" out "$tmp/decl.out" 0
 expect "the declaration check passes on the library" accepts "" lake env lean tools/check-declarations.lean
 remove_cases
 

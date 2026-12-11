@@ -1,0 +1,50 @@
+desc = 'The affine line, the infinite affine space 𝔸^∞ = colim_n 𝔸ⁿ and Spec ℂ[t₁, t₂, …] over ℂ: finiteness, ind-schemes, Artin and algebraic stacks, and pseudo-properness. The definition of 𝔸^∞ is a node of this module, because nodes of two modules use it.'
+
+[[node]]
+id = 'GLCinLean.Examples.affineSpaceInfinity'
+kind = 'definition'
+desc = 'The ind-scheme 𝔸^∞ = colim_n 𝔸^n over ℂ: the colimit of the affine spaces 𝔸^n = Spec ℂ[x₁, …, x_n] along the closed embeddings 𝔸^n → 𝔸^{n+1}, x ↦ (x, 0), as a classical ind-scheme (a filtered union of quasi-compact quasi-separated schemes along closed embeddings), extended to a derived prestack by the extension of Derived.IsIndscheme. Its value on a classical ℂ-algebra A is the set of the sequences in A with finitely many nonzero terms. It is not Spec ℂ[t₁, t₂, …], whose A-points are all sequences (Examples.not_locallyAlmostFiniteType_polynomialInfinite) and which [DGIndschemes] also writes 𝔸^∞. It is the ind-scheme of [OneAffineness] Theorem 2.4.5. Provider: here. Upstream declarations used: `MvPolynomial` (`Mathlib.Algebra.MvPolynomial.Basic`).'
+deps = ['GLCinLean.Derived.IsIndscheme', 'GLCinLean.Derived.affineScheme']
+source = '[OneAffineness] Theorem 2.4.5; [DGIndschemes] §1.1'
+
+[[node]]
+id = 'GLCinLean.Examples.locallyAlmostFiniteType_affineLine'
+kind = 'theorem'
+desc = 'The affine line 𝔸¹ = Spec ℂ[x] over ℂ, as a derived affine scheme (Derived.affineScheme), is locally almost of finite type (Derived.LocallyAlmostFiniteType): it is convergent, and on the n-coconnective algebras Hom(ℂ[x], −) preserves filtered colimits because ℂ[x] is of finite presentation. It is a nonempty scheme of positive dimension, and it pairs with the failing case Examples.not_locallyAlmostFiniteType_polynomialInfinite. Provider: here. Upstream declarations used: `Polynomial` (`Mathlib.Algebra.Polynomial.Basic`).'
+deps = ['GLCinLean.Derived.LocallyAlmostFiniteType', 'GLCinLean.Derived.affineScheme']
+source = '[Crystals] §1.3.1; [IndCoh] §10.1.1'
+
+[[node]]
+id = 'GLCinLean.Examples.not_locallyAlmostFiniteType_polynomialInfinite'
+kind = 'theorem'
+desc = 'Spec ℂ[t₁, t₂, …], the affine scheme of the polynomial ring in countably many variables over ℂ (Derived.affineScheme of `MvPolynomial ℕ ℂ`), is not locally almost of finite type (¬ Derived.LocallyAlmostFiniteType): on classical algebras its functor A ↦ Hom(ℂ[t₁, t₂, …], A) = A^ℕ does not preserve filtered colimits. For A_n = ℂ[x₁, …, x_n] and A = colim_n A_n = ℂ[x₁, x₂, …], the point (x₁, x₂, …) of A^ℕ comes from no A_n^ℕ. Filtered colimits of discrete algebras are discrete, so the cutoff at the 0-coconnective algebras is tested, and the failure is the finiteness condition and not convergence. Provider: here. Upstream declarations used: `MvPolynomial` (`Mathlib.Algebra.MvPolynomial.Basic`).'
+deps = ['GLCinLean.Derived.LocallyAlmostFiniteType', 'GLCinLean.Derived.affineScheme']
+source = '[Crystals] §1.3.1; [IndCoh] §10.1.1'
+
+[[node]]
+id = 'GLCinLean.Examples.isIndscheme_affineSpaceInfinity'
+kind = 'theorem'
+desc = 'The prestack 𝔸^∞ = colim_n 𝔸^n over ℂ of Examples.affineSpaceInfinity is an ind-scheme (Derived.IsIndscheme). Its ℂ-points are the sequences with finitely many nonzero terms, so it is not Spec ℂ[t₁, t₂, …] of Examples.not_locallyAlmostFiniteType_polynomialInfinite. It is not a scheme, for which the property is near-tautological. Provider: here.'
+deps = ['GLCinLean.Derived.IsIndscheme', 'GLCinLean.Examples.affineSpaceInfinity']
+source = '[DGIndschemes] §1.1; [OneAffineness] Thm. 2.4.5'
+
+[[node]]
+id = 'GLCinLean.Examples.not_isArtinStack_affineSpaceInfinity'
+kind = 'theorem'
+desc = 'Let 𝔸^∞ be Examples.affineSpaceInfinity, over ℂ. Then 𝔸^∞ is not an Artin stack (¬ Derived.IsArtinStack). Proof: suppose that it is a k-Artin stack. Then there is a smooth (k−1)-representable surjection f : U → 𝔸^∞ from a derived scheme U. U is nonempty, because 𝔸^∞ has the point 0; take a nonempty affine open V of U. The map from the classical truncation of V to 𝔸^∞ factors through some 𝔸^n, because the value of 𝔸^∞ on a classical affine scheme is the union of the values of the 𝔸^m. Let W = V ×_{𝔸^∞} 𝔸^{n+1}. It is a (k−1)-Artin stack with a smooth map to 𝔸^{n+1}, and it is not a derived scheme in general. For a field K, the K-points of W are the pairs (v, a) of a K-point v of V and a K-point a of 𝔸^{n+1} with the same image in the set 𝔸^∞(K), and 𝔸^{n+1}(K) → 𝔸^∞(K) is injective. So W is nonempty, since (v, f(v)) is a point for every point v of V, and every K-point of W maps to a K-point of 𝔸^n. Take a derived scheme W′ with a smooth surjection onto W, which exists because W is a (k−1)-Artin stack (W′ = W when k = 0). Then the composite W′ → W → 𝔸^{n+1} is a smooth map of derived schemes, so its image is open. W′ is nonempty because W is, and every K-point of W′ gives a K-point of W, so every point of W′ maps to a point of 𝔸^n. So the proper closed subset 𝔸^n of the irreducible 𝔸^{n+1} contains a nonempty open subset, which is false. The proof uses only points with values in fields, because 𝔸^{n+1} → 𝔸^∞ is not a monomorphism of derived prestacks: pt ×_{𝔸^∞} pt is not pt, since it is the colimit of the derived schemes pt ×_{𝔸^m} pt = Spec Sym((ℂ^m)*[1]), whose QCoh is computed in [OneAffineness] §9.4.1. The diagonal of 𝔸^∞ is not schematic either, since its fibres such as pt ×_{𝔸^∞} pt are ind-schemes; the theorem does not separate the two conditions. Provider: here.'
+deps = ['GLCinLean.Derived.IsArtinStack', 'GLCinLean.Examples.affineSpaceInfinity']
+source = '[IndCoh] §11.1; [OneAffineness] §9.4.1'
+
+[[node]]
+id = 'GLCinLean.Examples.not_isAlgebraicStack_affineSpaceInfinity'
+kind = 'theorem'
+desc = 'Let 𝔸^∞_cl be the fppf sheaf of sets on the schemes over ℂ whose value on an affine scheme Spec A is the set of the sequences in A with finitely many nonzero terms, the classical stage of Examples.affineSpaceInfinity, as a stack in groupoids (`TauCeti.AlgebraicGeometry.StackInGroupoids.ofSheaf`). It is not an algebraic stack (¬ Stacks.algebraicStack). Its diagonal is representable, since 𝔸^n → 𝔸^∞_cl is a monomorphism of sheaves and the fibre products of the 𝔸^n over it are closed subschemes; so the failure is the smooth atlas. Proof: suppose that f : U → 𝔸^∞_cl is a smooth surjection from a scheme. U is nonempty; take a nonempty affine open V of U. The map V → 𝔸^∞_cl factors through some 𝔸^n, because V is affine. Since 𝔸^{n+1} → 𝔸^∞_cl is a monomorphism, V ×_{𝔸^∞_cl} 𝔸^{n+1} = V, so V → 𝔸^{n+1} is smooth, as an open part of the base change of f. Its image is then a nonempty open subset of the irreducible 𝔸^{n+1} that lies in the proper closed subset 𝔸^n, which is false. With Examples.isAlgebraicStack_torsorStack_gm it shows that Stacks.algebraicStack is neither always true nor always false. Provider: here. Upstream declarations used: `TauCeti.AlgebraicGeometry.StackInGroupoids.ofSheaf` (`TauCeti.AlgebraicGeometry.Stack.StackInGroupoids`), `MvPolynomial` (`Mathlib.Algebra.MvPolynomial.Basic`).'
+deps = ['GLCinLean.Stacks.algebraicStack', 'GLCinLean.Examples.affineSpaceInfinity']
+source = '[GLC1] §1.1.1; [AGKRRV] §0.9.1'
+
+[[node]]
+id = 'GLCinLean.Examples.not_pseudoProper_affineLine'
+kind = 'theorem'
+desc = 'The structure map 𝔸¹ → Spec ℂ of the affine line over ℂ is not pseudo-proper (¬ Derived.PseudoProper). Proof: take the base change along Spec ℂ itself, and suppose 𝔸¹ = colim_i Z_i in classical prestacks, with each Z_i proper over ℂ. Colimits of prestacks are computed objectwise, and the set of components of a colimit of spaces is a quotient of the disjoint union of the sets of components, so the identity of 𝔸¹ lifts to some Z_i → 𝔸¹. Z_i is proper, hence separated, over ℂ, so Z_i → 𝔸¹ is separated, and the section 𝔸¹ → Z_i is a closed immersion. So 𝔸¹ is a closed subscheme of Z_i, hence proper over ℂ. But 𝔸¹ is not proper over ℂ. It is a map of finite type between schemes, so the property is not always true for such maps. Provider: here. Upstream declarations used: `AlgebraicGeometry.IsProper` (`Mathlib.AlgebraicGeometry.Morphisms.Proper`).'
+deps = ['GLCinLean.Derived.PseudoProper', 'GLCinLean.Derived.Prestack']
+source = '[GaitsgoryAtiyahBott] §1.5.1'

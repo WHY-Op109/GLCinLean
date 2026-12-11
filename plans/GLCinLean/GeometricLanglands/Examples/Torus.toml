@@ -6,3 +6,10 @@ kind = 'theorem'
 desc = 'For a torus the spectral nilpotent cone is the zero section; supported IndCoh is QCoh. Provider: here.'
 deps = ['GLCinLean.LocalSystems.nilpotentCone', 'GLCinLean.Sheaves.zeroSupport_equiv_qcoh']
 source = '[GLC1] §1.5.4'
+
+[[node]]
+id = 'GLCinLean.Examples.nilpotentCone_eq_zeroSection_gm_projectiveLine'
+kind = 'theorem'
+desc = 'Let X = ℙ¹ over ℂ and H = 𝔾ₘ over ℂ. The global nilpotent cone of Sing(LS_{𝔾ₘ}) (LocalSystems.nilpotentCone) is the zero section: an S-point (P, ∇, A) of Sing(LS_{𝔾ₘ}), for a classical affine scheme S over ℂ, lies in the cone exactly when A = 0 at every point of S × X. So IndCoh_Nilp(LS_{𝔾ₘ}) is QCoh(LS_{𝔾ₘ}) (Sheaves.zeroSupport_equiv_qcoh). It is the instance of Examples.nilpotentCone_eq_zeroSection_of_torus for the torus 𝔾ₘ on the curve ℙ¹ over ℂ, a theorem with no hypotheses on named objects. With Examples.gl2_single_zero_one_mem_nilpotentCone, where the cone of GL₂ has a point off the zero section, it shows that the cone depends on the group. Provider: here. Upstream declarations used: `TauCeti.AlgebraicGeometry.projectiveLine` (`TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine.Basic`).'
+deps = ['GLCinLean.Examples.nilpotentCone_eq_zeroSection_of_torus', 'GLCinLean.LocalSystems.nilpotentCone', 'GLCinLean.Sheaves.zeroSupport_equiv_qcoh']
+source = '[GLC1] §1.5.4'

@@ -1,0 +1,15 @@
+desc = 'Stratified maps of complex varieties.'
+
+[[node]]
+id = 'GLCinLean.Examples.isStratifiedMap_projection'
+kind = 'theorem'
+desc = 'Over ℂ, let Y = 𝔸¹ with the strata {0} and 𝔸¹ ∖ {0}, let X = 𝔸¹ × ℙ¹ with the strata {0} × ℙ¹ and (𝔸¹ ∖ {0}) × ℙ¹, and let f : X → Y be the projection. Then f is stratified (Constructible.IsStratifiedMap): it sends each stratum of X into a stratum of Y, and over each stratum T of Y it is the product T × ℙ¹, whose trivialization carries strata to strata. It is the example of a product Y × F → Y that Constructible.IsStratifiedMap states, for F = ℙ¹, with more than one stratum on each side, so condition (b) is not vacuous. Provider: here. Upstream declarations used: `TauCeti.FiniteStratification` (`TauCeti.Topology.Stratification.Finite`), `TauCeti.AlgebraicGeometry.projectiveLine` (`TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine.Basic`).'
+deps = ['GLCinLean.Constructible.IsStratifiedMap', 'GLCinLean.Constructible.ComplexPoints']
+source = '[JuteauMautnerWilliamson] §2.4'
+
+[[node]]
+id = 'GLCinLean.Examples.not_isStratifiedMap_parabola'
+kind = 'theorem'
+desc = 'Over ℂ, let f : ℙ¹ × 𝔸¹ → 𝔸¹ be the second projection. Let 𝔸¹ have one stratum, and let ℙ¹ × 𝔸¹ have the strata C = {x² = y} (with x the affine coordinate of ℙ¹; C is closed, smooth and connected) and its complement, which is connected. Then f satisfies condition (a), since every stratum maps into the one stratum of 𝔸¹. But f is not stratified (¬ Constructible.IsStratifiedMap): the fibre over y meets C in two points for y ≠ 0 and in one point for y = 0, so near 0 no local trivialization carries strata to strata. It is a proper trivial fibration that satisfies (a), so the local product condition (b) is what fails; Constructible.IsStratifiedMap states this example. Provider: here. Upstream declarations used: `TauCeti.FiniteStratification` (`TauCeti.Topology.Stratification.Finite`), `TauCeti.AlgebraicGeometry.projectiveLine` (`TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine.Basic`).'
+deps = ['GLCinLean.Constructible.IsStratifiedMap', 'GLCinLean.Constructible.ComplexPoints']
+source = '[JuteauMautnerWilliamson] §2.4'

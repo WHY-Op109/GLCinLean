@@ -12,6 +12,8 @@
 
 { text = $0; sub(/(^|[^\\])%.*/, "", text) }
 
+BEGIN { sec = 0; ssec = 0; sssec = 0 }
+
 match(text, /\\newtheorem\{[A-Za-z]+\}\[subsubsection\]/) {
   env = substr(text, RSTART + 12, RLENGTH - 12)
   sub(/\}.*/, "", env)

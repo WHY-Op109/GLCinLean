@@ -1,0 +1,92 @@
+desc = 'D-modules over ℂ: coherent, holonomic, regular holonomic, monodromic and ULA objects and ULA module categories on the affine line, and a category of D-modules that is not compactly generated, on the affine line with infinitely many origins.'
+
+[[node]]
+id = 'GLCinLean.Examples.isHolonomic_structureSheaf_affineLine'
+kind = 'theorem'
+desc = 'On the affine line 𝔸¹ over ℂ, the object of the heart of the right crystals that DModules.rightCrystals_equiv_dModules attaches to the left D-module O_{𝔸¹} = D/D∂ is holonomic (DModules.IsHolonomic): its characteristic variety is the zero section of T*𝔸¹, of dimension 1 (DModules.holonomicDModule). It is a nonzero module on a curve. Provider: here.'
+deps = ['GLCinLean.DModules.IsHolonomic', 'GLCinLean.DModules.rightCrystals_equiv_dModules', 'GLCinLean.DModules.holonomicDModule']
+source = '[GLC1] §1.3.7; [CompactGeneration] §3.3'
+
+[[node]]
+id = 'GLCinLean.Examples.not_isHolonomic_differentialOperators_affineLine'
+kind = 'theorem'
+desc = 'On the affine line 𝔸¹ over ℂ, the object of the heart of the right crystals that DModules.rightCrystals_equiv_dModules attaches to the left D-module D_{𝔸¹} (the Weyl algebra ℂ⟨x, ∂⟩ as a module over itself, DModules.differentialOperators) is not holonomic (¬ DModules.IsHolonomic): its characteristic variety is all of T*𝔸¹, of dimension 2 > 1. It is coherent (Examples.mem_coherent_differentialOperators_affineLine), which is not part of this theorem; together they show that holonomic is not read as coherent. Provider: here.'
+deps = ['GLCinLean.DModules.IsHolonomic', 'GLCinLean.DModules.rightCrystals_equiv_dModules', 'GLCinLean.DModules.holonomicDModule', 'GLCinLean.DModules.differentialOperators']
+source = '[GLC1] §1.3.7; [CompactGeneration] §3.3'
+
+[[node]]
+id = 'GLCinLean.Examples.isRegularHolonomic_structureSheaf_affineLine'
+kind = 'theorem'
+desc = 'On the affine line 𝔸¹ over ℂ, the holonomic object of Examples.isHolonomic_structureSheaf_affineLine, attached to the left D-module O_{𝔸¹}, is regular holonomic (DModules.IsRegularHolonomic): O_{𝔸¹} with the trivial connection is regular at infinity (DModules.regularHolonomicDModule). The curve is not proper, so regularity at infinity is a real condition. Provider: here.'
+deps = ['GLCinLean.DModules.IsRegularHolonomic', 'GLCinLean.DModules.regularHolonomicDModule', 'GLCinLean.Examples.isHolonomic_structureSheaf_affineLine']
+source = '[HottaTakeuchiTanisaki] Definition 6.1.1'
+
+[[node]]
+id = 'GLCinLean.Examples.not_isRegularHolonomic_exponential'
+kind = 'theorem'
+desc = 'The exponential D-module exp on 𝔾ₐ = 𝔸¹ over ℂ (DModules.exponential, normalized in (Dmod(𝔾ₐ)^♥)[−1]) is holonomic and not regular holonomic (¬ DModules.IsRegularHolonomic). Its only nonzero cohomology object corresponds to the left module D/D(∂ − 1), the connection on O with the solution eˣ, which has an irregular singularity at infinity (DModules.regularHolonomicDModule). It is the object of the vacuum Poincaré object, so the statement uses an irregular object and does not depend on regularity. Provider: here.'
+deps = ['GLCinLean.DModules.IsRegularHolonomic', 'GLCinLean.DModules.exponential', 'GLCinLean.DModules.regularHolonomicDModule']
+source = '[HottaTakeuchiTanisaki] Definition 6.1.1; [GLC1] §1.3.7'
+
+[[node]]
+id = 'GLCinLean.Examples.isULA_dualizing_affineLine'
+kind = 'theorem'
+desc = 'Let S = 𝔸¹ over ℂ and C = Dmod(S), a module category over itself. The dualizing D-module ω_S is ULA over S (DModules.IsULA): Oblv(ω_S) = O_S, which is compact in QCoh(S, C) = QCoh(S) (Sheaves.qcoh_compactGeneration_of_qcqsScheme (1)). It is the example of [RaskinCPSI] Example B.6.2 that DModules.IsULA states, for S = 𝔸¹ over ℂ, on the simplest base of positive dimension. Provider: here.'
+deps = ['GLCinLean.DModules.IsULA', 'GLCinLean.Sheaves.qcoh_compactGeneration_of_qcqsScheme']
+source = '[RaskinCPSI] Example B.6.2'
+
+[[node]]
+id = 'GLCinLean.Examples.not_isULA_delta_affineLine'
+kind = 'theorem'
+desc = 'Let S = 𝔸¹ over ℂ, C = Dmod(S), and δ₀ the delta D-module at the origin, the de Rham pushforward of ℂ along 0 : Spec ℂ → S (DModules.deRhamPushforward). Then δ₀ is compact in Dmod(S) and is not ULA over S (¬ DModules.IsULA). Oblv(δ₀) is the O_S-module ⊕_{j ≥ 0} ℂ·∂ʲ, supported at 0 and infinite-dimensional, which is not finitely generated. So it is not perfect, hence not compact in QCoh(S). So ULA is not read as compact. This agrees with [RaskinCPSI] Example B.4.3: on a smooth S an object is ULA exactly when it is compact with lisse cohomology. Provider: here.'
+deps = ['GLCinLean.DModules.IsULA', 'GLCinLean.DModules.deRhamPushforward', 'GLCinLean.Sheaves.qcoh_compactGeneration_of_qcqsScheme']
+source = '[RaskinCPSI] Example B.4.3'
+
+[[node]]
+id = 'GLCinLean.Examples.isULAModuleCategory_dmod_affineLine'
+kind = 'theorem'
+desc = 'Let S = 𝔸¹ over ℂ. The module category Dmod(S) over Dmod(S) is ULA over S (DModules.IsULAModuleCategory): ω_S is ULA with Oblv(ω_S) = O_S (Examples.isULA_dualizing_affineLine). The objects P ⊗ O_S = P, for P a perfect complex on S, are compact and generate QCoh(S) (Sheaves.qcoh_compactGeneration_of_qcqsScheme (1) and (2)). It is the example of [RaskinCPSI] Example B.6.2 that DModules.IsULAModuleCategory states, for S = 𝔸¹ over ℂ, on a nonzero module category over a base of positive dimension. Provider: here.'
+deps = ['GLCinLean.DModules.IsULAModuleCategory', 'GLCinLean.Examples.isULA_dualizing_affineLine', 'GLCinLean.Sheaves.qcoh_compactGeneration_of_qcqsScheme']
+source = '[RaskinCPSI] Definition B.6.1, Example B.6.2'
+
+[[node]]
+id = 'GLCinLean.Examples.not_isULAModuleCategory_vect_fibre'
+kind = 'theorem'
+desc = 'Let S = 𝔸¹ over ℂ, and let Vect = Dmod(pt) be a Dmod(S)-module category through the !-fibre at the origin (DModules.extraordinaryPullback). Then Vect is not ULA over S (¬ DModules.IsULAModuleCategory). QCoh(S, Vect) is QCoh of the formal completion of S at 0 (Derived.FormalCompletion), which is nonzero. Oblv(ℂ) is its structure sheaf, which is not compact, because a coproduct there is a completed direct sum; so the only ULA object of Vect is 0, and the objects P ⊗ Oblv(F) are all zero and do not generate QCoh(S, Vect). It is a nonzero module category, so the property is not always true. Provider: here.'
+deps = ['GLCinLean.DModules.IsULAModuleCategory', 'GLCinLean.DModules.IsULA', 'GLCinLean.DModules.extraordinaryPullback', 'GLCinLean.Derived.FormalCompletion']
+source = '[RaskinCPSI] Definition B.6.1'
+
+[[node]]
+id = 'GLCinLean.Examples.not_isCompactlyGenerated_dmod_lineWithOrigins'
+kind = 'theorem'
+desc = 'Let Y be the affine line over ℂ with the origin repeated ℕ times: the scheme obtained from 𝔸¹ × ℕ, a disjoint union of copies of the affine line over ℂ, by gluing the open subschemes (𝔸¹ ∖ {0}) × {i}, i ∈ ℕ, along the identity. Y is smooth, irreducible, of dimension 1, locally of finite type, not separated and not quasi-compact. The category Dmod(Y) of D-modules on Y (DModules.RightCrystals) is presentable, stable and not zero, and it is not compactly generated (¬ Infinity.compactGeneration). This is [CompactGeneration] Theorem 12.1.1 for Example 12.1.2 with I = ℕ: for the nonempty quasi-compact open U = 𝔸¹ ∖ {0}, the points of Y − U where it has dimension dim Y − 1 = 0 are the origins, an infinite discrete set, which is not quasi-compact. Reduction to affine opens. For i ∈ ℕ let Y_i be the open subscheme of Y that is the image of 𝔸¹ × {i}. Each Y_i is isomorphic to 𝔸¹, so it is affine, separated, smooth and of finite type, and the nodes on D-modules that need these hypotheses apply to it; the Y_i cover Y, and Y_i ∩ Y_j = 𝔸¹ ∖ {0} for i ≠ j. Dmod(Y) is the limit of the categories Dmod over this Zariski cover (DModules.rightCrystals_hDescent). So coherence (DModules.Coherent, DModules.coherentDModule), the singular support in T*Y (the characteristic variety of DModules.holonomicDModule, computed on each Y_i), Verdier duality (DModules.verdierDuality), and j_* and j_! for an open embedding j (DModules.deRhamPushforward, with j_! = D j_* D on coherent objects) are computed on the Y_i, as the proof of [CompactGeneration] Lemma 12.2.2 does (“We can assume that Y is affine”). D_Y is the object of Dmod(Y) whose restriction to each Y_i is the D-module D_{Y_i} of differential operators (DModules.differentialOperators, through DModules.rightCrystals_equiv_dModules); it is coherent, and its singular support is T*Y. Proof of [CompactGeneration] §12.2. (1) A compact object M of Dmod(Y) (Infinity.compactObject) is coherent ([CompactGeneration] §12.2.3), and M = j_! j^* M for a quasi-compact open j : U → Y (the proof of Lemma 12.2.4). U lies in Y_0 ∪ … ∪ Y_N for some N. U ∩ Y_{N+1} lies in 𝔸¹ ∖ {0}, so its complement in the curve Y_{N+1} is a nonempty divisor that contains the origin, and N = D M satisfies N = j_* j^* N on Y_{N+1}, for the open embedding j of U ∩ Y_{N+1}. If the singular support of N on Y_{N+1} were all of T*Y_{N+1}, then D_{Y_{N+1}} would map injectively to the heart of N, so the module j_* j^* D_{Y_{N+1}}, which is not coherent, would map injectively to the coherent N, which is false (Lemma 12.2.2). So the singular support of M = D N is not all of T*Y (Lemma 12.2.4). (2) Every coherent object of the full subcategory generated by the compact objects has singular support other than T*Y ([CompactGeneration] Lemma 12.2.3): its restriction to a nonempty quasi-compact open U is compact in Dmod(U), and lies in the category generated by the restrictions of compact objects of Dmod(Y), whose singular supports are not all of T*U by (1). (3) D_Y has singular support T*Y, so it is not in that subcategory (Corollary 12.2.7), and Dmod(Y) is not compactly generated (form (b) of Infinity.compactGeneration). It is the failing case of Infinity.compactGeneration, on a nonzero presentable stable ℂ-linear category. Provider: here.'
+deps = ['GLCinLean.Infinity.compactGeneration', 'GLCinLean.Infinity.compactObject', 'GLCinLean.DModules.RightCrystals', 'GLCinLean.DModules.rightCrystals_hDescent', 'GLCinLean.DModules.rightCrystals_equiv_dModules', 'GLCinLean.DModules.Coherent', 'GLCinLean.DModules.coherentDModule', 'GLCinLean.DModules.holonomicDModule', 'GLCinLean.DModules.verdierDuality', 'GLCinLean.DModules.deRhamPushforward', 'GLCinLean.DModules.differentialOperators', 'GLCinLean.Derived.schemePrestack']
+source = '[CompactGeneration] Theorem 12.1.1, Example 12.1.2, §12.2'
+
+[[node]]
+id = 'GLCinLean.Examples.mem_coherent_differentialOperators_affineLine'
+kind = 'theorem'
+desc = 'On the affine line 𝔸¹ over ℂ, let D be the object of the heart of the right crystals that DModules.rightCrystals_equiv_dModules attaches to the left D-module D_{𝔸¹} (the Weyl algebra ℂ⟨x, ∂⟩ as a module over itself, DModules.differentialOperators). Then D is coherent (DModules.Coherent): it is in the heart, and D_{𝔸¹} is generated by the element 1 (DModules.coherentDModule). It is not holonomic (Examples.not_isHolonomic_differentialOperators_affineLine), so the example is not a case of the holonomic objects, which lie in DModules.Coherent by DModules.IsHolonomic. With Examples.not_mem_coherent_localizedDifferentialOperators_affineLine it shows that DModules.Coherent is neither all of Dmod(𝔸¹) nor empty. Provider: here.'
+deps = ['GLCinLean.DModules.Coherent', 'GLCinLean.DModules.coherentDModule', 'GLCinLean.DModules.rightCrystals_equiv_dModules', 'GLCinLean.DModules.differentialOperators']
+source = '[CompactGeneration] §12.2'
+
+[[node]]
+id = 'GLCinLean.Examples.not_mem_coherent_localizedDifferentialOperators_affineLine'
+kind = 'theorem'
+desc = 'On the affine line 𝔸¹ over ℂ, let j : 𝔾ₘ = 𝔸¹ ∖ {0} → 𝔸¹ be the open embedding, and let M be the object of the heart of the right crystals that DModules.rightCrystals_equiv_dModules attaches to the left D-module j_* j^* D_{𝔸¹} = ℂ[x, x⁻¹] ⊗_{ℂ[x]} D_{𝔸¹}, the localization of the Weyl algebra at x (DModules.differentialOperators). Then M is not coherent (¬ DModules.Coherent); this is the module of [CompactGeneration] Lemma 12.2.2 (“j_* ∘ j^*(D_Y) is not [coherent]”). Proof: for N ≥ 0 the left D_{𝔸¹}-submodule generated by x^{−N} is x^{−N} · A_N, where A_N is the subring of ℂ[x, x⁻¹]⟨∂⟩ generated by ℂ[x] and x^N ∂ x^{−N} = ∂ − N x⁻¹. These submodules increase with N, since x^{−N} = x · x^{−N−1}, and their union is M, so a finite set of generators would lie in one of them. But x^{−N−1} is not in x^{−N} · A_N: otherwise x⁻¹ would be in A_N, and the elements of A_N of order 0 for the order filtration are the elements of ℂ[x]. M is in the heart and is not zero, so the failure is the finiteness and not boundedness. Provider: here.'
+deps = ['GLCinLean.DModules.Coherent', 'GLCinLean.DModules.coherentDModule', 'GLCinLean.DModules.rightCrystals_equiv_dModules', 'GLCinLean.DModules.differentialOperators', 'GLCinLean.DModules.deRhamPushforward']
+source = '[CompactGeneration] §12.2, Lemma 12.2.2'
+
+[[node]]
+id = 'GLCinLean.Examples.mem_monodromic_delta_affineLine'
+kind = 'theorem'
+desc = 'Let 𝔾ₘ act on the affine line 𝔸¹ over ℂ by scaling, and let δ₀ be the D-module of the origin, the de Rham direct image (DModules.deRhamPushforward) of the object ℂ of Dmod(pt) along the inclusion of the origin; under DModules.rightCrystals_equiv_dModules it is the left D-module D_{𝔸¹}/D_{𝔸¹} x. Then δ₀ is in the monodromic subcategory of Dmod(𝔸¹) (DModules.Monodromic): it is 𝔾ₘ-equivariant, because the origin is a fixed point of the action. δ₀ is not the structure sheaf and is supported at a point, so the example is not a case where the action plays no role. With Examples.not_mem_monodromic_exponential it shows that DModules.Monodromic is neither all of Dmod(𝔸¹) nor empty. Provider: here.'
+deps = ['GLCinLean.DModules.Monodromic', 'GLCinLean.DModules.deRhamPushforward', 'GLCinLean.DModules.rightCrystals_equiv_dModules']
+source = '[ChenNearbyCycles] Definition 2.2.8'
+
+[[node]]
+id = 'GLCinLean.Examples.not_mem_monodromic_exponential'
+kind = 'theorem'
+desc = 'Let 𝔾ₘ act on the affine line 𝔸¹ over ℂ by scaling, and let exp be the exponential D-module DModules.exponential on 𝔸¹ = 𝔾_a over ℂ, which under DModules.rightCrystals_equiv_dModules is, up to its shift, the left D-module D_{𝔸¹}/D_{𝔸¹}(∂ − 1) of the function eˣ. Then exp is not in the monodromic subcategory of Dmod(𝔸¹) (¬ DModules.Monodromic). Proof: for every 𝔾ₘ-equivariant D-module on 𝔸¹, the Euler operator x∂ acts locally finitely on the global sections, and this property is preserved by shifts, cones, colimits and direct summands, so it holds for the cohomology of every object of the monodromic subcategory. On the global sections ℂ[x] · eˣ of exp, x∂(f eˣ) = x(f′ + f) eˣ raises the degree of f by one, so the iterates of eˣ span an infinite-dimensional space. exp is holonomic and nonzero, so the failure is the monodromicity and not a finiteness condition. Provider: here.'
+deps = ['GLCinLean.DModules.Monodromic', 'GLCinLean.DModules.exponential', 'GLCinLean.DModules.rightCrystals_equiv_dModules']
+source = '[ChenNearbyCycles] Definition 2.2.8'

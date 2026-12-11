@@ -1,4 +1,4 @@
-desc = 'A nonempty example of the geometric setting.'
+desc = 'A nonempty example of the geometric setting, and a named one over ℂ: GL₂ on ℙ¹. The duality data of the setting (Statement.RootDatumDuality): a pair of groups over ℂ that has a duality datum and a pair that has none.'
 
 [[node]]
 id = 'GLCinLean.Examples.exists_setting_rank_pos'
@@ -6,3 +6,31 @@ kind = 'theorem'
 desc = 'Over every algebraically closed field of characteristic zero there is a Statement.Setting whose pinning has positive rank: construct one with GL₂, or a split torus of positive rank, on ℙ¹, with the standard pinning `TauCeti.GeneralLinear.standardPinning` (GL₂, or GL₁ as the torus of rank one), the theta characteristic 𝒪(−1) (Curves.thetaCharacteristicProjectiveLine), converted to the form M ⊗ M ≅ Ω¹ of Statement.Setting, and an explicit dual pair: GL₂ is its own Langlands dual, and the dual of a split torus is the torus of the dual lattice, each with its identification by Groups.dualityData. It does not use the general construction of the dual group. This rules out vacuous standing hypotheses. It can be proved only after Statement.RootDatumDuality is replaced by Groups.dualityData, as its replacement contract says, since no element of the present Setting can be constructed. The plan has no theorem that every curve has a theta characteristic (plans/README.md): Statement.Setting takes one as data, as [GLC1] §1.3.2 does. Provider: here. Upstream declarations used: `TauCeti.GeneralLinear.standardPinning` (`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Pinning.Basic`), `TauCeti.AlgebraicGeometry.projectiveLine` (`TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine.Basic`), `TauCeti.SymmetricAlgebra.instSmoothOfRelativeDimensionOverFin` (`TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Smooth`), the instance that ℙⁿ_R is smooth of relative dimension n over Spec R, whose case n = 1 is the smoothness of the projective line.'
 deps = ['GLCinLean.Groups.dualityData', 'GLCinLean.Curves.thetaCharacteristicProjectiveLine', 'GLCinLean.Statement.Setting']
 source = '[GLC1] §§1.3.2, 1.5'
+
+[[node]]
+id = 'GLCinLean.Examples.generalLinearSetting'
+kind = 'definition'
+desc = 'The Statement.Setting over ℂ of GL₂ on the projective line: X = ℙ¹ over ℂ; G = Ǧ = GL₂ over ℂ with the standard pinning `TauCeti.GeneralLinear.standardPinning ℂ 1` of rank 2 (the diagonal torus, the upper triangular Borel subgroup and the matrix units of the simple root); the theta characteristic 𝒪(−1) (Curves.thetaCharacteristicProjectiveLine), converted to the form M ⊗ M ≅ Ω¹ of Statement.Setting; and the duality datum of Groups.dualityData by which GL₂ is its own Langlands dual. There is one construction of the setting of GL₂ on ℙ¹: a helper definition of this module, for every algebraically closed field of characteristic zero, which is the witness of Examples.exists_setting_rank_pos. This node is its value at ℂ. The node does not depend on Examples.exists_setting_rank_pos, because a named setting cannot be taken from an existence theorem without an arbitrary choice. It can be built only after Statement.RootDatumDuality is replaced by Groups.dualityData. Provider: here. Upstream declarations used: `TauCeti.GeneralLinear.standardPinning` (`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Pinning.Basic`), `TauCeti.AlgebraicGeometry.projectiveLine` (`TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine.Basic`).'
+deps = ['GLCinLean.Statement.Setting', 'GLCinLean.Groups.dualityData', 'GLCinLean.Curves.thetaCharacteristicProjectiveLine']
+source = '[GLC1] §§1.3.2, 1.5'
+
+[[node]]
+id = 'GLCinLean.Examples.generalLinearSetting_rank_pos'
+kind = 'theorem'
+desc = 'The pinning of Examples.generalLinearSetting has positive rank: 0 < generalLinearSetting.rank, the rank being 2. It is the instance over ℂ, on a named setting, of Examples.exists_setting_rank_pos: a theorem with no hypotheses, whose proof needs the setting to be built, so it rules out vacuous standing hypotheses. Provider: here.'
+deps = ['GLCinLean.Examples.generalLinearSetting', 'GLCinLean.Examples.exists_setting_rank_pos']
+source = '[GLC1] §§1.3.2, 1.5'
+
+[[node]]
+id = 'GLCinLean.Examples.nonempty_rootDatumDuality_gl2'
+kind = 'theorem'
+desc = 'Let GL₂ be the general linear group of rank 2 over ℂ, as an object of `TauCeti.ReductiveCommHopfAlgCat ℂ`, with the standard pinning `TauCeti.GeneralLinear.standardPinning ℂ 1`. The type of duality data for GL₂ and GL₂ (Statement.RootDatumDuality, to be replaced by Groups.dualityData) is nonempty. The witness is the duality datum of Examples.generalLinearSetting, by which GL₂ is its own Langlands dual: the flip of the based root datum of GL₂ is isomorphic to it, by the identity of ℤ² on characters and cocharacters, the simple root e₁ − e₂ going to the simple coroot e₁ − e₂. With Examples.isEmpty_rootDatumDuality_gl2_gmSq it shows that the type of duality data is neither always empty nor always nonempty. The theorem can be proved only after Statement.RootDatumDuality is replaced by Groups.dualityData. Provider: here. Upstream declarations used: `TauCeti.ReductiveCommHopfAlgCat` (`TauCeti.Algebra.AlgebraicGroup.Reductive.Basic`), `TauCeti.GeneralLinear.standardPinning` (`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Pinning.Basic`).'
+deps = ['GLCinLean.Statement.RootDatumDuality', 'GLCinLean.Groups.dualityData', 'GLCinLean.Examples.generalLinearSetting']
+source = '[GLC1] §0.1.1'
+
+[[node]]
+id = 'GLCinLean.Examples.isEmpty_rootDatumDuality_gl2_gmSq'
+kind = 'theorem'
+desc = 'Let GL₂ be as in Examples.nonempty_rootDatumDuality_gl2, and let 𝔾ₘ² be the split torus of rank 2 over ℂ, with coordinate Hopf algebra ℂ[t₁^{±1}, t₂^{±1}], as an object of `TauCeti.ReductiveCommHopfAlgCat ℂ` (reductive by `TauCeti.SplitTorus.reductiveCommHopfAlgPropertyOver_coordinateRing`), with its pinning of rank 2 and no simple roots. The type of duality data for GL₂ and 𝔾ₘ² (Statement.RootDatumDuality, to be replaced by Groups.dualityData) is empty. Proof: a duality datum contains an equivalence of root pairings `RootPairing.Equiv` from the flip of the based root datum of GL₂ to that of 𝔾ₘ², which is a bijection of the index sets of the roots; GL₂ has the two roots ±(e₁ − e₂), and 𝔾ₘ² has none. The character lattices of the two groups are both ℤ², so the example shows that a duality datum sees the roots and not only the lattices. The theorem can be proved only after Statement.RootDatumDuality is replaced by Groups.dualityData. Provider: here. Upstream declarations used: `TauCeti.ReductiveCommHopfAlgCat` (`TauCeti.Algebra.AlgebraicGroup.Reductive.Basic`), `TauCeti.SplitTorus.reductiveCommHopfAlgPropertyOver_coordinateRing` (`TauCeti.Algebra.AlgebraicGroup.SplitTorus.Reductive.Over`), `RootPairing.Equiv` (`Mathlib.LinearAlgebra.RootSystem.Hom`).'
+deps = ['GLCinLean.Statement.RootDatumDuality', 'GLCinLean.Groups.dualityData', 'GLCinLean.Examples.nonempty_rootDatumDuality_gl2']
+source = '[GLC1] §0.1.1'

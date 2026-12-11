@@ -1,0 +1,15 @@
+desc = 'The group GL₂ on ℙ¹ over ℂ: a point of the global nilpotent cone that is not on the zero section, and a point off the cone.'
+
+[[node]]
+id = 'GLCinLean.Examples.gl2_single_zero_one_mem_nilpotentCone'
+kind = 'theorem'
+desc = 'Let X = ℙ¹ over ℂ and H = GL₂ over ℂ. Among the ℂ-points of Sing(LS_H) (LocalSystems.singularities) are the triples (P, ∇, A) with P the trivial bundle, ∇ the trivial connection and A a constant section, that is, an element of 𝔤𝔩₂*: the horizontal sections of the coadjoint bundle of the trivial connection on ℙ¹ are the constants. A matrix Y stands for the linear form Z ↦ tr(YZ). The point with A = E₁₂ lies in the global nilpotent cone (LocalSystems.nilpotentCone) and is not on the zero section, since Y is recovered from its linear form. So for GL₂ the cone is not the zero section, as it is for a torus (Examples.nilpotentCone_eq_zeroSection_of_torus). The node shows a point of the cone, not an object of IndCoh_Nilp(LS_H) outside QCoh(LS_H). The algebraic fact at the value of A is in Tau Ceti. Provider: here. Upstream declarations used: `TauCeti.GeneralLinear.traceCovector` and `TauCeti.GeneralLinear.map_lift_traceCovector_coadjointGenericMatrix` (`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Adjoint.Coadjoint.Basic`), `TauCeti.GeneralLinear.coadjointNilpotentConeIdeal_le_ker_lift_traceCovector_single_zero_one` (`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Adjoint.Coadjoint.NilpotentCone`), `TauCeti.AlgebraicGeometry.projectiveLine` (`TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine.Basic`).'
+deps = ['GLCinLean.LocalSystems.nilpotentCone', 'GLCinLean.LocalSystems.singularities', 'GLCinLean.LocalSystems.DeRham']
+source = '[ArinkinGaitsgory] §11.1.1'
+
+[[node]]
+id = 'GLCinLean.Examples.gl2_diagonal_not_mem_nilpotentCone'
+kind = 'theorem'
+desc = 'Let X = ℙ¹ over ℂ and H = GL₂ over ℂ, and let the ℂ-points (P, ∇, A) of Sing(LS_H) (LocalSystems.singularities) with P the trivial bundle, ∇ the trivial connection and A an element of 𝔤𝔩₂* be as in Examples.gl2_single_zero_one_mem_nilpotentCone. The point with A = diag(1, −1) is not in the global nilpotent cone (LocalSystems.nilpotentCone), although the trace vanishes on it. So the cone of GL₂ is not all of Sing(LS_H), and it is not cut out by the trace alone. The algebraic fact at the value of A is in Tau Ceti. Provider: here. Upstream declarations used: `TauCeti.GeneralLinear.traceCovector` and `TauCeti.GeneralLinear.map_lift_traceCovector_coadjointGenericMatrix` (`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Adjoint.Coadjoint.Basic`), `TauCeti.GeneralLinear.not_coadjointNilpotentConeIdeal_le_ker_lift_traceCovector_diagonal` (`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Adjoint.Coadjoint.NilpotentCone`), `TauCeti.AlgebraicGeometry.projectiveLine` (`TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine.Basic`).'
+deps = ['GLCinLean.LocalSystems.nilpotentCone', 'GLCinLean.LocalSystems.singularities', 'GLCinLean.LocalSystems.DeRham']
+source = '[ArinkinGaitsgory] §11.1.1'

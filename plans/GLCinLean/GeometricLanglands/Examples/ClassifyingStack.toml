@@ -1,0 +1,43 @@
+desc = 'The classifying stack B𝔾ₘ over ℂ: accessibility, Artin stacks, ind-schemes and QCA stacks, and the ordinary algebraic stack of 𝔾ₘ-torsors.'
+
+[[node]]
+id = 'GLCinLean.Examples.isAccessible_classifyingStack_gm'
+kind = 'theorem'
+desc = 'The classifying stack B𝔾ₘ over ℂ (Stacks.ClassifyingStack, for H = 𝔾ₘ = Spec ℂ[t, t⁻¹]) is accessible (Derived.IsAccessible). Its values are small spaces, and it preserves κ-filtered colimits for some small regular κ: it is the étale sheafification of the bar construction of 𝔾ₘ, a small colimit of affine schemes, and Derived.IsAccessible (3) closes the accessible prestacks under small colimits and étale sheafification. B𝔾ₘ is not a scheme, so the example is not one of the affine schemes of Derived.IsAccessible (3). Provider: here.'
+deps = ['GLCinLean.Derived.IsAccessible', 'GLCinLean.Stacks.ClassifyingStack', 'GLCinLean.Derived.Sheafification']
+source = '[AGKRRV] §0.9.6; [IndCoh] §0.6.2'
+
+[[node]]
+id = 'GLCinLean.Examples.not_isIndscheme_classifyingStack_gm'
+kind = 'theorem'
+desc = 'The classifying stack B𝔾ₘ over ℂ (Stacks.ClassifyingStack, for H = 𝔾ₘ = Spec ℂ[t, t⁻¹]) is not an ind-scheme (¬ Derived.IsIndscheme). The value of an ind-scheme on a classical affine scheme is a set, a filtered colimit of sets. But the groupoid B𝔾ₘ(Spec ℂ) of 𝔾ₘ-torsors over ℂ has the automorphism group ℂ^× ≠ 1 at the trivial torsor. B𝔾ₘ is an Artin stack of finite type, so the failure is the condition that the values are sets, which separates ind-schemes from stacks. Provider: here.'
+deps = ['GLCinLean.Derived.IsIndscheme', 'GLCinLean.Stacks.ClassifyingStack']
+source = '[DGIndschemes] §1.1'
+
+[[node]]
+id = 'GLCinLean.Examples.isArtinStack_classifyingStack_gm'
+kind = 'theorem'
+desc = 'The classifying stack B𝔾ₘ over ℂ (Stacks.ClassifyingStack, for H = 𝔾ₘ = Spec ℂ[t, t⁻¹]) is an Artin stack (Derived.IsArtinStack). It is an étale sheaf, its diagonal is schematic, and Spec ℂ → B𝔾ₘ is a smooth schematic surjection, so it is 0-Artin in the indexing of Derived.IsArtinStack. B𝔾ₘ is not a derived scheme, because its ℂ-point has the automorphism group ℂ^×, so the property is not confused with being a scheme; Bun_G and LS_Ǧ are stacks of this kind. Provider: here.'
+deps = ['GLCinLean.Derived.IsArtinStack', 'GLCinLean.Stacks.ClassifyingStack']
+source = '[IndCoh] §11.1; [ArinkinGaitsgory] §10.4.1'
+
+[[node]]
+id = 'GLCinLean.Examples.isQCA_classifyingStack_gm'
+kind = 'theorem'
+desc = 'The classifying stack B𝔾ₘ over ℂ (Stacks.ClassifyingStack, for H = 𝔾ₘ = Spec ℂ[t, t⁻¹]) is QCA (Stacks.IsQCA). It is quasi-compact, because Spec ℂ covers it. Its diagonal is affine, hence schematic, quasi-separated and quasi-compact. The automorphism group 𝔾ₘ of its geometric point is affine. Its classical inertia, 𝔾ₘ × B𝔾ₘ → B𝔾ₘ, is of finite presentation. The stabilizer is not trivial, so the condition on the stabilizers is tested. Provider: here.'
+deps = ['GLCinLean.Stacks.IsQCA', 'GLCinLean.Stacks.ClassifyingStack']
+source = '[DG2] Definition 1.1.8'
+
+[[node]]
+id = 'GLCinLean.Examples.not_isQCA_sigma_classifyingStack_gm'
+kind = 'theorem'
+desc = 'The disjoint union ⊔_{n ∈ ℤ} B𝔾ₘ over ℂ, the étale sheafification (Derived.Sheafification) of the coproduct in prestacks of copies of B𝔾ₘ (Stacks.ClassifyingStack, H = 𝔾ₘ), is an Artin stack (Examples.isArtinStack_classifyingStack_gm) that is not QCA (¬ Stacks.IsQCA), because it is not quasi-compact: its open substacks B𝔾ₘ × {n} cover it, and no finite subfamily does. Each of its components is QCA (Examples.isQCA_classifyingStack_gm), which is the situation of Bun_G; it is Bun_{𝔾ₘ} of ℙ¹ over ℂ, where n is the degree. Provider: here.'
+deps = ['GLCinLean.Stacks.IsQCA', 'GLCinLean.Stacks.ClassifyingStack', 'GLCinLean.Derived.Sheafification', 'GLCinLean.Examples.isArtinStack_classifyingStack_gm', 'GLCinLean.Examples.isQCA_classifyingStack_gm']
+source = '[DG2] Definition 1.1.8'
+
+[[node]]
+id = 'GLCinLean.Examples.isAlgebraicStack_torsorStack_gm'
+kind = 'theorem'
+desc = 'Let B𝔾ₘ be the stack in groupoids of 𝔾ₘ-torsors (Stacks.groupTorsor) on the schemes over ℂ with the fppf topology, the quotient stack [Spec ℂ / 𝔾ₘ] (Stacks.quotientStack). It is an algebraic stack (Stacks.algebraicStack). Its diagonal is representable: the sheaf of isomorphisms of two 𝔾ₘ-torsors over a scheme T is a 𝔾ₘ-torsor over T, because 𝔾ₘ is commutative, and it is represented by a scheme affine over T. The trivial torsor Spec ℂ → B𝔾ₘ is a smooth surjection: its base change along a torsor T → B𝔾ₘ is the torsor P → T, which is smooth and surjective because 𝔾ₘ is. It is not an algebraic space, because its ℂ-point has the automorphism group ℂ^× ≠ 1. It is the classical truncation of the derived stack of Examples.isArtinStack_classifyingStack_gm. With Examples.not_isAlgebraicStack_affineSpaceInfinity it shows that Stacks.algebraicStack is neither always true nor always false. Provider: here. Upstream declarations used: `TauCeti.GroupScheme.exists_isTorsor_nonempty_toTorsor_iso` (`TauCeti.AlgebraicGeometry.GroupScheme.Torsor`), the representability of torsors under an affine group scheme.'
+deps = ['GLCinLean.Stacks.algebraicStack', 'GLCinLean.Stacks.groupTorsor', 'GLCinLean.Stacks.quotientStack']
+source = '[GLC1] §1.1.1; [AGKRRV] §0.9.1'

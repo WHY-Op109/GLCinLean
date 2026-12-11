@@ -84,53 +84,68 @@ comment records the difference with its reason.
 ### Errors and gaps found in the sources
 
 Each entry names the paper, its number and the kind of the problem (a false claim, a missing proof
-or a misprint), and says what the paper claims. Below it: the problem, a counterexample for a false
-claim, and the repair: what this project uses instead.
+or a misprint), and says what the paper claims. Below it: the line of the TeX where the claim is
+stated, the problem, for a false claim a counterexample and the Lean theorem that proves it (or its
+plan node until it is written), and the repair: what this project uses instead.
 
 * [RaskinCPSI] §6.10, a missing proof: the factorization functors of the category C_{X^I} are
   equivalences over the disjoint locus.
+  - Source location: `references/papers/RaskinCPSI-2018-09-05/src/cpsi.tex:1811`.
   - Problem: the proof is one sentence ("a cofinality argument"). It interchanges a tensor product
     of categories with two limits. This interchange holds for a compactly generated rigid category C
     (Lemma 6.18.1); for another category the source has no proof.
 * [RaskinCPSI] Corollary 6.18.2, a missing proof: C_{X^I} is self-dual as a module category over the
   D-modules on X^I.
+  - Source location: `references/papers/RaskinCPSI-2018-09-05/src/cpsi.tex:1945`.
   - Problem: there is no proof. Dualizability follows from Lemma 6.18.1; the pairing and its
     perfectness do not.
 * [RaskinCPSII] Lemma 9.8.1 and Appendix A.5, Step 2, a missing proof: Lemma 9.8.1 for a general
   curve reduces to the case of the affine line.
+  - Source location: `references/papers/RaskinCPSII-2018-09-05/src/cpsii-excerpt.tex:198`
+    and `:362`.
   - Problem: the reduction is one sentence, which invokes étale descent for sheaves of categories.
     The source does not carry out this descent for the categories over the powers of the curve.
 * [IndCoh] Theorem 5.6.3, a missing proof: the functor IndCoh on the correspondences of DG schemes
   almost of finite type has a natural right-lax symmetric monoidal structure.
+  - Source location: `references/papers/1105.4857v7/src/IndCohtext.tex:4318`.
   - Problem: it is stated without proof. The symmetric monoidal structure of the !-tensor product
     rests on it.
 * [DG2] §§5.2.1–5.2.3, a missing proof: the de Rham direct image of D-modules along a quasi-compact
   map of DG schemes locally almost of finite type, and the functor of ∞-categories on the
   correspondences of schemes that holds the direct images, the !-pullbacks and their base change
   together.
+  - Source location: `references/papers/1108.5351v3/src/Finiteness.tex:4753` and `:4900`.
   - Problem: the direct image is quoted from the classical theory; the introduction of §5 calls this
     material well known at the level of triangulated categories. The functor on correspondences is
     used without a construction: §5.2.3 states that the literature had no reference for it when the
     paper was written. [Crystals] constructs the pullback of crystals and leaves the direct image
     along a general map to a later work (Introduction, §0.3).
-* [OneAffineness] Theorem 2.6.3, a missing proof: Z_dR is 1-affine for every scheme Z of finite
-  type.
+* [OneAffineness] Theorem 2.6.3, Step 2 of its proof (§12.1.2), a missing proof: Z_dR is 1-affine
+  for every scheme Z of finite type.
+  - Source location: `references/papers/1306.4304v4/src/oneaffine.tex:5326`.
   - Problem: the proof leaves the gluing step over a finite affine open cover to the reader.
 * [CompactGeneration] §§1.1.7 and 1.2.2, a false claim: a family of objects generates the category,
   as a full stable subcategory closed under small colimits, exactly when degree-zero Hom from the
   family detects zero.
+  - Source location: `references/papers/1112.2402v8/src/DBunG.tex:1229` and `:1263`.
   - Problem: the degree-zero Hom does not see the shifts of the members. For a family of compact
     objects, the detection criterion agrees with stable generation when it tests every integer shift
     of every member.
   - Counterexample: in the derived category of a field k, the smallest full stable subcategory
     closed under small colimits and containing k is the whole category, although Hom(k, k[1]) = 0
     and k[1] is nonzero.
+  - Lean counterexample: planned as
+    `GLCinLean.Counterexamples.derivedCategory_not_isZero_shift_and_hom_single_eq_zero`, for the
+    step that fails, and
+    `GLCinLean.Counterexamples.derivedVect_unit_generates_and_not_homZero_detects_zero`, for the
+    full claim (`plans/GLCinLean/Counterexamples/CompactGeneration.toml`).
   - Repair: the detection criterion tests every integer shift of every member.
 * [MV] §11, the end of the proof of Proposition 11.1, a missing proof: the anti-involution
   A ↦ 𝔻(i^*A) (Verdier duality after pullback along the inversion of the loop group), on the objects
   of the spherical category whose total cohomology is a projective module over the coefficient
   ring, makes the category of the representations of the group scheme of Proposition 11.1 on
   finitely generated projective modules a rigid tensor category.
+  - Source location: `references/papers/math-0401222v5/src/Satake.tex:3456`.
   - Problem: there is no proof: no evaluation map, no coevaluation map and no triangle identity.
     Over a field, every object of the spherical category has projective total cohomology. For a
     field of characteristic 0, [MV] §7 obtains rigidity from [DeligneMilne] Proposition 1.20
@@ -139,13 +154,18 @@ claim, and the repair: what this project uses instead.
     directly, without [DeligneMilne] Proposition 1.20.
 * [GLys] §7.1.3, a false claim: the prestacks 𝔏⁺(Z) and 𝔏(Z) of arcs and loops over the Ran space
   are factorization prestacks for every prestack Z.
+  - Source location: `references/papers/1608.00284v7/src/text.tex:5343`.
   - Problem: this needs that Z sends the disjoint union of two affine schemes to the product of its
     values, because the disc of the union of two disjoint points is the disjoint union of the two
     discs, which is one affine scheme.
   - Counterexample: the constant functor with value a set of two elements.
+  - Lean counterexample: planned as `GLCinLean.Counterexamples.isEmpty_equiv_obj_prod_const`, for
+    the step that fails, and `GLCinLean.Counterexamples.not_nonempty_iso_pullback_union_prod_const`,
+    for the full claim (`plans/GLCinLean/Counterexamples/GLys.toml`).
   - Repair: the condition that [GLC2] §§B.3.2 and B.4.1 state.
 * [GRQCoh] §1.1.3, a misprint: for a map f : Y′ → Y of prestacks, the last display of the section
   (page 4 of the PDF) prints "f^* : QCoh(Y′) → QCoh(Y)".
+  - Source location: `references/papers/GRQCoh-2016-01-08/src/QCohBook.tex:243`.
   - Problem: the definition before it, a functor on the opposite of the prestacks, and the formula
     of §1.1.4 give f^* : QCoh(Y) → QCoh(Y′), as [IndCoh] §0.6.7 has it.
   - Repair: f^* : QCoh(Y) → QCoh(Y′).

@@ -1,8 +1,29 @@
-desc = 'Singular support on a derived self-intersection: an object outside the zero-support subcategory.'
+desc = 'Derived self-intersections: quasi-smoothness, and singular support with an object outside the zero-support subcategory. The derived self-intersection Z of the origin in the affine line over ℂ is a definition of this module.'
 
 [[node]]
 id = 'GLCinLean.Examples.exists_singularSupport_ne_zero'
 kind = 'theorem'
 desc = 'On a derived self-intersection of zero in a vector space, exhibit nonzero singular support and an object outside the zero-support subcategory. This rules out silently replacing supported IndCoh by QCoh. Provider: here.'
 deps = ['GLCinLean.Sheaves.singularSupport', 'GLCinLean.Sheaves.zeroSupport_equiv_qcoh', 'GLCinLean.Derived.affineScheme']
+source = '[ArinkinGaitsgory] §5.1'
+
+[[node]]
+id = 'GLCinLean.Examples.quasiSmooth_selfIntersection'
+kind = 'theorem'
+desc = 'Let Z = Spec ℂ ×_{𝔸¹} Spec ℂ be the derived self-intersection of the origin in the affine line over ℂ: the derived affine scheme (Derived.affineScheme) of the animated ℂ-algebra ℂ ⊗^L_{ℂ[x]} ℂ, whose homotopy is ℂ in degrees 0 and 1. Z is a definition of this module, used by its other nodes. Then Z is quasi-smooth (Derived.QuasiSmooth): its cotangent complex (Derived.cotangentComplex) is O_Z[1], perfect of Tor amplitude in [−1, 0]. Z is not smooth, because its cotangent complex has nonzero cohomology in degree −1, so the example does not confuse quasi-smoothness with smoothness. Provider: here. Upstream declarations used: `Polynomial` (`Mathlib.Algebra.Polynomial.Basic`).'
+deps = ['GLCinLean.Derived.QuasiSmooth', 'GLCinLean.Derived.cotangentComplex', 'GLCinLean.Derived.affineScheme']
+source = '[ArinkinGaitsgory] §§2.1.3, 2.1.6'
+
+[[node]]
+id = 'GLCinLean.Examples.not_quasiSmooth_iteratedSelfIntersection'
+kind = 'theorem'
+desc = 'Let Z be as in Examples.quasiSmooth_selfIntersection and W = Spec ℂ ×_Z Spec ℂ, the derived self-intersection of the point of Z. W is locally almost of finite type (Derived.LocallyAlmostFiniteType): its homotopy is ℂ in each even degree and 0 in each odd degree, each finite over π₀ = ℂ. W is not quasi-smooth (¬ Derived.QuasiSmooth): W → Spec ℂ is the base change of Spec ℂ → Z, so the restriction of the cotangent complex of W to its point is the relative cotangent complex of Spec ℂ over Z, which is ℂ[2], the cofibre of the restriction ℂ[1] of the cotangent complex of Z to 0. ℂ[2] is not of Tor amplitude in [−1, 0]. W is of almost finite type, so the failure is the condition on the Tor amplitude itself. Provider: here.'
+deps = ['GLCinLean.Derived.QuasiSmooth', 'GLCinLean.Derived.cotangentComplex', 'GLCinLean.Derived.affineScheme', 'GLCinLean.Derived.LocallyAlmostFiniteType', 'GLCinLean.Examples.quasiSmooth_selfIntersection']
+source = '[ArinkinGaitsgory] §2.1.3'
+
+[[node]]
+id = 'GLCinLean.Examples.singularSupport_residueField_selfIntersection_eq_top'
+kind = 'theorem'
+desc = 'Let Z = Spec ℂ ×_{𝔸¹} Spec ℂ over ℂ be the derived scheme of Examples.quasiSmooth_selfIntersection. Its scheme of singularities Sing(Z) (Sheaves.Singularities) is a line over the point of Z, with coordinate the operator of degree 2 dual to H^{−1} of the cotangent complex. The theorem: the coherent sheaf ℂ on Z, the direct image of the structure sheaf of the point Spec ℂ → Z, has singular support (Sheaves.singularSupport) equal to all of Sing(Z), the top element of the closed conical subsets of Sing(Z). Proof: this operator acts freely on Ext*_Z(ℂ, ℂ) = ℂ[ξ], with ξ in degree 2, by the computation of Examples.exists_singularSupport_ne_zero for the vector space ℂ. Consequences, which are not part of the theorem: since Sing(Z) is a line and not its zero section, the singular support of ℂ is not contained in the zero section, and ℂ is an object of IndCoh(Z) outside the zero-support subcategory, which is QCoh(Z) (Sheaves.zeroSupport_equiv_qcoh). So the theorem gives Examples.exists_singularSupport_ne_zero for the vector space ℂ, as a theorem with no hypotheses on named objects. Provider: here.'
+deps = ['GLCinLean.Examples.exists_singularSupport_ne_zero', 'GLCinLean.Examples.quasiSmooth_selfIntersection', 'GLCinLean.Sheaves.singularSupport', 'GLCinLean.Sheaves.Singularities', 'GLCinLean.Sheaves.zeroSupport_equiv_qcoh']
 source = '[ArinkinGaitsgory] §5.1'

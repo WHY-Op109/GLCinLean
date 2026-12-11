@@ -1,0 +1,8 @@
+desc = 'A coproduct of points in prestacks over ℂ indexed by a large type: a prestack that is not accessible.'
+
+[[node]]
+id = 'GLCinLean.Examples.not_isAccessible_largeCoproduct'
+kind = 'theorem'
+desc = 'Let u be the universe of ℂ, which is the universe of the animated ℂ-algebras of Derived.Prestack, and let I = Type u, a type of universe u + 1 that is in bijection with no type of universe u. The coproduct in prestacks over ℂ (Derived.Prestack) of copies of Spec ℂ indexed by I exists, because Derived.Prestack takes spaces of universe u + 1 and has the colimits of that size. It is not accessible (¬ Derived.IsAccessible): its value on ℂ is the discrete space I, which is not small. It fails the first condition of Derived.IsAccessible, that the values are small. Provider: here.'
+deps = ['GLCinLean.Derived.IsAccessible', 'GLCinLean.Derived.Prestack', 'GLCinLean.Derived.affineScheme']
+source = '[AGKRRV] §0.9.6; [IndCoh] §0.6.2'

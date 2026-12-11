@@ -1,0 +1,29 @@
+desc = 'Passable and 1-affine prestacks over ℂ: the projective line, a countable coproduct of points and the infinite affine space.'
+
+[[node]]
+id = 'GLCinLean.Examples.passable_projectiveLine'
+kind = 'theorem'
+desc = 'The projective line ℙ¹ over ℂ, as a prestack (Derived.schemePrestack), is passable (Sheaves.passable), by Sheaves.qcqsScheme_passable: ℙ¹ is quasi-compact and quasi-separated. ℙ¹ is not affine, so the example is not one of the affine examples in Sheaves.passable, where the three conditions are immediate. Provider: here. Upstream declarations used: `TauCeti.AlgebraicGeometry.projectiveLine` (`TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine.Basic`).'
+deps = ['GLCinLean.Sheaves.passable', 'GLCinLean.Sheaves.qcqsScheme_passable', 'GLCinLean.Derived.schemePrestack']
+source = '[OneAffineness] Definition 5.1.2; [GRQCoh] §3.5.1'
+
+[[node]]
+id = 'GLCinLean.Examples.not_passable_countableCoproduct'
+kind = 'theorem'
+desc = 'The coproduct, in prestacks over ℂ (Derived.Prestack), of countably many copies of Spec ℂ is not passable (¬ Sheaves.passable). QCoh sends colimits of prestacks to limits, so its QCoh is ∏_{n ∈ ℕ} Vect_ℂ (Infinity.derivedVect), the category of Examples.isPresentable_vectPowNat. Its unit (ℂ)_n is not compact (Examples.not_isCompact_vectPowNat_const). So condition (2) fails. Condition (1) fails too, because the fibre of the diagonal over two different indices is the empty prestack, which has no point on the zero ring and so is not a scheme. It is a nonempty prestack with nonzero QCoh, and it uses no theorem on schemes. Provider: here.'
+deps = ['GLCinLean.Sheaves.passable', 'GLCinLean.Sheaves.QCoh', 'GLCinLean.Derived.Prestack', 'GLCinLean.Infinity.compactObject', 'GLCinLean.Infinity.derivedVect', 'GLCinLean.Examples.isPresentable_vectPowNat', 'GLCinLean.Examples.not_isCompact_vectPowNat_const']
+source = '[OneAffineness] Definition 5.1.2; [GRQCoh] §3.5.1'
+
+[[node]]
+id = 'GLCinLean.Examples.isOneAffine_projectiveLine'
+kind = 'theorem'
+desc = 'The projective line ℙ¹ over ℂ (Derived.schemePrestack) is 1-affine (Sheaves.isOneAffine), by Sheaves.qcSeparatedScheme_oneAffine: ℙ¹ is quasi-compact and separated. For an affine scheme the condition holds by construction, because the two categories are then tautologically equivalent ([OneAffineness] §§0.2.2, 0.2.4). So the example takes a scheme that is not affine. Provider: here. Upstream declarations used: `TauCeti.AlgebraicGeometry.projectiveLine` (`TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine.Basic`).'
+deps = ['GLCinLean.Sheaves.isOneAffine', 'GLCinLean.Sheaves.qcSeparatedScheme_oneAffine', 'GLCinLean.Derived.schemePrestack']
+source = '[OneAffineness] Theorem 2.1.1, Definition 1.3.7'
+
+[[node]]
+id = 'GLCinLean.Examples.not_isOneAffine_affineSpaceInfinity'
+kind = 'theorem'
+desc = 'The ind-scheme 𝔸^∞ = colim_n 𝔸^n over ℂ of Examples.affineSpaceInfinity is not 1-affine (¬ Sheaves.isOneAffine): the functor of global sections of sheaves of categories (Sheaves.sheafOfCategories) on 𝔸^∞ is not fully faithful. Proof of [OneAffineness] §§9.3–9.4: for ι : pt → 𝔸^∞ the point 0 and C the coinduction of Vect along ι, the counit at C is the functor Vect ⊗_{QCoh(𝔸^∞)} Vect → QCoh(pt ×_{𝔸^∞} pt). The right adjoint of Vect → Vect ⊗_{QCoh(𝔸^∞)} Vect is monadic, and the direct image p_* along p : pt ×_{𝔸^∞} pt → pt is not; so the functor is not an equivalence ([OneAffineness] §9.3 states the two lemmas and proves the first; §9.4 proves the second). It is the simplest ind-scheme, and the paper states the example itself. Provider: here.'
+deps = ['GLCinLean.Sheaves.isOneAffine', 'GLCinLean.Sheaves.sheafOfCategories', 'GLCinLean.Sheaves.QCoh', 'GLCinLean.Examples.affineSpaceInfinity']
+source = '[OneAffineness] Theorem 2.4.5 and §§9.3–9.4'

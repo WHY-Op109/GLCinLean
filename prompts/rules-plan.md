@@ -7,4 +7,5 @@
 - Correct the nodes needed for the current work: the nodes that are about to be written and the nodes these use. Leave the other nodes until the work reaches them.
 - A node of `plans/Roadmap/` is deleted only when its declaration is at the pin, its interface is checked, and a checker has checked its meaning. In the same commit, the nodes that used it name the upstream declaration and its module in their `desc`.
 - A node found false or unprovable as stated is marked `wrong`, with the reason (`tools/tracker/README.md`). Changing its claim is a big change (`prompts/task-change.md`).
+- A Lean counterexample to a false claim of a paper is a node of kind `theorem` in the module `GLCinLean.Counterexamples.<key of the paper>` (`prompts/rules-lean.md`, "Errors found in papers"). Its `desc` states the claim it refutes, the concrete object, and the repaired statement; its `source` is the claim's locator.
 - Before a commit that changes the plan or adds a module, `lake exe tracker lint` has no errors and `python3 tools/check-module-cycles.py` finds no cycle; `tools/check.sh` runs both.

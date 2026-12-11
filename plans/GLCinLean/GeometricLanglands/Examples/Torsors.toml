@@ -1,0 +1,15 @@
+desc = '𝔾ₘ-torsors over ℂ for the fppf topology: the punctured plane over the projective line, and the action on the affine line that is not a torsor.'
+
+[[node]]
+id = 'GLCinLean.Examples.isTorsor_puncturedPlane_projectiveLine'
+kind = 'theorem'
+desc = 'Let X = ℙ¹ over ℂ and P = 𝔸² ∖ {0} over ℂ, with the map P → X, v ↦ [v], and the action of 𝔾ₘ by scaling, t · v = tv. Then P is a 𝔾ₘ-torsor over X for the fppf topology (Stacks.groupTorsor): the map 𝔾ₘ × P → P ×_X P, (t, v) ↦ (tv, v), is an isomorphism, and P → X has sections over the two standard affine charts of X. Its sheaf of points is the frame torsor of 𝒪(−1), whose fibre at [v] is the line ℂv. P is not the trivial torsor 𝔾ₘ × X: a section of P → X would be a nowhere vanishing section of 𝒪(−1), which has no nonzero global section. With Examples.not_isTorsor_gm_affineLine it shows that Stacks.groupTorsor is neither always true nor always false. Provider: here. Upstream declarations used: `CategoryTheory.GrothendieckTopology.IsTorsor` (`TauCeti.CategoryTheory.Sites.NonabelianCohomology.GrpObj`), `AlgebraicGeometry.Scheme.Modules.frameTorsor` and `AlgebraicGeometry.Scheme.Modules.mk_frameTorsor_eq_one_iff` (`TauCeti.AlgebraicGeometry.LineBundle.FrameTorsor`), `TauCeti.AlgebraicGeometry.projectiveLine` (`TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine.Basic`).'
+deps = ['GLCinLean.Stacks.groupTorsor']
+source = '[GLC1] §§1.1.1, 1.3.1'
+
+[[node]]
+id = 'GLCinLean.Examples.not_isTorsor_gm_affineLine'
+kind = 'theorem'
+desc = 'Let 𝔾ₘ act on the affine line 𝔸¹ over ℂ by multiplication, t · x = tx, over the base Spec ℂ. Then 𝔸¹ is not a 𝔾ₘ-torsor over Spec ℂ for the fppf topology (¬ Stacks.groupTorsor): the map 𝔾ₘ × 𝔸¹ → 𝔸¹ × 𝔸¹, (t, x) ↦ (tx, x), is not an isomorphism, because the ℂ-point (1, 0) is not in its image. 𝔸¹ has a ℂ-point, so it has sections locally, and the failure is the condition that the action is simply transitive. Provider: here. Upstream declarations used: `CategoryTheory.GrothendieckTopology.IsTorsor` (`TauCeti.CategoryTheory.Sites.NonabelianCohomology.GrpObj`).'
+deps = ['GLCinLean.Stacks.groupTorsor']
+source = '[GLC1] §1.3.1'
