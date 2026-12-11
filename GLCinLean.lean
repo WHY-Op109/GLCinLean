@@ -16,6 +16,7 @@ public import GLCinLean.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.Tenso
 public import GLCinLean.CategoryTheory.Monoidal.Functor
 public import GLCinLean.CategoryTheory.Monoidal.InvertibleObject
 public import GLCinLean.CategoryTheory.Monoidal.TensorPow
+public import GLCinLean.Counterexamples.CompactGeneration
 public import GLCinLean.Placeholder
 public import GLCinLean.Statement.Enhanced
 public import GLCinLean.Statement.Conjecture
@@ -135,12 +136,16 @@ plan node until it is written), and the repair: what this project uses instead.
   - Counterexample: in the derived category of a field k, the smallest full stable subcategory
     closed under small colimits and containing k is the whole category, although Hom(k, k[1]) = 0
     and k[1] is nonzero.
-  - Lean counterexample: planned as
+  - Lean counterexample:
     `GLCinLean.Counterexamples.derivedCategory_not_isZero_shift_and_hom_single_eq_zero`, for the
-    step that fails, and
+    step that fails, in the derived category of ℂ-vector spaces; planned as
     `GLCinLean.Counterexamples.derivedVect_unit_generates_and_not_homZero_detects_zero`, for the
     full claim (`plans/GLCinLean/Counterexamples/CompactGeneration.toml`).
-  - Repair: the detection criterion tests every integer shift of every member.
+  - Repair: the detection criterion tests every integer shift of every member. This is form (a) of
+    `GLCinLean.Infinity.compactGeneration`, planned in
+    `plans/Roadmap/EnhancedDerivedSheaves/CompactGeneration.toml`. For the family {ℂ} in the
+    derived category of ℂ-vector spaces it is
+    `GLCinLean.Counterexamples.derivedCategory_isZero_of_forall_shift_single_hom_eq_zero`.
 * [MV] §11, the end of the proof of Proposition 11.1, a missing proof: the anti-involution
   A ↦ 𝔻(i^*A) (Verdier duality after pullback along the inversion of the loop group), on the objects
   of the spherical category whose total cohomology is a projective module over the coefficient
