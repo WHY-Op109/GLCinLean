@@ -361,7 +361,8 @@ def check_formalization(root: str, declarations: str | None) -> list[str]:
         if ": " in line:
             k, v = line.rstrip("\n").split(": ", 1)
             out[k] = v
-    need = ["main-theorem", "sorry-declarations", "sorry-definitions", "axioms-used", "main-theorem-axioms"]
+    need = ["main-theorem", "sorry-declarations", "sorry-definitions", "axioms-used", "main-theorem-axioms",
+            "statement-placeholders"]
     if any(k not in out for k in need):
         return failures + [f"{declarations}: the output of tools/check-declarations.lean lacks one of {need}."]
     status = data.get("status", {})
@@ -390,7 +391,7 @@ def check_alignment(root: str, data: dict, out: dict) -> list[str]:
     `placeholder` for a placeholder, and `formalized` otherwise."""
     import tomllib
 
-    placeholders = set(out.get("statement-placeholders", "").split())
+    placeholders = set(out["statement-placeholders"].split())
     want = []
     plan_dir = os.path.join(root, "plans/GLCinLean/Statement")
     for name in sorted(os.listdir(plan_dir)) if os.path.isdir(plan_dir) else []:
@@ -402,9 +403,11 @@ def check_alignment(root: str, data: dict, out: dict) -> list[str]:
                       else "placeholder" if node["id"] in placeholders else "formalized")
             want.append({"source": node.get("source", ""), "lean": node["id"],
                          "module": f"GLCinLean/Statement/{name[:-len('.toml')]}.lean", "status": status})
-    have = (data.get("alignment") or {}).get("statements") or []
+    alignment = data.get("alignment")
+    have = alignment.get("statements") if isinstance(alignment, dict) else None
     keys = ("source", "lean", "module", "status")
-    if [{k: e.get(k) for k in keys} for e in have] == want:
+    if isinstance(have, list) and all(isinstance(e, dict) for e in have) and \
+            [{k: e.get(k) for k in keys} for e in have] == want:
         return []
     lines = []
     for e in want:

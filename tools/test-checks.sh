@@ -128,6 +128,12 @@ structure ZzS where
   pos : 0 < n
 /-- A property that says something. -/
 def zzGood (n : Nat) : Prop := n = 0
+/-- Propositions under another name. -/
+abbrev ZzProp : Type := Prop
+/-- A property whose type is a name for `Prop`, and whose value is `True`. -/
+def zzTrivAbbrev : ZzProp := True
+/-- An irreducible property whose value is `True`. -/
+@[irreducible] def zzTrivIrred : Prop := True
 /-- An indexed property with one constructor without fields, which is not trivial. -/
 inductive ZzIsZero : Nat → Prop
   | zero : ZzIsZero 0
@@ -137,7 +143,7 @@ def ZzSet (α : Type) : Type := α → Prop
 def zzWhole : ZzSet Nat := fun _ => True
 /-- A main theorem whose statement contains `sorry` and the trivial properties above. -/
 theorem zzMain : (sorry : Prop) ∧ zzTrivT ∧ zzTrivAll 0 ∧ zzTrivF 0 ∧ ZzEmpty ∧ ZzUnit ∧
-    (∀ s : ZzS, s.n = s.n) ∧ zzGood 0 ∧ ZzIsZero 1 ∧ zzWhole 0 := sorry
+    (∀ s : ZzS, s.n = s.n) ∧ zzGood 0 ∧ ZzIsZero 1 ∧ zzWhole 0 ∧ zzTrivAbbrev ∧ zzTrivIrred := sorry
 /-- A counterexample with a hypothesis. -/
 @[counterexample] theorem zzCexHyp (n : Nat) : ¬ (n + 1 = 0) := Nat.succ_ne_zero n
 /-- A counterexample that rests on a junk value. -/
@@ -179,7 +185,9 @@ for pair in \
   "a property that unfolds to True under a binder|zzTrivAll, which the statement uses, is trivially \`True\`" \
   "a property that unfolds to False|zzTrivF, which the statement uses, is trivially \`False\`" \
   "an inductive property without constructors|ZzEmpty, which the statement uses, is trivially \`False\`" \
-  "an inductive property with one constructor without fields|ZzUnit, which the statement uses, is trivially \`True\`"; do
+  "an inductive property with one constructor without fields|ZzUnit, which the statement uses, is trivially \`True\`" \
+  "a property whose type is a name for Prop|zzTrivAbbrev, which the statement uses, is trivially \`True\`" \
+  "an irreducible property|zzTrivIrred, which the statement uses, is trivially \`True\`"; do
   expect "${pair%%|*}" rejects "${pair#*|}" out "$tmp/decl.out" "$decl_code"
 done
 expect "the generated declarations of a recursive placeholder are not reported" accepts "ZT.brecOn" out "$tmp/decl.out" 0
@@ -284,6 +292,8 @@ expect "a key that the schema does not know" rejects "the key \`project.relation
 expect "axioms that differ from the build" rejects "\`status.axioms\` is ['propext']" repo --root "$f" formalization "$f/decl.out"
 expect "a sorry count that differs from the build" rejects "\`status.sorry_count\` is 0" repo --root "$f" formalization "$f/decl.out"
 repo --root "$f" formalization "$f/decl.out" >"$tmp/align.out" 2>&1; align_code=$?
+grep -v '^statement-placeholders:' "$f/decl.out" >"$tmp/decl-nop.out"
+expect "an output without the placeholder line" rejects "lacks one of" repo --root "$f" formalization "$tmp/decl-nop.out"
 expect "a map without the nodes of the statement's plan" rejects "\`alignment.statements\` does not list the nodes" out "$tmp/align.out" "$align_code"
 expect "the map gives a placeholder's status" rejects 'status: "placeholder"' out "$tmp/align.out" "$align_code"
 expect "the map gives the main theorem's status" rejects 'status: "in-progress"' out "$tmp/align.out" "$align_code"

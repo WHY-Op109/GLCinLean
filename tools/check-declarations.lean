@@ -143,16 +143,18 @@ def statementModules (env : Environment) (used : NameSet) : Array Name :=
   mods.toArray.qsort Name.lt
 
 open Meta in
-/-- `some "True"` or `some "False"` when `ci`, whose declared type ends in `Prop` (so a set or a
-relation does not count), is trivially that proposition: a definition whose value unfolds to `True`
-or `False`, or to `True` under its binders; an inductive type with no constructor, or one without
-indices and with one constructor without fields. -/
+/-- `some "True"` or `some "False"` when `ci` is a property that is trivially that proposition. A
+property is a constant whose type, after the binders written in its declaration, unfolds to `Prop`:
+a predicate or a relation with its arguments declared counts, a value of `Set X` does not. It is
+trivial when it is a definition whose value unfolds (through every definition, irreducible ones
+included) to `True` or `False`, or to `True` under its binders; or an inductive type with no
+constructor, or one without indices and with one constructor without fields. -/
 def trivialProp (env : Environment) (ci : ConstantInfo) : MetaM (Option String) := do
-  let isPropValued ← forallTelescope ci.type fun _ b => return b.isProp
+  let isPropValued ← forallTelescope ci.type fun _ b => return (← whnfD b).isProp
   unless isPropValued do return none
   match ci with
   | .defnInfo _ =>
-    forallTelescopeReducing ci.type fun xs _ => do
+    forallTelescope ci.type fun xs _ => withTransparency .all do
       let body ← whnf (mkAppN (mkConst ci.name (ci.levelParams.map mkLevelParam)) xs)
       if body.isConstOf ``True then return some "True"
       if body.isConstOf ``False then return some "False"
@@ -362,13 +364,19 @@ run_cmd do
   for n in statementUsed do
     let some ci := env.find? n | continue
     if (ownOrTauCetiModule? env n).isNone then continue
-    let triv ← liftTermElabM <| try trivialProp env ci catch _ => pure none
-    if let some t := triv then
+    let triv ← liftTermElabM <| try trivialProp env ci catch _ => pure (some "unreadable")
+    if triv == some "unreadable" then
+      failures := failures.push s!"{n}, which the statement uses, could not be tested for a trivial \
+        value: fix tools/check-declarations.lean"
+    else if let some t := triv then
       failures := failures.push s!"{n}, which the statement uses, is trivially `{t}`: a property \
         of the statement must say what the paper says"
     if isStructure env n then
-      let fs ← liftTermElabM <| try propFields env n catch _ => pure #[]
-      fields := fs.foldl (·.insert ·) fields
+      match ← liftTermElabM <| try (some <$> propFields env n) catch _ => pure none with
+      | some fs => fields := fs.foldl (·.insert ·) fields
+      | none => failures := failures.push s!"the fields of the structure {n}, which the statement \
+          uses, could not be read: fix tools/check-declarations.lean, so that the checker sees \
+          every field in Prop"
   -- 2. The main theorem's statement.
   let mut typeDeps : Deps := {}
   for u in mainInfo.type.getUsedConstants do
