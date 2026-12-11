@@ -1,0 +1,36 @@
+name: Error in the statement or the library
+description: A definition or theorem that does not say what the paper says, or an error in a paper that the library uses.
+labels: ["reported-error"]
+body:
+  - type: input
+    id: declaration
+    attributes:
+      label: Lean declaration
+      description: The full name of the declaration, for example GLCinLean.Statement.IsLanglandsFunctor.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: The paper and its place, for example [GLC1] §1.2.2 or arXiv 2405.03599v3, Conjecture 1.6.7.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+      description: What the declaration says, what the source says, and how they differ. An example object on which they differ helps most.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - The Lean declaration does not match the source
+        - The source has an error
+        - A doc comment does not match its Lean code
+        - Other
+    validations:
+      required: true

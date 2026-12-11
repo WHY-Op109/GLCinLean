@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this library, cite it as below."
+title: "GLCinLean: a Lean statement of the geometric Langlands conjecture"
+authors:
+  - name: "The GLCinLean contributors"
+repository-code: "https://github.com/WHY-Op109/GLCinLean"
+license: Apache-2.0
+keywords:
+  - Lean
+  - geometric Langlands conjecture
+  - formalization
+references:
+  - type: article
+    title: "Proof of the geometric Langlands conjecture I: construction of the functor"
+    authors:
+      - family-names: Gaitsgory
+        given-names: Dennis
+      - family-names: Raskin
+        given-names: Sam
+    identifiers:
+      - type: other
+        value: "arXiv:2405.03599v3"

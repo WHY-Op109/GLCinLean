@@ -56,6 +56,8 @@ Agents do the work. The owner starts a session on Opus 5.5 at high effort, in au
 | `tools/watch-followups.sh` | the watcher of the follow-up pull requests in Tau Ceti: deploys the workers again when the set of open follow-ups changes; reads the workers' host from `.env` |
 | `tools/tex-locator.awk` | gives the paper's number (for example Conj. 1.6.7) of a line of its TeX |
 | `prompts/` | the rule files, the goal file and the task prompts (table above) |
+| `CITATION.cff` | how to cite the library |
+| `.github/ISSUE_TEMPLATE/` | the issue form for reporting an error |
 | `formalization.yaml` | the project's metadata in the format of the Mathlib Initiative's standard: sources, automation, fidelity, review status |
 | `AGENTS.md` | the goals, the map of the rule files and the rules that every agent needs |
 | `CLAUDE.md` | one line, `@AGENTS.md`: Claude Code reads `CLAUDE.md`, and this import gives it the same rules |
@@ -68,6 +70,14 @@ Agents do the work. The owner starts a session on Opus 5.5 at high effort, in au
 | `docs/worker-targets/` | the rules of the Tau Ceti workers (`README.md`), their target list (`targets.md`), the author workers and their areas (`workers.tsv`), the follow-up items and their workers (`followups.md`, `followups.tsv`), and what Tau Ceti main has for each area (`notes/<Area>.txt`) |
 | `.lake-config/` | the Lake configuration that the builds use (`LAKE_CONFIG`): it names Tau Ceti's public build cache |
 | `notes/` | check, change and audit reports: `prompts/task-check.md`, `prompts/task-change.md` and `prompts/task-audit.md` write them, and each is deleted when its findings are applied. `notes/reviewer-impact/` holds the repair of the reviewer's lenient reviews ("Handoff" in `STATUS.md`) |
+
+## Expect mistakes
+
+Agents wrote this library, and no expert has checked it yet. A definition may not say what the paper says, even where the checks pass: the checks compare each definition with the paper's text, but they cannot prove that the two agree. The module doc comment of [`GLCinLean.lean`](GLCinLean.lean) lists each known difference from the papers, and each error found in them.
+
+## Reporting issues
+
+Report an error with the issue form "Error in the statement or the library" (in the Issues tab): name the Lean declaration, the place in the paper, and how they differ. An example on which they differ helps most. The session that runs the work reads the open issues each day, checks each report against the paper, and answers it in the issue.
 
 ## Build
 
