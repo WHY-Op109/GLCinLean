@@ -1,5 +1,3 @@
-desc = 'Lean counterexamples to the false claim of [GLys] §7.1.3 that the arcs 𝔏⁺(Z) and the loops 𝔏(Z) into every prestack Z are factorization prestacks over Ran = Ran(X): a counterexample to the step that fails, on Mathlib objects that exist now, and one to the full claim, on the paper objects over ℙ¹ over ℂ. The repaired statement is (3) of LoopGroups.RanLoopGroup.'
-
 [[node]]
 id = 'GLCinLean.Counterexamples.isEmpty_equiv_obj_prod_const'
 deps = []

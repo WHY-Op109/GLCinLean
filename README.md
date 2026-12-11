@@ -22,7 +22,7 @@ Agents do the work. The owner starts a session on Opus 5.5 at high effort, in au
 | [`rules-lean.md`](prompts/rules-lean.md) | doc comments, Lean code, and errors found in papers |
 | [`rules-plan.md`](prompts/rules-plan.md) | the plan and the tracker |
 | [`rules-builds.md`](prompts/rules-builds.md) | builds, worktrees and the done check |
-| [`task-session.md`](prompts/task-session.md) | the workflow of the session: the cycle of steps below, the roles with their models, briefs, merges, when to stop |
+| [`task-session.md`](prompts/task-session.md) | the workflow of the session: the cycle of steps below, the roles, briefs, merges, when to stop |
 | [`task-audit.md`](prompts/task-audit.md) | when due, judge whether the statement, the plan and the workflow still reach the goal in the simplest way |
 | [`task-clean.md`](prompts/task-clean.md) | delete the files that are no longer needed, and keep `STATUS.md` thin |
 | [`task-start.md`](prompts/task-start.md) | bring the Tau Ceti workers in line with the plan, fold in merged upstream work, and write each ready module |
@@ -34,26 +34,26 @@ Agents do the work. The owner starts a session on Opus 5.5 at high effort, in au
 
 | Path | What it is |
 |---|---|
-| `GLCinLean/` | the Lean code: the statement (`Statement/Conjecture.lean`), its enhanced categorical placeholders (`Statement/Enhanced.lean`), and the `@[placeholder]` attribute |
+| `GLCinLean/` | the Lean code: the statement (`Statement/Conjecture.lean`), the library on which it is built, the Lean counterexamples to errors in the papers (`Counterexamples/`), and the attributes `@[placeholder]` and `@[counterexample]` |
 | `plans/` | the plan, in the format of the [tracker](https://github.com/bridgekat/tracker): `plans/GLCinLean/` is written here, `plans/Roadmap/<area>/` belongs to a Tau Ceti roadmap |
 | `plans-proof/` | the nodes that only the proof of the main theorem needs, in the same format; the tracker does not read it |
 | `tools/tracker` | the tracker, a git submodule |
-| `tools/check.sh` | the done check: build, warnings, lint, the declaration check, plan checks, the repository check, and the number of placeholders left |
-| `tools/check-declarations.lean` | the declaration check, which `tools/check.sh` runs: the axioms of every declaration, no `sorry` in the statement of the main theorem, the placeholder rules, the form of the counterexamples, the examples that the statement requires, and no trivial property in the statement; it lists the fields in `Prop` that the statement uses, for the checker |
-| `tools/check-repo.py` | the repository check, which `tools/check.sh` runs: the Lean source, hidden characters, the imports of `GLCinLean.lean`, the paths in the Markdown files, `formalization.yaml` with its map from the papers to the statement's declarations, and the build's warnings |
+| `tools/check.sh` | the done check; its header lists its steps |
+| `tools/check-declarations.lean` | the declaration check, which `tools/check.sh` runs on the compiled declarations; its header lists the checks and what it prints |
+| `tools/check-repo.py` | the repository check, which `tools/check.sh` runs on the files of the repository; its header lists the checks |
 | `tools/formalization-v0.4.schema.json` | the schema of `formalization.yaml`, copied at a fixed commit of the standard |
 | `tools/pre-push.sh` | the git hook that runs the done check before a push to `main` |
 | `tools/check-scope.sh` | the check that a branch changes only the files of its brief and no protected file, before the session merges it |
-| `tools/test-checks.sh` | the tests of the checks: a case that each check must reject |
+| `tools/test-checks.sh` | the tests of the checks, the reader, the search and the pre-push hook: cases that each must reject and cases that each must accept |
 | `tools/read-lean.py` | prints a Lean file or module without its long proofs: doc comments, signatures and definitions; one declaration with `--decl`, line numbers with `--lines` |
 | `tools/search-decls.py` | searches the declarations of Mathlib and Tau Ceti at the pin by name, by statement and by folder, and at a pin move lists our declarations that the new commit has upstream (`scan`); its index is built with `tools/dump-env.lean` |
 | `tools/open-prs.py` | lists the open Tau Ceti pull requests that change a file we import or add a declaration like one of ours |
 | `tools/check-module-cycles.py` | checks that no module plan of `plans/` imports another in a cycle, which the tracker does not check |
 | `tools/check-upstream-names.py` | checks that each Mathlib or Tau Ceti declaration that the plan names is in the module it names, at the pins |
-| `tools/monitor.sh` | the monitor of the workflow: wakes the session when a worker has a fault that persists, when a watched pull request changes state, when the disk is nearly full, when the workers' host is short of memory or its `/tmp` is nearly full, when 90% of the Claude week is used, and once a day |
-| `tools/keep-workers-running.sh` | runs on the host of the Tau Ceti workers every half hour: starts the Worker's manager when it is not running, starts it again when it runs without the host's proxy, ends a Lean process of a worker that sleeps without end, ends a process of the Worker that is in a loop without a pause, and removes the stale scratch files of the workers' agents from `/tmp` |
+| `tools/monitor.sh` | the monitor of the workflow: wakes the session when the workers, the pull requests, the disk or the workers' host need it, and once a day; its header lists the events |
+| `tools/keep-workers-running.sh` | keeps the Tau Ceti workers running, from cron on their host; its header lists what it does, how to install it and where it logs |
 | `tools/deploy-worker-targets.py` | validates the target list and the author workers of `docs/worker-targets/` on the workers' host and puts them there |
-| `tools/watch-followups.sh` | the watcher of the follow-up pull requests in Tau Ceti: deploys the workers again when the set of open follow-ups changes; reads the workers' host from `.env` |
+| `tools/watch-followups.sh` | the watcher of the follow-up pull requests in Tau Ceti: deploys the workers again when the set of open follow-up pull requests outside the merge queue changes; reads the workers' host from `.env` |
 | `tools/tex-locator.awk` | gives the paper's number (for example Conj. 1.6.7) of a line of its TeX |
 | `prompts/` | the rule files, the goal file and the task prompts (table above) |
 | `CITATION.cff` | how to cite the library |
@@ -63,7 +63,7 @@ Agents do the work. The owner starts a session on Opus 5.5 at high effort, in au
 | `CLAUDE.md` | one line, `@AGENTS.md`: Claude Code reads `CLAUDE.md`, and this import gives it the same rules |
 | `STATUS.md` | the current state of the work |
 | `.claude/agents/` | the subagent roles of the workflow, each with its model and effort, and the files it reads |
-| `.codex/agents/` | the same roles for Codex: each sets its model and effort and points to its file in `.claude/agents/` |
+| `.codex/agents/` | four of these roles for Codex (all but the planner): each sets its model and effort and points to its file in `.claude/agents/` |
 | `docs/references.bib` | the papers cited, with their arXiv versions |
 | `docs/papers.md` | one line per paper on what it covers, and how to search its TeX |
 | `docs/blueprint-providers.md` | the Mathlib, Tau Ceti and roadmap snapshot the plan was checked against |
@@ -77,7 +77,7 @@ Agents wrote this library, and no expert has checked it yet. A definition may no
 
 ## Reporting issues
 
-Report an error with the issue form "Error in the statement or the library" (in the Issues tab): name the Lean declaration, the place in the paper, and how they differ. An example on which they differ helps most. The session that runs the work reads the open issues each day, checks each report against the paper, and answers it in the issue.
+Report an error with the issue form "Error in the statement or the library" (in the Issues tab): name the Lean declaration, the place in the paper, and how they differ. An example on which they differ helps most. While a session runs the work, it reads the open issues, checks each report against the paper, and answers it in the issue.
 
 ## Build
 

@@ -1,6 +1,6 @@
 # The first goal: the statement
 
-**The goal.** The faithful formalisation of the definitions: every placeholder of the statement is replaced by a real definition, and the done check (`prompts/rules-builds.md`) passes. The proof of the main theorem waits for the second goal.
+**The goal** is the first goal of "Goals" in `AGENTS.md`. This file holds its rules; the done check is in `prompts/rules-builds.md`.
 
 ## The statement
 

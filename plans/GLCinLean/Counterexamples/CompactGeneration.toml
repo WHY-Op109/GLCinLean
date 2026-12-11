@@ -1,5 +1,3 @@
-desc = 'Lean counterexamples to the false claim of [CompactGeneration] §1.2.2 that the vanishing of the degree-0 Hom from a set of objects, without shifts, detects zero exactly when the set generates the category: a counterexample to the step that fails, on Mathlib objects that exist now, and one to the full claim, on the paper category Vect over ℂ. The repaired statement is form (a) of Infinity.compactGeneration; for the family {ℂ} in the derived category of ℂ-vector spaces it is proved here from Tau Ceti.'
-
 [[node]]
 id = 'GLCinLean.Counterexamples.derivedCategory_not_isZero_shift_and_hom_single_eq_zero'
 deps = []

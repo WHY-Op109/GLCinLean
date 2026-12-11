@@ -69,14 +69,14 @@ def arbitraryChoices : List Name :=
     ``Classical.epsilon]
 
 /-- Lemmas that hold only because a total function takes a junk value where the mathematics leaves
-it undefined. The names are checked at the pin of Mathlib; a name that a move of the pin removes is
-replaced by its new name. -/
+it undefined. Lean resolves each name when it reads this file, so a name that a move of the pin
+removes stops the check; replace it with its new name. -/
 def junkLemmas : List Name :=
-  [`div_zero, `inv_zero, `Nat.div_zero, `Int.ediv_zero, `Nat.sub_eq_zero_of_le, `tsub_eq_zero_of_le,
-    `Module.finrank_of_not_finite, `Nat.card_eq_zero_of_infinite, `Cardinal.toNat_apply_of_aleph0_le,
-    `Real.sSup_empty, `Real.sInf_empty, `Real.log_zero, `Real.sqrt_eq_zero', `Real.sqrt_eq_zero_of_nonpos,
-    `ENNReal.toReal_top, `MeasureTheory.integral_undef, `deriv_zero_of_not_differentiableAt,
-    `tsum_eq_zero_of_not_summable]
+  [``div_zero, ``inv_zero, ``Nat.div_zero, ``Int.ediv_zero, ``Nat.sub_eq_zero_of_le, ``tsub_eq_zero_of_le,
+    ``Module.finrank_of_not_finite, ``Nat.card_eq_zero_of_infinite, ``Cardinal.toNat_apply_of_aleph0_le,
+    ``Real.sSup_empty, ``Real.sInf_empty, ``Real.log_zero, ``Real.sqrt_eq_zero', ``Real.sqrt_eq_zero_of_nonpos,
+    ``ENNReal.toReal_top, ``MeasureTheory.integral_undef, ``deriv_zero_of_not_differentiableAt,
+    ``tsum_eq_zero_of_not_summable]
 
 /-- The theorems that the plan asks for to rule out a trivial reading of the statement, once they
 are written (`prompts/goal-statement.md`). The session adds each when it merges it; removing one

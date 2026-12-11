@@ -1,5 +1,5 @@
 # The author workers: id, roadmap area, on or off, and optionally the agent (claude or codex). `tools/deploy-worker-targets.py` puts them on the workers' host.
-# An area gets at most as many workers as it has targets that can start now and touch different files.
+# The number of workers per area: "Workers" in docs/worker-targets/README.md.
 author-infinity	SheafTheoreticSmithTheory	off
 author-stable	EnhancedDerivedSheaves	off
 author-infinity2	GeneralizedCohomology	off

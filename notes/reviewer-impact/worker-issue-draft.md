@@ -1,6 +1,6 @@
 # Draft issue for TauCetiProject/TauCetiWorker
 
-The owner posts it, or approves that the session posts it from `WHY-Op109`. Before posting, check whether #55231 has landed; if so, change "is expected to land" to say that it landed while closed.
+The owner posts it, or approves that the session posts it from `WHY-Op109`.
 
 **Title:** Pull request named in `--pr` is closed after three no-push repair rounds while it is in merge-queue staging
 
@@ -15,7 +15,7 @@ Hello, and thanks for the Worker. I ran into a case where my worker closed one o
 - Two later scoreboards on the same head asked for changes.
 - The worker then ran three fix rounds on that head. None of them pushed, because Tau Ceti's `AGENTS.md` says not to push to a pull request in staging. One round posted a comment explaining this.
 - At 21:26 UTC the worker closed the pull request with the comment "Closing after 3 repair attempts left review findings unresolved at head `d8e8ad2…`".
-- The queue still lists `d8e8ad2` as a member of batch 1582. As far as I can tell, closing a member does not withdraw it (`tauceti_queue/controller.py`, "Scenario 21"). So the change is expected to land while the pull request shows as closed, and the closing comment invites a fresh attempt that would duplicate it.
+- The queue kept `d8e8ad2` as a member of batch 1582: closing a member does not withdraw it (`tauceti_queue/controller.py`, "Scenario 21"). The change landed on `main` as commit `84c49cdf` (2026-12-08 23:34 UTC) while the pull request showed as closed, and the closing comment invites a fresh attempt that would duplicate it.
 
 **What I think causes it**
 

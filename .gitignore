@@ -14,7 +14,7 @@ CLAUDE.local.md
 .lake/
 
 # Papers are never committed: their TeX lives in references/papers/<id>v<version>/.
-references/papers/
+references/papers
 *.pdf
 *.tex
 

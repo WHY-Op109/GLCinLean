@@ -2,9 +2,11 @@
 # The tests of the checks (prompts/rules-builds.md). Run from the root of a built checkout:
 #   tools/test-checks.sh
 # Each case gives a check an input that the check must reject, or one that it must accept, so that a
-# check that stops working, or that rejects too much, is seen. The Lean cases build temporary modules
-# named `Zz…CheckCase` under GLCinLean/ and delete them, with their build files, at the end. The
-# other cases work in a temporary folder.
+# check that stops working, or that rejects too much, is seen. Most cases work in a temporary
+# folder. These cases use this checkout: the Lean cases build temporary modules named
+# `Zz…CheckCase` under GLCinLean/ and delete them, with their build files, at the end; one scope
+# case adds to this repository a commit object that no branch names; the search cases read the
+# index in .lake/search-index/, and build it when a search with it fails.
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)" || exit 2
 export LAKE_CONFIG="${LAKE_CONFIG:-$PWD/.lake-config/lake-config.toml}"
@@ -240,6 +242,8 @@ perl -CSD -i -pe 's/VARIATION/\x{FE01}/' "$f/GLCinLean/D.lean"
 printf 'local notation "𝔾" => Nat\n' >"$f/GLCinLean/Statement/S.lean"
 printf 'scoped[Foo] notation "𝔾" => Nat\n' >"$f/GLCinLean/Statement/T.lean"
 printf '# Doc\n\nSee `tools/missing.py`, `deadbeef:tools/gone.py` and `GLCinLean/A.lean`.\nHidden \xe2\x80\xae here.\nA variation selector \xef\xb8\x8f here.\n\n  ```\n  `tools/in-a-block.py`\n  ```\n' >"$f/docs/x.md"
+mkdir -p "$f/notes" && printf 'A note.\n' >"$f/notes/n.txt"
+printf '# Doc\n\nThe workers read `notes/followups.txt`.\n' >"$f/docs/y.md"
 cp tools/formalization-v0.4.schema.json "$f/tools/"
 cat > "$f/formalization.yaml" <<'EOF'
 version: "v0.4"
@@ -285,6 +289,7 @@ repo --root "$f" imports >"$tmp/imports.out" 2>&1
 expect "a module imported with public meta import is seen" accepts "GLCinLean/D.lean:" out "$tmp/imports.out" 0
 expect "a path that does not exist" rejects "\`tools/missing.py\` does not exist" repo --root "$f" paths
 expect "a path in git history that does not exist" rejects "\`deadbeef:tools/gone.py\` is not in git history" repo --root "$f" paths
+expect "a path relative to its folder that does not exist there" rejects "docs/y.md:3: \`notes/followups.txt\` does not exist in docs/worker-targets/" repo --root "$f" paths
 repo --root "$f" paths >"$tmp/paths.out" 2>&1
 expect "an existing path is not reported" accepts "GLCinLean/A.lean\` does not exist" out "$tmp/paths.out" 0
 expect "a path in an indented code block is not reported" accepts "in-a-block.py" out "$tmp/paths.out" 0

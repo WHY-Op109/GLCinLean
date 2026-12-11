@@ -1,7 +1,7 @@
 # The plan
 
 - The plan is in `plans/`, in the format of the tracker (`tools/tracker`, a git submodule; read `tools/tracker/README.md` before touching the plan, and `plans/README.md` for the layout and the fields of the nodes). `lake exe tracker lint` checks the plan against the code.
-- The plan says what to formalise: `lake exe tracker ready` lists the modules that can be written now, and `lake exe tracker show <module>` shows the plan of one. A module under `GLCinLean.` is written here. A module under `Roadmap.<area>.` is a target of the Tau Ceti workers. The nodes under "Held" in `STATUS.md` and the main theorem's module are left alone.
+- The plan says what to formalise: `lake exe tracker ready` lists the modules that can be written now, and `lake exe tracker show <module>` shows the plan of one. A module whose name starts with `GLCinLean.` is written here, and a module whose name starts with `Roadmap.<area>.` is a target of the Tau Ceti workers (the ids of its nodes may start with `GLCinLean.`). The nodes under "Held" in `STATUS.md` and the modules of `GLCinLean.Statement` are left alone: a writer skips them in the output of `lake exe tracker ready`. A placeholder of `GLCinLean/Statement/` is replaced only through `prompts/task-change.md`, when "Placeholders" in `prompts/goal-statement.md` allows it.
 - Once a declaration exists, the Lean code and its doc comment are the truth.
 - `plans-proof/` holds the nodes that only the proof of the main theorem needs (`plans-proof/README.md`). The tracker does not read it, and no node in `plans/` depends on it.
 - Correct the nodes needed for the current work: the nodes that are about to be written and the nodes these use. Leave the other nodes until the work reaches them.

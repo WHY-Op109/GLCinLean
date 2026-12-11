@@ -32,15 +32,15 @@ Read in full the files that your task needs before you start. Your role's defini
 
 ## Sources of code
 
-- Use Mathlib first, then Tau Ceti. Search both before defining anything, and before a proof longer than a few lines (its goal and its key steps): Mathlib at the pin, Tau Ceti at the pin and on its `main`. `tools/search-decls.py` searches both by name and by statement.
+- Use Mathlib first, then Tau Ceti. Search both before defining anything, and before a proof longer than a few lines (its goal and its key steps): Mathlib at the pin, Tau Ceti at the pin and on its `main`. `tools/search-decls.py` searches the pins by name and by statement; `python3 tools/search-decls.py scan TauCeti main` lists the declarations of Tau Ceti `main` that are new since the pin (it fetches into `.lake/packages/TauCeti` and writes only under the git-ignored `.lake/`, so a task that changes no file may run it), and `git -C .lake/packages/TauCeti grep <pattern> origin/main` reads their source.
 - Never duplicate Mathlib or Tau Ceti, not even as a thin wrapper, a restatement or a parallel API: what they have need not be written again. The one exception is an object with which the goal cannot be reached even in principle. Then write the new object, and its doc comment says why the existing one cannot serve. Factor near-copies in this repository into one construction.
 - Parts covered by a Tau Ceti roadmap go to Tau Ceti, through Tau Ceti's Worker, under Tau Ceti's own `AGENTS.md` and `COORDINATION.md`, from the fork `WHY-Op109/TauCeti`. The roadmap owns these parts, so a second copy here would compete with it. Everything else is written here. Apart from the Tau Ceti workers, agents only read Tau Ceti and its roadmaps: they open no pull request, issue or comment there.
 
 ## Changes
 
-- A change to `GLCinLean/Statement/`, or to the meaning, the route or the provider of a planned definition, is a big change: stop that line of work; the change is made only through `prompts/task-change.md`, which lists the small and the big changes. When unsure whether a change is big, treat it as big.
+- A change to `GLCinLean/Statement/`, the replacement of a placeholder included, or to the meaning, the route or the provider of a planned definition, is a big change: stop that line of work; the change is made only through `prompts/task-change.md`, which lists the small and the big changes. When unsure whether a change is big, treat it as big.
 - A subagent may finish without completing its task if the task is ill-specified, impossible, or far larger than expected, and may raise suspicions about its task or nearby code.
 
 ## Mode
 
-- The first line of "Handoff" in `STATUS.md` names the mode. While it says "Mode: Codex", Codex runs the session by `prompts/codex-goal.md`. A Claude session that finds this mode first does what "Waiting for Claude" in `STATUS.md` says.
+- The first line of "Handoff" in `STATUS.md` names the mode. While it says "Mode: Codex", Codex runs the session by `prompts/codex-goal.md`. A Claude session that finds this mode follows "Back to Claude mode" in `prompts/codex-goal.md`.

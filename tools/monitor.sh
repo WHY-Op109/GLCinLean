@@ -17,11 +17,12 @@
 #   - no event happened for DAY_SECONDS (one day).
 # It runs no model. The state is kept in a file, so a new run reports only what changed.
 #
-# The faults of a worker. An enabled worker has a fault when its state is `failed`, `stopped` or
-# `backoff`, when it shows a failure reason, when it has no process, or when the Worker has
-# started it again since the last poll. Most faults end by themselves within minutes: the manager
-# starts a failed worker again, and a worker in `backoff` tries its next round. So a fault is an
-# event only in these cases:
+# The faults of a worker. An enabled worker has a fault when its state is `failed`, `stopped`,
+# `exited`, `crashed` or `backoff`, when it shows a failure reason, when it has no process, or when
+# the Worker has started it again since the last poll. A failure reason or a `backoff` that means
+# that the worker has nothing to do (is_idle) is no fault. Most faults end by themselves within
+# minutes: the manager starts a failed worker again, and a worker in `backoff` tries its next
+# round. So a fault is an event only in these cases:
 #   - every poll of the last WORKER_FAULT_MINUTES showed the worker with a fault;
 #   - the worker shows the same failure reason for the third time within one day (the numbers in
 #     a reason are not compared, and polls in a row with the same reason count once);

@@ -3,7 +3,7 @@
 # as a background task of the session while the follow-up workers run.
 # Every 10 minutes: when the set of follow-up pull requests outside the merge queue changes, deploy,
 # so the repair worker never names a queued pull request for long. Exit with a report when a
-# follow-up pull request is closed without landing, a deploy fails, or all 56 items have landed.
+# follow-up pull request is closed without landing, a deploy fails, or 55 of the 56 items have landed.
 cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)" || exit 2
 set -a; . ./.env; set +a   # HOST_SSH: the command that reaches the workers' host (not pushed)
 [ -n "${HOST_SSH:-}" ] || { echo "watch-followups: HOST_SSH is not set in .env"; exit 2; }

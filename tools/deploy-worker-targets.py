@@ -35,19 +35,18 @@ usage reading, and stops only at the provider's hard limit. "Quota" in
 `docs/worker-targets/README.md` says when `AGENT` changes. `reviewer` keeps Tau Ceti's official
 entry (`id`, `enabled`, `only = ["review"]`, `github_account`): the script removes any other
 setting from it and leaves `enabled` as it is.
-It checks the list with `tauceti _targets-inspect` and the settings with `tauceti workers apply
---check` on the host, and only then replaces the two files and runs `tauceti workers apply`.
-A worker reads the list at the start of each round, and the Worker restarts a changed worker after
-its round. A worker that is no longer in `workers.tsv` stops at once, also in the middle of a round:
-set it to `off` first and drop its line when it is between rounds. With `--check` nothing on the
+It checks each list (`targets.md`, `followups.md`) with `tauceti _targets-inspect` and the settings
+with `tauceti workers apply --check` on the host, and only then replaces the lists and
+`workers.toml` and runs `tauceti workers apply`. A worker reads its list at the start of each round,
+and the Worker restarts a changed worker after its round. A worker that is no longer in its table
+(`workers.tsv`, `followups.tsv`) stops at once, also in the middle of a round. A worker set to `off`
+while it is in a round stays on; run the script again when the worker is between rounds to switch it
+off. So set a worker to `off` first, and drop its line when it is off. With `--check` nothing on the
 host changes.
 
 On the host every worker but `reviewer` has the id `ID_PREFIX` + its name (`workers.tsv`, `repair`,
 `maintenance`), because Tau Ceti's `COORDINATION.md` §6 asks for globally unique owner ids and the
-Worker writes the worker's id as the owner of its claims. A worker whose entry still has its plain
-name and which is in a round keeps that entry, and its renamed entry is written switched off; a
-later run of the script, when the worker is between rounds, drops the old entry and switches the
-renamed one on as the old one was. So no round is lost.
+Worker writes the worker's id as the owner of its claims.
 
 `HOST_SSH` is the command that runs a shell command on the host. It is not stored in the repository.
 """
@@ -98,11 +97,6 @@ def block_id(block):
 
 def is_enabled(block):
     return not re.search(r"(?m)^enabled = false", block)
-
-
-def set_enabled(block, enabled):
-    block = re.sub(r"(?m)^enabled = [a-z]+\n", "", block)
-    return block.replace("\n", f"\nenabled = {'true' if enabled else 'false'}\n", 1)
 
 
 def author_entry(worker, area, enabled, targets_path, agent, followup=False):
@@ -206,20 +200,11 @@ def main():
     head, *blocks = re.split(r"(?m)^\[\[workers\]\]\n", current)
     by_id = {block_id(b): b.rstrip("\n") + "\n" for b in blocks}
     states = {w["id"]: w.get("state") for w in json.loads(host(f"{TAUCETI} workers status --json"))["workers"]}
-    # Entries under a plain name whose worker is in a round stay until a later run.
-    held = [i for i in by_id if i != host_id(base_name(i)) and states.get(i) == "running"]
-    entries = [by_id[i] for i in held]
-    for name in dict.fromkeys(base_name(i) for i in by_id if not base_name(i).startswith("author-")):
-        old = by_id.get(name) if name != host_id(name) else None
-        block = by_id.get(host_id(name)) or old
-        block = re.sub(r'(?m)^id = "[^"]+"', f'id = "{host_id(name)}"', block)
-        if old is not None:
-            block = set_enabled(block, is_enabled(old) and name not in held)
-        entries.append(retained_entry(block))
+    entries = [retained_entry(b) for i, b in by_id.items() if not base_name(i).startswith("author-")]
     # An author worker switched off while it is in a round stays on until a later run.
     finishing = [w for w, _, e, _, _ in rows
                  if not e and states.get(host_id(w)) == "running" and is_enabled(by_id.get(host_id(w), "enabled = false"))]
-    entries += [author_entry(w, a, (e or w in finishing) and w not in held, paths[f], g, f) for w, a, e, g, f in rows]
+    entries += [author_entry(w, a, e or w in finishing, paths[f], g, f) for w, a, e, g, f in rows]
     repair_prs = []
     if True in texts and any(e and f for _, _, e, _, f in rows):
         repair_prs = open_followup_prs(texts[True])
@@ -249,8 +234,6 @@ def main():
         print("switched off, but in a round; kept on until a later run:", ", ".join(map(host_id, finishing)))
     if True in texts and any(e and f for _, _, e, _, f in rows):
         print(f"{host_id('author-followup-repair')}: repairs {', '.join(f'#{n}' for n in repair_prs) or 'nothing (off)'}")
-    if held:
-        print("in a round, kept under the old name until a later run:", ", ".join(held))
 
 
 if __name__ == "__main__":

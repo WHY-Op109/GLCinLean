@@ -6,7 +6,7 @@
 # rename counted as a deletion and an addition), and fails on each file outside ALLOWED. An entry of
 # ALLOWED that ends with `/` allows a folder. The protected files below fail even when ALLOWED names
 # them: the checks themselves, the build files and the statement change only through the session's
-# own procedures (a big change, a move of the pin, a change of the checks), which pass --session.
+# own procedures, which pass --session (prompts/task-session.md, "Briefs and merges").
 # It then names each changed file whose declarations the statement of the main theorem uses (the
 # line `statement-modules` of tools/check-declarations.lean, run on the main checkout). Such a file
 # does not fail the check: the session sends its definitions to the checker before the merge.

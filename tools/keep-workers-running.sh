@@ -1,10 +1,11 @@
 #!/bin/bash
-# Keeps the Tau Ceti workers running on the host where they run (docs/worker-targets/README.md, "Host").
+# Keeps the Tau Ceti workers running on the host where they run (docs/worker-targets/README.md,
+# "What keeps the workers running").
 # The Worker's manager restarts a worker that fails. This script starts the manager again when
-# it is not running, or when an enabled worker has no process, and writes one line per run to
-# its log. It also ends a Lean process of a worker that sleeps without end, ends a process of
-# the Worker that is in a loop without a pause, and removes the stale scratch files of the
-# workers' agents from /tmp. It runs no model.
+# it is not running, when it runs without the host's proxy, or when an enabled worker has no
+# process, and writes one line per run to its log. It also ends a Lean process of a worker that
+# sleeps without end, ends a process of the Worker that is in a loop without a pause, and removes
+# the stale scratch files of the workers' agents from /tmp. It runs no model.
 #
 # Install on the workers' host as ~/.local/bin/keep-workers-running, with these crontab lines:
 #   */30 * * * * "$HOME/.local/bin/keep-workers-running"
@@ -90,10 +91,9 @@ remove_stale_scratch() {
 remove_stale_scratch
 
 # A process of the Worker waits for its children or for the network and uses little CPU time. One
-# that has used CPU time for nearly all of its life is in a loop without a pause (the Worker of
-# 2026-11-25 has such a loop in its GitHub reads) and holds its round until the round limit of six
-# hours. End each process of the Worker that has used at least 15 minutes of CPU time and at least
-# 90 % of its age; the worker then starts its next round.
+# that has used CPU time for nearly all of its life is in a loop without a pause and holds its
+# round until the round limit of six hours. End each process of the Worker that has used at least
+# 15 minutes of CPU time and at least 90 % of its age; the worker then starts its next round.
 end_spinning_worker_process() {
   local pid age cpu args
   ps -eo pid=,etimes=,cputimes=,args= | while read -r pid age cpu args; do

@@ -76,11 +76,14 @@ fidelity:
     The ground field is algebraically closed, where [GLC1] takes a field of characteristic 0; no
     functor 𝕃_G is chosen, and the uniqueness in [GLC1] Corollary 1.6.5 is not stated. The second
     property of a Langlands functor is reformulated: it is an equivalence of mapping spaces with the
-    Hecke action of Rep(Ǧ)_Ran and the spectral localization, in place of Ψ ∘ F ≃ 𝕃_{G,coarse}, which
-    is equivalent to it by [GLC1] Theorem 1.2.4. Some other objects are reformulated, read or
-    corrected. The module doc comment of GLCinLean.lean lists every difference from the sources that
-    affects the statement, with its kind and the declaration it concerns, and every error and gap
-    found in the sources.
+    Hecke action of Rep(Ǧ)_Ran and the spectral localization, in place of Ψ ∘ F ≃ 𝕃_{G,coarse}. The
+    property of [GLC1] gives it; the argument uses [GLC1] Theorem 1.2.4. In the other direction it
+    gives that equivalence for the underlying functors of ∞-categories, with no compatibility with
+    the module structures over Vect_k. A continuous functor with the two properties is an
+    equivalence exactly when 𝕃_G is. Some other objects are reformulated, read or corrected. The
+    module doc comment of GLCinLean.lean lists every difference from the sources that affects the
+    statement, with its kind and the declaration it concerns, and every error and gap found in the
+    sources.
 
 review:
   status: "agent-reviewed"

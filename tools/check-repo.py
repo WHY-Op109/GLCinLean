@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """The repository check, which `tools/check.sh` runs. Usage, from the root of a checkout:
 
     tools/check-repo.py [--root DIR] CHECK [ARG]
@@ -251,8 +252,9 @@ PATHS_SKIPPED_FOLDERS = {
 FOREIGN_PATHS = {
     ("docs/blueprint-providers.md", "docs/workers.md"): "the Tau Ceti Worker's repository",
 }
-# Paths that a tool writes while it runs, with the tool.
-RUNTIME_PATHS = {"notes/followups.txt": "tools/watch-followups.sh"}
+# Paths that a Markdown file writes relative to a folder of this repository, with the folder; the
+# check looks for them in that folder.
+RELATIVE_PATHS = {"notes/followups.txt": "docs/worker-targets/"}
 
 SPAN = re.compile(r"`([^`\n]+)`")
 PATHLIKE = re.compile(r"^(?:(?P<rev>[0-9a-f]{7,40}):)?(?P<path>\.?[A-Za-z0-9_.\-]+(?:/[A-Za-z0-9_.\-]+)*/?)(?::\d+(?:[-–]\d+)?)?$")
@@ -287,7 +289,12 @@ def check_paths(root: str) -> list[str]:
                 first = path.split("/")[0]
                 if first not in top or ("/" not in path and "." not in path):
                     continue
-                if path in RUNTIME_PATHS or (rel, path) in FOREIGN_PATHS:
+                if (rel, path) in FOREIGN_PATHS:
+                    continue
+                if path in RELATIVE_PATHS and not rev:
+                    if not os.path.exists(os.path.join(root, RELATIVE_PATHS[path], path)):
+                        failures.append(f"{rel}:{k}: `{span}` does not exist in {RELATIVE_PATHS[path]}. Correct "
+                                        f"the path, or its folder in RELATIVE_PATHS of tools/check-repo.py.")
                     continue
                 if rev:
                     ok = subprocess.run(["git", "-C", root, "cat-file", "-e", f"{rev}:{path.rstrip('/')}"],
