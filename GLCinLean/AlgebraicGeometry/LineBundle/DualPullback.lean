@@ -6,7 +6,7 @@ Authors: The GLCinLean contributors, Claude Opus 5.5
 module
 
 public import GLCinLean.AlgebraicGeometry.LineBundle.Dual
-public import GLCinLean.CategoryTheory.Monoidal.TensorPow
+public import GLCinLean.CategoryTheory.Monoidal.Functor
 public import TauCeti.AlgebraicGeometry.LineBundle.Functoriality
 public import TauCeti.AlgebraicGeometry.LineBundle.Pullback.Dual
 

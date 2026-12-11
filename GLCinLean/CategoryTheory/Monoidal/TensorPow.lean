@@ -5,13 +5,14 @@ Authors: The GLCinLean contributors, Claude Opus 5.5
 -/
 module
 
+public import GLCinLean.CategoryTheory.Monoidal.Functor
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
-public import Mathlib.CategoryTheory.Monoidal.Types.Basic
 public import TauCeti.CategoryTheory.Monoidal.Braided.TensorPow
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Functor
 public import TauCeti.CategoryTheory.Monoidal.TensorPow.Basic
 public import TauCeti.CategoryTheory.Monoidal.TensorPow.MonoidalFunctor
+import Mathlib.CategoryTheory.Monoidal.Types.Basic
 
 /-!
 # The tensor power functor
@@ -41,7 +42,7 @@ not symmetric, the two can differ.
 The functor commutes with every monoidal functor `G : C ⥤ D`: the isomorphisms G(X^{⊗n}) ≅ G(X)^{⊗n}
 of `CategoryTheory.Functor.mapTensorPowIso` are the components of a natural isomorphism, which is
 monoidal when `C`, `D` and `G` are braided. When `C` is braided, the functor sends an object with a
-tensor inverse to an object with a tensor inverse, and (X^{⊗n})⁻¹ ≅ (X⁻¹)^{⊗n}.
+tensor inverse to an object with a tensor inverse.
 
 [GLys] §1.4.2 uses the `n`-th tensor power of line bundles to define the gerbe of `n`-th roots of a
 line bundle L, whose values are the pairs of a line bundle L′ and an isomorphism L′^{⊗n} ≅ L. The
@@ -51,43 +52,37 @@ monoidal structure of this file is what the tensor product and the dual of such 
 
 * `GLCinLean.CategoryTheory.tensorPowFunctor C n`: the `n`-th tensor power functor `C ⥤ C`, for
   any monoidal category `C`.
-* `GLCinLean.CategoryTheory.tensorPowFunctorMonoidal`: its monoidal structure for a braided `C`,
-  with the formulas `tensorPowFunctor_ε_zero`, `tensorPowFunctor_μ_zero`,
-  `tensorPowFunctor_ε_succ` and `tensorPowFunctor_μ_succ` (and the same for `η` and `δ`); it is
-  braided for a symmetric `C`.
-* `GLCinLean.CategoryTheory.tensorPowFunctor_εIso`,
-  `GLCinLean.CategoryTheory.tensorPowFunctor_μ_eq_reverseBraiding_tensorPowTensorIso_inv` and
-  `GLCinLean.CategoryTheory.tensorPowFunctor_μIso`: the comparisons are the inverses of
-  `TauCeti.tensorPowUnitIso` and, for a symmetric `C`, of `TauCeti.tensorPowTensorIso` (for a
-  braided `C`, with the reverse braiding).
+* `GLCinLean.CategoryTheory.tensorPowFunctorMonoidal`: its monoidal structure for a braided `C`; it
+  is braided for a symmetric `C`.
 * `GLCinLean.CategoryTheory.tensorPowFunctorZeroIso`, `tensorPowFunctorSuccIso` and
   `tensorPowFunctorOneIso`: the functor for `0` is the constant functor at the unit, the functor
   for `n + 1` is the pairing with the identity followed by the tensor product, and the functor for
   `1` is isomorphic to the identity functor; each is a monoidal isomorphism for a braided `C`.
 * `GLCinLean.CategoryTheory.tensorPowFunctorCompIso G n`: the isomorphism
-  `tensorPowFunctor C n ⋙ G ≅ G ⋙ tensorPowFunctor D n` for a monoidal functor `G`, with the
-  components `G.mapTensorPowIso X n` (`tensorPowFunctorCompIso_app`); it is monoidal when `C`, `D`
-  and `G` are braided.
+  `tensorPowFunctor C n ⋙ G ≅ G ⋙ tensorPowFunctor D n` for a monoidal functor `G`; it is monoidal
+  when `C`, `D` and `G` are braided.
 * `GLCinLean.CategoryTheory.tensorPowTensorIsoUnit`: the functor sends an isomorphism
   `X ⊗ M ≅ 𝟙_ C` to an isomorphism `tensorPow X n ⊗ tensorPow M n ≅ 𝟙_ C`, so it preserves tensor
   inverses.
-* `GLCinLean.CategoryTheory.tensorPowInverseIso`: the comparison (X^{⊗n})⁻¹ ≅ (X⁻¹)^{⊗n}.
 
-The first part of the file contains the general constructions on monoidal functors and
-symmetric monoidal categories that the module uses:
+## Main statements
 
-* `CategoryTheory.Functor.constTensorUnitCoreMonoidal` and the instance
-  `CategoryTheory.Functor.Monoidal.constTensorUnit`: the monoidal structure of the constant
-  functor at the unit;
-* `CategoryTheory.SymmetricCategory.tensorμ_comp_braiding_tensorHom_braiding`: `tensorμ` commutes
-  with the braidings in a symmetric category;
-* `CategoryTheory.MonoidalCategory.isoOfTensorIsoUnit`: a left tensor inverse is isomorphic to a
-  right tensor inverse;
-* `CategoryTheory.Functor.Monoidal.mapTensorIsoUnit`: a monoidal functor sends an isomorphism
-  `X ⊗ M ≅ 𝟙_ C` to an isomorphism `F.obj X ⊗ F.obj M ≅ 𝟙_ D`; it is compatible with tensor
-  products of isomorphisms (`mapTensorIsoUnit_tensorIso_trans`), with the identity functor
-  (`mapTensorIsoUnit_id`), with composites of monoidal functors (`mapTensorIsoUnit_comp`) and
-  with monoidal isomorphisms of monoidal functors (`tensorIso_app_trans_mapTensorIsoUnit`).
+* `GLCinLean.CategoryTheory.tensorPowFunctor_ε_zero`, `tensorPowFunctor_μ_zero`,
+  `tensorPowFunctor_ε_succ` and `tensorPowFunctor_μ_succ` (and the same for `η` and `δ`): the
+  comparisons of the monoidal structure, by recursion on `n`.
+* `GLCinLean.CategoryTheory.tensorPowFunctor_εIso`,
+  `GLCinLean.CategoryTheory.tensorPowFunctor_μ_eq_reverseBraiding_tensorPowTensorIso_inv` and
+  `GLCinLean.CategoryTheory.tensorPowFunctor_μIso`: the comparisons are the inverses of
+  `TauCeti.tensorPowUnitIso` and, for a symmetric `C`, of `TauCeti.tensorPowTensorIso` (for a
+  braided `C`, with the reverse braiding).
+* `GLCinLean.CategoryTheory.tensorPowFunctorCompIso_app`: the components of
+  `tensorPowFunctorCompIso G n` are `G.mapTensorPowIso X n`.
+* `GLCinLean.CategoryTheory.tensorPowTensorIsoUnit_one`: for `n = 1`, `tensorPowTensorIsoUnit` is
+  the given isomorphism after the right unitors.
+
+The first part of the file contains a general lemma on symmetric monoidal categories that the
+module uses: `CategoryTheory.SymmetricCategory.tensorμ_comp_braiding_tensorHom_braiding`, which
+says that `tensorμ` commutes with the braidings in a symmetric category.
 
 ## Implementation notes
 
@@ -107,41 +102,11 @@ library; the import `Mathlib.CategoryTheory.Monoidal.Types.Basic` serves only th
 
 @[expose] public section
 
-universe v v₁ v₂ u u₁ u₂
+universe v v₁ u u₁
 
 namespace CategoryTheory
 
 open MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal
-
-namespace Functor
-
-variable (C : Type u₁) [Category.{v₁} C] [MonoidalCategory C]
-  (D : Type u₂) [Category.{v₂} D] [MonoidalCategory D]
-
-/-- The constant functor `C ⥤ D` at the unit object `𝟙_ D` is monoidal: its unit comparison
-`𝟙_ D ≅ 𝟙_ D` is the identity, and its tensor comparison `𝟙_ D ⊗ 𝟙_ D ≅ 𝟙_ D` is the left unitor
-of `𝟙_ D` for all objects of `C`. -/
-def constTensorUnitCoreMonoidal : ((Functor.const C).obj (𝟙_ D)).CoreMonoidal where
-  εIso := Iso.refl _
-  μIso _ _ := λ_ (𝟙_ D)
-  associativity _ _ _ := by simp [unitors_equal]
-  left_unitality _ := by simp
-  right_unitality _ := by simp [unitors_equal]
-
-instance Monoidal.constTensorUnit : ((Functor.const C).obj (𝟙_ D)).Monoidal :=
-  (constTensorUnitCoreMonoidal C D).toMonoidal
-
-@[simp] lemma const_tensorUnit_ε : ε ((Functor.const C).obj (𝟙_ D)) = 𝟙 (𝟙_ D) := rfl
-
-@[simp] lemma const_tensorUnit_η : η ((Functor.const C).obj (𝟙_ D)) = 𝟙 (𝟙_ D) := rfl
-
-@[simp] lemma const_tensorUnit_μ (X Y : C) :
-    μ ((Functor.const C).obj (𝟙_ D)) X Y = (λ_ (𝟙_ D)).hom := rfl
-
-@[simp] lemma const_tensorUnit_δ (X Y : C) :
-    δ ((Functor.const C).obj (𝟙_ D)) X Y = (λ_ (𝟙_ D)).inv := rfl
-
-end Functor
 
 /-- In a symmetric monoidal category, exchanging the middle factors of (X₁ ⊗ X₂) ⊗ (Y₁ ⊗ Y₂) by
 `tensorμ` and then braiding X₁ with Y₁ and X₂ with Y₂ equals braiding X₁ ⊗ X₂ with Y₁ ⊗ Y₂ and then
@@ -161,67 +126,6 @@ theorem SymmetricCategory.tensorμ_comp_braiding_tensorHom_braiding {C : Type u�
         simp only [tensorμ, BraidedCategory.braiding_tensor_left_hom,
           BraidedCategory.braiding_tensor_right_hom]
         monoidal
-
-namespace MonoidalCategory
-
-variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
-
-/-- **A left tensor inverse is isomorphic to a right tensor inverse.** For isomorphisms
-`e : X ⊗ M ≅ 𝟙_ C` and `f : N ⊗ X ≅ 𝟙_ C`, the isomorphism
-N ≅ N ⊗ 𝟙 ≅ N ⊗ (X ⊗ M) ≅ (N ⊗ X) ⊗ M ≅ 𝟙 ⊗ M ≅ M built from the unitors, the associator, `e` and
-`f`. -/
-@[simps!]
-def isoOfTensorIsoUnit {X M N : C} (e : X ⊗ M ≅ 𝟙_ C) (f : N ⊗ X ≅ 𝟙_ C) : N ≅ M :=
-  (ρ_ N).symm ≪≫ whiskerLeftIso N e.symm ≪≫ (α_ N X M).symm ≪≫ whiskerRightIso f M ≪≫ λ_ M
-
-end MonoidalCategory
-
-namespace Functor.Monoidal
-
-variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
-  {D : Type u₂} [Category.{v₂} D] [MonoidalCategory D]
-
-/-- **A monoidal functor preserves tensor inverses.** For a monoidal functor `F : C ⥤ D` and an
-isomorphism `e : X ⊗ M ≅ 𝟙_ C`, the isomorphism F(X) ⊗ F(M) ≅ F(X ⊗ M) ≅ F(𝟙) ≅ 𝟙 given by the
-tensor comparison of `F`, `F.mapIso e` and the inverse of the unit comparison of `F`. Mathlib's
-`CategoryTheory.unitOfTensorIsoUnit` is the same formula for a monoidal functor into a category of
-endofunctors. -/
-@[simps!]
-def mapTensorIsoUnit (F : C ⥤ D) [F.Monoidal] {X M : C} (e : X ⊗ M ≅ 𝟙_ C) :
-    F.obj X ⊗ F.obj M ≅ 𝟙_ D :=
-  μIso F X M ≪≫ F.mapIso e ≪≫ (εIso F).symm
-
-/-- For isomorphisms `a : X ≅ X'`, `b : M ≅ M'` and `e : X' ⊗ M' ≅ 𝟙_ C`, the image under a
-monoidal functor `F` of `a ⊗ b` followed by `e` is F(a) ⊗ F(b) followed by the image of `e`. -/
-lemma mapTensorIsoUnit_tensorIso_trans (F : C ⥤ D) [F.Monoidal] {X X' M M' : C} (a : X ≅ X')
-    (b : M ≅ M') (e : X' ⊗ M' ≅ 𝟙_ C) :
-    mapTensorIsoUnit F ((a ⊗ᵢ b) ≪≫ e) = (F.mapIso a ⊗ᵢ F.mapIso b) ≪≫ mapTensorIsoUnit F e := by
-  ext
-  simp
-
-/-- The image of `e : X ⊗ M ≅ 𝟙_ C` under a composite `F ⋙ G` of monoidal functors is the image
-under `G` of the image under `F`. -/
-lemma mapTensorIsoUnit_comp {E : Type*} [Category E] [MonoidalCategory E] (F : C ⥤ D)
-    (G : D ⥤ E) [F.Monoidal] [G.Monoidal] {X M : C} (e : X ⊗ M ≅ 𝟙_ C) :
-    mapTensorIsoUnit (F ⋙ G) e = mapTensorIsoUnit G (mapTensorIsoUnit F e) := by
-  ext
-  simp
-
-/-- A monoidal isomorphism τ : F ≅ G of monoidal functors carries the image of `e : X ⊗ M ≅ 𝟙_ C`
-under `F` to its image under `G`: τ ⊗ τ followed by the image under `G` is the image under `F`. -/
-lemma tensorIso_app_trans_mapTensorIsoUnit {F G : C ⥤ D} [F.Monoidal] [G.Monoidal] (τ : F ≅ G)
-    [NatTrans.IsMonoidal τ.hom] {X M : C} (e : X ⊗ M ≅ 𝟙_ C) :
-    (τ.app X ⊗ᵢ τ.app M) ≪≫ mapTensorIsoUnit G e = mapTensorIsoUnit F e := by
-  ext
-  simpa using NatTrans.tensorHom_app_comp_μ_map_comp_η τ.hom e.hom
-
-/-- The image of `e : X ⊗ M ≅ 𝟙_ C` under the identity functor is `e`. -/
-@[simp]
-lemma mapTensorIsoUnit_id {X M : C} (e : X ⊗ M ≅ 𝟙_ C) : mapTensorIsoUnit (𝟭 C) e = e := by
-  ext
-  simp
-
-end Functor.Monoidal
 
 end CategoryTheory
 
@@ -311,13 +215,14 @@ instance (n : ℕ) : (tensorPowFunctor C n).Monoidal := tensorPowFunctorMonoidal
     δ (tensorPowFunctor C 0) X Y = (λ_ (𝟙_ C)).inv :=
   (Functor.Monoidal.transport_δ (tensorPowFunctorZeroIso C) X Y).trans (by simp)
 
-/-- The unit comparison for `n + 1` is $𝟙 ≅ 𝟙 ⊗ 𝟙 \xrightarrow{𝟙 ◁ ε_n} 𝟙 ⊗ 𝟙^{\otimes n}$. -/
+/-- The unit comparison for `n + 1` is the inverse left unitor 𝟙 ≅ 𝟙 ⊗ 𝟙, followed by
+𝟙 ◁ εₙ : 𝟙 ⊗ 𝟙 → 𝟙 ⊗ 𝟙^{⊗n}. -/
 lemma tensorPowFunctor_ε_succ (n : ℕ) :
     ε (tensorPowFunctor C (n + 1)) = (λ_ (𝟙_ C)).inv ≫ 𝟙_ C ◁ ε (tensorPowFunctor C n) :=
   (Functor.Monoidal.transport_ε (tensorPowFunctorSuccIso C n)).trans (by simp [tensorHom_def])
 
-/-- The inverse unit comparison for `n + 1` is
-$𝟙 ⊗ 𝟙^{\otimes n} \xrightarrow{𝟙 ◁ η_n} 𝟙 ⊗ 𝟙 ≅ 𝟙$. -/
+/-- The inverse unit comparison for `n + 1` is 𝟙 ◁ ηₙ : 𝟙 ⊗ 𝟙^{⊗n} → 𝟙 ⊗ 𝟙, followed by the left
+unitor 𝟙 ⊗ 𝟙 ≅ 𝟙. -/
 lemma tensorPowFunctor_η_succ (n : ℕ) :
     η (tensorPowFunctor C (n + 1)) = 𝟙_ C ◁ η (tensorPowFunctor C n) ≫ (λ_ (𝟙_ C)).hom :=
   (Functor.Monoidal.transport_η (tensorPowFunctorSuccIso C n)).trans (by simp [tensorHom_def])
@@ -546,49 +451,16 @@ def tensorPowTensorIsoUnit {X M : C} (e : X ⊗ M ≅ 𝟙_ C) (n : ℕ) :
     tensorPow X n ⊗ tensorPow M n ≅ 𝟙_ C :=
   Functor.Monoidal.mapTensorIsoUnit (tensorPowFunctor C n) e
 
-/-- The comparison (X^{⊗n})⁻¹ ≅ (X⁻¹)^{⊗n} in a braided monoidal category, for tensor inverses given
-by isomorphisms. For `e : X ⊗ M ≅ 𝟙_ C` and `f : N ⊗ tensorPow X n ≅ 𝟙_ C`, the isomorphism
-`N ≅ tensorPow M n` is `MonoidalCategory.isoOfTensorIsoUnit` of `tensorPowTensorIsoUnit e n` and
-`f`. The braiding enters only through the tensor comparison μₙ of the tensor power functor. In any
-monoidal category, X^{⊗n} has the inverse M^{⊗n} by another isomorphism, built from `e` and the
-associators without the braiding; this one is chosen to be compatible with the monoidal structure of
-the functor. -/
-def tensorPowInverseIso {X M N : C} (e : X ⊗ M ≅ 𝟙_ C) (n : ℕ) (f : N ⊗ tensorPow X n ≅ 𝟙_ C) :
-    N ≅ tensorPow M n :=
-  isoOfTensorIsoUnit (tensorPowTensorIsoUnit e n) f
-
-/-- The comparison N ≅ M^{⊗n} of `tensorPowInverseIso`, as a morphism: insert 𝟙 ≅ X^{⊗n} ⊗ M^{⊗n} on
-the right of `N`, reassociate, and contract N ⊗ X^{⊗n} by `f`. -/
-lemma tensorPowInverseIso_hom {X M N : C} (e : X ⊗ M ≅ 𝟙_ C) (n : ℕ)
-    (f : N ⊗ tensorPow X n ≅ 𝟙_ C) :
-    (tensorPowInverseIso e n f).hom =
-      (ρ_ N).inv ≫ N ◁ (tensorPowTensorIsoUnit e n).inv ≫
-        (α_ N (tensorPow X n) (tensorPow M n)).inv ≫ f.hom ▷ tensorPow M n ≫
-          (λ_ (tensorPow M n)).hom :=
-  rfl
-
-/-- For `n = 0` the comparison N ≅ 𝟙 of `tensorPowInverseIso` is `f` after the right unitor. -/
-@[simp]
-lemma tensorPowInverseIso_zero_hom {X M N : C} (e : X ⊗ M ≅ 𝟙_ C)
-    (f : N ⊗ tensorPow X 0 ≅ 𝟙_ C) :
-    (tensorPowInverseIso e 0 f).hom = (ρ_ N).inv ≫ f.hom := by
-  simp [tensorPowInverseIso, unitors_equal]
+/-- For `n = 1`, the isomorphism X^{⊗1} ⊗ M^{⊗1} ≅ 𝟙 of `tensorPowTensorIsoUnit` is
+ρ_X ⊗ ρ_M : (X ⊗ 𝟙) ⊗ (M ⊗ 𝟙) ≅ X ⊗ M, followed by `e`. -/
+lemma tensorPowTensorIsoUnit_one {X M : C} (e : X ⊗ M ≅ 𝟙_ C) :
+    tensorPowTensorIsoUnit e 1 = (ρ_ X ⊗ᵢ ρ_ M) ≪≫ e := by
+  ext
+  simpa using (NatTrans.tensorHom_app_comp_μ_map_comp_η (tensorPowFunctorOneIso C).hom e.hom).symm
 
 end Inverse
 
 /-! ### Examples -/
-
-/-- The tensor powers of an object with a two-sided tensor inverse have a two-sided tensor
-inverse. -/
-example [BraidedCategory C] {X M : C} (e₁ : X ⊗ M ≅ 𝟙_ C) (e₂ : M ⊗ X ≅ 𝟙_ C) (n : ℕ) :
-    (tensorPow X n ⊗ tensorPow M n ≅ 𝟙_ C) × (tensorPow M n ⊗ tensorPow X n ≅ 𝟙_ C) :=
-  ⟨tensorPowTensorIsoUnit e₁ n, tensorPowTensorIsoUnit e₂ n⟩
-
-/-- The comparison of `tensorPowInverseIso` for `n = 0` and the inverse `𝟙_ C` of `𝟙_ C`, given
-by the left unitor, is the identity of `𝟙_ C`. -/
-example [BraidedCategory C] {X M : C} (e : X ⊗ M ≅ 𝟙_ C) :
-    (tensorPowInverseIso e 0 (λ_ (𝟙_ C))).hom = 𝟙 (𝟙_ C) := by
-  simp [unitors_equal]
 
 /-- For the identity functor, the comparison `tensorPowFunctorCompIso` is the identity. -/
 example (n : ℕ) (X : C) : (tensorPowFunctorCompIso (𝟭 C) n).hom.app X = 𝟙 (tensorPow X n) := by
