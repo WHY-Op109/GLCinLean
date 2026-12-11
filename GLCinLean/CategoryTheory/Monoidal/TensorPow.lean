@@ -156,12 +156,6 @@ lemma tensorPowFunctor_mapIso {X Y : C} (e : X ≅ Y) (n : ℕ) :
     (tensorPowFunctor C n).mapIso e = tensorPowMapIso e n :=
   Iso.ext (tensorPowMapIso_hom e n).symm
 
-variable {C} in
-/-- The n-th tensor power of the identity of `X`, followed by an isomorphism `ψ`, is `ψ`. -/
-lemma tensorPowMapIso_refl_trans {X Y : C} (n : ℕ) (ψ : tensorPow X n ≅ Y) :
-    tensorPowMapIso (Iso.refl X) n ≪≫ ψ = ψ := by
-  rw [tensorPowMapIso_refl, Iso.refl_trans]
-
 /-- The zeroth tensor power functor is the constant functor at `𝟙_ C`: the natural isomorphism
 with identity components. -/
 @[simps!]

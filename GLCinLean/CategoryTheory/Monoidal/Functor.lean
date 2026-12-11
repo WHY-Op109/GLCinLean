@@ -16,14 +16,16 @@ public import TauCeti.CategoryTheory.Monoidal.Rigid.Functor
 For a monoidal functor `F : C ⥤ D`, the pairs of an object `M` of `C` and an isomorphism
 φ : F(M) ≅ L to an object `L` of `D` have a tensor product
 (M ⊗ M', F(M ⊗ M') ≅ F(M) ⊗ F(M') ≅ L ⊗ L'), by the inverse of the tensor comparison of `F`.
-This file states the associativity and unitality axioms of `F`, and the braiding axiom for a
-braided `F`, as equations between these isomorphisms, over the associator, the unitors and the
-braiding of `D`.
+This file states the associativity and right unitality axioms of `F`, and the braiding axiom for a
+braided `F`, as equations between these isomorphisms, over the associator, the right unitor and
+the braiding of `D`. The left unitality axiom, as an equation of morphisms, is Tau Ceti's
+`CategoryTheory.Functor.OplaxMonoidal.δ_comp_η_tensorHom_comp_leftUnitor_hom`.
 
 A monoidal isomorphism τ : F ⋙ G' ≅ G ⋙ F' between two composites of monoidal functors sends a
 pair (M, φ : F(M) ≅ L) to the pair (G(M), τ⁻¹ followed by G'(φ)). This file shows that this
-operation carries tensor products of pairs to tensor products and the unit pair to the unit pair,
-up to the comparisons of `G` and `G'`.
+operation carries tensor products of pairs to tensor products, up to the comparisons of `G` and
+`G'`; for the unit pair this is the unit axiom of τ, Mathlib's
+`CategoryTheory.NatTrans.IsMonoidal.unit`.
 
 A monoidal functor `F` sends an isomorphism e : X ⊗ M ≅ 𝟙 to an isomorphism
 F(X) ⊗ F(M) ≅ 𝟙, so it preserves tensor inverses given by isomorphisms. The constant functor at
@@ -41,20 +43,21 @@ the unit object is monoidal.
 ## Main statements
 
 * `CategoryTheory.Functor.Monoidal.mapIso_associator_trans`
-* `CategoryTheory.Functor.Monoidal.mapIso_leftUnitor_trans`
 * `CategoryTheory.Functor.Monoidal.mapIso_rightUnitor_trans`
 * `CategoryTheory.Functor.Monoidal.mapIso_braiding_trans`
-* `CategoryTheory.Functor.Monoidal.mapIso_μIso_symm_trans_tensorIso` and
-  `CategoryTheory.Functor.Monoidal.mapIso_εIso_symm_trans_εIso_symm`: a monoidal square of monoidal
-  functors carries tensor products of pairs and the unit pair to the same. The proof uses that a
-  monoidal natural transformation commutes with the inverse tensor comparisons, Tau Ceti's
+* `CategoryTheory.Functor.Monoidal.mapIso_μIso_symm_trans_tensorIso`: a monoidal square of monoidal
+  functors carries tensor products of pairs to the same. The proof uses that a monoidal natural
+  transformation commutes with the inverse tensor comparisons, Tau Ceti's
   `CategoryTheory.NatTrans.IsMonoidal.δ_comp_tensorHom_app`.
 * `CategoryTheory.Functor.Monoidal.mapTensorIsoUnit_tensorIso_trans`,
-  `CategoryTheory.Functor.Monoidal.mapTensorIsoUnit_id`,
-  `CategoryTheory.Functor.Monoidal.mapTensorIsoUnit_comp` and
-  `CategoryTheory.Functor.Monoidal.tensorIso_app_trans_mapTensorIsoUnit`: `mapTensorIsoUnit` is
-  compatible with tensor products of isomorphisms, with the identity functor, with composites of
-  monoidal functors and with monoidal isomorphisms of monoidal functors.
+  `CategoryTheory.Functor.Monoidal.mapTensorIsoUnit_id` and
+  `CategoryTheory.Functor.Monoidal.mapTensorIsoUnit_comp`: `mapTensorIsoUnit` is compatible with
+  tensor products of isomorphisms, with the identity functor and with composites of monoidal
+  functors.
+* `CategoryTheory.Functor.Monoidal.tensorIso_app_trans_mapTensorIsoUnit`: `mapTensorIsoUnit` is
+  compatible with a monoidal isomorphism of monoidal functors. This is Tau Ceti's
+  `CategoryTheory.NatTrans.tensorHom_app_comp_μ_map_comp_η`, an equation of morphisms, for the
+  isomorphisms of this file.
 -/
 
 @[expose] public section
@@ -116,14 +119,6 @@ lemma mapIso_associator_trans {M M' M'' : C} {L L' L'' : D} (φ : F.obj M ≅ L)
     Category.id_comp, μ_δ_assoc, ← Category.id_comp φ''.hom, ← tensorHom_comp_tensorHom,
     Category.assoc, associator_naturality, tensorHom_id, Category.id_comp]
 
-/-- The left unitality axiom of a monoidal functor `F`, for an isomorphism φ : F(M) ≅ L:
-F(λ_M) followed by `φ` is the inverse tensor comparison F(𝟙 ⊗ M) ≅ F(𝟙) ⊗ F(M), followed by
-the inverse unit comparison tensored with `φ`, and by `λ_L`. -/
-lemma mapIso_leftUnitor_trans {M : C} {L : D} (φ : F.obj M ≅ L) :
-    F.mapIso (λ_ M) ≪≫ φ = ((μIso F (𝟙_ C) M).symm ≪≫ ((εIso F).symm ⊗ᵢ φ)) ≪≫ λ_ L := by
-  ext
-  simp [tensorHom_def]
-
 /-- The right unitality axiom of a monoidal functor `F`, for an isomorphism φ : F(M) ≅ L:
 F(ρ_M) followed by `φ` is the inverse tensor comparison F(M ⊗ 𝟙) ≅ F(M) ⊗ F(𝟙), followed by
 `φ` tensored with the inverse unit comparison, and by ρ_L. -/
@@ -173,24 +168,6 @@ lemma mapIso_μIso_symm_trans_tensorIso {M M' : C} {L L' : C'} (φ : F.obj M ≅
     Iso.app_inv, Functor.map_comp, Category.assoc]
   rw [← δ_natural, ← reassoc_of% h, tensorHom_comp_tensorHom]
 
-/-- **A monoidal square of monoidal functors carries the unit pair to the unit pair.** In the
-situation of `mapIso_μIso_symm_trans_tensorIso`, the image of the pair (𝟙, F(𝟙) ≅ 𝟙) of the
-inverse unit comparison of `F`, carried along the inverse unit comparison G'(𝟙) ≅ 𝟙, is
-isomorphic to the pair (𝟙, F'(𝟙) ≅ 𝟙) by the inverse unit comparison G(𝟙) ≅ 𝟙: F' of this
-comparison, followed by the inverse unit comparison of `F'`, is τ⁻¹, followed by G' of the
-inverse unit comparison of `F` and by that of `G'`. -/
-lemma mapIso_εIso_symm_trans_εIso_symm :
-    F'.mapIso (εIso G).symm ≪≫ (εIso F').symm =
-      (τ.app (𝟙_ C)).symm ≪≫ G'.mapIso (εIso F).symm ≪≫ (εIso G').symm := by
-  have h := NatTrans.IsMonoidal.unit (τ := τ.inv)
-  simp only [Functor.LaxMonoidal.comp_ε] at h
-  ext
-  simp only [Iso.trans_hom, Functor.mapIso_hom, Iso.symm_hom, εIso_inv, Iso.app_inv]
-  rw [← cancel_epi (ε F' ≫ F'.map (ε G))]
-  simp only [Category.assoc] at h ⊢
-  rw [reassoc_of% h]
-  simp
-
 end Square
 
 /-- **A monoidal functor preserves tensor inverses.** For a monoidal functor `F : C ⥤ D` and an
@@ -219,6 +196,12 @@ lemma mapTensorIsoUnit_comp {E : Type*} [Category E] [MonoidalCategory E] (F : C
   ext
   simp
 
+/-- The image of `e : X ⊗ M ≅ 𝟙_ C` under the identity functor is `e`. -/
+@[simp]
+lemma mapTensorIsoUnit_id {X M : C} (e : X ⊗ M ≅ 𝟙_ C) : mapTensorIsoUnit (𝟭 C) e = e := by
+  ext
+  simp
+
 /-- A monoidal isomorphism τ : F ≅ G of monoidal functors carries the image of `e : X ⊗ M ≅ 𝟙_ C`
 under `F` to its image under `G`: τ ⊗ τ followed by the image under `G` is the image under `F`. -/
 lemma tensorIso_app_trans_mapTensorIsoUnit {F G : C ⥤ D} [F.Monoidal] [G.Monoidal] (τ : F ≅ G)
@@ -226,11 +209,5 @@ lemma tensorIso_app_trans_mapTensorIsoUnit {F G : C ⥤ D} [F.Monoidal] [G.Monoi
     (τ.app X ⊗ᵢ τ.app M) ≪≫ mapTensorIsoUnit G e = mapTensorIsoUnit F e := by
   ext
   simpa using NatTrans.tensorHom_app_comp_μ_map_comp_η τ.hom e.hom
-
-/-- The image of `e : X ⊗ M ≅ 𝟙_ C` under the identity functor is `e`. -/
-@[simp]
-lemma mapTensorIsoUnit_id {X M : C} (e : X ⊗ M ≅ 𝟙_ C) : mapTensorIsoUnit (𝟭 C) e = e := by
-  ext
-  simp
 
 end CategoryTheory.Functor.Monoidal

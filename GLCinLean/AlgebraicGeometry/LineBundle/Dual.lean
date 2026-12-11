@@ -8,6 +8,7 @@ module
 public import GLCinLean.CategoryTheory.Monoidal.InvertibleObject
 public import TauCeti.AlgebraicGeometry.LineBundle.Dual
 public import TauCeti.AlgebraicGeometry.LineBundle.Monoidal
+public import TauCeti.CategoryTheory.Monoidal.Action.Basic
 
 /-!
 # The inverse of an invertible sheaf in the monoidal category of invertible sheaves
@@ -25,7 +26,6 @@ this, and that `L ⊗ -` is fully faithful.
   its comparison `tensorDualIsoTensorUnit_eq_tensorProductIsoTensor_symm_trans` with Tau Ceti's
   `InvertibleSheaf.tensorDualIso L`.
 * `GLCinLean.InvertibleSheaf.fullyFaithfulTensorLeft L`: `L ⊗ -` is fully faithful.
-* `GLCinLean.InvertibleSheaf.tensorTensorDualIso M M'`: the isomorphism M ⊗ (M' ⊗ M⁻¹) ≅ M'.
 
 ## Main statements
 
@@ -147,30 +147,24 @@ lemma tensorHom_dualCongr_hom_comp_tensorDualIsoTensorUnit_hom {L K : Invertible
     (InvertibleSheaf.dual_obj L) (InvertibleSheaf.dual_obj K)
 
 /-- Tensoring on the left with an invertible sheaf `L` is fully faithful on invertible sheaves,
-since `L` has the tensor inverse L⁻¹ (`tensorDualIsoTensorUnit`). -/
+since `L` has the tensor inverse L⁻¹: L ⊗ L⁻¹ ≅ 𝟙 is `tensorDualIsoTensorUnit L`, and
+L⁻¹ ⊗ L ≅ 𝟙 is the braiding followed by it. It is the functor of Tau Ceti's equivalence
+`MonoidalLeftAction.actionLeftEquivOfIso` for the action of `InvertibleSheaf X` on itself. -/
 def fullyFaithfulTensorLeft (L : InvertibleSheaf X) : (tensorLeft L).FullyFaithful :=
-  MonoidalCategory.fullyFaithfulTensorLeftOfIso (tensorDualIsoTensorUnit L)
+  (MonoidalLeftAction.actionLeftEquivOfIso (InvertibleSheaf X)
+    (β_ (InvertibleSheaf.dual L) L ≪≫ tensorDualIsoTensorUnit L)
+    (tensorDualIsoTensorUnit L)).fullyFaithfulFunctor.ofIso
+      (eqToIso (MonoidalLeftAction.actionLeftEquivOfIso_functor _ _ _))
 
 /-- The dual of an isomorphism `e : L ≅ K` is the only morphism d : L⁻¹ ⟶ K⁻¹ for which
 `e ⊗ d` followed by the evaluation of `K` is the evaluation of `L`. -/
 lemma eq_dualCongr_hom {L K : InvertibleSheaf X} (e : L ≅ K)
     (d : InvertibleSheaf.dual L ⟶ InvertibleSheaf.dual K)
     (h : (e.hom ⊗ₘ d) ≫ (tensorDualIsoTensorUnit K).hom = (tensorDualIsoTensorUnit L).hom) :
-    d = (InvertibleSheaf.dualCongr e).hom := by
-  apply (fullyFaithfulTensorLeft K).map_injective
-  have hl (g : InvertibleSheaf.dual L ⟶ InvertibleSheaf.dual K) : (tensorLeft K).map g = K ◁ g :=
-    rfl
-  rw [hl, hl, ← cancel_epi (e.hom ▷ _), ← cancel_mono (tensorDualIsoTensorUnit K).hom,
-    Category.assoc, Category.assoc, ← tensorHom_def_assoc, ← tensorHom_def_assoc, h,
-    tensorHom_dualCongr_hom_comp_tensorDualIsoTensorUnit_hom]
-
-/-- The isomorphism M ⊗ (M' ⊗ M⁻¹) ≅ M' for invertible sheaves `M` and `M'`: the associator,
-the braiding of `M` and `M'`, the associator, the evaluation M ⊗ M⁻¹ ≅ 𝟙
-(`tensorDualIsoTensorUnit`) and the right unitor. -/
-def tensorTensorDualIso (M M' : InvertibleSheaf X) :
-    M ⊗ (M' ⊗ InvertibleSheaf.dual M) ≅ M' :=
-  (α_ M M' _).symm ≪≫ whiskerRightIso (β_ M M') _ ≪≫ α_ M' M _ ≪≫
-    whiskerLeftIso M' (tensorDualIsoTensorUnit M) ≪≫ ρ_ M'
+    d = (InvertibleSheaf.dualCongr e).hom :=
+  ((fullyFaithfulTensorLeft K).eq_isoOfTensorIso_hom e _ _ d h).trans
+    ((fullyFaithfulTensorLeft K).eq_isoOfTensorIso_hom e _ _ _
+      (tensorHom_dualCongr_hom_comp_tensorDualIsoTensorUnit_hom e)).symm
 
 end GLCinLean.InvertibleSheaf
 

@@ -6,7 +6,8 @@ Authors: The GLCinLean contributors, Claude Opus 5.5
 module
 
 public import GLCinLean.AlgebraicGeometry.LineBundle.DualPullback
-public import GLCinLean.AlgebraicGeometry.LineBundle.RootTensorProduct
+public import GLCinLean.AlgebraicGeometry.LineBundle.RootDual
+public import GLCinLean.AlgebraicGeometry.LineBundle.RootTwist
 public import TauCeti.AlgebraicGeometry.LineBundle.Root.Pullback
 
 /-!
@@ -18,7 +19,9 @@ root (M, φ : M^{⊗n} ≅ L) of an invertible sheaf `L` on `X` back to the root
 (`TauCeti.AlgebraicGeometry.LineBundle.Root.pullback`), where the first isomorphism is the inverse
 of `CategoryTheory.Functor.mapTensorPowIso` of the pullback. This file shows that the tensor
 product, the dual and the twist of roots of
-`GLCinLean.AlgebraicGeometry.LineBundle.RootTensorProduct` commute with this pullback. No
+`GLCinLean.AlgebraicGeometry.LineBundle.RootTensorProduct`,
+`GLCinLean.AlgebraicGeometry.LineBundle.RootDual` and
+`GLCinLean.AlgebraicGeometry.LineBundle.RootTwist` commute with this pullback. No
 hypothesis on `n`, on the schemes or on `f` is needed.
 
 In [GLys] §1.4.2 the n-th roots of `L` over the affine test schemes form the gerbe L^{1/n}.
@@ -32,10 +35,10 @@ The pullback of invertible sheaves is the braided monoidal functor `InvertibleSh
 of the monoidal isomorphism `GLCinLean.CategoryTheory.tensorPowFunctorCompIso` between the two
 composites of the pullback with the n-th tensor power functor. A monoidal square of monoidal
 functors carries tensor products and units of pairs (M, φ) to tensor products and units
-(`CategoryTheory.Functor.Monoidal.mapIso_μIso_symm_trans_tensorIso` and
-`CategoryTheory.Functor.Monoidal.mapIso_εIso_symm_trans_εIso_symm`); applied to this square, these
-say that the inverse tensor comparison f^\*(M ⊗ M′) ≅ f^\*M ⊗ f^\*M′ and the inverse unit comparison
-f^\*𝟙 ≅ 𝟙 of the pullback are arrows of roots.
+(`CategoryTheory.Functor.Monoidal.mapIso_μIso_symm_trans_tensorIso`, and for units the unit
+axiom `CategoryTheory.NatTrans.IsMonoidal.unit` of a monoidal natural transformation); applied to
+this square, these say that the inverse tensor comparison f^\*(M ⊗ M′) ≅ f^\*M ⊗ f^\*M′ and the
+inverse unit comparison f^\*𝟙 ≅ 𝟙 of the pullback are arrows of roots.
 
 The dual root (M⁻¹, ψ) is defined by a characterizing property (`eq_dualPowerIso`). The
 isomorphism f^\*(M⁻¹) ≅ (f^\*M)⁻¹ is Tau Ceti's
@@ -132,7 +135,7 @@ def pullbackTensorProductIso (f : X' ⟶ X) (L L' : InvertibleSheaf X) (n : ℕ)
       exact this)
     (fun _ _ g ↦ by
       ext1
-      simp only [Functor.comp_map, Functor.prod_map, mapIso_functor_map_left_iso,
+      simp only [Functor.comp_map, Functor.prod_map, CostructuredArrow.mapIso_functor_map_left,
         Root.pullback_map_left_iso, tensorProduct_map_left_iso]
       exact (δ_natural (InvertibleSheaf.pullback f) _ _).symm)
 
@@ -154,8 +157,17 @@ def pullbackUnitIso (f : X' ⟶ X) (n : ℕ) :
     (Root.mapIso (Functor.Monoidal.εIso (InvertibleSheaf.pullback f)).symm n).functor.obj
       ((Root.pullback f _ n).obj (unit X n)) ≅ unit X' n :=
   Root.isoMk (Functor.Monoidal.εIso (InvertibleSheaf.pullback f)).symm (by
-    have := Functor.Monoidal.mapIso_εIso_symm_trans_εIso_symm _ _ _ _
-      (tensorPowFunctorCompIso (InvertibleSheaf.pullback f) n)
+    have : (tensorPowFunctor (InvertibleSheaf X') n).mapIso
+          (Functor.Monoidal.εIso (InvertibleSheaf.pullback f)).symm ≪≫
+          (Functor.Monoidal.εIso (tensorPowFunctor (InvertibleSheaf X') n)).symm =
+        ((tensorPowFunctorCompIso (InvertibleSheaf.pullback f) n).app _).symm ≪≫
+          (InvertibleSheaf.pullback f).mapIso
+            (Functor.Monoidal.εIso (tensorPowFunctor (InvertibleSheaf X) n)).symm ≪≫
+          (Functor.Monoidal.εIso (InvertibleSheaf.pullback f)).symm := by
+      ext1
+      rw [← Iso.inv_eq_inv]
+      simpa using (NatTrans.IsMonoidal.unit
+        (τ := (tensorPowFunctorCompIso (InvertibleSheaf.pullback f) n).hom)).symm
     rw [tensorPowFunctor_mapIso, tensorPowFunctorCompIso_app,
       GLCinLean.CategoryTheory.tensorPowFunctor_εIso,
       GLCinLean.CategoryTheory.tensorPowFunctor_εIso, Iso.symm_symm_eq, Iso.symm_symm_eq] at this
@@ -377,8 +389,8 @@ def pullbackDualIso (f : X' ⟶ X) (L : InvertibleSheaf X) (n : ℕ) :
       simp)
     (fun _ _ g ↦ by
       ext1
-      simp only [Functor.comp_map, mapIso_functor_map_left_iso, Root.pullback_map_left_iso,
-        dual_map_left_iso]
+      simp only [Functor.comp_map, CostructuredArrow.mapIso_functor_map_left,
+        Root.pullback_map_left_iso, dual_map_left_iso]
       exact congrArg Iso.hom
         (GLCinLean.InvertibleSheaf.mapIso_dualCongr_trans_pullbackDualIso f g.left.iso))
 
@@ -466,7 +478,7 @@ def pullbackTwistIso (f : X' ⟶ X) (L : InvertibleSheaf X) (n : ℕ) :
       exact tensorPowMapIso_trans_twist_powerIso_pullback f R)
     (fun _ _ g ↦ by
       ext1
-      simp only [Functor.comp_map, Functor.prod_map, mapIso_functor_map_left_iso,
+      simp only [Functor.comp_map, Functor.prod_map, CostructuredArrow.mapIso_functor_map_left,
         Root.pullback_map_left_iso, twist_map_left_iso]
       exact (δ_natural (InvertibleSheaf.pullback f) _ _).symm)
 
