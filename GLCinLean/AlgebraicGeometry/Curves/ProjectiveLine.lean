@@ -6,8 +6,8 @@ Authors: The GLCinLean contributors, Claude Opus 5.5
 module
 
 public import GLCinLean.AlgebraicGeometry.Curves.Theta
+public import GLCinLean.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.TensorProduct
 public import TauCeti.AlgebraicGeometry.Modules.Differentials.ProjectiveLine
-public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.TensorProduct
 
 /-!
 # A theta characteristic of the projective line
@@ -37,17 +37,14 @@ So ℙ¹_R shows that the groupoid of theta characteristics is not empty in gene
 
 ## Main results
 
-* `GLCinLean.Curves.powerIso_hom_app_tensorPowSection_chartGenerator`: on an open V of the chart
-  D₊(Xᵢ), φ sends the tensor square of the generator Xᵢ⁻¹ of 𝒪(−1) to dt for i = 0 and to −ds for
-  i = 1.
+* `powerIso_thetaCharacteristicProjectiveLine_hom_app_tensorPowSection_chartGenerator`:
+  on an open V of the chart D₊(Xᵢ), φ sends the tensor square of the generator Xᵢ⁻¹ of 𝒪(−1) to
+  dt for i = 0 and to −ds for i = 1.
 * `GLCinLean.Curves.tensorProductIso_thetaCharacteristicProjectiveLine`: in the form
   M ⊗ M ≅ Ω¹ of `GLCinLean.Statement.Setting`, φ is the identification of the underlying sheaf of
   `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProduct` with
   `TauCeti.SheafOfModules.tensorProduct`, then multiplication of sections 𝒪(−1) ⊗ 𝒪(−1) ≅ 𝒪(−2)
   (`AlgebraicGeometry.Proj.twistingSheaf.tensorProductIso`), then the inverse of Ω¹ ≅ 𝒪(−2).
-* `GLCinLean.Proj.twistingSheaf.tensorProductObjIso_trans_tensorObjIso`: on any Proj, the two
-  multiplication isomorphisms 𝒪(m) ⊗ 𝒪(n) ≅ 𝒪(m + n) of Tau Ceti agree through the comparison of
-  the two tensor products.
 
 ## References
 
@@ -64,37 +61,6 @@ open TauCeti.AlgebraicGeometry (InvertibleSheaf projectiveLine)
 universe u
 
 noncomputable section
-
-namespace GLCinLean.Proj.twistingSheaf
-
-/-- Let 𝒜 be a graded ring and f a family of elements of degree one whose standard opens D₊(fᵢ)
-cover Proj 𝒜, and let m, n ∈ ℤ with 𝒪(m) and 𝒪(n) invertible (proofs hm, hn). On
-𝒪(m) ⊗ 𝒪(n), the comparison `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProductObjIso` of
-the tensor product of line bundles with the monoidal tensor product, followed by multiplication
-of sections `AlgebraicGeometry.Proj.twistingSheaf.tensorObjIso`, is the identification
-`TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProduct_obj` of the underlying sheaf of the
-tensor product of line bundles with `TauCeti.SheafOfModules.tensorProduct`, followed by
-multiplication of sections `AlgebraicGeometry.Proj.twistingSheaf.tensorProductIso`. -/
-lemma tensorProductObjIso_trans_tensorObjIso {A : Type u} {σ : Type*} [CommRing A]
-    [SetLike σ A] [AddSubgroupClass σ A] {𝒜 : ℕ → σ} [GradedRing 𝒜] {ι : Type*} (f : ι → A)
-    (hf : ∀ i, f i ∈ 𝒜 1) (hcover : ⨆ i, Proj.basicOpen 𝒜 (f i) = ⊤) (m n : ℤ)
-    (hm : TauCeti.SheafOfModules.IsInvertible (R := (Proj 𝒜).ringCatSheaf)
-      (Proj.twistingSheaf 𝒜 m))
-    (hn : TauCeti.SheafOfModules.IsInvertible (R := (Proj 𝒜).ringCatSheaf)
-      (Proj.twistingSheaf 𝒜 n)) :
-    InvertibleSheaf.tensorProductObjIso ⟨Proj.twistingSheaf 𝒜 m, hm⟩
-        ⟨Proj.twistingSheaf 𝒜 n, hn⟩ ≪≫ Proj.twistingSheaf.tensorObjIso f hf hcover m n =
-      eqToIso (InvertibleSheaf.tensorProduct_obj _ _) ≪≫
-        Proj.twistingSheaf.tensorProductIso f hf hcover m n := by
-  -- The two sides live over the definitionally equal categories `(Proj 𝒜).Modules` and
-  -- `SheafOfModules (SheafOfModules.ringCatSheaf _)`, so the rewrites use `erw`.
-  ext : 1
-  erw [Iso.trans_hom, InvertibleSheaf.tensorProductObjIso_hom,
-    Proj.twistingSheaf.tensorObjIso_hom]
-  erw [Category.assoc, Category.assoc, Iso.inv_hom_id_assoc, Iso.hom_inv_id_assoc]
-  rfl
-
-end GLCinLean.Proj.twistingSheaf
 
 namespace GLCinLean.Curves
 
@@ -129,7 +95,7 @@ isomorphism φ : 𝒪(−1)^⊗2 ≅ Ω¹ of invertible sheaves is the composite
    with the underlying sheaf of `TauCeti.AlgebraicGeometry.InvertibleSheaf.relativeDifferentials`.
 
 No choice is made: each isomorphism is a specified one.
-`powerIso_hom_app_tensorPowSection_chartGenerator` and
+`powerIso_thetaCharacteristicProjectiveLine_hom_app_tensorPowSection_chartGenerator` and
 `tensorProductIso_thetaCharacteristicProjectiveLine` describe φ.
 
 [GLC1] §1.3.2 fixes a square root of the canonical bundle of the curve; this is one for the
@@ -207,8 +173,8 @@ i = 1, where t = X₁/X₀ and s = X₀/X₁ are the affine coordinates
 (`TauCeti.AlgebraicGeometry.projectiveLine.affineCoordinate`), restricted to V. Here φ is followed
 by the identification of the underlying sheaf of `InvertibleSheaf.relativeDifferentials` with
 `Scheme.relativeDifferentials`, in which the differentials live. -/
-lemma powerIso_hom_app_tensorPowSection_chartGenerator (i : Fin 2)
-    (V : (projectiveLine R).Opens) (hi : V ≤ Proj.basicOpen 𝒜 (coord R i)) :
+lemma powerIso_thetaCharacteristicProjectiveLine_hom_app_tensorPowSection_chartGenerator
+    (i : Fin 2) (V : (projectiveLine R).Opens) (hi : V ≤ Proj.basicOpen 𝒜 (coord R i)) :
     ((thetaCharacteristicProjectiveLine R).powerIso.hom.hom ≫
         eqToHom (InvertibleSheaf.relativeDifferentials_obj R (projectiveLine R))).app V
       (Scheme.Modules.tensorPowSection (L := (projectiveLineTwistingSheaf R (-1)).obj)

@@ -12,6 +12,7 @@ public import GLCinLean.AlgebraicGeometry.LineBundle.DualPullback
 public import GLCinLean.AlgebraicGeometry.LineBundle.RootTensorProduct
 public import GLCinLean.AlgebraicGeometry.LineBundle.RootTensorProductPullback
 public import GLCinLean.AlgebraicGeometry.LineBundle.RootTwo
+public import GLCinLean.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.TensorProduct
 public import GLCinLean.CategoryTheory.Monoidal.Functor
 public import GLCinLean.CategoryTheory.Monoidal.InvertibleObject
 public import GLCinLean.CategoryTheory.Monoidal.TensorPow
