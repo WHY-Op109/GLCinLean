@@ -13,6 +13,8 @@ The session repeats these steps in order, one cycle after another:
 4. `prompts/task-check.md`: a checker checks each commit of step 3 before the push.
 5. `prompts/task-change.md`: for each line of work where the plan is blocked or needs a big change, also when an audit finds it.
 
+When the monitor wakes the session for its daily event, the session runs `python3 tools/open-prs.py`. Each pull request that adds a declaration like one of ours, or changes a file that we import directly, goes under "Monitor" in `STATUS.md`, so that the monitor watches it.
+
 ## When the session stops
 
 - The session stops only when the current goal is reached (`prompts/goal-statement.md`), or when every remaining line of work is under "Waiting for the owner" in `STATUS.md`. While work waits only for Tau Ceti, the session waits for the monitor.

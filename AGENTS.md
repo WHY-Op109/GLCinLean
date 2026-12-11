@@ -32,7 +32,7 @@ Read in full the files that your task needs before you start. Your role's defini
 
 ## Sources of code
 
-- Use Mathlib first, then Tau Ceti. Search both before defining anything, and before a proof longer than a few lines (its goal and its key steps): Mathlib at the pin, Tau Ceti at the pin and on its `main`.
+- Use Mathlib first, then Tau Ceti. Search both before defining anything, and before a proof longer than a few lines (its goal and its key steps): Mathlib at the pin, Tau Ceti at the pin and on its `main`. `tools/search-decls.py` searches both by name and by statement.
 - Never duplicate Mathlib or Tau Ceti, not even as a thin wrapper, a restatement or a parallel API: what they have need not be written again. The one exception is an object with which the goal cannot be reached even in principle. Then write the new object, and its doc comment says why the existing one cannot serve. Factor near-copies in this repository into one construction.
 - Parts covered by a Tau Ceti roadmap go to Tau Ceti, through Tau Ceti's Worker, under Tau Ceti's own `AGENTS.md` and `COORDINATION.md`, from the fork `WHY-Op109/TauCeti`. The roadmap owns these parts, so a second copy here would compete with it. Everything else is written here. Apart from the Tau Ceti workers, agents only read Tau Ceti and its roadmaps: they open no pull request, issue or comment there.
 

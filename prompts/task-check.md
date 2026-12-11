@@ -6,7 +6,7 @@
 
 **Done when** the report has, with the exact lines of the Lean code or the plan node and of the paper:
 - every *mismatch* and *unsure* at the top;
-- each breach of "Sources of code" and "Writing" in `AGENTS.md` and of `prompts/rules-lean.md`;
+- each breach of "Sources of code" and "Writing" in `AGENTS.md` and of `prompts/rules-lean.md`, with, for each new declaration, the result of `python3 tools/search-decls.py sig` on its statement: an upstream declaration that already states it is a breach;
 - a verdict for each item: *agree*, *same object, different presentation*, *mismatch* or *unsure*;
 - for each Lean item, a verdict that rests on a blind reading (below), and then a check that its doc comment matches the code;
 - for each definition that is not an `opaque`: whether a degenerate case (the zero category, an empty type, a trivial group) satisfies it and makes the main theorem empty or easy, and which example rules that case out;

@@ -45,7 +45,9 @@ Agents do the work. The owner starts a session on Opus 5.5 at high effort, in au
 | `tools/pre-push.sh` | the git hook that runs the done check before a push to `main` |
 | `tools/check-scope.sh` | the check that a branch changes only the files of its brief and no protected file, before the session merges it |
 | `tools/test-checks.sh` | the tests of the checks: a case that each check must reject |
-| `tools/read-lean.py` | prints a Lean file or module without its proofs: doc comments, signatures and definitions |
+| `tools/read-lean.py` | prints a Lean file or module without its long proofs: doc comments, signatures and definitions; one declaration with `--decl`, line numbers with `--lines` |
+| `tools/search-decls.py` | searches the declarations of Mathlib and Tau Ceti at the pin by name, by statement and by folder, and at a pin move lists our declarations that the new commit has upstream (`scan`); its index is built with `tools/dump-env.lean` |
+| `tools/open-prs.py` | lists the open Tau Ceti pull requests that change a file we import or add a declaration like one of ours |
 | `tools/check-module-cycles.py` | checks that no module plan of `plans/` imports another in a cycle, which the tracker does not check |
 | `tools/check-upstream-names.py` | checks that each Mathlib or Tau Ceti declaration that the plan names is in the module it names, at the pins |
 | `tools/monitor.sh` | the monitor of the workflow: wakes the session when a worker has a fault that persists, when a watched pull request changes state, when the disk is nearly full, when the workers' host is short of memory or its `/tmp` is nearly full, when 90% of the Claude week is used, and once a day |

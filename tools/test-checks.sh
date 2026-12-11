@@ -305,6 +305,54 @@ EOF
 expect "the reader keeps a declaration after a one-line @[simp] lemma" accepts "" \
   bash -c 'out=$(python3 "$1" "$2"); for n in first second third; do grep -qE "(theorem|lemma) $n " <<<"$out" || exit 1; done' _ \
   "$root/tools/read-lean.py" "$tmp/reader.lean"
+cat > "$tmp/reader2.lean" <<'EOF'
+namespace Top.Foo
+/-- A short proof. -/
+@[simp] theorem short : 1 = 1 := rfl
+theorem long : 2 = 2 := by
+  rfl
+mutual
+  def even : Nat → Bool
+    | 0 => true
+    | n + 1 => odd n
+  def odd : Nat → Bool
+    | 0 => false
+    | n + 1 => even n
+end
+theorem afterMutual : 3 = 3 := rfl
+end Top.Foo
+EOF
+expect "the reader keeps a proof of one short line" accepts "" \
+  bash -c 'python3 "$1" "$2" | grep -qF "theorem short : 1 = 1 := rfl"' _ "$root/tools/read-lean.py" "$tmp/reader2.lean"
+expect "the reader hides a longer proof" accepts "" \
+  bash -c 'python3 "$1" "$2" | grep -qF "theorem long : 2 = 2 := …"' _ "$root/tools/read-lean.py" "$tmp/reader2.lean"
+expect "the reader prints the line numbers of the file" accepts "" \
+  bash -c 'python3 "$1" --lines "$2" | grep -qE "^ *4  theorem long "' _ "$root/tools/read-lean.py" "$tmp/reader2.lean"
+expect "the reader prints one declaration with its doc comment" accepts "" \
+  bash -c 'out=$(python3 "$1" --decl Top.Foo.short "$2"); grep -qF "/-- A short proof. -/" <<<"$out" && ! grep -q long <<<"$out"' _ \
+  "$root/tools/read-lean.py" "$tmp/reader2.lean"
+expect "the reader finds a declaration after a mutual block by the end of its name" accepts "" \
+  bash -c 'python3 "$1" --decl Foo.afterMutual "$2" | grep -qF "theorem afterMutual"' _ "$root/tools/read-lean.py" "$tmp/reader2.lean"
+expect "the reader refuses a declaration that the file does not have" rejects "no declaration zzNone" \
+  python3 "$root/tools/read-lean.py" --decl zzNone "$tmp/reader2.lean"
+
+echo "== search cases"
+search=("python3" "$root/tools/search-decls.py")
+"${search[@]}" name tensorPowMapIso >/dev/null 2>&1 ||
+  expect "the search index builds" accepts "" "${search[@]}" build
+mkdir -p "$tmp/index"
+sed -E 's/("TauCeti": ")[0-9a-f]+/\10000000000000000000000000000000000000000/' .lake/search-index/meta.json >"$tmp/index/meta.json"
+expect "the search refuses an index built at another pin" rejects "Rebuild it: python3 tools/search-decls.py build" \
+  "${search[@]}" --index "$tmp/index" name tensorPowMapIso refl
+expect "the search finds a declaration by the words of its name" accepts "" \
+  bash -c '"$@" name tensorPowMapIso refl | head -1 | grep -qE "^[0-9.]+  TauCeti\.tensorPowMapIso_refl "' _ "${search[@]}"
+expect "the search finds a structure field that Lean generates by its statement" accepts "" \
+  bash -c '"$@" sig "[NatTrans.IsMonoidal τ] : ε F ≫ τ.app (𝟙_ C) = ε G" | grep -qE "^[0-9.]+  CategoryTheory\.NatTrans\.IsMonoidal\.unit "' _ "${search[@]}"
+expect "the search reads a statement about isomorphisms as one about morphisms" accepts "" \
+  bash -c '"$@" sig "F.mapIso (λ_ M) ≪≫ φ = ((μIso F (𝟙_ C) M).symm ≪≫ ((εIso F).symm ⊗ᵢ φ)) ≪≫ λ_ L" |
+    grep -qE "^[0-9.]+  CategoryTheory\.Functor\.OplaxMonoidal\.δ_comp_η_tensorHom_comp_leftUnitor_hom "' _ "${search[@]}"
+expect "the search finds an alias" accepts "" \
+  bash -c '"$@" name IncompRel trans antisymmRel | head -1 | grep -qE "^[0-9.]+  IncompRel\.trans_antisymmRel "' _ "${search[@]}"
 
 echo
 if [ ${#failed[@]} -eq 0 ]; then
