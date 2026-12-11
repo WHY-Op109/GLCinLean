@@ -40,6 +40,7 @@ Agents do the work. The owner starts a session on Opus 5.5 at high effort, in au
 | `tools/tracker` | the tracker, a git submodule |
 | `tools/check.sh` | the done check: build, lint, axioms, plan checks, `formalization.yaml`, and the number of placeholders left |
 | `tools/check-axioms.lean` | the axiom check of every declaration of `GLCinLean`, which `tools/check.sh` runs |
+| `tools/read-lean.py` | prints a Lean file or module without its proofs: doc comments, signatures and definitions |
 | `tools/check-module-cycles.py` | checks that no module plan of `plans/` imports another in a cycle, which the tracker does not check |
 | `tools/check-upstream-names.py` | checks that each Mathlib or Tau Ceti declaration that the plan names is in the module it names, at the pins |
 | `tools/monitor.sh` | the monitor of the workflow: wakes the session when a worker has a fault that persists, when a watched pull request changes state, when the disk is nearly full, when the workers' host is short of memory or its `/tmp` is nearly full, when 90% of the Claude week is used, and once a day |
