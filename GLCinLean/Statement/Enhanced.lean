@@ -134,15 +134,15 @@ variable {k : Type u} [Field k]
 ([AGKRRV] §0.9.2), together with the fact that it is nonempty. The nonemptiness is part of the
 constant. It holds for the type that the constant stands for, because the stable ∞-category C has a
 zero object. -/
-@[placeholder] opaque DGCat.objCarrier (C : DGCat k) : NonemptyType.{u + 1}
+@[placeholder] opaque DGCat.ObjCarrier (C : DGCat k) : NonemptyType.{u + 1}
 
 /-- The type of objects of a DG category C over a field k ([AGKRRV] §0.9.2): the underlying type of
-`C.objCarrier`. -/
-@[placeholder] def DGCat.Obj (C : DGCat k) : Type (u + 1) := C.objCarrier.type
+`C.ObjCarrier`. -/
+@[placeholder] def DGCat.Obj (C : DGCat k) : Type (u + 1) := C.ObjCarrier.type
 
 /-- The type of objects of a DG category C over a field k is nonempty: this is the nonemptiness that
-`C.objCarrier` carries. -/
-instance (C : DGCat k) : Nonempty C.Obj := C.objCarrier.property
+`C.ObjCarrier` carries. -/
+instance (C : DGCat k) : Nonempty C.Obj := C.ObjCarrier.property
 
 /-- An object c of a DG category C over a field k is compact if the functor Maps_C(c, -) : C → Spc
 to the ∞-category of spaces preserves filtered colimits ([AGKRRV] §0.9.2). -/

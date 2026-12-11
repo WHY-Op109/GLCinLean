@@ -65,6 +65,9 @@ comment records the difference with its reason.
   action.
 * Correction, in `Loc`: the source of the spectral localization functor is Rep(Ǧ)\_Ran. The display
   of [GLC1] §1.2.2 writes Rep(Ǧ).
+* Reading, in `vacuumPoincare`: the T-bundle ρ(ω_X) is the one of [GLC2] §1.2.4, induced from
+  ω_X^{1/2} by the cocharacter 2ρ : 𝔾ₘ → T, the sum of the positive coroots of G. [GLC1] writes
+  ρ(ω_X) from Cor. 1.3.4 on and does not define it.
 * Reading, in `Setting`: the curve is connected. [GLC1] §0.1.1 does not say so.
 * Reading, in `Setting`: the group G has a pinning. The pinning contains a maximal torus inside its
   Borel subgroup and an isomorphism of this torus with a split torus 𝔾ₘ^r. [GLC1] names no pinning,
@@ -79,13 +82,14 @@ comment records the difference with its reason.
 
 ### Differences in the definitions that the statement uses
 
-* Reformulation of the derived affine tests for LS_Ǧ, the stack of de Rham Ǧ-local systems of
-  [GLC1] §0.1.1 named in the doc comments of `QCohLS` and `IndCohNilp`. This stack can be evaluated
-  on spectra of animated commutative k-algebras. [AGKRRV] §0.9.6 uses the connective commutative
-  algebra objects of Vect_k, and [Crystals] §0.6.4 uses the connective commutative DG algebras. Over
-  the ground field, which has characteristic 0, these models are equivalent by [LurieHA] Theorem
-  7.1.2.13, Propositions 7.1.4.11 and 7.1.4.20 and Warning 7.1.4.21. Animation gives the category of
-  the affine schemes without the derived tensor product and without module categories.
+* Reformulation, in `QCohLS` and `IndCohNilp`: the derived stack LS_Ǧ of de Rham Ǧ-local systems
+  ([GLC1] §0.1.1) is a functor on the animated commutative k-algebras, whose spectra are the derived
+  affine schemes over k. [AGKRRV] §0.9.6 uses the connective commutative algebra objects of Vect_e,
+  for its field of coefficients e, which is k for D-modules ([AGKRRV] §0.9.1), and [Crystals] §0.6.4
+  uses the connective commutative DG algebras. Over the ground field, which has characteristic 0,
+  these models are equivalent by [LurieHA] Theorem 7.1.2.13, Propositions 7.1.4.11 and 7.1.4.20 and
+  Warning 7.1.4.21. Animation gives the category of the affine schemes without the derived tensor
+  product and without module categories.
 
 ### Errors and gaps found in the sources
 
