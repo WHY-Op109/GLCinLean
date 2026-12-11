@@ -83,12 +83,34 @@ def blocks(text: str):
         yield "\n".join(cur)
 
 
+def _is_attr_line(line: str) -> bool:
+    """Whether the line holds only attributes, such as `@[simp]` or `@[to_dual (attr := simps!)]`.
+
+    A line such as `@[simp] lemma foo := rfl` also holds a declaration, so it is not one."""
+    s = line.strip()
+    if not s.startswith("@["):
+        return False
+    depth = 0
+    for i, ch in enumerate(s):
+        if ch == "[":
+            depth += 1
+        elif ch == "]":
+            depth -= 1
+            if depth == 0:
+                rest = s[i + 1:].strip()
+                return rest == "" or _is_attr_line(rest)
+    return True  # the attribute list continues on the next line
+
+
 def _is_doc_or_attr(lines: list[str]) -> bool:
-    """Whether the lines so far are only a doc comment (not a module doc) and attributes."""
+    """Whether the lines so far are only a doc comment (not a module doc) and attribute lines."""
     text = "\n".join(lines).strip()
-    if text.startswith("/--") and text.endswith("-/"):
-        return True
-    return all(l.startswith("@[") for l in lines if l.strip())
+    if text.startswith("/--"):
+        end = text.find("-/")
+        if end < 0:
+            return True
+        text = text[end + 2:]
+    return all(_is_attr_line(l) for l in text.splitlines() if l.strip())
 
 
 def statement_end(decl: str) -> int:
