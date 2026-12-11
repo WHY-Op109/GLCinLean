@@ -16,14 +16,14 @@ public import TauCeti.AlgebraicGeometry.LineBundle.Pullback.Dual
 For a map of schemes `f : X' ⟶ X` and an invertible sheaf `M` on `X`, Tau Ceti gives the
 isomorphism f^\*(M⁻¹) ≅ (f^\*M)⁻¹ of invertible sheaves on X′
 (`TauCeti.AlgebraicGeometry.InvertibleSheaf.pullbackDualIso`). This file shows that the pullback
-carries the evaluation M ⊗ M⁻¹ ≅ 𝟙 to the evaluation of f^\*M preceded by this isomorphism, and
-that this characterizes it. From this it derives its naturality and its compatibility with the
-pullback along the identity and along a composite.
+carries the evaluation M ⊗ M⁻¹ ≅ 𝟙 to the evaluation of f^\*M preceded by this isomorphism. From
+this it derives the naturality of the isomorphism and its compatibility with the pullback along
+the identity and along a composite.
 
 ## Main statements
 
 * `GLCinLean.InvertibleSheaf.whiskerLeftIso_pullbackDualIso_trans_tensorDualIsoTensorUnit`: the
-  characterization by the evaluation.
+  compatibility with the evaluation.
 * `GLCinLean.InvertibleSheaf.mapIso_dualCongr_trans_pullbackDualIso`: naturality.
 * `GLCinLean.InvertibleSheaf.pullbackDualIso_trans_dualCongr_pullbackId_app` and
   `GLCinLean.InvertibleSheaf.pullbackDualIso_trans_dualCongr_pullbackComp_app_symm`: the
@@ -34,7 +34,7 @@ pullback along the identity and along a composite.
 
 universe u
 
-open CategoryTheory MonoidalCategory MonoidalClosed Functor.LaxMonoidal Functor.OplaxMonoidal
+open CategoryTheory MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal
 open _root_.AlgebraicGeometry TauCeti.AlgebraicGeometry
 open TauCeti.AlgebraicGeometry.InvertibleSheaf (pullbackDualIso)
 

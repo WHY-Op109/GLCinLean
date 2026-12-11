@@ -43,12 +43,19 @@ comparison, which is `TauCeti.tensorPowTensorIso`
 (`GLCinLean.LineBundle.Root.tensorProduct_obj_powerIso_eq_tensorPowTensorIso`), and the
 compatibilities with the associator, the unitors and the braiding are the associativity, the
 unitality and the braiding axiom of the functor, stated for any monoidal functor in
-`CategoryTheory.Functor.Monoidal.mapIso_associator_trans` and the lemmas after it. An arrow of
+`CategoryTheory.Functor.Monoidal.mapIso_associator_trans`, `mapIso_rightUnitor_trans` and
+`mapIso_braiding_trans`, and for the left unitor in Tau Ceti's
+`CategoryTheory.Functor.OplaxMonoidal.δ_comp_η_tensorHom_comp_leftUnitor_hom`. An arrow of
 roots is determined by its isomorphism of invertible sheaves (`Root.hom_ext`), and the underlying
 isomorphisms of these natural isomorphisms are the associator, the unitors and the braiding of
 `InvertibleSheaf X` (`tensorProductAssociator_hom_app_left_iso` and the lemmas after it), so an
 equation between them reduces to the same equation in `InvertibleSheaf X`; this file does not
 state the pentagon and hexagon equations.
+
+Generalization: [GLys] §1.4 assumes, for A = μ_n, that n is prime to the characteristic of the base
+field, which L^{1/n} needs to be an étale gerbe. The operations on the groupoids of roots in this
+file, in `GLCinLean.AlgebraicGeometry.LineBundle.RootDual` and in
+`GLCinLean.AlgebraicGeometry.LineBundle.RootTwist` need no hypothesis on n, so none is made.
 
 ## Main definitions
 
@@ -69,7 +76,7 @@ state the pentagon and hexagon equations.
 
 universe u
 
-open CategoryTheory MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal MonoidalClosed
+open CategoryTheory MonoidalCategory Functor.OplaxMonoidal
 open _root_.AlgebraicGeometry TauCeti.AlgebraicGeometry
 
 noncomputable section
@@ -97,7 +104,9 @@ gerbe L^{1/n} of [GLys] §1.4.2, from which [GLys] §1.4.2 builds the A-gerbes L
 forms the product ⨂ᵢ 𝒪(Zᵢ)^{aᵢ} of such gerbes Lᵃ by the group law of A-gerbes; it uses no
 tensor product of roots. This functor is the map of groupoids that compares the
 tensor product of the gerbes of `L` and `L'` with the gerbe of roots of `L ⊗ L'`, a comparison that
-the paper does not state. -/
+the paper does not state. Generalization: [GLys] §1.4 assumes, for A = μ_n, that n is prime to the
+characteristic of the base field, which L^{1/n} needs to be an étale gerbe; this functor needs no
+hypothesis on n. -/
 def tensorProduct (L L' : InvertibleSheaf X) (n : ℕ) :
     Root L n × Root L' n ⥤ Root (L ⊗ L') n where
   obj R := Root.mk (R.1.lineBundle ⊗ R.2.lineBundle)
@@ -202,11 +211,12 @@ lemma tensorProductAssociator_hom_app_left_iso (R : (Root L n × Root L' n) × R
 /-- **The unit root.** The n-th root (𝟙, 𝟙^{⊗n} ≅ 𝟙) of the unit 𝟙 of the monoidal
 category `InvertibleSheaf X`, with `TauCeti.tensorPowUnitIso n`, the inverse unit comparison of the
 tensor power functor (`GLCinLean.CategoryTheory.tensorPowFunctor_εIso`). It is the unit of the
-tensor product of roots, and it is the trivial root of 𝒪 (`trivialIsoUnit`). -/
+tensor product of roots (`tensorProductLeftUnitor` and `tensorProductRightUnitor`), and it is
+isomorphic to the trivial root of 𝒪 (`trivialIsoUnit`). -/
 abbrev unit (X : Scheme.{u}) (n : ℕ) : Root (𝟙_ (InvertibleSheaf X)) n :=
   Root.mk (𝟙_ _) (TauCeti.tensorPowUnitIso n)
 
-/-- **The unit root is the trivial root.** The isomorphism from the trivial root
+/-- **The unit root is isomorphic to the trivial root.** The isomorphism from the trivial root
 (𝒪, 𝒪^{⊗n} ≅ 𝒪) of Tau Ceti (`TauCeti.AlgebraicGeometry.LineBundle.Root.trivial X n`), carried
 to a root of 𝟙 along `InvertibleSheaf.trivialIsoTensorUnit X` : 𝒪 ≅ 𝟙, to the unit root; its
 underlying isomorphism is `InvertibleSheaf.trivialIsoTensorUnit X`. -/

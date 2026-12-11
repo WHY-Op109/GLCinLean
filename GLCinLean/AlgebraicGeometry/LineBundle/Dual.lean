@@ -22,13 +22,13 @@ this, and that `L ⊗ -` is fully faithful.
 
 ## Main definitions
 
-* `GLCinLean.InvertibleSheaf.tensorDualIsoTensorUnit L`: the isomorphism L ⊗ L⁻¹ ≅ 𝟙, and
-  its comparison `tensorDualIsoTensorUnit_eq_tensorProductIsoTensor_symm_trans` with Tau Ceti's
-  `InvertibleSheaf.tensorDualIso L`.
+* `GLCinLean.InvertibleSheaf.tensorDualIsoTensorUnit L`: the isomorphism L ⊗ L⁻¹ ≅ 𝟙.
 * `GLCinLean.InvertibleSheaf.fullyFaithfulTensorLeft L`: `L ⊗ -` is fully faithful.
 
 ## Main statements
 
+* `GLCinLean.InvertibleSheaf.tensorDualIsoTensorUnit_eq_tensorProductIsoTensor_symm_trans`: the
+  comparison of `tensorDualIsoTensorUnit L` with Tau Ceti's `InvertibleSheaf.tensorDualIso L`.
 * `GLCinLean.InvertibleSheaf.tensorHom_dualCongr_hom_comp_tensorDualIsoTensorUnit_hom`: the dual
   of an isomorphism respects the evaluation.
 * `GLCinLean.InvertibleSheaf.eq_dualCongr_hom`: it is the only morphism that does.

@@ -21,8 +21,10 @@ of `CategoryTheory.Functor.mapTensorPowIso` of the pullback. This file shows tha
 product, the dual and the twist of roots of
 `GLCinLean.AlgebraicGeometry.LineBundle.RootTensorProduct`,
 `GLCinLean.AlgebraicGeometry.LineBundle.RootDual` and
-`GLCinLean.AlgebraicGeometry.LineBundle.RootTwist` commute with this pullback. No
-hypothesis on `n`, on the schemes or on `f` is needed.
+`GLCinLean.AlgebraicGeometry.LineBundle.RootTwist` commute with this pullback.
+Generalization: [GLys] §1.4 assumes, for A = μ_n, that n is prime to the characteristic of the base
+field, which L^{1/n} needs to be an étale gerbe; these compatibilities need no hypothesis on `n`, on
+the schemes or on `f`.
 
 In [GLys] §1.4.2 the n-th roots of `L` over the affine test schemes form the gerbe L^{1/n}.
 [GLys] states no comparison of the gerbes of `L` and L′ with the gerbe of L ⊗ L′, and [GLys]
@@ -51,13 +53,15 @@ and no formula through the braiding is used.
 
 ## Main definitions
 
-* `GLCinLean.LineBundle.Root.pullbackTensorProductIso f L L' n`: the pullback of the tensor product
-  of two roots is the tensor product of their pullbacks.
-* `GLCinLean.LineBundle.Root.pullbackUnitIso f n`: the pullback of the unit root is the unit root.
-* `GLCinLean.LineBundle.Root.pullbackDualIso f L n`: the pullback of the dual of a root is the dual
-  of its pullback.
-* `GLCinLean.LineBundle.Root.pullbackTwistIso f L n`: the pullback of a twist is the twist by the
-  pullback.
+* `GLCinLean.LineBundle.Root.pullbackTensorProductIso f L L' n`: the isomorphism from the pullback
+  of the tensor product of two roots to the tensor product of their pullbacks.
+* `GLCinLean.LineBundle.Root.pullbackUnitIso f n`: the isomorphism from the pullback of the unit
+  root to the unit root.
+* `GLCinLean.LineBundle.Root.pullbackDualIso f L n`: the isomorphism from the pullback of the dual
+  of a root to the dual of its pullback.
+* `GLCinLean.LineBundle.Root.pullbackTwistIso f L n`: the isomorphism from the pullback of the
+  twist of (M, φ) by (N, χ) to the twist of the pullback of (M, φ) by the pullback of (N, χ),
+  carried along f^\*𝒪 ≅ 𝒪.
 
 ## Main statements
 
@@ -69,8 +73,8 @@ coherence of these isomorphisms is stated on underlying isomorphisms:
   `mapIso_tensorProductLeftUnitor_hom_app_left_iso` and
   `mapIso_tensorProductRightUnitor_hom_app_left_iso`: `pullbackTensorProductIso` is compatible with
   the associativity, commutativity and unit isomorphisms of the tensor product of roots;
-* `mapIso_trivialIsoUnit_hom_left_iso_trans_pullbackUnitIso_hom_left_iso`: `pullbackUnitIso` is
-  Tau Ceti's pullback of the trivial root,
+* `mapIso_trivialIsoUnit_hom_left_iso_trans_pullbackUnitIso_hom_left_iso`: through
+  `trivialIsoUnit`, `pullbackUnitIso` agrees with Tau Ceti's pullback of the trivial root,
   `TauCeti.AlgebraicGeometry.LineBundle.Root.pullbackTrivialIso`;
 * `pullbackTensorProductIso_id_hom_app_left_iso_trans` and
   `mapIso_pullbackTensorProductIso_hom_app_left_iso_trans`: `pullbackTensorProductIso` is compatible
@@ -88,7 +92,7 @@ coherence of these isomorphisms is stated on underlying isomorphisms:
 
 universe u
 
-open CategoryTheory MonoidalCategory MonoidalClosed Functor.LaxMonoidal Functor.OplaxMonoidal
+open CategoryTheory MonoidalCategory Functor.OplaxMonoidal
 open _root_.AlgebraicGeometry TauCeti.AlgebraicGeometry
 
 noncomputable section
@@ -147,10 +151,11 @@ lemma pullbackTensorProductIso_hom_app_left_iso (f : X' ⟶ X) (R : Root L n × 
       (Functor.Monoidal.μIso (InvertibleSheaf.pullback f) R.1.lineBundle R.2.lineBundle).symm :=
   Root.natIsoMk_hom_app_left_iso _ _ _ _
 
-/-- **The pullback of the unit root is the unit root.** For `f : X' ⟶ X`, the isomorphism from the
-pullback of the unit root (𝟙, 𝟙^{⊗n} ≅ 𝟙) of `X`, carried to a root of 𝟙 along the inverse unit
-comparison f^\*𝟙 ≅ 𝟙 of the pullback, to the unit root of `X'`; its underlying isomorphism is the
-inverse unit comparison f^\*𝟙 ≅ 𝟙. Through `trivialIsoUnit` it is Tau Ceti's
+/-- **The pullback of the unit root is isomorphic to the unit root.** For `f : X' ⟶ X`, the
+isomorphism from the pullback of the unit root (𝟙, 𝟙^{⊗n} ≅ 𝟙) of `X`, carried to a root of 𝟙
+along the inverse unit comparison f^\*𝟙 ≅ 𝟙 of the pullback, to the unit root of `X'`; its
+underlying isomorphism is the inverse unit comparison f^\*𝟙 ≅ 𝟙. On underlying isomorphisms and
+through `trivialIsoUnit`, it is Tau Ceti's
 `TauCeti.AlgebraicGeometry.LineBundle.Root.pullbackTrivialIso` of the trivial roots
 (`mapIso_trivialIsoUnit_hom_left_iso_trans_pullbackUnitIso_hom_left_iso`). -/
 def pullbackUnitIso (f : X' ⟶ X) (n : ℕ) :
@@ -254,7 +259,7 @@ theorem mapIso_tensorProductRightUnitor_hom_app_left_iso (f : X' ⟶ X) (R : Roo
     pullbackTensorProductIso_hom_app_left_iso, pullbackUnitIso_hom_left_iso]
   exact (Functor.OplaxMonoidal.right_unitality_hom (InvertibleSheaf.pullback f) _).symm
 
-/-- **`pullbackUnitIso` is Tau Ceti's pullback of the trivial root.** The pullback of the
+/-- **`pullbackUnitIso` agrees with Tau Ceti's pullback of the trivial root.** The pullback of the
 isomorphism `trivialIsoUnit X n` from the trivial root to the unit root, followed by
 `pullbackUnitIso f n`, is Tau Ceti's isomorphism
 `TauCeti.AlgebraicGeometry.LineBundle.Root.pullbackTrivialIso f n` of the trivial roots, followed by

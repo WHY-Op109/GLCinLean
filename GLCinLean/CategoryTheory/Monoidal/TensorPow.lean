@@ -106,7 +106,7 @@ universe v v₁ u u₁
 
 namespace CategoryTheory
 
-open MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal
+open MonoidalCategory
 
 /-- In a symmetric monoidal category, exchanging the middle factors of (X₁ ⊗ X₂) ⊗ (Y₁ ⊗ Y₂) by
 `tensorμ` and then braiding X₁ with Y₁ and X₂ with Y₂ equals braiding X₁ ⊗ X₂ with Y₁ ⊗ Y₂ and then

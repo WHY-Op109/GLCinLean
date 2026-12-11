@@ -32,7 +32,15 @@ formula, by `CategoryTheory.Functor.FullyFaithful.isoOfTensorIso` for the fully 
 
 * `GLCinLean.LineBundle.Root.twist L n`, with `twistTrivialIso`, and `twistMapIso` for an
   isomorphism `L ≅ K`.
-* `GLCinLean.LineBundle.Root.difference R R'` and `twistDifferenceIso R R'`.
+* `GLCinLean.LineBundle.Root.difference R R'`, with its isomorphism `differencePowerIso R R'`, and
+  `twistDifferenceIso R R'`.
+
+## Main statements
+
+* `GLCinLean.LineBundle.Root.tensorHom_differencePowerIso_hom_comp`: the property that defines
+  `differencePowerIso`.
+* `GLCinLean.LineBundle.Root.eq_differencePowerIso`: `differencePowerIso` is the only isomorphism
+  with this property.
 
 ## References
 
@@ -44,7 +52,7 @@ formula, by `CategoryTheory.Functor.FullyFaithful.isoOfTensorIso` for the fully 
 
 universe u
 
-open CategoryTheory MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal MonoidalClosed
+open CategoryTheory MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal
 open _root_.AlgebraicGeometry TauCeti.AlgebraicGeometry
 
 noncomputable section
@@ -66,7 +74,9 @@ along L ⊗ 𝒪 ≅ L ⊗ 𝟙 ≅ L, made of `InvertibleSheaf.trivialIsoTensor
 The twist by the trivial root is the identity up to isomorphism (`twistTrivialIso`), and any two
 roots of `L` differ by a twist (`twistDifferenceIso`). This is the action of the n-th roots of
 𝒪 on the gerbe L^{1/n} of [GLys] §1.4.2, by which a root of `L` trivializes L^{1/n}
-([GLys] §1.4.2 and Remark 1.4.3). -/
+([GLys] §1.4.2 and Remark 1.4.3). Generalization: [GLys] §1.4 assumes, for A = μ_n, that n is prime
+to the characteristic of the base field, which L^{1/n} needs to be an étale gerbe; this functor
+needs no hypothesis on n. -/
 def twist (L : InvertibleSheaf X) (n : ℕ) :
     Root L n × Root (InvertibleSheaf.trivial X) n ⥤ Root L n :=
   tensorProduct L (InvertibleSheaf.trivial X) n ⋙
@@ -162,10 +172,10 @@ the isomorphism M ⊗ (M' ⊗ M⁻¹) ≅ M' that `CategoryTheory.MonoidalCatego
 makes of the evaluation M ⊗ M⁻¹ ≅ 𝟙, and by φ' (`tensorHom_differencePowerIso_hom_comp` and
 `eq_differencePowerIso`). It is `CategoryTheory.Functor.FullyFaithful.isoOfTensorIso` for the
 fully faithful functor `L ⊗ -`: the preimage under `L ⊗ -` of the corresponding isomorphism
-L ⊗ (M' ⊗ M⁻¹)^{⊗n} ≅ L ⊗ 𝒪.
-It is defined by this property, not by the formula (φ' ⊗ ψ) ≫ (L ⊗ L⁻¹ ≅ 𝟙) with the
-isomorphism ψ of the dual root, because the two agree only up to the symmetry of
-M^{⊗n} ⊗ M^{⊗n}, which Tau Ceti does not show to be the identity for an invertible sheaf. -/
+L ⊗ (M' ⊗ M⁻¹)^{⊗n} ≅ L ⊗ 𝒪. It is defined by this property, not by a formula through φ' and
+the isomorphism ψ of the dual root: such a formula has the property only once one proves that the
+symmetry of M^{⊗n} ⊗ M^{⊗n} is the identity, and the definition by the property needs no such
+fact. -/
 def differencePowerIso (R R' : Root L n) :
     TauCeti.tensorPow (R'.lineBundle ⊗ InvertibleSheaf.dual R.lineBundle) n ≅
       InvertibleSheaf.trivial X :=
@@ -215,8 +225,8 @@ lemma eq_differencePowerIso (R R' : Root L n)
 
 /-- **The difference of two roots.** For two n-th roots (M, φ) and (M', φ') of the same
 invertible sheaf `L`, the n-th root (M' ⊗ M⁻¹, `differencePowerIso` of (M, φ) and (M', φ')) of the
-trivial sheaf 𝒪. The twist of (M, φ) by it is (M', φ') (`twistDifferenceIso`), as the
-trivialization of the gerbe L^{1/n} by a root of `L` in [GLys] §1.4.2 needs. -/
+trivial sheaf 𝒪. The twist of (M, φ) by it is isomorphic to (M', φ') (`twistDifferenceIso`), as
+the trivialization of the gerbe L^{1/n} by a root of `L` in [GLys] §1.4.2 needs. -/
 def difference (R R' : Root L n) : Root (InvertibleSheaf.trivial X) n :=
   Root.mk (R'.lineBundle ⊗ InvertibleSheaf.dual R.lineBundle) (differencePowerIso R R')
 

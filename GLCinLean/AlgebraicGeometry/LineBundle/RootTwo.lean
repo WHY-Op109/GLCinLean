@@ -15,10 +15,10 @@ public import TauCeti.AlgebraicGeometry.LineBundle.Root.Basic
 Let L be an invertible sheaf on a scheme X. A square root of L in the groupoid of roots
 `TauCeti.AlgebraicGeometry.LineBundle.Root L 2` is an invertible sheaf M with an isomorphism
 φ : M^{⊗2} ≅ L of invertible sheaves, where M^{⊗2} is the tensor power
-`TauCeti.tensorPow M 2` = M ⊗ (M ⊗ 𝒪_X) of the monoidal category of invertible sheaves. This file
-identifies such an isomorphism with an isomorphism ψ : M ⊗ M ≅ L of 𝒪_X-modules, where M ⊗ M is the
-underlying sheaf of `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProduct M M`, and so identifies
-the square roots of L with the pairs (M, ψ).
+`TauCeti.tensorPow M 2` = M ⊗ (M ⊗ 𝟙) of the monoidal category of invertible sheaves, with unit 𝟙.
+This file identifies such an isomorphism with an isomorphism ψ : M ⊗ M ≅ L of 𝒪_X-modules, where
+M ⊗ M is the underlying sheaf of `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProduct M M`, and
+so identifies the square roots of L with the pairs (M, ψ).
 
 ## Main definitions
 
@@ -45,7 +45,7 @@ namespace GLCinLean.InvertibleSheaf
 variable {X : Scheme.{u}}
 
 /-- For an invertible sheaf M on a scheme X, the isomorphism M^{⊗2} ≅ M ⊗ M of invertible sheaves
-from the tensor square `TauCeti.tensorPow M 2` = M ⊗ (M ⊗ 𝒪_X) of the monoidal category of
+from the tensor square `TauCeti.tensorPow M 2` = M ⊗ (M ⊗ 𝟙) of the monoidal category of
 invertible sheaves to the tensor product `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProduct`.
 It is the right unit isomorphism of M, whiskered on the left by M, followed by the inverse of
 `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProductIsoTensor M M`. -/

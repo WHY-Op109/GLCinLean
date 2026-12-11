@@ -28,13 +28,21 @@ by L ⊗ L⁻¹ ≅ 𝟙 is the isomorphism M^{⊗n} ⊗ (M⁻¹)^{⊗n} ≅ �
 functor makes of M ⊗ M⁻¹ ≅ 𝟙 (`GLCinLean.CategoryTheory.tensorPowTensorIsoUnit`). It exists
 and is unique because `L ⊗ -` is fully faithful
 (`GLCinLean.InvertibleSheaf.fullyFaithfulTensorLeft`), by
-`CategoryTheory.Functor.FullyFaithful.isoOfTensorIso`.
+`CategoryTheory.Functor.FullyFaithful.isoOfTensorIso`. A formula for ψ through the braiding has
+this property only once one proves that the symmetry of M^{⊗n} ⊗ M^{⊗n} is the identity; the
+definition by the property needs no such fact.
 
 ## Main definitions
 
-* `GLCinLean.LineBundle.Root.dual L n`, with `dualPowerIso`, its characterization
-  `tensorHom_dualPowerIso_hom_comp` and `eq_dualPowerIso`, the natural isomorphism
+* `GLCinLean.LineBundle.Root.dual L n`, with `dualPowerIso`, the natural isomorphism
   `tensorDualIso` with the unit root, and `mapIsoCompDualIso` for an isomorphism `L ≅ K`.
+
+## Main statements
+
+* `GLCinLean.LineBundle.Root.tensorHom_dualPowerIso_hom_comp`: the property that defines
+  `dualPowerIso`.
+* `GLCinLean.LineBundle.Root.eq_dualPowerIso`: `dualPowerIso` is the only isomorphism with this
+  property.
 
 ## References
 
@@ -46,7 +54,7 @@ and is unique because `L ⊗ -` is fully faithful
 
 universe u
 
-open CategoryTheory MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal MonoidalClosed
+open CategoryTheory MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal
 open _root_.AlgebraicGeometry TauCeti.AlgebraicGeometry
 
 noncomputable section
@@ -68,10 +76,9 @@ isomorphism M^{⊗n} ⊗ (M⁻¹)^{⊗n} ≅ 𝟙 that the tensor power functor 
 M ⊗ M⁻¹ ≅ 𝟙 (`tensorHom_dualPowerIso_hom_comp` and `eq_dualPowerIso`). It is
 `CategoryTheory.Functor.FullyFaithful.isoOfTensorIso` for the fully faithful functor `L ⊗ -`: the
 preimage under `L ⊗ -` of the isomorphism L ⊗ (M⁻¹)^{⊗n} ≅ M^{⊗n} ⊗ (M⁻¹)^{⊗n} ≅ 𝟙 ≅ L ⊗ L⁻¹.
-It is defined by this property and
-not by a formula through the braiding and `GLCinLean.CategoryTheory.tensorPowInverseIso`: such a
-formula has the property only up to the symmetry of M^{⊗n} ⊗ M^{⊗n}, which Tau Ceti does not
-show to be the identity for an invertible sheaf. -/
+It is defined by this property, not by a formula through the braiding: such a formula has the
+property only once one proves that the symmetry of M^{⊗n} ⊗ M^{⊗n} is the identity, and the
+definition by the property needs no such fact. -/
 def dualPowerIso (R : Root L n) :
     TauCeti.tensorPow (InvertibleSheaf.dual R.lineBundle) n ≅ InvertibleSheaf.dual L :=
   (fullyFaithfulTensorLeft L).isoOfTensorIso R.powerIso (tensorDualIsoTensorUnit L)
@@ -99,7 +106,9 @@ its dual `InvertibleSheaf.dualCongr ρ`. The evaluation M ⊗ M⁻¹ ≅ 𝟙 is
 from the tensor product of (M, φ) and its dual to the unit root over L ⊗ L⁻¹ ≅ 𝟙
 (`tensorDualIso`). The functor compares the roots of `L` with the roots of L⁻¹; this is what an
 equivalence of the inverse of the gerbe L^{1/n} of [GLys] §1.4.2 with the gerbe (L⁻¹)^{1/n}
-needs. [GLys] does not state it. -/
+needs. [GLys] does not state it. Generalization: [GLys] §1.4 assumes, for A = μ_n, that n is prime
+to the characteristic of the base field, which L^{1/n} needs to be an étale gerbe; this functor
+needs no hypothesis on n. -/
 def dual (L : InvertibleSheaf X) (n : ℕ) : Root L n ⥤ Root (InvertibleSheaf.dual L) n where
   obj R := Root.mk (InvertibleSheaf.dual R.lineBundle) (dualPowerIso R)
   map {R S} f := Root.homMk (InvertibleSheaf.dualCongr f.left.iso) (by
@@ -129,9 +138,9 @@ lemma dual_map_left_iso {R S : Root L n} (f : R ⟶ S) :
     ((dual L n).map f).left.iso = InvertibleSheaf.dualCongr f.left.iso :=
   Root.homMk_left_iso _ _
 
-/-- **A root tensored with its dual is the unit root.** The natural isomorphism, for a root
-(M, φ) of `L`, from the tensor product of (M, φ) and its dual, carried to a root of 𝟙 along the
-evaluation L ⊗ L⁻¹ ≅ 𝟙, to the unit root; its underlying isomorphism is the evaluation
+/-- **A root tensored with its dual is isomorphic to the unit root.** The natural isomorphism,
+for a root (M, φ) of `L`, from the tensor product of (M, φ) and its dual, carried to a root of 𝟙
+along the evaluation L ⊗ L⁻¹ ≅ 𝟙, to the unit root; its underlying isomorphism is the evaluation
 M ⊗ M⁻¹ ≅ 𝟙. -/
 def tensorDualIso (L : InvertibleSheaf X) (n : ℕ) :
     (𝟭 (Root L n)).prod' (dual L n) ⋙ tensorProduct L (InvertibleSheaf.dual L) n ⋙
@@ -219,6 +228,20 @@ example (R : Root L 0) :
       (λ_ (𝟙_ (InvertibleSheaf X))).hom := by
   rw [dual_obj_powerIso, tensorHom_dualPowerIso_hom_comp]
   simp
+
+/-- For n = 1, a root of `L` is an invertible sheaf M with φ : M ⊗ 𝟙 ≅ L, and the isomorphism
+ψ : M⁻¹ ⊗ 𝟙 ≅ L⁻¹ of its dual is the right unitor of M⁻¹ followed by the dual of the isomorphism
+M ≅ M ⊗ 𝟙 ≅ L made of the inverse right unitor of M and φ. -/
+example (R : Root L 1) :
+    dualPowerIso R = ρ_ (InvertibleSheaf.dual R.lineBundle) ≪≫
+      InvertibleSheaf.dualCongr ((ρ_ R.lineBundle).symm ≪≫ R.powerIso) := by
+  refine (eq_dualPowerIso R _ ?_).symm
+  have h : R.powerIso.hom = (ρ_ R.lineBundle).hom ≫ ((ρ_ R.lineBundle).symm ≪≫ R.powerIso).hom := by
+    rw [Iso.trans_hom, Iso.symm_hom, Iso.hom_inv_id_assoc]
+  rw [GLCinLean.CategoryTheory.tensorPowTensorIsoUnit_one, Iso.trans_hom, h,
+    ← tensorHom_comp_tensorHom, Category.assoc,
+    GLCinLean.InvertibleSheaf.tensorHom_dualCongr_hom_comp_tensorDualIsoTensorUnit_hom]
+  rfl
 
 end GLCinLean.LineBundle.Root
 
