@@ -16,7 +16,9 @@ public import GLCinLean.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.Tenso
 public import GLCinLean.CategoryTheory.Monoidal.Functor
 public import GLCinLean.CategoryTheory.Monoidal.InvertibleObject
 public import GLCinLean.CategoryTheory.Monoidal.TensorPow
+public import GLCinLean.CategoryTheory.Presentable.Basic
 public import GLCinLean.Counterexamples.CompactGeneration
+public import GLCinLean.Counterexamples.GLys
 public import GLCinLean.Placeholder
 public import GLCinLean.Statement.Enhanced
 public import GLCinLean.Statement.Conjecture
@@ -165,10 +167,11 @@ plan node until it is written), and the repair: what this project uses instead.
     values, because the disc of the union of two disjoint points is the disjoint union of the two
     discs, which is one affine scheme.
   - Counterexample: the constant functor with value a set of two elements.
-  - Lean counterexample: planned as `GLCinLean.Counterexamples.isEmpty_equiv_obj_prod_const`, for
-    the step that fails, and `GLCinLean.Counterexamples.not_nonempty_iso_pullback_union_prod_const`,
+  - Lean counterexample: `GLCinLean.Counterexamples.isEmpty_equiv_obj_prod_const`, for the step
+    that fails; planned as `GLCinLean.Counterexamples.not_nonempty_iso_pullback_union_prod_const`,
     for the full claim (`plans/GLCinLean/Counterexamples/GLys.toml`).
-  - Repair: the condition that [GLC2] §§B.3.2 and B.4.1 state.
+  - Repair: the condition that [GLC2] §§B.3.2 and B.4.1 state; planned as (3) of
+    `GLCinLean.LoopGroups.RanLoopGroup` (`plans/GLCinLean/AlgebraicGeometry/LoopGroups/Ran.toml`).
 * [GRQCoh] §1.1.3, a misprint: for a map f : Y′ → Y of prestacks, the last display of the section
   (page 4 of the PDF) prints "f^* : QCoh(Y′) → QCoh(Y)".
   - Source location: `references/papers/GRQCoh-2016-01-08/src/QCohBook.tex:243`.
