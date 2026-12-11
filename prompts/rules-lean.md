@@ -22,7 +22,7 @@ Follow Mathlib's [documentation style](https://mathlib.org/contribute/doc.html),
 - Put each declaration in its canonical home, in subject folders as in Mathlib: one concept per file, under 1,000 lines, with minimal imports (never `import Mathlib`).
 - Prefer robust automation (`simp`, `grind`, `omega`) to long rewrite chains, and split long proofs into lemmas.
 - A theorem's name spells its conclusion. Never name a declaration after its source; the source goes in the doc comment.
-- A rename updates every use in the same commit, including the ids in `plans/`, the text in `docs/` and `prompts/`, and `tools/check-statement-axioms.lean`.
+- A rename updates every use in the same commit, including the ids in `plans/`, the text in `docs/` and `prompts/`, and the name of the main theorem in `tools/check-axioms.lean`.
 - Code meant for Tau Ceti also meets [Tau Ceti Review's rubrics](https://github.com/TauCetiProject/TauCetiReview/tree/main/rubrics).
 
 ## Errors found in papers

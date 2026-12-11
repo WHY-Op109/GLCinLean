@@ -42,16 +42,12 @@ partial def axiomsOf (env : Environment) (c : Name) : StateM (Std.HashMap Name N
   modify (·.insert c acc)
   return acc
 
-/-- Whether the constant `c` belongs to a module under `GLCinLean`. -/
-def isProjectConstant (env : Environment) (c : Name) : Bool :=
-  match env.getModuleIdxFor? c with
-  | some i => (`GLCinLean).isPrefixOf env.header.moduleNames[i.toNat]!
-  | none => false
-
 run_cmd do
   let env ← getEnv
-  let names := env.constants.map₁.toList.filterMap fun (c, _) =>
-    if isProjectConstant env c then some c else none
+  let mut names : Array Name := #[]
+  for i in [0:env.header.moduleNames.size] do
+    if (`GLCinLean).isPrefixOf env.header.moduleNames[i]! then
+      names := names ++ env.header.moduleData[i]!.constNames
   let mut memo : Std.HashMap Name NameSet := {}
   let mut bad : Array String := #[]
   for c in names do
@@ -64,7 +60,7 @@ run_cmd do
   unless (memo.get? mainTheorem).isSome do
     throwError "the main theorem {mainTheorem} was not found"
   if bad.isEmpty then
-    logInfo m!"axiom check: {names.length} declarations of GLCinLean, each within \
+    logInfo m!"axiom check: {names.size} declarations of GLCinLean, each within \
       propext, Classical.choice and Quot.sound (and sorryAx for the main theorem)"
   else
     throwError m!"axiom check: {bad.size} declarations use other axioms:\n\

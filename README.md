@@ -38,7 +38,8 @@ Agents do the work. The owner starts a session on Opus 5.5 at high effort, in au
 | `plans/` | the plan, in the format of the [tracker](https://github.com/bridgekat/tracker): `plans/GLCinLean/` is written here, `plans/Roadmap/<area>/` belongs to a Tau Ceti roadmap |
 | `plans-proof/` | the nodes that only the proof of the main theorem needs, in the same format; the tracker does not read it |
 | `tools/tracker` | the tracker, a git submodule |
-| `tools/check-statement-axioms.lean` | prints the axioms of the statement's declarations (the done check) |
+| `tools/check.sh` | the done check: build, lint, axioms, plan checks, `formalization.yaml`, and the number of placeholders left |
+| `tools/check-axioms.lean` | the axiom check of every declaration of `GLCinLean`, which `tools/check.sh` runs |
 | `tools/check-module-cycles.py` | checks that no module plan of `plans/` imports another in a cycle, which the tracker does not check |
 | `tools/check-upstream-names.py` | checks that each Mathlib or Tau Ceti declaration that the plan names is in the module it names, at the pins |
 | `tools/monitor.sh` | the monitor of the workflow: wakes the session when a worker has a fault that persists, when a watched pull request changes state, when the disk is nearly full, when the workers' host is short of memory or its `/tmp` is nearly full, when 90% of the Claude week is used, and once a day |
