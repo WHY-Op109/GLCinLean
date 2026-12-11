@@ -10,7 +10,7 @@ The statement is in `GLCinLean/Statement/`. Its main theorem says that a functor
 
 ## How the work runs
 
-Agents do the work. The owner starts a session on Fable 5.2, in auto mode, with one goal:
+Agents do the work. The owner starts a session on Opus 5.5 at high effort, in auto mode, with one goal:
 
     /goal Run the workflow of `AGENTS.md`. The goal is met when the session's reply shows either (a) that no `@[placeholder]` is left in `GLCinLean/Statement` and the done check passes, or (b) that every remaining line of work is under "Waiting for the owner" in `STATUS.md`.
 
