@@ -4,7 +4,7 @@
 
 ## What Codex does
 
-- Codex is the session of `prompts/task-session.md`: it runs `prompts/task-clean.md`, `prompts/task-start.md` and `prompts/task-check.md`, makes the session's small changes, keeps the target list and the workers current with `tools/deploy-worker-targets.py`, moves the pin, merges checked work, and keeps `STATUS.md` current.
+- Codex is the session of `prompts/task-session.md`: it runs `prompts/task-clean.md`, `prompts/task-start.md` (apart from the fold-in, which it leaves for Claude, below) and `prompts/task-check.md`, makes the session's small changes, keeps the target list and the workers current with `tools/deploy-worker-targets.py`, moves the pin, merges checked work, and keeps `STATUS.md` current.
 - The author workers and `repair` run Codex: `AGENT = "codex"` in `tools/deploy-worker-targets.py`.
 - It starts the roles writer, checker, blind reader and searcher as its subagents, defined in `.codex/agents/`; their files set the model and the effort. A writer works in its own git worktree, as `prompts/rules-builds.md` says.
 - Before the first cycle, it starts the searcher once with the task to report its model and its reasoning effort. If they are not `gpt-6.2-sol` and `max`, it records that under "Waiting for the owner" and starts no further subagent.
@@ -16,4 +16,4 @@
 
 Codex records each of these under "Waiting for Claude" in `STATUS.md`, with what is needed and why, and goes on with the work that it does not touch:
 - the planner's work: the audit (`prompts/task-audit.md`), a problem that a second writer hands back, and the fold-in of merged pull requests into the plan;
-- `prompts/task-change.md`: a big change, and a *mismatch* or *unsure* verdict that the writer cannot fix, because the planner and Codex must agree on them.
+- `prompts/task-change.md`: a big change, and a *mismatch* or *unsure* verdict that the writer cannot fix, because the planner and the Codex checker must agree on them.

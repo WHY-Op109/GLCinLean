@@ -25,7 +25,7 @@ Two planned theorems in `GLCinLean/GeometricLanglands/Functor/Coarse.toml` conne
 - `Langlands.isLanglandsFunctor_iff_comp_psi_iso_coarse`: the second property of `Statement.IsLanglandsFunctor` holds exactly when `Ψ ∘ F ≃ 𝕃_{G,coarse}` as functors of ∞-categories ([GLC1] Thm. 1.2.4).
 - `Langlands.isEquivalence_iff_of_isLanglandsFunctor`: two functors with the two properties are naturally equivalent as functors of ∞-categories, so one is an equivalence exactly when the other is. With the comparison theorem, `𝕃_G` of [GLC1] Cor. 1.6.5 is one such functor.
 
-## Notes for the session that starts the proof
+## Notes on the proof
 
 - **The uniqueness theorem has two conclusions.** `Langlands.isEquivalence_iff_of_isLanglandsFunctor` states both `F ≃ F′` and "`F` is an equivalence iff `F′` is", but its name spells only the second. When writing the uniqueness theorem, consider stating `F ≃ F′` separately.
 - **Non-unital monoidal categories.** No roadmap provides non-unital monoidal categories. This concerns `plans-proof/` only (`Hecke.ranConvolution`, `Hecke.action_associativity`, `Satake.factorizationConvolution`); [GLC2] Appendix H shows a route through unital local actions.

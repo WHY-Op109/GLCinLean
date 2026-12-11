@@ -14,7 +14,7 @@ Agents do the work. The owner starts a session on Opus 5.5 at high effort, in au
 
     /goal Run the workflow of `prompts/task-session.md`. The goal is met when the session's reply shows either (a) that no `@[placeholder]` is left in `GLCinLean/Statement` and the done check passes, or (b) that every remaining line of work is under "Waiting for the owner" in `STATUS.md`.
 
-[`AGENTS.md`](AGENTS.md) is short and read by every agent ([`CLAUDE.md`](CLAUDE.md) imports it for Claude Code): the goals, a map of the rule files, the writing rules, the sources of code (Mathlib first, then Tau Ceti; parts on a Tau Ceti roadmap are contributed to Tau Ceti), and what a big change is. The other rules are in `prompts/`, and each role reads only the files that its task needs; its definition in `.claude/agents/` names them. The names say what a file is:
+[`AGENTS.md`](AGENTS.md) is short and read by every agent but the blind reader ([`CLAUDE.md`](CLAUDE.md) imports it for Claude Code): the goals, a map of the rule files, the writing rules, the sources of code (Mathlib first, then Tau Ceti; parts on a Tau Ceti roadmap are contributed to Tau Ceti), and what a big change is. The other rules are in `prompts/`, and each role reads only the files that its task needs; its definition in `.claude/agents/` names them. The names say what a file is:
 
 | Prompt | What it holds |
 |---|---|
@@ -27,7 +27,7 @@ Agents do the work. The owner starts a session on Opus 5.5 at high effort, in au
 | [`task-clean.md`](prompts/task-clean.md) | delete the files that are no longer needed, and keep `STATUS.md` thin |
 | [`task-start.md`](prompts/task-start.md) | bring the Tau Ceti workers in line with the plan, fold in merged upstream work, and write each ready module |
 | [`task-check.md`](prompts/task-check.md) | a checker judges each commit against the papers and the rules before the push |
-| [`task-change.md`](prompts/task-change.md) | the small and the big changes; a big change of the plan: the planner proposes, Codex checks, and the change is applied when both agree |
+| [`task-change.md`](prompts/task-change.md) | the small and the big changes; a big change of the plan: the planner proposes, the Codex checker checks, and the change is applied when both agree |
 | [`codex-goal.md`](prompts/codex-goal.md), [`codex-setup.md`](prompts/codex-setup.md) | Codex mode |
 
 ## Layout
@@ -46,19 +46,21 @@ Agents do the work. The owner starts a session on Opus 5.5 at high effort, in au
 | `tools/monitor.sh` | the monitor of the workflow: wakes the session when a worker has a fault that persists, when a watched pull request changes state, when the disk is nearly full, when the workers' host is short of memory or its `/tmp` is nearly full, when 90% of the Claude week is used, and once a day |
 | `tools/keep-workers-running.sh` | runs on the host of the Tau Ceti workers every half hour: starts the Worker's manager when it is not running, starts it again when it runs without the host's proxy, ends a Lean process of a worker that sleeps without end, ends a process of the Worker that is in a loop without a pause, and removes the stale scratch files of the workers' agents from `/tmp` |
 | `tools/deploy-worker-targets.py` | validates the target list and the author workers of `docs/worker-targets/` on the workers' host and puts them there |
+| `tools/watch-followups.sh` | the watcher of the follow-up pull requests in Tau Ceti: deploys the workers again when the set of open follow-ups changes; reads the workers' host from `.env` |
 | `tools/tex-locator.awk` | gives the paper's number (for example Conj. 1.6.7) of a line of its TeX |
 | `prompts/` | the rule files, the goal file and the task prompts (table above) |
 | `formalization.yaml` | the project's metadata in the format of the Mathlib Initiative's standard: sources, automation, fidelity, review status |
 | `AGENTS.md` | the goals, the map of the rule files and the rules that every agent needs |
 | `CLAUDE.md` | one line, `@AGENTS.md`: Claude Code reads `CLAUDE.md`, and this import gives it the same rules |
 | `STATUS.md` | the current state of the work |
-| `.claude/agents/` | the subagent roles of the workflow, each with its model and effort |
+| `.claude/agents/` | the subagent roles of the workflow, each with its model and effort, and the files it reads |
+| `.codex/agents/` | the same roles for Codex: each sets its model and effort and points to its file in `.claude/agents/` |
 | `docs/references.bib` | the papers cited, with their arXiv versions |
 | `docs/papers.md` | one line per paper on what it covers, and how to search its TeX |
 | `docs/blueprint-providers.md` | the Mathlib, Tau Ceti and roadmap snapshot the plan was checked against |
-| `docs/worker-targets/` | the rules of the Tau Ceti workers (`README.md`), their target list (`targets.md`), the author workers and their areas (`workers.tsv`), and what Tau Ceti main has for each area (`notes/<Area>.txt`) |
+| `docs/worker-targets/` | the rules of the Tau Ceti workers (`README.md`), their target list (`targets.md`), the author workers and their areas (`workers.tsv`), the follow-up items and their workers (`followups.md`, `followups.tsv`), and what Tau Ceti main has for each area (`notes/<Area>.txt`) |
 | `.lake-config/` | the Lake configuration that the builds use (`LAKE_CONFIG`): it names Tau Ceti's public build cache |
-| `notes/` | check and audit reports: `prompts/task-check.md` and `prompts/task-audit.md` create the folder, and it is deleted when the findings are applied |
+| `notes/` | check, change and audit reports: `prompts/task-check.md`, `prompts/task-change.md` and `prompts/task-audit.md` write them, and each is deleted when its findings are applied. `notes/reviewer-impact/` holds the repair of the reviewer's lenient reviews ("Handoff" in `STATUS.md`) |
 
 ## Build
 

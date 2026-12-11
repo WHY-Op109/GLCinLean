@@ -30,8 +30,8 @@ characteristic 0: for each setting, a continuous functor with the two properties
 `GLCinLean.Statement.IsLanglandsFunctor` exists, and every such functor is an equivalence.
 
 The objects of the statement have the attribute `placeholder`: each is an `opaque` constant or
-is built over opaque constants. The declarations construct no setting, so the theorem cannot yet
-be applied to an example.
+is built over opaque constants. The declarations construct no setting, so the theorem has no
+example here.
 
 ## Differences from the sources
 
@@ -148,7 +148,7 @@ claim, and the repair: what this project uses instead.
   (page 4 of the PDF) prints "f^* : QCoh(Y′) → QCoh(Y)".
   - Problem: the definition before it, a functor on the opposite of the prestacks, and the formula
     of §1.1.4 give f^* : QCoh(Y) → QCoh(Y′), as [IndCoh] §0.6.7 has it.
-  - Repair: the plan node `Sheaves.QCoh` uses this direction; its declaration does not exist yet.
+  - Repair: f^* : QCoh(Y) → QCoh(Y′).
 
 ## Not formalized
 

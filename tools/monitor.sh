@@ -31,7 +31,7 @@
 #
 # Usage, from the root of the repository, as a background task of the session:
 #   tools/monitor.sh [OWNER/REPO#NUMBER ...]
-# The arguments are the watched pull requests that STATUS.md lists under "Workers".
+# The arguments are the watched pull requests that STATUS.md lists under "Monitor".
 # Environment: MONITOR_STATE (default .lake/monitor-state.json), POLL_SECONDS (default 900),
 # DAY_SECONDS (default 86400), TAUCETI (default tauceti): the command of the Worker; when the
 # workers run on another host, a local command that runs the Worker there. MIN_FREE_GB (default

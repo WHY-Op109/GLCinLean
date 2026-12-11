@@ -10,7 +10,7 @@ A Lean library for geometric representation theory, on which a faithful statemen
 
 ## Where the rules are
 
-Read in full the files that your task needs before you start. Your role's definition in `.claude/agents/` names them.
+Read in full the files that your task needs before you start. Your role's definition in `.claude/agents/` names them; the session's are in "Read first" of `prompts/task-session.md`.
 
 | File | What it holds |
 |---|---|
@@ -38,7 +38,7 @@ Read in full the files that your task needs before you start. Your role's defini
 
 ## Changes
 
-- A change to `GLCinLean/Statement/`, or to the meaning, the route or the provider of a planned definition, is a big change: stop that line of work and follow `prompts/task-change.md`, which lists the small and the big changes. When unsure whether a change is big, treat it as big.
+- A change to `GLCinLean/Statement/`, or to the meaning, the route or the provider of a planned definition, is a big change: stop that line of work; the change is made only through `prompts/task-change.md`, which lists the small and the big changes. When unsure whether a change is big, treat it as big.
 - A subagent may finish without completing its task if the task is ill-specified, impossible, or far larger than expected, and may raise suspicions about its task or nearby code.
 
 ## Mode

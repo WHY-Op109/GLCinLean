@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/formalization.schema.json
 # formalization.yaml (v0.4): what this repository formalizes, how, and how faithfully.
 # The session keeps it current (prompts/task-session.md); tools/check.sh validates it.
 
@@ -57,7 +57,7 @@ status:
 automation:
   methods:
     - method: "autonomous"
-      models: ["claude-opus-5-5", "claude-fable-5-2", "gpt-6.2-sol"]
+      models: ["claude-opus-5-5", "claude-fable-5-2", "gpt-6.2-sol", "gpt-6.2-astra"]
       framework: "Claude Code and Codex"
       tool_setup: >-
         A session runs cycles of the workflow in prompts/task-session.md. It gives work to
@@ -66,8 +66,8 @@ automation:
         the tracker (tools/tracker). The Lean language server is available through lean-lsp-mcp.
         tools/check.sh is the done check. Parts covered by a Tau Ceti roadmap are written in Tau
         Ceti by its Worker (docs/worker-targets/README.md).
-      prompting_notes: "AGENTS.md and the files in prompts/ hold every rule and task prompt."
-  notes: "The owner sets the goals and takes the decisions that STATUS.md records under \"Decisions taken\"."
+      prompting_notes: "AGENTS.md, the files in prompts/ and the role files in .claude/agents/ hold every rule and task prompt."
+  notes: "The owner sets the goals. A big change is agreed between the planner and the Codex checker, or decided by the owner; STATUS.md records the decisions under \"Decisions taken\"."
 
 fidelity:
   divergences: >-
