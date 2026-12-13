@@ -24,6 +24,8 @@ When the monitor wakes the session for its daily event, the session runs `python
 
 `STATUS.md` records the state, and nothing else: the progress of the plan, the checked and audited commits, the last build checks, the pins, the workers and their pull requests, the held nodes, the open items, the open error reports and their state, the handoff, the settings of the monitor with the watched pull requests, the questions for the owner, and the decisions in force.
 
+Keep `STATUS.md` short: the sections that every session reads in full (all apart from "Open items" and "Decisions taken") below 20,000 characters together, and the file below 75,000 (`wc -m`). An entry says what is true now, what to do, and the reason that the next decision needs. When an entry is settled, delete it; when a decision is recorded in the plan, the code or a rule file, keep only what these do not say. Git history keeps the rest.
+
 `formalization.yaml` describes the project in the format of its standard (v0.4): what it formalizes, how, and how faithfully. It holds no number that changes every cycle. The session updates it in the same commit when the sources, the models of the roles, the review status, the goal or the list of differences in `GLCinLean.lean` change in substance, when a placeholder is replaced, when a node of `plans/GLCinLean/Statement/` changes, and when the axioms or the number of `sorry` change; the step "formalization" of the done check names the entries to write.
 
 ## Roles
