@@ -371,6 +371,11 @@ printf 'new\n' >"$h/new.txt"
 expect "a push to main from a checkout with a new file" rejects "new files that git does not ignore" git -C "$h" push -q origin main
 rm "$h/new.txt"
 expect "a push to main when the done check passes" accepts "" git -C "$h" push -q origin main
+git -C "$h" worktree add -q -b side "$tmp/hook-side"
+printf '#!/bin/sh\n[ -z "${GIT_DIR:-}" ]\n' >"$tmp/hook-side/tools/check.sh"
+git -C "$tmp/hook-side" -c user.name=t -c user.email=t@t commit -qam "a check that refuses GIT_DIR"
+expect "the done check of a push from a worktree gets no GIT_DIR" accepts "" git -C "$tmp/hook-side" push -q origin side:main
+git -C "$h" merge -q --ff-only side
 git -C "$h" rm -q tools/pre-push.sh
 git -C "$h" -c user.name=t -c user.email=t@t commit -qm "remove the hook script"
 expect "a push to main when the hook script is missing" rejects "is missing" git -C "$h" push -q origin main

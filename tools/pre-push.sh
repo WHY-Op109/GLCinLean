@@ -31,6 +31,9 @@ if [ -n "$(git -C "$top" status --porcelain)" ]; then
   echo "pre-push: commit, stash or delete them, so that the done check sees exactly the pushed commit."
   exit 1
 fi
+# In a linked worktree git sets GIT_DIR for the hook, and with it the git commands that Lake runs in the
+# folders of the packages change this repository instead.
+unset $(git rev-parse --local-env-vars)
 echo "pre-push: running the done check (tools/check.sh) before the push to main"
 if ! "$top/tools/check.sh"; then
   echo "pre-push: the done check fails, so the push to main is refused. Fix the failures above, commit, and push again."
