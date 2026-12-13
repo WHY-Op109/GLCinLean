@@ -14,6 +14,10 @@
 #   - 90% of the Claude week is used, by the Worker's last reading on the workers' host (only when
 #     HOST_SSH is set), or workers of Claude or of Codex begin to wait for the provider's week
 #     (QUOTA; "Quota" in docs/worker-targets/README.md says what the session then does);
+#   - our GitHub account posted or edited a review (a scoreboard) in Tau Ceti, or a worker on the
+#     host ran a review round (the second only when HOST_SSH is set). None of our workers may review
+#     ("No reviews" in docs/worker-targets/README.md), so each such review is an event (REVIEW). When
+#     this check did not work for a day, the daily event says so;
 #   - DAY_SECONDS (one day) have passed since the last daily event, whatever other events came between.
 # It runs no model. The state is kept in a file, so a new run reports only what changed.
 #
@@ -61,7 +65,10 @@ except Exception:
     old = None  # the first run records the state and reports no pull request
 new = {"workers": {}, "prs": {}, "watched": {}, "manager": True, "disk_low": False,
        "disk_checked": 0, "host_mem_low": False, "host_tmp_low": False, "week_waits": [],
-       "claude_week_high": False, "daily": time.time()}
+       "claude_week_high": False, "daily": time.time(),
+       # The time of our newest known review on GitHub and on the host, and of the last check that
+       # worked. Our reviewer ended on 2026-12-03, so the first run reports every later review.
+       "review_posted": "2026-12-03T20:00:00Z", "review_round": 1796328000, "review_checked": time.time()}
 if old:
     new.update({k: old.get(k, new[k]) for k in new})
 events = []
@@ -226,6 +233,36 @@ try:
 except Exception:
     pass
 
+# Reviews by our account: the comments of the account, newest edit first, back to the newest review
+# that is known; and the review rounds in the Worker's record on the host.
+try:
+    query = """query($c: String) { viewer { issueComments(first: 100, after: $c, orderBy: {field:
+        UPDATED_AT, direction: DESC}) { pageInfo { endCursor hasNextPage } nodes { updatedAt url body }}}}"""
+    seen, cursor, more, posted = new["review_posted"], None, True, []
+    while more:
+        out = run(["gh", "api", "graphql", "-f", "query=" + query] + (["-f", "c=" + cursor] if cursor else []), 60)
+        page = json.loads(out)["data"]["viewer"]["issueComments"]
+        recent = [c for c in page["nodes"] if c["updatedAt"] > seen]
+        posted += [c for c in recent if "<!--tauceti-scoreboard-->" in c["body"]]
+        cursor = page["pageInfo"]["endCursor"]
+        more = page["pageInfo"]["hasNextPage"] and len(recent) == len(page["nodes"])
+    for c in posted:
+        events.append(f"REVIEW by our account at {c['updatedAt']}: {c['url']}")
+    new["review_posted"] = max([seen] + [c["updatedAt"] for c in posted])
+    host_ssh = shlex.split(os.environ.get("HOST_SSH", ""))
+    if host_ssh:
+        code = ("import json, os, sqlite3; d = os.path.expanduser('~/.local/state/tauceti/activity/activity.sqlite'); "
+                "print(json.dumps(sqlite3.connect('file:' + d + '?mode=ro', uri=True).execute("
+                "'select worker, max(started), count(*) from rounds where kind = ? and started > ? group by worker', "
+                f"('review', {float(new['review_round'])!r})).fetchall()))")
+        rounds = json.loads(run(host_ssh + ["python3 -c " + shlex.quote(code)], 60))
+        for worker, started, count in rounds:
+            events.append(f"REVIEW {count} review rounds of the worker {worker} on the host")
+        new["review_round"] = max([new["review_round"]] + [started for _, started, _ in rounds])
+    new["review_checked"] = time.time()
+except Exception:
+    pass
+
 # The memory and the /tmp of the workers' host, when HOST_SSH is set. Each of the two events is
 # reported once, when its value passes its limit.
 try:
@@ -250,6 +287,8 @@ except Exception:
 
 if time.time() - new["daily"] >= float(os.environ["DAY_SECONDS"]):
     events.append("DAILY do the daily work of prompts/task-session.md")
+    if time.time() - new["review_checked"] > 86400:
+        events.append("REVIEW the check for reviews by our account has not worked for a day: repair it")
     new["daily"] = time.time()
 
 json.dump(new, open(state_path, "w"))

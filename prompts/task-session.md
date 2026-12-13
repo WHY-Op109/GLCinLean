@@ -37,11 +37,12 @@ This table is the one place that says which model and effort each role has. The 
 | Session | `claude-opus-5-5`, high | `gpt-6.2-sol`, high | Coordinates: chooses the work, starts the other roles, merges their results and keeps `STATUS.md` current. |
 | Planner | `fable`, high | `gpt-6.3-astra`, high | Solves a problem that a writer hands over, proposes a big change (`prompts/task-change.md`), and runs the audit. |
 | Writer | `opus`, high | `gpt-6.2-sol`, high | Writes one ready module of this repository. Modules that do not depend on each other have writers in parallel. A writer that is stuck returns the goal, its attempts and the error; the session then gives it to a fresh writer, a searcher or the planner, whichever fits the cause. |
-| Checker | `fable`, high | `gpt-6.2-sol`, high | Checks one commit, branch or error report with `prompts/task-check.md`. |
+| Checker | `fable`, high | `gpt-6.3-astra`, high | Checks one commit, branch or error report with `prompts/task-check.md`. |
 | Blind reader | `opus`, high | `gpt-6.2-sol`, high | Gives the blind reading that the session passes to the checker (`prompts/task-check.md`). |
 | Searcher | `opus`, max | `gpt-6.2-sol`, max | Searches Mathlib and Tau Ceti deeply, so that nothing they have is written again, and does other tasks with a clear scope. |
-| Codex checker | `gpt-6.3-astra`, ultra | `gpt-6.3-astra`, ultra | The second checker of a big change; it changes no file. It and the planner exchange rounds until they agree, at most five rounds (`prompts/task-change.md`). |
-| Author workers | `claude-opus-5-5`, medium | `gpt-6.2-sol`, high | The author workers, the follow-up workers and `repair` of `docs/worker-targets/README.md`. They write the roadmap targets as Tau Ceti pull requests and repair them. "Quota" there says whether they run Claude or Codex; it does not depend on the session. |
+| Codex checker | `gpt-6.3-astra`, max | `gpt-6.3-astra`, max | The second checker of a big change; it changes no file. It and the planner exchange rounds until they agree, at most five rounds (`prompts/task-change.md`). |
+| Author workers | `claude-opus-5-5`, high | `gpt-6.2-sol`, high | The author workers, `repair` and the repair worker of the follow-ups of `docs/worker-targets/README.md`. They write the roadmap targets as Tau Ceti pull requests and repair them. "Quota" there says whether they run Claude or Codex; it does not depend on the session. |
+| Follow-up workers | `claude-opus-5-5`, medium | `gpt-6.2-sol`, high | The workers of `docs/worker-targets/followups.tsv`: small, exact corrections of merged code of ours. Claude or Codex as for the author workers. |
 | Maintenance worker | not used | as the author workers | `maintenance` of `docs/worker-targets/README.md`. It does the Worker's other phases for our Tau Ceti pull requests, always on Codex. |
 | Monitor | no model | no model | `tools/monitor.sh`. It wakes the session, which starts it again before it waits. |
 

@@ -27,14 +27,19 @@ unlisted `author-` entries and keeps the other workers. It sets `github_account`
 and sets the model and pace of `repair` and `maintenance` as described below.
 
 `AGENT` is the agent of the author workers and of `repair`: `claude` (Claude `CLAUDE_MODEL` at
-`CLAUDE_EFFORT`) or `codex` (Codex `CODEX_MODEL` at `CODEX_EFFORT`). `maintenance` runs the same
-Codex model and effort.
-`reviewer` has no `agent`, so it uses the Worker's default agent (`auto`) and its default models.
-Every worker but `reviewer` has `ignore_quota = true`: it ignores its pace and the faults of the
-usage reading, and stops only at the provider's hard limit. "Quota" in
-`docs/worker-targets/README.md` says when `AGENT` changes. `reviewer` keeps Tau Ceti's official
-entry (`id`, `enabled`, `only = ["review"]`, `github_account`): the script removes any other
-setting from it and leaves `enabled` as it is.
+`CLAUDE_EFFORT`; the follow-up workers at `FOLLOWUP_CLAUDE_EFFORT`) or `codex` (Codex `CODEX_MODEL`
+at `CODEX_EFFORT`). `maintenance` runs the same Codex model and effort. Its `env` repeats them,
+because the Worker's phase `progress` does not read `author_model` and `author_effort`.
+Every worker has `ignore_quota = true`: it ignores its pace and the faults of the usage reading,
+and stops only at the provider's hard limit. "Quota" in `docs/worker-targets/README.md` says when
+`AGENT` changes.
+
+No worker reviews ("No reviews" in `docs/worker-targets/README.md`). The script stops, and changes
+nothing on the host, in two cases:
+  - an entry of the new `workers.toml`, switched on or off, has the phase `review` or no list
+    `only` (the Worker then runs every phase, `review` included);
+  - the host still holds a prepared review: the Worker posts it at the next start of a worker, also
+    of a worker without the phase `review`.
 It checks each list (`targets.md`, `followups.md`) with `tauceti _targets-inspect` and the settings
 with `tauceti workers apply --check` on the host, and only then replaces the lists and
 `workers.toml` and runs `tauceti workers apply`. A worker reads its list at the start of each round,
@@ -44,7 +49,7 @@ while it is in a round stays on; run the script again when the worker is between
 off. So set a worker to `off` first, and drop its line when it is off. With `--check` nothing on the
 host changes.
 
-On the host every worker but `reviewer` has the id `ID_PREFIX` + its name (`workers.tsv`, `repair`,
+On the host every worker has the id `ID_PREFIX` + its name (`workers.tsv`, `repair`,
 `maintenance`), because Tau Ceti's `COORDINATION.md` §6 asks for globally unique owner ids and the
 Worker writes the worker's id as the owner of its claims.
 
@@ -57,6 +62,7 @@ import re
 import shlex
 import subprocess
 import sys
+import tomllib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "docs" / "worker-targets"
 REMOTE_DIR = "$HOME/.config/tauceti"
@@ -65,7 +71,8 @@ GITHUB_ACCOUNT = "WHY-Op109"
 ID_PREFIX = "why-op109-"
 AGENT = "claude"
 CLAUDE_MODEL = "claude-opus-5-5"
-CLAUDE_EFFORT = "medium"
+CLAUDE_EFFORT = "high"
+FOLLOWUP_CLAUDE_EFFORT = "medium"
 CODEX_MODEL = "gpt-6.2-sol"
 CODEX_EFFORT = "high"
 PACE_CLAUDE = "0:90,100:90"
@@ -85,7 +92,7 @@ def host(command, data=None):
 
 def host_id(name):
     """The id on the host of the worker called `name` here."""
-    return name if name == "reviewer" else ID_PREFIX + name
+    return ID_PREFIX + name
 
 
 def base_name(worker_id):
@@ -119,7 +126,7 @@ def author_entry(worker, area, enabled, targets_path, agent, followup=False):
             sys.exit(f"{notes}: {len(text)} characters, the limit is {PROMPT_LIMIT}")
         lines.append("extra_roadmap_prompt = " + json.dumps(text, ensure_ascii=False))
     lines.append("ignore_quota = true")
-    return "\n".join(lines + model_lines(agent)) + "\n"
+    return "\n".join(lines + model_lines(agent, followup)) + "\n"
 
 
 def followup_repair_entry(prs):
@@ -152,10 +159,11 @@ def open_followup_prs(text):
     return sorted(prs)
 
 
-def model_lines(agent):
+def model_lines(agent, followup=False):
     """The lines of a worker's entry that set its agent, its effort and its pace."""
     if agent == "claude":
-        return [f'agent = "{agent}"', f'author_model = "{CLAUDE_MODEL}"', f'author_effort = "{CLAUDE_EFFORT}"', f'pace = "{PACE_CLAUDE}"']
+        effort = FOLLOWUP_CLAUDE_EFFORT if followup else CLAUDE_EFFORT
+        return [f'agent = "{agent}"', f'author_model = "{CLAUDE_MODEL}"', f'author_effort = "{effort}"', f'pace = "{PACE_CLAUDE}"']
     return [f'agent = "{agent}"', f'author_model = "{CODEX_MODEL}"', f'author_effort = "{CODEX_EFFORT}"', 'pace = "0:100"']
 
 
@@ -164,14 +172,29 @@ def retained_entry(block):
     worker = base_name(block_id(block))
     block = re.sub(r"(?m)^[ \t]*github_account[ \t]*=[^\n]*(?:\n|$)", "", block)
     block = f'github_account = "{GITHUB_ACCOUNT}"\n' + block
-    if worker == "reviewer":
-        return re.sub(r"(?m)^[ \t]*(pace|pace_claude|pace_codex|agent|author_model|author_effort|ignore_quota|auto_refresh|env)[ \t]*=[^\n]*(?:\n|$)", "", block)
     if worker not in ("repair", "maintenance"):
         return block
     agent = AGENT if worker == "repair" else "codex"
     lines = [l for l in block.rstrip("\n").split("\n")
-             if not re.match(r"(agent|author_effort|author_model|pace|ignore_quota) =", l)] + ["ignore_quota = true"]
+             if not re.match(r"(agent|author_effort|author_model|pace|ignore_quota|env) =", l)] + ["ignore_quota = true"]
+    if worker == "maintenance":
+        lines.append(f'env = {{ TAUCETI_AUTHORING_CODEX_MODEL = "{CODEX_MODEL}", TAUCETI_AUTHORING_CODEX_EFFORT = "{CODEX_EFFORT}" }}')
     return "\n".join(lines + model_lines(agent)) + "\n"
+
+
+def reviewing_workers(toml_text):
+    """The ids of the workers in `toml_text`, switched on or off, that could review a pull request."""
+    return [w.get("id", "?") for w in tomllib.loads(toml_text).get("workers", [])
+            if not isinstance(w.get("only"), list) or not w["only"] or "review" in w["only"]]
+
+
+def prepared_reviews():
+    """The reviews on the host that wait to be posted: the folders that the Worker keeps for them, and
+    the retained GitHub writes that hold a scoreboard."""
+    return host(
+        "find $HOME/.local/share/tauceti/state/*/review-work -mindepth 1 -maxdepth 1 -type d 2>/dev/null; "
+        "grep -rlF '<!--tauceti-scoreboard-->' $HOME/.local/state/tauceti/github-shared/outbox 2>/dev/null; true"
+    ).split()
 
 
 def main():
@@ -212,6 +235,12 @@ def main():
         repair_prs = open_followup_prs(texts[True])
         entries.append(followup_repair_entry(repair_prs))
     new = head + "".join("[[workers]]\n" + e + "\n" for e in entries)
+    if reviewing := reviewing_workers(new):
+        sys.exit(f"these workers could review, so nothing was deployed: {', '.join(reviewing)}. "
+                 "Give each a list `only` without `review`, or remove it (`tauceti workers remove <id>`)")
+    if prepared := prepared_reviews():
+        sys.exit("these prepared reviews wait on the host and the next start of a worker would post them, "
+                 "so nothing was deployed: " + ", ".join(prepared))
 
     for f, text in texts.items():
         host(f"cat > {paths[f]}.new", text)

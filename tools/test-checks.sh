@@ -317,10 +317,27 @@ perl -i -pe 's/ -c service_tier=default//' "$r/prompts/task-change.md"
 perl -i -pe 's/^effort: high$/effort: low/' "$r/.claude/agents/writer.md"
 perl -i -pe 's/^model = .*/model = "gpt-0"/' "$r/.codex/agents/planner.toml"
 perl -i -pe 's/^service_tier = "default"/service_tier = "priority"/' "$r/.codex/config.toml"
+perl -i -pe 's/^FOLLOWUP_CLAUDE_EFFORT = .*/FOLLOWUP_CLAUDE_EFFORT = "low"/' "$r/tools/deploy-worker-targets.py"
 expect "a Claude role file that differs from the table" rejects "gives Writer, On Claude Code" repo --root "$r" roles
 expect "a command of the Codex checker without the standard speed" rejects "gives Codex checker, On Claude Code" repo --root "$r" roles
 expect "a Codex role file that differs from the table" rejects "gives Planner, On Codex" repo --root "$r" roles
 expect "Fast mode in the Codex settings" rejects ".codex/config.toml: \`service_tier\` is priority" repo --root "$r" roles
+expect "an effort of the follow-up workers that differs from the table" rejects "gives Follow-up workers, On Claude Code" repo --root "$r" roles
+
+echo "== workers that could review"
+reviewing() {  # the text of a workers.toml: fails and names the workers that tools/deploy-worker-targets.py refuses
+  PYTHONDONTWRITEBYTECODE=1 python3 -c '
+import importlib.util, sys
+spec = importlib.util.spec_from_file_location("deploy", "tools/deploy-worker-targets.py")
+deploy = importlib.util.module_from_spec(spec); spec.loader.exec_module(deploy)
+found = deploy.reviewing_workers(sys.argv[1])
+print("could review:", *found); sys.exit(bool(found))' "$1"
+}
+w='[[workers]]'$'\n''id = "a"'$'\n'
+expect "a worker without the phase review" accepts "" reviewing "$w"'only = ["fix", "roadmap"]'
+expect "a worker with the phase review, switched off" rejects "could review: a" reviewing "$w"'enabled = false'$'\n''only = ["fix", "review"]'
+expect "a worker without a list of phases" rejects "could review: a" reviewing "$w"
+expect "a worker with an empty list of phases" rejects "could review: a" reviewing "$w"'only = []'
 
 echo "== scope cases"
 g="$tmp/scope"

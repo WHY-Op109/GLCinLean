@@ -453,13 +453,14 @@ def check_roles(root: str) -> list[str]:
         m = re.search(command, read("prompts/task-change.md"))
         return m.groups() if m else ("no model", "with no command that has the standard speed")
 
-    def worker(agent: str) -> tuple:
+    def worker(model: str, effort: str) -> tuple:
         text = read("tools/deploy-worker-targets.py")
-        return tuple(re.search(rf'(?m)^{agent}_{key} = "([^"]+)"$', text)[1] for key in ("MODEL", "EFFORT"))
+        return tuple(re.search(rf'(?m)^{name} = "([^"]+)"$', text)[1] for name in (model, effort))
 
     files = {"Session": (None, codex(".codex/config.toml")),
              "Codex checker": (second_checker(), codex(".codex/agents/codex-checker.toml")),
-             "Author workers": (worker("CLAUDE"), worker("CODEX"))}
+             "Author workers": (worker("CLAUDE_MODEL", "CLAUDE_EFFORT"), worker("CODEX_MODEL", "CODEX_EFFORT")),
+             "Follow-up workers": (worker("CLAUDE_MODEL", "FOLLOWUP_CLAUDE_EFFORT"), worker("CODEX_MODEL", "CODEX_EFFORT"))}
     for role in ("planner", "writer", "checker", "blind-reader", "searcher"):
         files[role.capitalize().replace("-", " ")] = (claude(role), codex(f".codex/agents/{role}.toml"))
     table = {}
