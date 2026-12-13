@@ -34,7 +34,7 @@ This table is the one place that says which model and effort each role has. The 
 
 | Role | On Claude Code | On Codex | Task |
 |---|---|---|---|
-| Session | `claude-opus-5-5`, high | `gpt-6.2-sol`, high | Coordinates: chooses the work, starts the other roles, merges their results and keeps `STATUS.md` current. |
+| Session | `claude-opus-5-5`, high | `gpt-6.3-astra`, high | Coordinates: chooses the work, starts the other roles, merges their results and keeps `STATUS.md` current. |
 | Planner | `fable`, high | `gpt-6.3-astra`, high | Solves a problem that a writer hands over, proposes a big change (`prompts/task-change.md`), and runs the audit. |
 | Writer | `opus`, high | `gpt-6.2-sol`, high | Writes one ready module of this repository. Modules that do not depend on each other have writers in parallel. A writer that is stuck returns the goal, its attempts and the error; the session then gives it to a fresh writer, a searcher or the planner, whichever fits the cause. |
 | Checker | `fable`, high | `gpt-6.3-astra`, high | Checks one commit, branch or error report with `prompts/task-check.md`. |
