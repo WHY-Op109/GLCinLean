@@ -12,8 +12,9 @@
 #                     property in the statement
 #   5. plan           `lake exe tracker lint` has no error
 #   6. cycles         tools/check-module-cycles.py finds no cycle between the modules of the plan
-#   7. source         tools/check-repo.py source, hidden, imports and paths: the Lean source, hidden
-#                     characters, the imports of GLCinLean.lean, the paths in the Markdown files
+#   7. source         tools/check-repo.py source, hidden, imports, paths and roles: the Lean source,
+#                     hidden characters, the imports of GLCinLean.lean, the paths in the Markdown
+#                     files, the models and efforts of the roles
 #   8. formalization  tools/check-repo.py formalization: formalization.yaml against its schema, the
 #                     output of step 4 and the plan of the statement
 # It then prints the number of placeholders left, from step 4.
@@ -75,7 +76,7 @@ step "6. cycles"
 python3 tools/check-module-cycles.py || fail "6. cycles"
 
 step "7. source"
-for c in source hidden imports paths; do repo "$c" || fail "7. source ($c)"; done
+for c in source hidden imports paths roles; do repo "$c" || fail "7. source ($c)"; done
 
 step "8. formalization"
 if grep -q '^main-theorem:' "$tmp/declarations.out" 2>/dev/null; then

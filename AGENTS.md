@@ -19,9 +19,8 @@ Read in full the files that your task needs before you start. Your role's defini
 | `prompts/rules-lean.md` | doc comments, Lean code, and errors found in papers |
 | `prompts/rules-plan.md` | the plan and the tracker |
 | `prompts/rules-builds.md` | builds, worktrees and the done check |
-| `prompts/task-session.md` | the workflow of the session: the cycle, the roles, briefs, merges, when to stop |
+| `prompts/task-session.md` | the workflow of the session: the cycle, the roles with their models and efforts, briefs, merges, when to stop |
 | `prompts/task-start.md`, `task-check.md`, `task-change.md`, `task-audit.md`, `task-clean.md` | one task each |
-| `prompts/codex-goal.md`, `prompts/codex-setup.md` | Codex mode |
 | `docs/worker-targets/README.md` | the Tau Ceti workers |
 | `docs/papers.md`, `docs/references.bib` | the papers |
 
@@ -40,7 +39,3 @@ Read in full the files that your task needs before you start. Your role's defini
 
 - A change to `GLCinLean/Statement/`, the replacement of a placeholder included, or to the meaning, the route or the provider of a planned definition, is a big change: stop that line of work; the change is made only through `prompts/task-change.md`, which lists the small and the big changes. When unsure whether a change is big, treat it as big.
 - A subagent may finish without completing its task if the task is ill-specified, impossible, or far larger than expected, and may raise suspicions about its task or nearby code.
-
-## Mode
-
-- The first line of "Handoff" in `STATUS.md` names the mode. While it says "Mode: Codex", Codex runs the session by `prompts/codex-goal.md`. A Claude session that finds this mode follows "Back to Claude mode" in `prompts/codex-goal.md`.

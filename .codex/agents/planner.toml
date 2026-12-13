@@ -1,0 +1,7 @@
+name = "planner"
+description = "Solves a problem that a writer hands over, proposes a big change of the plan, and runs the audit."
+model = "gpt-6.3-astra"
+model_reasoning_effort = "high"
+developer_instructions = """
+Your role and its rules are the text of `.claude/agents/planner.md` after its front matter; read that file first and follow it. The front matter there is for Claude Code: your model and effort are set here.
+"""

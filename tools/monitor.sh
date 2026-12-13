@@ -5,7 +5,7 @@
 #   - an enabled worker has a fault that persists, or has no process, or the Worker's manager is
 #     offline (a worker that workers.toml disables is not watched, and a worker that only
 #     repairs and finds nothing to repair is no event);
-#   - a pull request of ours is opened, merged or closed, or its CI fails;
+#   - a pull request of ours is closed without a merge;
 #   - a watched pull request is merged or closed;
 #   - the free disk space of the volume that holds the repository falls below MIN_FREE_GB (checked
 #     every DISK_SECONDS): the session then runs prompts/task-clean.md;
@@ -14,7 +14,7 @@
 #   - 90% of the Claude week is used, by the Worker's last reading on the workers' host (only when
 #     HOST_SSH is set), or workers of Claude or of Codex begin to wait for the provider's week
 #     (QUOTA; "Quota" in docs/worker-targets/README.md says what the session then does);
-#   - no event happened for DAY_SECONDS (one day).
+#   - DAY_SECONDS (one day) have passed since the last daily event, whatever other events came between.
 # It runs no model. The state is kept in a file, so a new run reports only what changed.
 #
 # The faults of a worker. An enabled worker has a fault when its state is `failed`, `stopped`,
@@ -30,7 +30,7 @@
 #     `missing`): the manager does not start such a worker again. This is an event at once.
 # After its event, a worker gives a new event only after a poll that shows it without a fault.
 #
-# Usage, from the root of the repository, as a background task of the session:
+# Usage, from the root of the repository; it ends at the first event:
 #   tools/monitor.sh [OWNER/REPO#NUMBER ...]
 # The arguments are the watched pull requests that STATUS.md lists under "Monitor".
 # Environment: MONITOR_STATE (default .lake/monitor-state.json), POLL_SECONDS (default 900),
@@ -38,13 +38,6 @@
 # workers run on another host, a local command that runs the Worker there. MIN_FREE_GB (default
 # 20): a move of the pins can need about 10 GB for a new Mathlib cache and a new Lean toolchain.
 # DISK_SECONDS (default 10800): the time between two checks of the free disk space.
-# CI_FAILED_EVENTS (default 1): with 0, a failed CI of a pull request of ours is no event; the
-# workers repair it by themselves, and after a change of Tau Ceti's toolchain many fail at once.
-# OPENED_EVENTS (default 1): with 0, a new pull request of ours is no event; the session then
-# compares the new pull requests with the plan at the next event.
-# MERGED_EVENTS (default 1): with 0, a merged pull request of ours is no event; the session then
-# folds the merged pull requests into the plan together at the next event or at the wake after
-# DAY_SECONDS. A pull request of ours that is closed without a merge stays an event.
 # WORKER_FAULT_MINUTES (default 30): the time that a fault of a worker must last. With 0, each
 # fault and each new start of a worker is an event at the first poll that shows it.
 # HOST_SSH (default empty): a command that runs its last argument as a shell command on the
@@ -55,8 +48,7 @@
 
 STATE="${MONITOR_STATE:-.lake/monitor-state.json}"
 POLL_SECONDS="${POLL_SECONDS:-900}"
-DAY_SECONDS="${DAY_SECONDS:-86400}"
-start=$(date +%s)
+export DAY_SECONDS="${DAY_SECONDS:-86400}"
 
 while true; do
   events=$(python3 - "$STATE" "$@" <<'EOF'
@@ -69,7 +61,7 @@ except Exception:
     old = None  # the first run records the state and reports no pull request
 new = {"workers": {}, "prs": {}, "watched": {}, "manager": True, "disk_low": False,
        "disk_checked": 0, "host_mem_low": False, "host_tmp_low": False, "week_waits": [],
-       "claude_week_high": False}
+       "claude_week_high": False, "daily": time.time()}
 if old:
     new.update({k: old.get(k, new[k]) for k in new})
 events = []
@@ -182,21 +174,12 @@ try:
     prs = {}
     for p in json.loads(run(["gh", "pr", "list", "-R", "TauCetiProject/TauCeti", "--author", "@me",
                              "--state", "all", "--limit", "300",
-                             "--json", "number,title,state,labels"], 120)):
+                             "--json", "number,title,state"], 120)):
         key, st = str(p["number"]), pr_state(p)
-        failed = "ci-failed" in [label["name"] for label in p.get("labels", [])]
-        prs[key] = {"state": st, "failed": failed}
-        if old is None:
-            continue
-        prev = old.get("prs", {}).get(key)
-        if prev is None:
-            if os.environ.get("OPENED_EVENTS", "1") != "0":
-                events.append(f"PR #{key} opened: {p['title']}")
-        elif prev["state"] != st:
-            if st != "MERGED" or os.environ.get("MERGED_EVENTS", "1") != "0":
-                events.append(f"PR #{key} {st}: {p['title']}")
-        if failed and not (prev or {}).get("failed") and os.environ.get("CI_FAILED_EVENTS", "1") != "0":
-            events.append(f"PR #{key} CI failed: {p['title']}")
+        prs[key] = {"state": st}
+        known = (old or {}).get("prs", {})
+        if known and st == "CLOSED" and known.get(key, {}).get("state") != st:
+            events.append(f"PR #{key} {st}: {p['title']}")
     new["prs"] = prs
 except Exception:
     pass
@@ -265,16 +248,16 @@ try:
 except Exception:
     pass
 
+if time.time() - new["daily"] >= float(os.environ["DAY_SECONDS"]):
+    events.append("DAILY do the daily work of prompts/task-session.md")
+    new["daily"] = time.time()
+
 json.dump(new, open(state_path, "w"))
 print("\n".join(events))
 EOF
-)
+) || exit 1
   if [ -n "$events" ]; then
     echo "$events"
-    exit 0
-  fi
-  if [ $(( $(date +%s) - start )) -ge "$DAY_SECONDS" ]; then
-    echo "DAILY no event for $DAY_SECONDS seconds: run one cycle of the workflow"
     exit 0
   fi
   sleep "$POLL_SECONDS"

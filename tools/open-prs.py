@@ -3,14 +3,12 @@
 
 Usage, from the root of the checkout: python3 tools/open-prs.py
 
-It finds the Tau Ceti modules that GLCinLean imports, directly or through other Tau Ceti modules,
-from the `import` lines of the source at the pin. It reads the open pull requests of the upstream
+It finds the Tau Ceti modules that GLCinLean imports directly, from its `import` lines. It reads the open pull requests of the upstream
 repository (the url of Tau Ceti in lake-manifest.json) and the files that each changes, with
 `gh api` GET requests only; it never writes to GitHub. It prints each pull request that changes an
 imported file, or that adds a declaration whose last name component is that of a declaration of
 GLCinLean: the number, the title, and those names and files. The pull requests that add such a name
-come first, then those that change more files that GLCinLean imports directly, then those that
-change more imported files. The files of each pull request are kept in .lake/open-prs-cache.json by
+come first, then those that change more imported files. The files of each pull request are kept in .lake/open-prs-cache.json by
 its head commit, so a second run fetches only the pull requests that changed. The first run makes
 one request per open pull request (about 1600). A request that fails is reported and skipped, the
 cache keeps what was fetched, and the tool exits with code 1 so that a second run fetches the rest.
@@ -37,19 +35,10 @@ def gh(path: str) -> list | None:
     return [json.loads(l) for l in r.stdout.splitlines() if l]
 
 
-def imported_files(tauceti: Path) -> tuple[set[str], set[str]]:
-    """The files TauCeti/….lean of the Tau Ceti modules that GLCinLean imports transitively, and
-    of those that the files of GLCinLean import directly."""
-    def imports(p: Path) -> set[str]:
-        return {f for m in IMPORT.findall(p.read_text(encoding="utf-8")) if m.startswith("TauCeti.")
-                if (tauceti / (f := m.replace(".", "/") + ".lean")).exists()}
-    direct = set().union(*map(imports, [*ROOT.glob("GLCinLean/**/*.lean"), ROOT / "GLCinLean.lean"]))
-    seen, todo = set(direct), list(direct)
-    while todo:
-        new = imports(tauceti / todo.pop()) - seen
-        seen |= new
-        todo += new
-    return seen, direct
+def imported_files() -> set[str]:
+    """The files TauCeti/….lean of the Tau Ceti modules that the files of GLCinLean import."""
+    return {m.replace(".", "/") + ".lean" for p in [*ROOT.glob("GLCinLean/**/*.lean"), ROOT / "GLCinLean.lean"]
+            for m in IMPORT.findall(p.read_text(encoding="utf-8")) if m.startswith("TauCeti.")}
 
 
 def our_names() -> set[str]:
@@ -68,7 +57,7 @@ def main() -> None:
     manifest = json.loads((ROOT / "lake-manifest.json").read_text())
     url = next(p["url"] for p in manifest["packages"] if p["name"] == "TauCeti")
     repo = re.sub(r"(\.git)?/?$", "", url.split("github.com/", 1)[1])
-    files, direct = imported_files(ROOT / ".lake" / "packages" / "TauCeti")
+    files = imported_files()
     ours = our_names()
     prs = gh(f"repos/{repo}/pulls?state=open&per_page=100")
     if prs is None:
@@ -76,7 +65,7 @@ def main() -> None:
     cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
     todo = [p for p in prs if cache.get(str(p["number"]), {}).get("sha") != p["head"]["sha"]]
     print(f"{repo}: {len(prs)} open pull requests, {len(todo)} to fetch; GLCinLean imports "
-          f"{len(files)} Tau Ceti files, {len(direct)} directly", file=sys.stderr)
+          f"{len(files)} Tau Ceti files", file=sys.stderr)
 
     def fetch(p):
         changed = gh(f"repos/{repo}/pulls/{p['number']}/files?per_page=100")
@@ -106,15 +95,14 @@ def main() -> None:
         c = cache[str(p["number"])]
         touched = [(s, f) for s, f, old in c["files"] if f in files or old in files]
         named = [n for n in c["added"] if n.rsplit(".", 1)[-1] in ours]
-        n_direct = sum(f in direct for _, f in touched)
         if touched or named:
-            found.append(((-len(named), -n_direct, -len(touched), p["number"]), p, touched, named))
+            found.append(((-len(named), -len(touched), p["number"]), p, touched, named))
     for _, p, touched, named in sorted(found, key=lambda x: x[0]):
         print(f"#{p['number']}  {p['title']}")
         for n in named:
             print(f"    adds {n}, named like a declaration of GLCinLean")
-        for s, f in sorted(touched, key=lambda t: t[1] not in direct):
-            print(f"    {s:<9} {f}{'  (imported directly)' if f in direct else ''}")
+        for s, f in touched:
+            print(f"    {s:<9} {f}")
     print(f"{len(found)} of {len(prs)} open pull requests touch what GLCinLean uses.")
     if failed:
         sys.exit(f"open-prs: the files of {len(failed)} pull requests could not be read: "

@@ -10,7 +10,7 @@ The statement is in `GLCinLean/Statement/`. Its main theorem says that a functor
 
 ## How the work runs
 
-Agents do the work. The owner starts a session on Opus 5.5 at high effort, in auto mode, with one goal:
+Agents do the work. The owner starts a session in this folder, on Claude Code (Opus 5.5, high effort, auto mode) or on Codex (`codex`; `.codex/config.toml` sets its model, effort and speed), with one goal:
 
     /goal Run the workflow of `prompts/task-session.md`. The goal is met when the session's reply shows either (a) that no `@[placeholder]` is left in `GLCinLean/Statement` and the done check passes, or (b) that every remaining line of work is under "Waiting for the owner" in `STATUS.md`.
 
@@ -22,13 +22,12 @@ Agents do the work. The owner starts a session on Opus 5.5 at high effort, in au
 | [`rules-lean.md`](prompts/rules-lean.md) | doc comments, Lean code, and errors found in papers |
 | [`rules-plan.md`](prompts/rules-plan.md) | the plan and the tracker |
 | [`rules-builds.md`](prompts/rules-builds.md) | builds, worktrees and the done check |
-| [`task-session.md`](prompts/task-session.md) | the workflow of the session: the cycle of steps below, the roles, briefs, merges, when to stop |
+| [`task-session.md`](prompts/task-session.md) | the workflow of the session: the cycle of steps below, the roles with their models and efforts, briefs, merges, when to stop |
 | [`task-audit.md`](prompts/task-audit.md) | when due, judge whether the statement, the plan and the workflow still reach the goal in the simplest way |
 | [`task-clean.md`](prompts/task-clean.md) | delete the files that are no longer needed, and keep `STATUS.md` thin |
 | [`task-start.md`](prompts/task-start.md) | bring the Tau Ceti workers in line with the plan, fold in merged upstream work, and write each ready module |
 | [`task-check.md`](prompts/task-check.md) | a checker judges each commit against the papers and the rules before the push |
 | [`task-change.md`](prompts/task-change.md) | the small and the big changes; a big change of the plan: the planner proposes, the Codex checker checks, and the change is applied when both agree |
-| [`codex-goal.md`](prompts/codex-goal.md), [`codex-setup.md`](prompts/codex-setup.md) | Codex mode |
 
 ## Layout
 
@@ -63,7 +62,7 @@ Agents do the work. The owner starts a session on Opus 5.5 at high effort, in au
 | `CLAUDE.md` | one line, `@AGENTS.md`: Claude Code reads `CLAUDE.md`, and this import gives it the same rules |
 | `STATUS.md` | the current state of the work |
 | `.claude/agents/` | the subagent roles of the workflow, each with its model and effort, and the files it reads |
-| `.codex/agents/` | four of these roles for Codex (all but the planner): each sets its model and effort and points to its file in `.claude/agents/` |
+| `.codex/` | the session's settings on Codex (`config.toml`) and the same roles for Codex (`agents/`), with the Codex checker: each role sets its model and effort |
 | `docs/references.bib` | the papers cited, with their arXiv versions |
 | `docs/papers.md` | one line per paper on what it covers, and how to search its TeX |
 | `docs/blueprint-providers.md` | the Mathlib, Tau Ceti and roadmap snapshot the plan was checked against |

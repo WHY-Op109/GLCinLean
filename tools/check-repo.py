@@ -14,6 +14,9 @@ with one of these checks:
                     linter and the declaration check see every file
     paths           each repository path in backticks in a tracked Markdown file exists; a path in
                     git history is written `commit:path`
+    roles           the model and effort of each role in the table "Roles" of prompts/task-session.md
+                    are those of the files that Claude Code, Codex and the worker script read, and
+                    .codex/config.toml sets the standard speed
     formalization   formalization.yaml is valid for tools/formalization-v0.4.schema.json, has no key
                     that the schema does not know, and states the axioms and the `sorry` counts
                     that the declaration check prints (ARG: the file with that output); its map
@@ -410,6 +413,9 @@ def check_alignment(root: str, data: dict, out: dict) -> list[str]:
                       else "placeholder" if node["id"] in placeholders else "formalized")
             want.append({"source": node.get("source", ""), "lean": node["id"],
                          "module": f"GLCinLean/Statement/{name[:-len('.toml')]}.lean", "status": status})
+    unplanned = sorted(placeholders - {e["lean"] for e in want})
+    if unplanned:
+        return [f"plans/GLCinLean/Statement/ has no node for the placeholders {', '.join(unplanned)}. Add their nodes."]
     alignment = data.get("alignment")
     have = alignment.get("statements") if isinstance(alignment, dict) else None
     keys = ("source", "lean", "module", "status")
@@ -423,6 +429,56 @@ def check_alignment(root: str, data: dict, out: dict) -> list[str]:
     return ["formalization.yaml: `alignment.statements` does not list the nodes of plans/GLCinLean/Statement/ "
             "with their source, module and status. Write these entries, in this order (a `note` may follow "
             "an entry):\n" + "\n".join(lines)]
+
+
+# --- roles ---------------------------------------------------------------------------------------
+
+def check_roles(root: str) -> list[str]:
+    """Compare the table "Roles" with the role files, `.codex/config.toml` and the worker script."""
+    import tomllib
+
+    def read(path: str) -> str:
+        return open(os.path.join(root, path), encoding="utf-8").read()
+
+    def claude(role: str) -> tuple:
+        front = read(f".claude/agents/{role}.md").split("---")[1]
+        return tuple(re.search(rf"(?m)^{key}: (\S+)$", front)[1] for key in ("model", "effort"))
+
+    def codex(path: str) -> tuple:
+        data = tomllib.loads(read(path))
+        return data.get("model"), data.get("model_reasoning_effort")
+
+    def second_checker() -> tuple:
+        command = r"`codex exec -m (\S+) -c model_reasoning_effort=(\S+) -c service_tier=default "
+        m = re.search(command, read("prompts/task-change.md"))
+        return m.groups() if m else ("no model", "with no command that has the standard speed")
+
+    def worker(agent: str) -> tuple:
+        text = read("tools/deploy-worker-targets.py")
+        return tuple(re.search(rf'(?m)^{agent}_{key} = "([^"]+)"$', text)[1] for key in ("MODEL", "EFFORT"))
+
+    files = {"Session": (None, codex(".codex/config.toml")),
+             "Codex checker": (second_checker(), codex(".codex/agents/codex-checker.toml")),
+             "Author workers": (worker("CLAUDE"), worker("CODEX"))}
+    for role in ("planner", "writer", "checker", "blind-reader", "searcher"):
+        files[role.capitalize().replace("-", " ")] = (claude(role), codex(f".codex/agents/{role}.toml"))
+    table = {}
+    for line in read("prompts/task-session.md").splitlines():
+        cells = [cell.strip() for cell in line.split("|")]
+        if len(cells) == 6:
+            table[cells[1]] = cells[2:4]
+    failures = []
+    for role, pairs in files.items():
+        for column, pair, cell in zip(("On Claude Code", "On Codex"), pairs, table.get(role, ("", ""))):
+            if pair and cell != f"`{pair[0]}`, {pair[1]}":
+                failures.append(f"prompts/task-session.md: the table \"Roles\" gives {role}, {column}: {cell or 'nothing'}, "
+                                f"but its file sets `{pair[0]}`, {pair[1]}. Make them the same.")
+    for name in ["config.toml"] + [f"agents/{n}" for n in sorted(os.listdir(os.path.join(root, ".codex/agents")))
+                                   if n.endswith(".toml")]:
+        tier = tomllib.loads(read(f".codex/{name}")).get("service_tier")
+        if tier != "default" and (tier or name == "config.toml"):
+            failures.append(f".codex/{name}: `service_tier` is {tier}. Write \"default\": Codex never runs in Fast mode.")
+    return failures
 
 
 # --- warnings -------------------------------------------------------------------------------------
@@ -446,7 +502,7 @@ def check_warnings(root: str, log: str) -> list[str]:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", default=".")
-    ap.add_argument("check", choices=["source", "hidden", "imports", "paths", "formalization", "warnings"])
+    ap.add_argument("check", choices=["source", "hidden", "imports", "paths", "roles", "formalization", "warnings"])
     ap.add_argument("arg", nargs="?")
     a = ap.parse_args()
     root = os.path.abspath(a.root)
@@ -457,6 +513,7 @@ def main() -> int:
         "hidden": lambda: check_hidden(root),
         "imports": lambda: check_imports(root),
         "paths": lambda: check_paths(root),
+        "roles": lambda: check_roles(root),
         "formalization": lambda: check_formalization(root, a.arg),
         "warnings": lambda: check_warnings(root, a.arg),
     }[a.check]()

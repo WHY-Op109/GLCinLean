@@ -159,9 +159,9 @@ theorem zzJunkHelper : (1 : Nat) / 0 = 0 := Nat.div_zero 1
 EOF
 lake build GLCinLean.ZzDeclCheckCase >"$tmp/decl-build.log" 2>&1 ||
   { echo "FAIL  the temporary modules of the declaration cases do not build:"; tail -20 "$tmp/decl-build.log"; }
-perl -pe 's/^import GLCinLean$/import GLCinLean\nimport GLCinLean.ZzDeclCheckCase/;
+perl -0777 -pe 's/^import GLCinLean$/import GLCinLean\nimport GLCinLean.ZzDeclCheckCase/m;
   s/`GLCinLean\.Statement\.exists_isLanglandsFunctor_and_forall_isLanglandsFunctor_imp_isEquivalence/`zzMain/;
-  s/^def statementExamples : List Name := \[\]/def statementExamples : List Name := [`zzMissingExample, `zzCexHyp, `zzSorry]/' \
+  s/^def statementExamples : List Name :=\s*\[[^\]]*\]/def statementExamples : List Name := [`zzMissingExample, `zzCexHyp, `zzSorry]/m' \
   tools/check-declarations.lean >"$tmp/check-case.lean"
 lake env lean "$tmp/check-case.lean" >"$tmp/decl.out" 2>&1
 decl_code=$?
@@ -299,11 +299,28 @@ expect "a sorry count that differs from the build" rejects "\`status.sorry_count
 repo --root "$f" formalization "$f/decl.out" >"$tmp/align.out" 2>&1; align_code=$?
 grep -v '^statement-placeholders:' "$f/decl.out" >"$tmp/decl-nop.out"
 expect "an output without the placeholder line" rejects "lacks one of" repo --root "$f" formalization "$tmp/decl-nop.out"
+sed 's/^statement-placeholders: /&Zz.unplanned /' "$f/decl.out" >"$tmp/decl-unplanned.out"
+expect "a placeholder without a plan node" rejects "has no node for the placeholders Zz.unplanned" repo --root "$f" formalization "$tmp/decl-unplanned.out"
 expect "a map without the nodes of the statement's plan" rejects "\`alignment.statements\` does not list the nodes" out "$tmp/align.out" "$align_code"
 expect "the map gives a placeholder's status" rejects 'status: "placeholder"' out "$tmp/align.out" "$align_code"
 expect "the map gives the main theorem's status" rejects 'status: "in-progress"' out "$tmp/align.out" "$align_code"
 lake env lean tools/check-declarations.lean >"$tmp/real.out" 2>&1
 expect "this repository's formalization.yaml agrees with its build" accepts "" repo formalization "$tmp/real.out"
+
+
+r="$tmp/roles"
+mkdir -p "$r/prompts" "$r/tools" "$r/.claude"
+cp prompts/task-session.md prompts/task-change.md "$r/prompts/"; cp tools/deploy-worker-targets.py "$r/tools/"; cp -R .claude/agents "$r/.claude/"; cp -R .codex "$r/"
+expect "the role files agree with the table" accepts "" repo --root "$r" roles
+touch "$r/.codex/agents/.DS_Store"
+perl -i -pe 's/ -c service_tier=default//' "$r/prompts/task-change.md"
+perl -i -pe 's/^effort: high$/effort: low/' "$r/.claude/agents/writer.md"
+perl -i -pe 's/^model = .*/model = "gpt-0"/' "$r/.codex/agents/planner.toml"
+perl -i -pe 's/^service_tier = "default"/service_tier = "priority"/' "$r/.codex/config.toml"
+expect "a Claude role file that differs from the table" rejects "gives Writer, On Claude Code" repo --root "$r" roles
+expect "a command of the Codex checker without the standard speed" rejects "gives Codex checker, On Claude Code" repo --root "$r" roles
+expect "a Codex role file that differs from the table" rejects "gives Planner, On Codex" repo --root "$r" roles
+expect "Fast mode in the Codex settings" rejects ".codex/config.toml: \`service_tier\` is priority" repo --root "$r" roles
 
 echo "== scope cases"
 g="$tmp/scope"
@@ -313,6 +330,9 @@ printf 'x\n' >"$g/tools/check.sh"; printf 'x\n' >"$g/GLCinLean/Foo.lean"; printf
 git -C "$g" add -A && git -C "$g" -c user.name=t -c user.email=t@t commit -qm base
 scope() { (cd "$g" && "$root/tools/check-scope.sh" "$@"); }
 expect "a branch that is the base commit" rejects "are the same commit" scope main main GLCinLean/Foo.lean
+expect "a branch that does not exist" rejects "no-such-branch is not a commit" scope main no-such-branch GLCinLean/
+git -C "$g" -c user.name=t -c user.email=t@t commit-tree -m root "main^{tree}" >"$tmp/root-commit"
+expect "a branch with no common history" rejects "cannot compare" scope main "$(cat "$tmp/root-commit")" GLCinLean/
 git -C "$g" checkout -qb work
 printf 'y\n' >>"$g/GLCinLean/Foo.lean"
 git -C "$g" -c user.name=t -c user.email=t@t commit -qam allowed

@@ -26,7 +26,10 @@ if [ $# -lt 2 ]; then
 fi
 base=$1 branch=$2; shift 2
 allowed=("$@")
-if [ "$(git rev-parse --verify -q "$base^{commit}")" = "$(git rev-parse --verify -q "$branch^{commit}")" ]; then
+for r in "$base" "$branch"; do
+  git rev-parse --verify -q "$r^{commit}" >/dev/null || { echo "check-scope: $r is not a commit or a branch" >&2; exit 2; }
+done
+if [ "$(git rev-parse "$base^{commit}")" = "$(git rev-parse "$branch^{commit}")" ]; then
   echo "check-scope: $base and $branch are the same commit: name the writer's branch as BRANCH" >&2
   exit 2
 fi
@@ -42,9 +45,11 @@ matches() {  # matches FILE ENTRY...
   return 1
 }
 
-files=()
-while IFS= read -r -d '' f; do files+=("$f"); done < <(git -c core.quotePath=false diff --no-renames --name-only -z "$base...$branch") ||
+list=$(mktemp) && trap 'rm -f "$list"' EXIT
+git -c core.quotePath=false diff --no-renames --name-only -z "$base...$branch" >"$list" ||
   { echo "check-scope: cannot compare $base with $branch" >&2; exit 2; }
+files=()
+while IFS= read -r -d '' f; do files+=("$f"); done <"$list"
 if [ ${#files[@]} -eq 0 ]; then
   echo "check-scope: the branch $branch changes no file since $base"
   exit 0

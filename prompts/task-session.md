@@ -2,7 +2,7 @@
 
 **Goal.** Run the workflow toward the current goal of `AGENTS.md`: choose the work, start the other roles, merge their results and keep `STATUS.md` current. The session writes no module itself.
 
-**Read first.** At the start of each cycle, and again after the context is compressed, read `AGENTS.md`, this file, the current goal's file (`prompts/goal-statement.md`) and `STATUS.md` in full. Read the files of a task before doing it.
+**Read first.** At the start, and again after the context is compressed, read in full `AGENTS.md`, this file, the current goal's file (`prompts/goal-statement.md`), and every section of `STATUS.md` apart from "Open items" and "Decisions taken". Of these two, read the titles (`grep -oE '^- \*\*[^*]+\*\*' STATUS.md`). Before you hand out or judge work, search both sections for its node ids and its subject, read the entries that concern it, and give the agents what they need from them. At the start of a later cycle, read only what changed in these files. Read the files of a task before doing it.
 
 ## The cycle
 
@@ -22,33 +22,56 @@ When the monitor wakes the session for its daily event, the session runs `python
 
 ## The state
 
-`STATUS.md` records the state, and nothing else: the progress of the plan, the checked and audited commits, the last build checks, the pins, the workers and their pull requests, the held nodes, the open items, the open error reports and their state, the mode and the handoff, the work waiting for Claude, the settings of the monitor with the watched pull requests, the questions for the owner, and the decisions in force.
+`STATUS.md` records the state, and nothing else: the progress of the plan, the checked and audited commits, the last build checks, the pins, the workers and their pull requests, the held nodes, the open items, the open error reports and their state, the handoff, the settings of the monitor with the watched pull requests, the questions for the owner, and the decisions in force.
 
 `formalization.yaml` describes the project in the format of its standard (v0.4): what it formalizes, how, and how faithfully. It holds no number that changes every cycle. The session updates it in the same commit when the sources, the models of the roles, the review status, the goal or the list of differences in `GLCinLean.lean` change in substance, when a placeholder is replaced, when a node of `plans/GLCinLean/Statement/` changes, and when the axioms or the number of `sorry` change; the step "formalization" of the done check names the entries to write.
 
 ## Roles
 
-The definitions in `.claude/agents/` set the model and the effort of each subagent, so the session passes neither when it starts one.
+The session runs on Claude Code or on Codex, and its subagents run on the same one. The workflow is the same on both. One session runs at a time; the next one takes the work up from `STATUS.md`.
 
-| Role | Model, effort | Task |
-|---|---|---|
-| Session | Opus 5.5, high; in Codex mode GPT-6.2 Sol, high | Coordinates: chooses the work, starts the other roles, merges their results and keeps `STATUS.md` current. |
-| Planner | role file | Solves a problem that a writer hands over, proposes a big change (`prompts/task-change.md`), and runs the audit. |
-| Writer | role file | Writes one ready module of this repository. Modules that do not depend on each other have writers in parallel. A writer that fails twice on the same proof goal returns that goal. The session then starts a second writer on it. When this writer fails too, the problem goes to the planner. |
-| Checker | role file | Checks one commit, branch or error report with `prompts/task-check.md`. |
-| Blind reader | role file | Gives the blind reading that the session passes to the checker (`prompts/task-check.md`). |
-| Searcher | role file | Searches Mathlib and Tau Ceti deeply, so that nothing they have is written again, and does other tasks with a clear scope. |
-| Codex checker | GPT-6.3 Astra (`gpt-6.3-astra`), ultra | The second checker of a big change, read-only (`codex exec`). It and the planner exchange rounds until they agree, at most five rounds (`prompts/task-change.md`). |
-| Author workers | `docs/worker-targets/README.md` | Write the roadmap targets as Tau Ceti pull requests and repair them. |
-| Maintenance workers | `docs/worker-targets/README.md` | Repair, maintain and review Tau Ceti pull requests. |
-| Monitor | no model | `tools/monitor.sh`, a background task that wakes the session. The session starts it again before it waits. |
+This table is the one place that says which model and effort each role has. The files that the programs read repeat it: `.claude/agents/`, `.codex/agents/`, `.codex/config.toml` and, for the workers, `tools/deploy-worker-targets.py`. Change the table and these files in one commit; the done check compares them. The session passes no model and no effort when it starts a subagent. Codex always runs at standard speed (`service_tier = "default"`), never in Fast mode, for every model and task.
+
+| Role | On Claude Code | On Codex | Task |
+|---|---|---|---|
+| Session | `claude-opus-5-5`, high | `gpt-6.2-sol`, high | Coordinates: chooses the work, starts the other roles, merges their results and keeps `STATUS.md` current. |
+| Planner | `fable`, high | `gpt-6.3-astra`, high | Solves a problem that a writer hands over, proposes a big change (`prompts/task-change.md`), and runs the audit. |
+| Writer | `opus`, high | `gpt-6.2-sol`, high | Writes one ready module of this repository. Modules that do not depend on each other have writers in parallel. A writer that is stuck returns the goal, its attempts and the error; the session then gives it to a fresh writer, a searcher or the planner, whichever fits the cause. |
+| Checker | `fable`, high | `gpt-6.2-sol`, high | Checks one commit, branch or error report with `prompts/task-check.md`. |
+| Blind reader | `opus`, high | `gpt-6.2-sol`, high | Gives the blind reading that the session passes to the checker (`prompts/task-check.md`). |
+| Searcher | `opus`, max | `gpt-6.2-sol`, max | Searches Mathlib and Tau Ceti deeply, so that nothing they have is written again, and does other tasks with a clear scope. |
+| Codex checker | `gpt-6.3-astra`, ultra | `gpt-6.3-astra`, ultra | The second checker of a big change; it changes no file. It and the planner exchange rounds until they agree, at most five rounds (`prompts/task-change.md`). |
+| Author workers | `claude-opus-5-5`, medium | `gpt-6.2-sol`, high | The author workers, the follow-up workers and `repair` of `docs/worker-targets/README.md`. They write the roadmap targets as Tau Ceti pull requests and repair them. "Quota" there says whether they run Claude or Codex; it does not depend on the session. |
+| Maintenance worker | not used | as the author workers | `maintenance` of `docs/worker-targets/README.md`. It does the Worker's other phases for our Tau Ceti pull requests, always on Codex. |
+| Monitor | no model | no model | `tools/monitor.sh`. It wakes the session, which starts it again before it waits. |
+
+## On Codex
+
+On Codex, these points of the tools differ:
+- Before the first cycle, start the searcher once with the task to report its model and effort. When they are not those of the table, or when the tool offers no choice of a role, Codex does not read `.codex/` (it ignores that folder in a project that it does not trust): write this under "Waiting for the owner" in `STATUS.md`, and start no other subagent.
+- The subagents are those of `.codex/agents/`. Start each with `fork_turns = "none"`: otherwise it gets the session's history, and a checker or a blind reader that has it is not independent. For the next round with the planner, send the Codex checker's report to the same planner with `followup_task`.
+- Before a writer or the planner starts, the session creates its worktree (`git worktree add .claude/worktrees/<name> -b <branch> main`) and names the path in the brief.
+- Wait for a subagent with `wait_agent` and `timeout_ms: 3600000`. Run the monitor and every other long command in the foreground, and wait for it inside one `exec` call, so that the model is not called while the command runs:
+
+  ```js
+  // @exec: {"yield_time_ms": 90000000}
+  let r = await tools.exec_command({cmd: "<command>"}), out = r.output;
+  while (r.session_id) {
+    r = await tools.write_stdin({session_id: r.session_id, chars: "", yield_time_ms: 300000});
+    out += r.output;
+  }
+  text(out + "\nexit " + r.exit_code);
+  ```
+
+  Send no progress update while you wait. When a message of the owner ends the call early, answer it, and continue the same cell with `wait`, its `cell_id` and `yield_time_ms: 90000000`; do not start the command again.
+- Each commit to which Codex contributed ends with the line `Co-Authored-By: Codex <noreply@openai.com>`.
 
 ## Briefs and merges
 
 - The session gives each subagent its goal, its brief, the sources it needs, the expected scope and the expected time. Writers and the planner work in their own git worktrees (`prompts/rules-builds.md`), and the session squash-merges the work of each as one commit.
 - The brief of a checker that checks a branch names the worktree of that branch, normally the writer's. A check of an error report or of a commit on `main` runs in the main checkout, and the checker writes nothing there.
 - Before the session gives out a module, it checks that no other work covers it: the open pull requests and issues of Tau Ceti on GitHub and on Forgejo (`docs/worker-targets/README.md`), the items in flight of `docs/worker-targets/targets.md`, and the session's own worktrees and branches. A module that other work covers is not given out; the session waits for that work or reuses it.
-- The brief of a writer names the files that the writer may change: its module, the module's plan file, the examples and tests of its module, and the entries for its module in the module doc comment of `GLCinLean.lean`. Before the merge, the session runs `tools/check-scope.sh <base> <branch> <files of the brief>` from its main checkout. When it names a changed file that the statement uses, the checker of that branch compares each changed definition of the file with the paper before the merge. A change outside the list is merged only after the session has checked it; a change of a protected file (the checks, the build files, `GLCinLean/Statement/`), of the pin or of a held node goes through its own procedure, whose merge runs the scope check with `--session`. The procedures are: for a change of the statement (the replacement of a placeholder included) or of a held node, `prompts/task-change.md`; for the pin and the build files, "The pin" in `prompts/task-start.md`; for the checks, `prompts/rules-builds.md` (`tools/test-checks.sh` with a new case).
+- The brief of a writer names the files that the writer may change: its module, the module's plan file, the examples and tests of its module, and, in `GLCinLean.lean`, the import of its module and its entries in the module doc comment. Before the merge, the session runs `tools/check-scope.sh <base> <branch> <files of the brief>` from its main checkout. When it names a changed file that the statement uses, the checker of that branch compares each changed definition of the file with the paper before the merge. A change outside the list is merged only after the session has checked it; a change of a protected file (the checks, the build files, `GLCinLean/Statement/`), of the pin or of a held node goes through its own procedure, whose merge runs the scope check with `--session`. The procedures are: for a change of the statement (the replacement of a placeholder included) or of a held node, `prompts/task-change.md`; for the pin and the build files, "The pin" in `prompts/task-start.md`; for the checks, `prompts/rules-builds.md` (`tools/test-checks.sh` with a new case).
 
 ## Git
 

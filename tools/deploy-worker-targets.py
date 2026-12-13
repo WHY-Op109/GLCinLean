@@ -27,8 +27,8 @@ unlisted `author-` entries and keeps the other workers. It sets `github_account`
 and sets the model and pace of `repair` and `maintenance` as described below.
 
 `AGENT` is the agent of the author workers and of `repair`: `claude` (Claude `CLAUDE_MODEL` at
-`CLAUDE_EFFORT`) or `codex` (Codex at the Worker's default model and effort, so no `author_model`
-and no `author_effort`). `maintenance` runs Codex at the Worker's default model and effort.
+`CLAUDE_EFFORT`) or `codex` (Codex `CODEX_MODEL` at `CODEX_EFFORT`). `maintenance` runs the same
+Codex model and effort.
 `reviewer` has no `agent`, so it uses the Worker's default agent (`auto`) and its default models.
 Every worker but `reviewer` has `ignore_quota = true`: it ignores its pace and the faults of the
 usage reading, and stops only at the provider's hard limit. "Quota" in
@@ -66,6 +66,8 @@ ID_PREFIX = "why-op109-"
 AGENT = "claude"
 CLAUDE_MODEL = "claude-opus-5-5"
 CLAUDE_EFFORT = "medium"
+CODEX_MODEL = "gpt-6.2-sol"
+CODEX_EFFORT = "high"
 PACE_CLAUDE = "0:90,100:90"
 PROMPT_LIMIT = 4096
 
@@ -154,7 +156,7 @@ def model_lines(agent):
     """The lines of a worker's entry that set its agent, its effort and its pace."""
     if agent == "claude":
         return [f'agent = "{agent}"', f'author_model = "{CLAUDE_MODEL}"', f'author_effort = "{CLAUDE_EFFORT}"', f'pace = "{PACE_CLAUDE}"']
-    return [f'agent = "{agent}"', 'pace = "0:100"']
+    return [f'agent = "{agent}"', f'author_model = "{CODEX_MODEL}"', f'author_effort = "{CODEX_EFFORT}"', 'pace = "0:100"']
 
 
 def retained_entry(block):

@@ -22,11 +22,13 @@ The persistent workers of the Tau Ceti Worker on the workers' host. `STATUS.md` 
 
 ## Workers
 
-| Worker | Model, effort | Task |
+The models and the efforts are in the table "Roles" of `prompts/task-session.md`.
+
+| Worker | Agent | Task |
 |---|---|---|
-| Author workers | Claude Opus 5.5, medium; on Codex (fourth column of `workers.tsv`, or `AGENT = "codex"`) the Worker's default model and effort | Each is pinned to one roadmap area. It repairs the open pull requests of its area first (`rebase`, `fix-ci`, `fix`) and writes a new target only when none needs repair (`roadmap`). It takes an open target of its area whose prerequisites are on Tau Ceti main. When the list offers none, it starts no model. |
+| Author workers | Claude, or Codex (fourth column of `workers.tsv`, or `AGENT = "codex"`) | Each is pinned to one roadmap area. It repairs the open pull requests of its area first (`rebase`, `fix-ci`, `fix`) and writes a new target only when none needs repair (`roadmap`). It takes an open target of its area whose prerequisites are on Tau Ceti main. When the list offers none, it starts no model. |
 | `repair` | as the author workers without a fourth column | Only `rebase`, `fix-ci` and `fix`, for our pull requests of every area, so that a repair does not wait for an author worker that is busy or absent. |
-| `maintenance` | Codex, the Worker's default model and effort | The Worker's other phases for our pull requests (`rebase`, `bump`, `lint-repair`, `progress`, `fix-ci`, `fix`, `overlap-fix`). Its phase `progress` writes the generated status files of a roadmap area, which is the only kind of pull request of ours in the roadmap repository. |
+| `maintenance` | Codex | The Worker's other phases for our pull requests (`rebase`, `bump`, `lint-repair`, `progress`, `fix-ci`, `fix`, `overlap-fix`). Its phase `progress` writes the generated status files of a roadmap area, which is the only kind of pull request of ours in the roadmap repository. |
 | Follow-up workers (`followups.tsv`) | as the author workers | Only `roadmap`, from `followups.md`. |
 | `author-followup-repair` | as the author workers without a fourth column | Only `rebase`, `fix-ci` and `fix`, for the open follow-up pull requests that are not in the merge queue. `tools/deploy-worker-targets.py` writes it while a follow-up worker is on, and switches it off when no such pull request is open. `tools/watch-followups.sh` deploys again when that set of pull requests changes. |
 | `reviewer` | Tau Ceti's official entry: the Worker's default agent and models, no other setting | Only `review`. The Worker also gives it the account's own pull requests. Its state is in "Decisions taken" of `STATUS.md`, "The reviewer stays stopped". |
@@ -35,7 +37,7 @@ The session decides how many workers each area has, from the plan. An area gets 
 
 ## Quota
 
-The author workers and `repair` run Claude, apart from those that `workers.tsv` puts on Codex. Every worker but `reviewer` has `ignore_quota = true`: it does not wait for its pace or for a failed usage reading, only for a hard limit of the provider. When the monitor reports that 90% of the Claude week is used (`QUOTA`), and Codex has room, the session sets `AGENT = "codex"` in `tools/deploy-worker-targets.py` and deploys. When Codex runs out or the Claude week resets, it goes back to Claude if Claude has room. A wait for the five-hour window needs no switch. In Codex mode `AGENT` stays `"codex"`.
+The author workers and `repair` run Claude, apart from those that `workers.tsv` puts on Codex. Every worker but `reviewer` has `ignore_quota = true`: it does not wait for its pace or for a failed usage reading, only for a hard limit of the provider. When the monitor reports that 90% of the Claude week is used (`QUOTA`), and Codex has room, the session sets `AGENT = "codex"` in `tools/deploy-worker-targets.py` and deploys. When Codex runs out or the Claude week resets, it goes back to Claude if Claude has room. A wait for the five-hour window needs no switch.
 
 ## Operation
 
