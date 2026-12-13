@@ -59,7 +59,7 @@ status:
 automation:
   methods:
     - method: "autonomous"
-      models: ["claude-opus-5-5", "claude-fable-5-2", "gpt-6.2-sol", "gpt-6.2-astra"]
+      models: ["claude-opus-5-5", "claude-fable-5-2", "gpt-6.2-sol", "gpt-6.2-astra", "gpt-6.3-astra"]
       framework: "Claude Code and Codex"
       tool_setup: >-
         A session runs cycles of the workflow in prompts/task-session.md. It gives work to

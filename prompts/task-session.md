@@ -38,7 +38,7 @@ The definitions in `.claude/agents/` set the model and the effort of each subage
 | Checker | role file | Checks one commit, branch or error report with `prompts/task-check.md`. |
 | Blind reader | role file | Gives the blind reading that the session passes to the checker (`prompts/task-check.md`). |
 | Searcher | role file | Searches Mathlib and Tau Ceti deeply, so that nothing they have is written again, and does other tasks with a clear scope. |
-| Codex checker | GPT 6.2 Astra (`gpt-6.2-astra`), ultra | The second checker of a big change, read-only (`codex exec`). It and the planner exchange rounds until they agree, at most five rounds (`prompts/task-change.md`). |
+| Codex checker | GPT-6.3 Astra (`gpt-6.3-astra`), ultra | The second checker of a big change, read-only (`codex exec`). It and the planner exchange rounds until they agree, at most five rounds (`prompts/task-change.md`). |
 | Author workers | `docs/worker-targets/README.md` | Write the roadmap targets as Tau Ceti pull requests and repair them. |
 | Maintenance workers | `docs/worker-targets/README.md` | Repair, maintain and review Tau Ceti pull requests. |
 | Monitor | no model | `tools/monitor.sh`, a background task that wakes the session. The session starts it again before it waits. |
