@@ -6,7 +6,7 @@ Updated 2026-12-14.
 
 - **Resume the work** (the owner, 2026-12-14). The owner paused the project on 2026-12-08 and resumes it with a new session. That session does the steps below in order, and then continues with the cycle of `prompts/task-session.md`. Delete a step when it is done, and this entry when all are done.
   - *Steps 1 to 4 are done* (2026-12-14, 08:15 UTC): the server has Lean `v4.37.0-rc2` and the Worker `f0bf5c86` with the local correction, all 25 author workers, the two follow-up workers with the area `*`, `repair` and `maintenance` run, and the monitor and the follow-up watcher run.
-  - *Deadline.* Our 21 open pull requests (the table below) all waited for us at the restart. Tau Ceti closes a pull request that waits for its author after 9 days without activity and keeps its branch: #55734 from 2026-12-17, 16:19 UTC, and others in the hours after it. On 2026-12-16 the session checks with `gh pr list` that each one has had a push since the restart, and looks for the cause when one has not.
+  - *Deadline.* Our open pull requests (the table below) all waited for us at the restart. Tau Ceti closes a pull request that waits for its author after 9 days without activity and keeps its branch: #55734 from 2026-12-17, 16:19 UTC, and others in the hours after it. On 2026-12-16 the session checks with `gh pr list` that each one has had a push since the restart, and looks for the cause when one has not.
   - *Conflicts.* Eight of the 21 conflicted with `main` at the restart: #51765, #51900, #52115, #52369, #52404, #52738, #52756, #52785. The Worker closes a pull request of ours that still conflicts after three rebase attempts at the same checkpoint; none of the eight had more than one attempt. The branch is kept; for a closed one, do what fault 11 of `docs/worker-targets/README.md` says.
   - *Step 5, Tau Ceti since the pin.* Fold in what merged, and move the pin when the done check passes at a newer `main` ("The pin" in `prompts/task-start.md`).
   - *Step 6, the target list.* Open the items under "Notes (not targets)" of `docs/worker-targets/targets.md` that waited for #41782 and #43034: both were closed as stale, so their targets are free. Compare #51067, which landed as `ef4c8f52`, with the item `serre-trace-smooth-proper-curve` there.
@@ -39,14 +39,14 @@ Updated 2026-12-14.
 
 Read what landed from `git log` of Tau Ceti `main`: its queue lands a pull request as a commit on `main`, and GitHub closes the pull request hours later with the title `[Merged by Bors] - …`. Every pull request of ours that is at the pin has its item of the target list and the plan's texts in line. Landed after the pin and not folded in: #52754 (`59983ae9`), #55776 (`4c58b75c`), #55783 (`3637f06e`) and the follow-ups.
 
-Open (21). The plan node is the one that the item of the target list serves (`serves:`).
+Closed by our Worker after six repair rounds on 2026-12-14, with the branch kept: #51849 and #51819. Their items `quotient-stack` and `monoidal-quasicategory` are open again and name the branch and the last review's findings.
+
+Open (19). The plan node is the one that the item of the target list serves (`serves:`).
 
 | Pull request | Target of the list | Plan node |
 |---|---|---|
 | #51652 | `dg-nerve-mapping-cone-model` | `Infinity.enhancedDerivedCategory` |
 | #51765 | `solvable-group-maximal-torus-decomposition` | `Groups.rootDatum`, `Groups.borelUnipotentRadical` |
-| #51819 | `monoidal-quasicategory` | `Infinity.monoidalCategory` |
-| #51849 | `quotient-stack` | `Stacks.quotientStack` |
 | #51900 | `symmetric-monoidal-infinity-operad` | `Infinity.monoidalCategory` |
 | #52115 | `right-kan-extension` | `Infinity.rightKanExtension` |
 | #52116 | `lifting-fibre-restriction` | `Stacks.schemeRootGerbe` |
@@ -86,7 +86,7 @@ A node on this list is not started, here or through the Worker (`plans-proof/REA
   - `Satake.criticalTwistBunDeterminantEquiv`: the writer defines the isomorphism of line bundles by the construction of the node, uses graded lines, and proves the test on the unit section; the writer does not state the compatibility with composition or with factorization. The writer of `Satake.criticalDeterminantGerbe` forms the relative determinant with the refinement identifications of `Satake.criticalTwistBunDeterminantEquiv`.
   - No node of `plans/` compares the roadmap's classical algebraic stacks (`Stacks.algebraicStack`) with classical derived Artin stacks; `Stacks.exists_quotientStratification_of_isQCA` and the algebraicity of Bun_H may need it. Gaitsgory's notes [Stacks] are not in the repository.
   - `Hecke.sphericalAction` fixes the roles of h_in and h_out but not the orientation of the kernel (the flip σ of [GLC2] §1.5.4); the writer states the orientation and tests it on the trivial group and a torus.
-- **The folder of `Infinity.monoidalCategory`, `Infinity.moduleCategory` and `Infinity.continuousLinearFunctor`.** They are in `plans/Roadmap/GeneralizedCohomology/`, and G2.11 states only the symmetric case and module objects; EnhancedDerivedSheaves E5:abstract.1 (`OMonoidalCategory` for `O = Ass` and `O = LM`) has the first two, and no named target states linear functors. The node texts name both roadmaps. Settle the folder when the work reaches these nodes.
+- **The folder of `Infinity.monoidalCategory`, `Infinity.moduleCategory` and `Infinity.continuousLinearFunctor`.** They are in `plans/Roadmap/GeneralizedCohomology/`, and G2.11 states only the symmetric case and module objects; EnhancedDerivedSheaves E5:abstract.1 (`OMonoidalCategory` for `O = Ass` and `O = LM`) has the first two, and no named target states linear functors. The node texts name both roadmaps. Tau Ceti's review of #51819 asked for E5:abstract.1 as the target, so the items `monoidal-quasicategory` and `left-tensored-quasicategory` are in the area EnhancedDerivedSheaves of the target list. Move the plan files of the first two nodes to `plans/Roadmap/EnhancedDerivedSheaves/` before the nodes are folded in. For the linear functors, find a named target or a place in this repository before their items start: a review may refuse them for the same reason.
 - **`Infinity.homotopyCategoryPretriangulated` is a prerequisite and not a named target** (of E0.6 `dgNerve_shift_cone_comparison` and of E5:abstract.4 in EnhancedDerivedSheaves). Its first item `stable-suspension-loop` needs only `limit-mapping-space-criterion`, which is at the pin.
 - **The coherence identities of the spherical heart.** `Satake.tannakaGroup` takes the monoidal structure from `Satake.convolution_preserves_perversity` and the symmetry from `Satake.fusion`. These two nodes do not yet name the pentagon and triangle identities, the hexagon identities and `c_{B,A} ∘ c_{A,B} = id`. Their writers state them; `Satake.tannakaGroup` lists them as needed.
 - **[DeligneMilne] is kept as a PDF.** `references/papers/DeligneMilne-2022-02-11/` has the corrected version of 2022 and a text extraction. No page is converted to TeX. Convert the pages of a statement (`docs/papers.md` lists them) before a doc comment quotes a formula from it.
