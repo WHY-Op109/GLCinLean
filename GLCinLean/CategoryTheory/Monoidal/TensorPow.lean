@@ -13,6 +13,7 @@ public import TauCeti.CategoryTheory.Monoidal.Rigid.Functor
 public import TauCeti.CategoryTheory.Monoidal.TensorPow.Basic
 public import TauCeti.CategoryTheory.Monoidal.TensorPow.MonoidalFunctor
 import Mathlib.CategoryTheory.Monoidal.Types.Basic
+import TauCeti.CategoryTheory.Monoidal.Braided.TensorMu
 
 /-!
 # The tensor power functor
@@ -80,10 +81,6 @@ monoidal structure of this file is what the tensor product and the dual of such 
 * `GLCinLean.CategoryTheory.tensorPowTensorIsoUnit_one`: for `n = 1`, `tensorPowTensorIsoUnit` is
   the given isomorphism after the right unitors.
 
-The first part of the file contains a general lemma on symmetric monoidal categories that the
-module uses: `CategoryTheory.SymmetricCategory.tensorμ_comp_braiding_tensorHom_braiding`, which
-says that `tensorμ` commutes with the braidings in a symmetric category.
-
 ## Implementation notes
 
 `TauCeti.tensorPowMap` is not exposed outside its module, so `tensorPowFunctor C (n + 1)` is equal
@@ -103,31 +100,6 @@ library; the import `Mathlib.CategoryTheory.Monoidal.Types.Basic` serves only th
 @[expose] public section
 
 universe v v₁ u u₁
-
-namespace CategoryTheory
-
-open MonoidalCategory
-
-/-- In a symmetric monoidal category, exchanging the middle factors of (X₁ ⊗ X₂) ⊗ (Y₁ ⊗ Y₂) by
-`tensorμ` and then braiding X₁ with Y₁ and X₂ with Y₂ equals braiding X₁ ⊗ X₂ with Y₁ ⊗ Y₂ and then
-exchanging the middle factors of (Y₁ ⊗ Y₂) ⊗ (X₁ ⊗ X₂). The right side braids X₁ past Y₂ and then Y₂
-past X₁; the proof uses that this double braiding is the identity. -/
-@[reassoc]
-theorem SymmetricCategory.tensorμ_comp_braiding_tensorHom_braiding {C : Type u₁}
-    [Category.{v₁} C] [MonoidalCategory C] [SymmetricCategory C] (X₁ X₂ Y₁ Y₂ : C) :
-    tensorμ X₁ X₂ Y₁ Y₂ ≫ ((β_ X₁ Y₁).hom ⊗ₘ (β_ X₂ Y₂).hom) =
-      (β_ (X₁ ⊗ X₂) (Y₁ ⊗ Y₂)).hom ≫ tensorμ Y₁ Y₂ X₁ X₂ := by
-  calc _ = 𝟙 _ ⊗≫ X₁ ◁ (β_ X₂ Y₁).hom ▷ Y₂ ⊗≫ (β_ X₁ Y₁).hom ▷ X₂ ▷ Y₂ ⊗≫
-          Y₁ ◁ X₁ ◁ (β_ X₂ Y₂).hom ⊗≫ Y₁ ◁ ((β_ X₁ Y₂).hom ≫ (β_ Y₂ X₁).hom) ▷ X₂ ⊗≫ 𝟙 _ := by
-        rw [SymmetricCategory.symmetry]
-        simp only [tensorμ, tensorHom_def, MonoidalCategory.whiskerLeft_id, id_whiskerRight]
-        monoidal
-    _ = _ := by
-        simp only [tensorμ, BraidedCategory.braiding_tensor_left_hom,
-          BraidedCategory.braiding_tensor_right_hom]
-        monoidal
-
-end CategoryTheory
 
 namespace GLCinLean.CategoryTheory
 
@@ -243,35 +215,6 @@ instance (n : ℕ) : NatTrans.IsMonoidal (tensorPowFunctorSuccIso C n).hom :=
 
 end Braided
 
-section Symmetric
-
-variable [SymmetricCategory C]
-
-/-- In a symmetric monoidal category, the tensor comparison of the `n`-th tensor power functor
-commutes with the braiding: μₙ(X, Y) ≫ (β_{X,Y})^{⊗n} = β_{X^{⊗n}, Y^{⊗n}} ≫ μₙ(Y, X). -/
-lemma tensorPowFunctor_μ_comp_map_braiding (n : ℕ) (X Y : C) :
-    μ (tensorPowFunctor C n) X Y ≫ (tensorPowFunctor C n).map (β_ X Y).hom =
-      (β_ (tensorPow X n) (tensorPow Y n)).hom ≫ μ (tensorPowFunctor C n) Y X := by
-  induction n with
-  | zero => simp [unitors_equal, unitors_inv_equal]
-  | succ n ih =>
-    calc _ = tensorμ X (tensorPow X n) Y (tensorPow Y n) ≫
-          ((β_ X Y).hom ⊗ₘ (μ (tensorPowFunctor C n) X Y ≫ tensorPowMap (β_ X Y).hom n)) := by
-          simp [tensorPowFunctor_μ_succ, tensorPowMap_succ, ← id_tensorHom]
-      _ = tensorμ X (tensorPow X n) Y (tensorPow Y n) ≫
-          ((β_ X Y).hom ⊗ₘ (β_ (tensorPow X n) (tensorPow Y n)).hom) ≫
-            (Y ⊗ X) ◁ μ (tensorPowFunctor C n) Y X := by
-          rw [← tensorPowFunctor_map, ih, ← id_tensorHom, tensorHom_comp_tensorHom,
-            Category.comp_id]
-      _ = _ := by
-          rw [SymmetricCategory.tensorμ_comp_braiding_tensorHom_braiding_assoc,
-            tensorPowFunctor_μ_succ]
-
-instance (n : ℕ) : (tensorPowFunctor C n).Braided where
-  braided := tensorPowFunctor_μ_comp_map_braiding C n
-
-end Symmetric
-
 /-! ### Comparison with the isomorphisms of `TauCeti.tensorPow` -/
 
 section Comparison
@@ -347,6 +290,21 @@ braided and not symmetric. -/
 theorem tensorPowFunctor_δ (n : ℕ) (X Y : C) :
     δ (tensorPowFunctor C n) X Y = (tensorPowTensorIso X Y n).hom := by
   rw [← Functor.Monoidal.μIso_inv, tensorPowFunctor_μIso, Iso.symm_inv]
+
+/-- In a symmetric monoidal category, the tensor comparison of the `n`-th tensor power functor
+commutes with the braiding: μₙ(X, Y) ≫ (β_{X,Y})^{⊗n} = β_{X^{⊗n}, Y^{⊗n}} ≫ μₙ(Y, X). -/
+lemma tensorPowFunctor_μ_comp_map_braiding (n : ℕ) (X Y : C) :
+    μ (tensorPowFunctor C n) X Y ≫ (tensorPowFunctor C n).map (β_ X Y).hom =
+      (β_ (tensorPow X n) (tensorPow Y n)).hom ≫ μ (tensorPowFunctor C n) Y X := by
+  rw [tensorPowFunctor_μ, tensorPowFunctor_μ, Iso.inv_comp_eq, ← Category.assoc, Iso.eq_comp_inv]
+  induction n with
+  | zero => simp [unitors_inv_equal]
+  | succ n ih =>
+    simp only [tensorPowMap_succ, tensorPowTensorIso_succ_hom, Category.assoc,
+      tensorμ_comp_braiding, tensorHom_comp_whiskerLeft_assoc, whiskerLeft_comp_tensorHom_assoc, ih]
+
+instance (n : ℕ) : (tensorPowFunctor C n).Braided where
+  braided := tensorPowFunctor_μ_comp_map_braiding C n
 
 end SymmetricComparison
 
