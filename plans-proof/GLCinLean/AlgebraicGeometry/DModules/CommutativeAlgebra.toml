@@ -10,8 +10,8 @@ source = '[BDChiral] §§2.2, 3.3, 4.2.19 and 4.6.3; [GLC2] §§C.8–C.9'
 [[node]]
 id = 'GLCinLean.DModules.maximalConstantQuotient'
 kind = 'definition'
-desc = 'For a commutative DG D_X-algebra R, construct its maximal constant quotient <R> with the adjunction to constant D_X-algebras. For a central module M, first base change to <R> tensor O_X and then form <M>_R. Keep the natural trace map from de Rham cohomology and the right-module shift [-1]; these underived functors are not asserted homotopy invariant. Provider: here.'
-deps = ['GLCinLean.DModules.commutativeDAlgebra', 'GLCinLean.DModules.deRhamPushforward', 'GLCinLean.Curves.serreTrace', 'GLCinLean.Infinity.rightAdjoint']
+desc = 'For a commutative DG D_X-algebra R, construct its maximal constant quotient <R> with the adjunction to constant D_X-algebras. For a central module M, first base change to <R> tensor O_X and then form <M>_R. Keep the natural trace map from de Rham cohomology and the right-module shift [-1]; these underived functors are not asserted homotopy invariant. Provider: here. Upstream declarations used: the trace H¹(X, Ω_{X/k}) → k of a smooth proper curve, `TauCeti.AlgebraicGeometry.relativeDifferentialsResidueTraceOverGroundField` (`TauCeti.AlgebraicGeometry.Curves.Cohomology.Trace.Basic`).'
+deps = ['GLCinLean.DModules.commutativeDAlgebra', 'GLCinLean.DModules.deRhamPushforward', 'GLCinLean.Infinity.rightAdjoint']
 source = '[BDChiral] §§2.4.1–2.4.5; §4.6.5, equation (4.6.5.1)'
 
 [[node]]

@@ -10,8 +10,8 @@ source = '[ArinkinGaitsgory] §§10.5.1–10.5.11, 10.6.1–10.6.4'
 [[node]]
 id = 'GLCinLean.LocalSystems.regularSingular_smoothNearLS'
 kind = 'theorem'
-desc = 'The regular-singular connection stack is smooth near LS. Compute its cotangent complex using the connection on the coadjoint bundle; a horizontal section vanishing at x vanishes identically at a zero-residue connection. Restrict to a quasi-compact smooth neighborhood, not the whole regular-singular stack. Provider: here.'
-deps = ['GLCinLean.LocalSystems.regularSingularConnections', 'GLCinLean.Curves.serreTrace', 'GLCinLean.LocalSystems.qca']
+desc = 'The regular-singular connection stack is smooth near LS. Compute its cotangent complex using the connection on the coadjoint bundle; a horizontal section vanishing at x vanishes identically at a zero-residue connection. Restrict to a quasi-compact smooth neighborhood, not the whole regular-singular stack. Provider: here. Upstream declarations used: the trace H¹(X, Ω_{X/k}) → k of a smooth proper curve, `TauCeti.AlgebraicGeometry.relativeDifferentialsResidueTraceOverGroundField` (`TauCeti.AlgebraicGeometry.Curves.Cohomology.Trace.Basic`), and Serre duality through it for every quasi-coherent sheaf, `TauCeti.AlgebraicGeometry.existsUnique_residueTraceOverGroundField_comp_cohomologyMapBaseLinear_eq` (`TauCeti.AlgebraicGeometry.Curves.Cohomology.Trace.Duality.Basic`).'
+deps = ['GLCinLean.LocalSystems.regularSingularConnections', 'GLCinLean.LocalSystems.qca']
 source = '[ArinkinGaitsgory] Proposition 10.6.6(a) and its proof'
 
 [[node]]
