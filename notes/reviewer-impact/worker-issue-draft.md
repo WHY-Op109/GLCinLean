@@ -1,6 +1,6 @@
 # Draft issue for TauCetiProject/TauCetiWorker
 
-The owner posts it, or approves that the session posts it from `WHY-Op109`.
+Not posted. An independent check comes first ("Waiting for the owner" in `STATUS.md`); then the owner decides.
 
 **Title:** Pull request named in `--pr` is closed after three no-push repair rounds while it is in merge-queue staging
 
