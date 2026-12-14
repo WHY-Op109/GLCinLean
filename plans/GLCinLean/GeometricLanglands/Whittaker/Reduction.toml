@@ -3,9 +3,9 @@ desc = 'The reduction of Bun_G to ρ(ω_X) and the twist trivialization on it.'
 [[node]]
 id = 'GLCinLean.Whittaker.rhoTorsor'
 kind = 'definition'
-desc = 'Push the theta characteristic frame torsor along 2ρ to form ρ(ω_X), without assuming ρ integral. Provider: here.'
+desc = 'Push the theta characteristic frame torsor along 2ρ to form ρ(ω_X), without assuming ρ integral. Here 2ρ is the cocharacter of Groups.twoRho, and ρ(ω_X) is the T-torsor induced from the theta characteristic by it ([GLC2] §1.2.4). Normalization: for a character λ of T, the line bundle of ρ(ω_X) and λ is the power ⟨λ, 2ρ⟩ of the theta characteristic, and not of its inverse; for a simple root it is ω_X, because a simple root composed with 2ρ is the square ([GLC2] §9.6.2: the twist of 𝔾ₐ by ω_X is the total space of ω_X). The line bundle of a 𝔾ₘ-torsor P and a character is the contracted product of Stacks.groupTorsor, the quotient of P × 𝔸¹ by the action of 𝔾ₘ on both factors. With it the frame torsor of an invertible sheaf L and the character t ↦ t give L, by [φ, x] ↦ φ(x), because at the pin a unit g sends a frame φ : 𝒪 → L to φ ∘ g^{-1} (`AlgebraicGeometry.Scheme.Modules.frameSheafObjEquiv_smul` (`TauCeti.AlgebraicGeometry.LineBundle.FrameTorsor`)); with the action φ ∘ g they give the inverse of L. User of the normalization: Whittaker.character. Provider: here.'
 deps = ['GLCinLean.Groups.twoRho', 'GLCinLean.Curves.ThetaCharacteristic', 'GLCinLean.Stacks.groupTorsor']
-source = '[GLC1] §§1.3.2–1.3.4'
+source = '[GLC1] §§1.3.2–1.3.4; [GLC2] §§1.2.4, 9.6.2'
 
 [[node]]
 id = 'GLCinLean.Whittaker.ReductionStack'
