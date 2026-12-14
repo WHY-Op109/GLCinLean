@@ -1,0 +1,8 @@
+desc = 'The geometric Satake functor on hearts is an equivalence.'
+
+[[node]]
+id = 'GLCinLean.Satake.geometricSatakeHeartFunctor_isEquivalence'
+kind = 'theorem'
+desc = 'The geometric Satake functor on hearts is an equivalence: the functor T of Satake.geometricSatakeHeartFunctor, from the finite-dimensional representations of the dual group to the spherical heart, is essentially surjective, hence an equivalence of braided monoidal categories, and the Tannakian group of the whole heart (Satake.tannakaGroup) is the group of Satake.semisimpleTannakaGroup. T is fully faithful with the semisimple objects as essential image, so the theorem is Satake.sphericalHeart_semisimple. It is an obligation of the proof: with it, T is the inverse of the equivalence of [MV] Theorem 7.3, the form in which the sources define the geometric Satake functor. Provider: here.'
+deps = ['GLCinLean.Satake.geometricSatakeHeartFunctor', 'GLCinLean.Satake.sphericalHeart_semisimple', 'GLCinLean.Satake.tannakaGroup', 'GLCinLean.Satake.semisimpleTannakaGroup']
+source = '[MV] Lemma 7.1 and Theorem 7.3; [RaskinCPSI] Theorem 6.35.1'

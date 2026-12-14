@@ -4,5 +4,5 @@ desc = 'The explicit collision complex used to extend the regular Satake object 
 id = 'GLCinLean.Satake.chiralCousinComplex_concentrated'
 kind = 'theorem'
 desc = 'In the half-twisted Satake.factorizationSphericalCategory, construct the signed complex indexed by surjections of finite sets, with terms extended from collision strata using the chiral multiplication. Prove its concentration in the single prescribed degree by induction on the cardinality, diagonal support, and factorization; derive its coherent diagonal and disjoint-locus identifications. The unsymmetrized X^I construction suffices here. Provider: here.'
-deps = ['GLCinLean.Satake.geometricSatakeHeartEquivalence', 'GLCinLean.Satake.fusion', 'GLCinLean.DModules.intermediateExtension', 'GLCinLean.DModules.holonomicShriek', 'GLCinLean.Infinity.tStructure', 'GLCinLean.Satake.factorizationSphericalCategory']
+deps = ['GLCinLean.Satake.geometricSatakeHeartFunctor', 'GLCinLean.Satake.fusion', 'GLCinLean.DModules.intermediateExtension', 'GLCinLean.DModules.holonomicShriek', 'GLCinLean.Infinity.tStructure', 'GLCinLean.Satake.factorizationSphericalCategory']
 source = '[BDChiral] §§3.4.11–3.4.12; [GaitsgoryDeJong] Appendix B, Lemma 7.6 (its older citation to Chiral Algebras Lemma 2.4.12 is numbered 3.4.12 in the checked author text)'
