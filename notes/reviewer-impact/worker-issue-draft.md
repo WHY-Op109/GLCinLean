@@ -10,7 +10,7 @@ Hello, and thanks for the Worker. I ran into a case where my worker closed one o
 
 **What happened**
 
-- My worker ran only the stages `rebase`, `fix-ci` and `fix`, with `TAUCETI_PR` set to a list of my open pull requests. The list included Tau Ceti #55231. Worker revision `5d6f4d91`; the code involved is the same on `main` (`0859770`).
+- My worker ran only the stages `rebase`, `fix-ci` and `fix`, with `TAUCETI_PR` set to a list of my open pull requests. The list included Tau Ceti #55231. Worker revision `5d6f4d91`; the code involved is the same on `main` (`f0bf5c86`).
 - At 2026-12-07 19:43 UTC, #55231 was approved at head `d8e8ad2` and inserted into staging batch 1582, with the label `bors-staging`.
 - Two later scoreboards on the same head asked for changes.
 - The worker then ran three fix rounds on that head. None of them pushed, because Tau Ceti's `AGENTS.md` says not to push to a pull request in staging. One round posted a comment explaining this.

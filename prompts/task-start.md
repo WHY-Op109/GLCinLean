@@ -3,6 +3,7 @@
 **Goal.** Do step 3 of the cycle of `prompts/task-session.md`: bring the work in line with the plan, and write what is ready.
 
 **Done when**
+- each step under "Handoff" in `STATUS.md` is done, in its order and before the work below, or the entry says what it waits for;
 - the target list `docs/worker-targets/targets.md` is in line with the plan and with Tau Ceti main: each roadmap node that is not held has its items, an item whose work is on main is marked done, an item that waited for a merged pull request of another contributor is open, and no item repeats an open pull request;
 - the author workers of `docs/worker-targets/workers.tsv` are spread over the areas as `docs/worker-targets/README.md` says, and `tools/deploy-worker-targets.py` has put the list and the workers on their host;
 - each merged Tau Ceti pull request that supplies a plan node is folded in (`prompts/rules-plan.md`);
