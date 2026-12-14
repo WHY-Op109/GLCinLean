@@ -3,6 +3,6 @@ desc = 'The spherical heart on the affine Grassmannian.'
 [[node]]
 id = 'GLCinLean.Satake.sphericalHeart'
 kind = 'definition'
-desc = 'Finite-Schubert-support L+G-equivariant perverse regular-holonomic D-modules on Gr_G, with its actual morphisms, abelian structure and IC generators. This is the Satake heart, not the whole equivariant DG category. Provider: here.'
+desc = 'Finite-Schubert-support L+G-equivariant perverse regular-holonomic D-modules on Gr_G, with its actual morphisms, abelian structure and IC generators. The node proves that every object has finite length and that the simple objects are, up to isomorphism, the objects IC_λ for the dominant coweights λ, pairwise not isomorphic, where IC_λ is the intermediate extension of the constant D-module of the orbit Gr^λ: the stabilizer in 𝔏⁺(G) of a point of Gr^λ is connected, so an equivariant lisse D-module on Gr^λ is a direct sum of copies of the constant one, and an object has finitely many orbits in its support. This is the Satake heart, not the whole equivariant DG category. Provider: here.'
 deps = ['GLCinLean.AffineGrassmannian', 'GLCinLean.AffineGrassmannian.schubertStratification', 'GLCinLean.DModules.EquivariantIndscheme', 'GLCinLean.DModules.perverseHeart', 'GLCinLean.DModules.intermediateExtension', 'GLCinLean.DModules.IsRegularHolonomic']
 source = '[MV] §2 and Propositions 2.1–2.2; [GLys] §§9.1.1, 9.2.1'

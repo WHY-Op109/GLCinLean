@@ -1,0 +1,15 @@
+desc = 'Semisimple objects: a semisimple object that is not simple, and an object that is not semisimple, in the modules over ℂ[x]/(x²).'
+
+[[node]]
+id = 'GLCinLean.Examples.isSemisimpleObject_dualNumbersResidueSum'
+kind = 'theorem'
+desc = 'Let A = ℂ[x]/(x²), and let ℂ be the A-module A/(x), on which x acts by zero. In the category of A-modules, the object ℂ ⊕ ℂ is semisimple (CategoryTheory.IsSemisimpleObject): ℂ is a simple module, because its dimension over ℂ is 1. The object is not zero and not simple, so the example is not degenerate. With Examples.not_isSemisimpleObject_dualNumbers it shows, in one category, that the property is neither always true nor always false. The statement uses the property for the objects of the spherical heart (Satake.semisimpleTannakaGroup). The two examples are in a category of modules, because no object of the spherical heart fails the property: that is Satake.sphericalHeart_semisimple, in the plan of the proof. Provider: here.'
+deps = ['GLCinLean.CategoryTheory.IsSemisimpleObject']
+source = '[MV] Lemma 7.1, for the use of the property'
+
+[[node]]
+id = 'GLCinLean.Examples.not_isSemisimpleObject_dualNumbers'
+kind = 'theorem'
+desc = 'Let A = ℂ[x]/(x²). In the category of A-modules, A as a module over itself is not semisimple (¬ CategoryTheory.IsSemisimpleObject). Proof: x is nilpotent, so it acts by zero on every simple A-module, hence on every finite direct sum of simple modules; and x does not act by zero on A, because x · 1 = x ≠ 0. The module A is not simple either: (x) is a submodule that is neither zero nor A, and it has no complement, because it is the only such submodule. Provider: here.'
+deps = ['GLCinLean.CategoryTheory.IsSemisimpleObject']
+source = '[MV] Lemma 7.1, for the use of the property'
