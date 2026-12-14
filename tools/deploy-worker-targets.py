@@ -30,6 +30,8 @@ and sets the model and pace of `repair` and `maintenance` as described below.
 `CLAUDE_EFFORT`; the follow-up workers at `FOLLOWUP_CLAUDE_EFFORT`) or `codex` (Codex `CODEX_MODEL`
 at `CODEX_EFFORT`). `maintenance` runs the same Codex model and effort. Its `env` repeats them,
 because the Worker's phase `progress` does not read `author_model` and `author_effort`.
+One build of a worker starts at most `LEAN_THREADS` Lean processes (`LEAN_NUM_THREADS` in `env`; the
+Worker's own default is 4), because all workers together must fit in the memory of the host.
 Every worker has `ignore_quota = true`: it ignores its pace and the faults of the usage reading,
 and stops only at the provider's hard limit. "Quota" in `docs/worker-targets/README.md` says when
 `AGENT` changes.
@@ -76,6 +78,7 @@ FOLLOWUP_CLAUDE_EFFORT = "medium"
 CODEX_MODEL = "gpt-6.2-sol"
 CODEX_EFFORT = "high"
 PACE_CLAUDE = "0:90,100:90"
+LEAN_THREADS = "2"
 PROMPT_LIMIT = 4096
 
 
@@ -125,7 +128,7 @@ def author_entry(worker, area, enabled, targets_path, agent, followup=False):
         if len(text) > PROMPT_LIMIT:
             sys.exit(f"{notes}: {len(text)} characters, the limit is {PROMPT_LIMIT}")
         lines.append("extra_roadmap_prompt = " + json.dumps(text, ensure_ascii=False))
-    lines.append("ignore_quota = true")
+    lines += ["ignore_quota = true", env_line()]
     return "\n".join(lines + model_lines(agent, followup)) + "\n"
 
 
@@ -139,7 +142,7 @@ def followup_repair_entry(prs):
         "auto_refresh = true",
         "full_quality = true",
         "ignore_quota = true",
-        f'env = {{ TAUCETI_PR = "{",".join(map(str, prs))}" }}',
+        env_line(TAUCETI_PR=",".join(map(str, prs))),
     ]
     return "\n".join(lines + model_lines(AGENT)) + "\n"
 
@@ -157,6 +160,12 @@ def open_followup_prs(text):
         if m and json.loads(m.group(1)).get("id") in slugs and not queued:
             prs.append(pr["number"])
     return sorted(prs)
+
+
+def env_line(**variables):
+    """The `env` line of a worker's entry: `variables`, and the number of Lean processes of one build."""
+    variables["LEAN_NUM_THREADS"] = LEAN_THREADS
+    return "env = { " + ", ".join(f'{name} = "{value}"' for name, value in variables.items()) + " }"
 
 
 def model_lines(agent, followup=False):
@@ -178,7 +187,9 @@ def retained_entry(block):
     lines = [l for l in block.rstrip("\n").split("\n")
              if not re.match(r"(agent|author_effort|author_model|pace|ignore_quota|env) =", l)] + ["ignore_quota = true"]
     if worker == "maintenance":
-        lines.append(f'env = {{ TAUCETI_AUTHORING_CODEX_MODEL = "{CODEX_MODEL}", TAUCETI_AUTHORING_CODEX_EFFORT = "{CODEX_EFFORT}" }}')
+        lines.append(env_line(TAUCETI_AUTHORING_CODEX_MODEL=CODEX_MODEL, TAUCETI_AUTHORING_CODEX_EFFORT=CODEX_EFFORT))
+    else:
+        lines.append(env_line())
     return "\n".join(lines + model_lines(agent)) + "\n"
 
 
