@@ -253,21 +253,22 @@ def main():
         sys.exit("these prepared reviews wait on the host and the next start of a worker would post them, "
                  "so nothing was deployed: " + ", ".join(prepared))
 
+    tmp = f"new-{os.getpid()}"  # each run has its own files: a check may run during a deployment
     for f, text in texts.items():
-        host(f"cat > {paths[f]}.new", text)
-        summary = json.loads(host(f"{TAUCETI} _targets-inspect --file {paths[f]}.new"))["summary"]
+        host(f"cat > {paths[f]}.{tmp}", text)
+        summary = json.loads(host(f"{TAUCETI} _targets-inspect --file {paths[f]}.{tmp}"))["summary"]
         print(f"{lists[f]}:", summary)
-    host(f"cat > {REMOTE_DIR}/workers.toml.new", new)
+    host(f"cat > {REMOTE_DIR}/workers.toml.{tmp}", new)
     # No pipe here: `host` stops the script when the check refuses the settings.
-    print(host(f"{TAUCETI} workers --config {REMOTE_DIR}/workers.toml.new apply --check 2>&1").strip().splitlines()[-1])
+    print(host(f"{TAUCETI} workers --config {REMOTE_DIR}/workers.toml.{tmp} apply --check 2>&1").strip().splitlines()[-1])
     if check_only:
-        host(f"rm -f {REMOTE_DIR}/targets.md.new {REMOTE_DIR}/followups.md.new {REMOTE_DIR}/workers.toml.new")
+        host(f"rm -f {REMOTE_DIR}/*.{tmp}")
         print("checked; nothing changed on the host")
         return
     host(
         f"cd {REMOTE_DIR} && cp -p workers.toml workers.toml.before-deploy"
-        + "".join(f" && mv {name}.new {name}" for f, name in lists.items() if f in texts)
-        + " && mv workers.toml.new workers.toml"
+        + "".join(f" && mv {name}.{tmp} {name}" for f, name in lists.items() if f in texts)
+        + f" && mv workers.toml.{tmp} workers.toml"
     )
     print(host(f"{TAUCETI} workers apply 2>&1").strip().splitlines()[-1])
     for worker, area, enabled, agent, followup in rows:
