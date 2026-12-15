@@ -15,7 +15,7 @@ The persistent workers of the Tau Ceti Worker on the workers' host. `STATUS.md` 
 
 - `targets.md`: the target list, in the format of the Worker's `docs/target-lists.md`: one item per pull request, with the items that must land first (`needs:`). A target that the roadmap's generated `STATUS.md` lists as done is already in Tau Ceti and is not a target. The id of a new item is deterministic, as Tau Ceti's `COORDINATION.md` §4 asks, by the Worker's rule (the Worker's `prompts/roadmap.md`): the declaration name of the roadmap target if it has one, else the key noun phrase of its statement, lowercased, with every run of other characters replaced by one `-`. An item that has started keeps its id.
 - Rules for `targets.md` that the Worker's docs do not state: a new item of `docs/worker-targets/targets.md` must not reuse a marker id that an earlier pull request of the same area carries, and `partial: #N` tells the Worker that a merged pull request did not complete the item. An item that waits for a pull request of another contributor is under the heading `## Notes (not targets)` in item syntax; the session moves its line under its area when that pull request is on main. A target is a step on the way to a roadmap target that brings its plan node closer, not a corollary or a check of it: a corollary goes into the pull request of the statement it follows from, because the rubric `scope` of Tau Ceti's review refuses it as a pull request of its own. Tau Ceti takes pull requests on GitHub and on its Forgejo site (`git.taucetiproject.org`); both land on the same `main`. Check the Forgejo pull requests that the list names when editing it or retargeting a worker.
-- `workers.tsv`: the author workers, their areas and, in the optional fourth column, their agent.
+- `workers.tsv`: the author workers, their areas, and on or off.
 - `notes/<Area>.txt`: what Tau Ceti main has for an area. It becomes the `extra_roadmap_prompt` of the area's workers.
 - `followups.md`: a second target list, in the same format: follow-up pull requests that improve merged code of ours.
 - `followups.tsv`: the follow-up workers, in the format of `workers.tsv`; the area `*` lets a worker take items of every area.
@@ -28,17 +28,18 @@ The models and the efforts are in the table "Roles" of `prompts/task-session.md`
 
 | Worker | Agent | Task |
 |---|---|---|
-| Author workers | Claude, or Codex (fourth column of `workers.tsv`, or `AGENT = "codex"`) | Each is pinned to one roadmap area. It repairs the open pull requests of its area first (`rebase`, `fix-ci`, `fix`) and writes a new target only when none needs repair (`roadmap`). It takes an open target of its area whose prerequisites are on Tau Ceti main. When the list offers none, it starts no model. |
-| `repair` | as the author workers without a fourth column | Only `rebase`, `fix-ci` and `fix`, for our pull requests of every area, so that a repair does not wait for an author worker that is busy or absent. |
-| `maintenance` | Codex | The Worker's other phases for our pull requests (`rebase`, `bump`, `lint-repair`, `progress`, `fix-ci`, `fix`, `overlap-fix`). Its phase `progress` writes the generated status files of a roadmap area, which is the only kind of pull request of ours in the roadmap repository. |
+| Author workers | Claude, or Codex (`AGENT = "codex"`) | Each is pinned to one roadmap area. It repairs the open pull requests of its area first (`rebase`, `fix-ci`, `fix`) and writes a new target only when none needs repair (`roadmap`). It takes an open target of its area whose prerequisites are on Tau Ceti main. When the list offers none, it starts no model. |
+| `repair` | as the author workers | Only `rebase`, `fix-ci` and `fix`, for our pull requests of every area, so that a repair does not wait for an author worker that is busy or absent. |
 | Follow-up workers (`followups.tsv`) | as the author workers | Only `roadmap`, from `followups.md`. |
-| `author-followup-repair` | as the author workers without a fourth column | Only `rebase`, `fix-ci` and `fix`, for the open follow-up pull requests that are not in the merge queue. `tools/deploy-worker-targets.py` writes it while a follow-up worker is on, and switches it off when no such pull request is open. `tools/watch-followups.sh` deploys again when that set of pull requests changes. |
+| `author-followup-repair` | as the author workers | Only `rebase`, `fix-ci` and `fix`, for the open follow-up pull requests that are not in the merge queue. `tools/deploy-worker-targets.py` writes it while a follow-up worker is on, and switches it off when no such pull request is open. `tools/watch-followups.sh` deploys again when that set of pull requests changes. |
+
+`maintenance` is off. Its own phases (`bump`, `lint-repair`, `progress`, `overlap-fix`) are upkeep of Tau Ceti that this project does not need, and the author workers and `repair` cover our pull requests.
 
 The session decides how many workers each area has, from the plan. An area gets at most as many workers as it has targets that can start now and touch different files, and the areas on the longest chains of the plan come first.
 
 ## Quota
 
-The author workers and `repair` run Claude, apart from those that `workers.tsv` puts on Codex. Every worker has `ignore_quota = true`: it does not wait for its pace or for a failed usage reading, only for a hard limit of the provider. When the monitor reports that 90% of the Claude week is used (`QUOTA`), and Codex has room, the session sets `AGENT = "codex"` in `tools/deploy-worker-targets.py` and deploys. When Codex runs out or the Claude week resets, it goes back to Claude if Claude has room. A wait for the five-hour window needs no switch.
+All workers run on one provider, `AGENT`. Every worker has `ignore_quota = true`: it does not wait for its pace or for a failed usage reading, only for a hard limit of the provider. When the monitor reports that 90% of the Claude week is used (`QUOTA`), and Codex has room, the session sets `AGENT = "codex"` in `tools/deploy-worker-targets.py` and deploys. When Codex runs out or the Claude week resets, it goes back to Claude if Claude has room. A wait for the five-hour window needs no switch.
 
 ## Operation
 

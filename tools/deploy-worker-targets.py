@@ -5,8 +5,7 @@ usage: HOST_SSH='ssh <options> <account>@<host>' tools/deploy-worker-targets.py 
 
 Inputs, all under `docs/worker-targets/`:
   targets.md         the target list (the format of TauCetiWorker's `docs/target-lists.md`)
-  workers.tsv        one author worker per line: id, roadmap area, `on` or `off`, and optionally
-                     its agent (`claude` or `codex`; without it, `AGENT`)
+  workers.tsv        one author worker per line: id, roadmap area, `on` or `off`
   notes/<Area>.txt   what Tau Ceti main has for the area; it becomes the worker's `extra_roadmap_prompt`
   followups.md       a second target list: follow-up pull requests that improve merged code of ours
   followups.tsv      the follow-up workers, in the format of `workers.tsv`; each authors only from
@@ -26,11 +25,11 @@ The script reads the host's `workers.toml`, writes one entry per line of `worker
 unlisted `author-` entries and keeps the other workers. It sets `github_account` for every worker
 and sets the model and pace of `repair` and `maintenance` as described below.
 
-`AGENT` is the agent of the author workers and of `repair`: `claude` (Claude `CLAUDE_MODEL` at
+`AGENT` is the agent of every worker: `claude` (Claude `CLAUDE_MODEL` at
 `CLAUDE_EFFORT`; the follow-up workers at `FOLLOWUP_CLAUDE_EFFORT`) or `codex` (Codex `CODEX_MODEL`
-at `CODEX_EFFORT`). `maintenance` runs the same Codex model and effort. Its `env` repeats them,
-because the Worker's phase `progress` does not read `author_model` and `author_effort`.
-`MAINTENANCE_ON` switches `maintenance` on or off; it is off while the Codex week is used up.
+at `CODEX_EFFORT`). `maintenance` is off while `MAINTENANCE_ON` is `False` ("Workers" in
+`docs/worker-targets/README.md`); its `env` repeats its model and effort, because the Worker's
+phase `progress` does not read `author_model` and `author_effort`.
 One build of a worker starts at most `LEAN_THREADS` Lean processes (`LEAN_NUM_THREADS` in `env`; the
 Worker's own default is 4), because all workers together must fit in the memory of the host.
 Every worker has `ignore_quota = true`: it ignores its pace and the faults of the usage reading,
@@ -185,12 +184,15 @@ def retained_entry(block):
     block = f'github_account = "{GITHUB_ACCOUNT}"\n' + block
     if worker not in ("repair", "maintenance"):
         return block
-    agent = AGENT if worker == "repair" else "codex"
+    agent = AGENT
     lines = [l for l in block.rstrip("\n").split("\n")
              if not re.match(r"(agent|author_effort|author_model|pace|ignore_quota|env) =", l)] + ["ignore_quota = true"]
     if worker == "maintenance":
         lines = [l for l in lines if not l.startswith("enabled =")] + [f"enabled = {'true' if MAINTENANCE_ON else 'false'}"]
-        lines.append(env_line(TAUCETI_AUTHORING_CODEX_MODEL=CODEX_MODEL, TAUCETI_AUTHORING_CODEX_EFFORT=CODEX_EFFORT))
+        if AGENT == "claude":
+            lines.append(env_line(TAUCETI_AUTHORING_CLAUDE_MODEL=CLAUDE_MODEL, TAUCETI_AUTHORING_CLAUDE_EFFORT=CLAUDE_EFFORT))
+        else:
+            lines.append(env_line(TAUCETI_AUTHORING_CODEX_MODEL=CODEX_MODEL, TAUCETI_AUTHORING_CODEX_EFFORT=CODEX_EFFORT))
     else:
         lines.append(env_line())
     return "\n".join(lines + model_lines(agent)) + "\n"
@@ -222,10 +224,9 @@ def main():
             if line.strip() and not line.startswith("#"):
                 fields = line.split()
                 worker, area, state = fields[:3]
-                agent = fields[3] if len(fields) == 4 else AGENT
-                if not worker.startswith("author-") or state not in ("on", "off") or len(fields) > 4 or agent not in ("claude", "codex"):
+                if not worker.startswith("author-") or state not in ("on", "off") or len(fields) != 3:
                     sys.exit(f"{table}: bad line: {line}")
-                rows.append((worker, area, state == "on", agent, followup))
+                rows.append((worker, area, state == "on", AGENT, followup))
     lists = {False: "targets.md", True: "followups.md"}
     texts = {f: (ROOT / name).read_text() for f, name in lists.items() if (ROOT / name).exists()}
     for worker, area, enabled, _, followup in rows:

@@ -1,4 +1,4 @@
-# The author workers: id, roadmap area, on or off, and optionally the agent (claude or codex). `tools/deploy-worker-targets.py` puts them on the workers' host.
+# The author workers: id, roadmap area, on or off. `tools/deploy-worker-targets.py` puts them on the workers' host.
 # The number of workers per area: "Workers" in docs/worker-targets/README.md.
 author-infinity	EtaleDualityAndPerverseSheaves	on
 author-stable	EnhancedDerivedSheaves	on
