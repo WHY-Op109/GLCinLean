@@ -48,6 +48,20 @@ This table is the one place that says which model and effort each role has. The 
 | Maintenance worker | not used | as the author workers | `maintenance` of `docs/worker-targets/README.md`. It does the Worker's other phases for our Tau Ceti pull requests, always on Codex. |
 | Monitor | no model | no model | `tools/monitor.sh`. It wakes the session, which starts it again before it waits. |
 
+## Weekly limits
+
+Never spend the paid credits of Claude or of Codex, unless the owner allows it for that task. A week is used up even when paid credits still let a call through.
+
+At the start of the session and before starting or resuming a task that needs Codex, check `STATUS.md` and the latest weekly usage readings.
+
+When either week is used up, run all work that can use the other provider on it. This includes the session, its subagents and the server workers. If the session itself must switch, record the handoff and stop, and ask the owner to start the session on the other provider. This is an exception to "When the session stops".
+
+Switch the workers and deploy ("Quota" in `docs/worker-targets/README.md`). Include the workers whose fourth column names the provider. Stop the workers that cannot switch. If both weeks are used up, wait for the first reset.
+
+Until the Codex week resets, start or continue no task that needs a discussion with Codex. This includes every big change (`prompts/task-change.md`) and overrides its rule to start one at once. Leave its branch untouched, its reports unanswered and its changes unmerged. Stop any line of work that comes to need such a discussion.
+
+Record in "Handoff" of `STATUS.md` which week is used up, when it resets, what waits and which worker settings to restore. After the reset, restore those settings and take up the waiting work first.
+
 ## On Codex
 
 On Codex, these points of the tools differ:
