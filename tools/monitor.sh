@@ -240,7 +240,7 @@ try:
         UPDATED_AT, direction: DESC}) { pageInfo { endCursor hasNextPage } nodes { updatedAt url body }}}}"""
     seen, cursor, more, posted = new["review_posted"], None, True, []
     while more:
-        out = run(["gh", "api", "graphql", "-f", "query=" + query] + (["-f", "c=" + cursor] if cursor else []), 60)
+        out = run(["gh", "api", "graphql", "-f", "query=" + query] + (["-f", "c=" + cursor] if cursor else []),180)
         page = json.loads(out)["data"]["viewer"]["issueComments"]
         recent = [c for c in page["nodes"] if c["updatedAt"] > seen]
         posted += [c for c in recent if "<!--tauceti-scoreboard-->" in c["body"]]
