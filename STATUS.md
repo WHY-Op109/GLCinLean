@@ -1,13 +1,13 @@
 # Status
 
-Updated 2026-12-14.
+Updated 2026-12-15.
 
 ## Handoff
 
 - **Resume the work** (the owner, 2026-12-14). The owner paused the project on 2026-12-08. The server, the workers, the watchers and the pin are up to date since 2026-12-14. What is left of the restart is below; delete a point when it is done, and this entry when all are done.
   - *Deadline.* Our open pull requests (the table below) all waited for us at the restart. Tau Ceti closes a pull request that waits for its author after 9 days without activity and keeps its branch: #55734 from 2026-12-17, 16:19 UTC, and others in the hours after it. On 2026-12-16 the session checks with `gh pr list` that each one has had a push since the restart, and looks for the cause when one has not.
-  - *Conflicts.* Eight of the open ones conflict with `main`: #51765, #51900, #52115, #52369, #52404, #52738, #52756, #52785. The Worker closes a pull request of ours that still conflicts after three rebase attempts at the same checkpoint; none of the eight had more than one attempt. The branch is kept; for a closed one, do what fault 11 of `docs/worker-targets/README.md` says.
-  - *Memory of the server.* On 2026-12-14, 12:45 to 13:15 UTC, the builds of all workers together used up the memory, and the finished repairs of #55734, #52685 and #52369 were not pushed. Since then one build starts at most two Lean processes (fault 7 of `docs/worker-targets/README.md`). A worker takes this setting over when its round ends; until then builds are still killed (six between 14:00 and 15:00 UTC). The two follow-up workers with the area `*` are off since 15:10 UTC; switch them on again in `followups.tsv` when the pull requests have their pushes. If the kernel still kills builds when every worker has the setting, switch some author workers off too.
+  - *Conflicts.* Two of the open ones conflict with `main`: #51765 and #52404. The Worker closes a pull request of ours that still conflicts after three rebase attempts at the same checkpoint, and keeps the branch; for a closed one, do what fault 11 of `docs/worker-targets/README.md` says.
+  - *Memory of the server.* On 2026-12-14 and 2026-12-15 the builds of the workers together used up the memory of the server: the kernel killed builds about four times an hour, and once (2026-12-15, 14:18 UTC) a process outside the workers. One build starts at most two Lean processes (fault 7 of `docs/worker-targets/README.md`). On 2026-12-15 at 16:40 UTC six author workers without an open pull request were switched off in `workers.tsv` (`author-infinity2`, `author-torsors`, `author-enhanced`, `author-enhanced3`, `author-smith3`, `author-cohom4`), and the two follow-up workers with the area `*` are off since 2026-12-14. Check the kills (`journalctl --user | grep 'OOM killer'`) on 2026-12-16: switch more author workers off while they go on; switch workers on again one area at a time when a day passes without one.
   - *Saved work.* `~/.local/state/tauceti/paused-work-20261208/` on the server holds the unpushed commits of 30 worker checkouts: `<worker>.<branch>.base` names the worktree, the branch and the head, and `<worker>.<branch>.bundle` holds the commits (`git fetch <bundle>`); some have also a `.patch` of changes that were not committed and an `.untracked.tgz` of new files. Eight are the starts of follow-up items; the others are repairs of open pull requests, which the workers redo from their branches. Delete the folder when the workers have restarted these items.
 - **Repair of the reviewer's lenient reviews** (the owner approved the plan on 2026-12-07). A re-review of our 26 merged pull requests that rested on our review alone found 118 open problems. They are the 56 items of `docs/worker-targets/followups.md`, one `refactor:` or `fix:` pull request each ("Follow-up to #N"); 36 have landed, the seven serious problems (a doc comment claims more than the code proves) among them, and 20 have no pull request. The 20 hold 5 moderate and 39 minor problems (checked on 2026-12-14: no pull request of ours has them, and their files are on Tau Ceti `main`). The two follow-up workers with the area `*` work on them. `notes/reviewer-impact/report-2026-12-07.md` is the report of the first round.
   - *The 20 items:* the two follow-up workers with the area `*` take the 20 items (items that change the same file wait for each other, `needs:`), and the other seven stay off. The Worker holds them back while more than 32 pull requests of ours are open. `author-followup-repair` repairs the open follow-up pull requests and leaves out those in the merge queue (label `bors-staging`), which the Worker would close ("Waiting for the owner"). `tools/watch-followups.sh` deploys again when the set of follow-up pull requests outside the merge queue changes.
@@ -28,8 +28,8 @@ Updated 2026-12-14.
 - **Audit.** The last audit is of 2026-11-30 (commit `74738bd`, which holds its report), against TauCetiRoadmap `5131b48b`. Its findings are applied, apart from S9, the process points for `prompts/` and `tools/` (`74738bd:notes/audit-2026-11-30.md`, question 4). Since then one roadmap that owns plan nodes changed: #3798 (merged 2026-12-07) adds §0.9a and §0.9b to SchemeAndStackFoundations; no node, item or plan text cites its Layer 0, so it needs no audit.
 - **Build checks.** The done check passes at `72421eb` (2026-12-14) and at each later push to `main` (the pre-push hook runs it). Its 61 lint warnings are the superseded `desc` and `deps` of the declarations of the statement (`plans/README.md`). `python3 tools/check-upstream-names.py`, which is not a step of the done check, last confirmed every pair of a declaration and its module on 2026-12-14.
 - **Pins.** Lean `v4.37.0-rc2`, Tau Ceti `b38e00ea26b2f42e0e196c69c8d0c17898deef93` (its `main` of 2026-12-14; its last tag is `v4.37.0-rc1`, `e0e414ce`), and Mathlib `a7bad5ae42e320dcf36ebf887120108d5239c727`.
-- **Workers.** On the server ("Decisions taken", "Where the author workers run"): the 25 author workers of `docs/worker-targets/workers.tsv` (four on Codex), the 9 follow-up workers of `followups.tsv`, `author-followup-repair`, `repair` and `maintenance`. The author workers, `repair` and `maintenance` are on; the two follow-up workers with the area `*` are paused ("Handoff", "Memory of the server"). The installed Worker is its `main` of 2026-12-13 (`f0bf5c86`) with one local correction ("Where the author workers run") and TauCetiTools `322e47ef`. The target list deployed on 2026-12-14 has 212 items: 126 done, 19 in flight, 14 eligible and 53 blocked.
-  - **The workers run on Codex until the Claude week resets** (2026-12-15, 15:00 UTC; "Quota" in `docs/worker-targets/README.md`). After that, set `AGENT = "claude"` in `tools/deploy-worker-targets.py` again, deploy, and delete this entry.
+- **Workers.** On the server ("Decisions taken", "Where the author workers run"): the 25 author workers of `docs/worker-targets/workers.tsv` (19 on), the 9 follow-up workers of `followups.tsv`, `author-followup-repair`, `repair` and `maintenance`. `repair` and `maintenance` are on (`maintenance` waits for the Codex week); the two follow-up workers with the area `*` are paused ("Handoff", "Memory of the server"). The installed Worker is its `main` of 2026-12-13 (`f0bf5c86`) with one local correction ("Where the author workers run") and TauCetiTools `322e47ef`. The target list deployed on 2026-12-15 has 211 items: 126 done, 28 in flight, 4 eligible and 53 blocked.
+  - **Everything runs on Claude until the Codex week resets** (2026-12-21, 22:28 UTC; the owner, 2026-12-15). The roles of the session and the author workers use Claude models. A step that needs the Codex checker waits for the reset: the Codex rounds of a big change (`prompts/task-change.md`), so the branch `change/highest-weight-existence` waits for its second round. After the reset, put `codex` back in the fourth column of `author-cohom4`, `author-topology`, `author-smith4` and `author-smith5` in `workers.tsv`, deploy, and delete this entry. `maintenance` runs only on Codex and waits until then.
   - **Areas of the plan without an author worker.** FormalConnectionsOpers: its items are done. ComplexComparisonPartII: its one target waits ("Open items", "`DModules.differentialOperators` and #43231"). EtaleDualityAndPerverseSheaves has one item, `semisimple-object`, and `author-infinity` works on it; when it has landed, give `author-infinity` another area. No module is ready in HermitianKTheoryOfPoincareCategories, SpringerResolutionAndCharacteristicCycles, ReductiveGroupsPartII and MixedHodgeModulesAndIrregularHodgeTheory.
   - **Waits that the tracker does not see.** A worker takes `Roadmap.EnhancedDerivedSheaves.EnhancedDerivedTStructure` when `Infinity.enhancedDerivedCategory` and `Infinity.tStructure` are at the pin. Before a worker starts `Roadmap.EnhancedDerivedSheaves.AnimatedRings`, the session checks that Tau Ceti has the roadmap interfaces for spaces and space-valued presheaves, `PrL`, sifted colimits, accessible localization and the restriction theorem for left Kan extensions.
   - **Monitor.** While the workflow is active, the session runs `tools/monitor.sh` (on Claude Code as a background task; on Codex as "On Codex" in `prompts/task-session.md` says) with the variables of `.env` (`set -a; . ./.env; set +a`) and the watched pull requests as its arguments (`OWNER/REPO#NUMBER`): TauCetiRoadmap #2450 and #2270 (when one merges, its roadmap may own nodes of the plan, and the session compares it with the plan; `docs/blueprint-providers.md`), and Tau Ceti #55816 ("Open items", "Duplicates that come later"). At each event the session also adds our new pull requests to the table below and compares them with the plan.
@@ -38,31 +38,38 @@ Updated 2026-12-14.
 
 Read what landed from `git log` of Tau Ceti `main`: its queue lands a pull request as a commit on `main`, and GitHub closes the pull request hours later with the title `[Merged by Bors] - …`. Every pull request of ours that is at the pin has its item of the target list and the plan's texts in line.
 
-Closed by our Worker after six repair rounds on 2026-12-14, with the branch kept: #51849 and #51819. Their items `quotient-stack` and `monoidal-quasicategory` are open again and name the branch and the last review's findings.
+Closed by our Worker, with the branch kept: #51849 and #51819 (2026-12-14, six repair rounds), whose items `quotient-stack` and `monoidal-quasicategory` are in flight again; #51900, #52738 and #52785 (2026-12-14, three rebase attempts), whose items `symmetric-monoidal-infinity-operad`, `simplex-category-opposite-sifted` and `stable-suspension-loop` are open again and name the kept branch; #55782 (2026-12-15, three repairs), whose item `derivedtensor-mem-dqcoh` is now a note, because no node of the plan needs it.
 
-Open (19). The plan node is the one that the item of the target list serves (`serves:`).
+Open (26). The plan node is the one that the item of the target list serves (`serves:`). Four follow-up pull requests of `docs/worker-targets/followups.md` are open as well: #60492, #60511, #60527, #60538.
 
 | Pull request | Target of the list | Plan node |
 |---|---|---|
 | #51652 | `dg-nerve-mapping-cone-model` | `Infinity.enhancedDerivedCategory` |
 | #51765 | `solvable-group-maximal-torus-decomposition` | `Groups.rootDatum`, `Groups.borelUnipotentRadical` |
-| #51900 | `symmetric-monoidal-infinity-operad` | `Infinity.monoidalCategory` |
 | #52115 | `right-kan-extension` | `Infinity.rightKanExtension` |
-| #52116 | `lifting-fibre-restriction` | `Stacks.schemeRootGerbe` |
 | #52369 | `stable-grassmannian-varying-rank` (partial) | `AffineGrassmannian.LoopGrassmannian` |
 | #52404 | `final-map-colimit-restriction` | `Infinity.isColimit_iff_restriction_of_isFinal` |
-| #52682 | `classifying-stack-affine-group` (partial) | `Stacks.groupTorsor` |
 | #52685 | `quasicategory-adjunction` (partial) | `Infinity.rightAdjoint` |
 | #52687 | `marked-monoidal-comodule-equivalence` | `Tannaka.neutralReconstruction` |
-| #52738 | `simplex-category-opposite-sifted` | `Infinity.isFinal_diagonal_nerve_simplexCategory_op` |
 | #52756 | `tensor-compatible-localization` (partial) | `Infinity.symmetricMonoidalLocalization` |
 | #52784 | `pseudofunctor-extension-from-over` | `Stacks.groupTorsor` |
-| #52785 | `stable-suspension-loop` | `Infinity.homotopyCategoryPretriangulated` |
 | #52786 | `fibres-of-torsor-stack` | `Stacks.groupTorsor` |
 | #55734 | `relative-simplicial-approximation` (partial) | `Infinity.mappingSpaces`, `Infinity.linearEquivalence` |
 | #55770 | `change-band` | `Stacks.gerbeChangeOfBand` |
 | #55773 | `loop-grassmannian-fpqc-quotient` (partial) | `AffineGrassmannian.LoopGrassmannian` |
-| #55782 | `derivedtensor-mem-dqcoh` | none: `derivedTensor_mem_DQCoh` of SchemeAndStackFoundations §2.18, which no node uses |
+| #60359 | `koszul-supported-generator` | `Sheaves.derivedQCoh_perfectGenerator` |
+| #60389 | `extension-by-zero-triangle` | `Sheaves.derivedQCoh_perfectGenerator` |
+| #60395 | `exact-functor-colimits-from-coproducts` | `Infinity.compactObject_iff_homotopyCategory`, `Infinity.rightAdjoint_continuous` |
+| #60426 | `quasicategory-finite-limits-from-pullbacks` | `Infinity.enhancedDerivedCategory` |
+| #60441 | `monoidal-quasicategory` | `Infinity.monoidalCategory` |
+| #60451 | `full-chevalley-frame-comparison` | `Groups.splitReductiveGroup` |
+| #60455 | `semisimple-object` | `CategoryTheory.IsSemisimpleObject` |
+| #60457 | `module-derived-localizing-generator` | `Sheaves.derivedQCoh_perfectGenerator` |
+| #60461 | `borel-homogeneous-quotient-proper` | `Groups.rootDatum` |
+| #60463 | `quotient-stack` | `Stacks.quotientStack` |
+| #60486 | `totaldirectimage-mem-dqcoh` (partial) | `Sheaves.derivedQCoh_perfectGenerator` |
+| #60490 | `dynamic-big-cell` | `Groups.simpleModule_highestWeight` |
+| #60496 | `iscompactforcoproducts` | `Sheaves.derivedQCoh_perfectGenerator`, `Infinity.compactObject_iff_homotopyCategory` |
 
 ## Held
 
