@@ -82,8 +82,6 @@ Each change goes through these checks:
 - **The done check** ([`tools/check.sh`](tools/check.sh)) builds the library and checks its form before each push.
 - **The declaration check** ([`tools/check-declarations.lean`](tools/check-declarations.lean)) checks the axioms, the placeholders, and the examples that rule out a trivial reading of the statement.
 
-The agents judge the meaning, and the programs check the form. A wrong reading of a paper can pass all of them, so a review by an expert remains the final test.
-
 The module doc comment of [`GLCinLean.lean`](GLCinLean.lean) lists each known difference from the papers and each error found in them. To report a new one, see "Reporting issues" below.
 
 ## Reporting issues
