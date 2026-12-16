@@ -1,4 +1,4 @@
-# Rules for Lean
+# Guidance for Lean
 
 ## Doc comments and comments
 
@@ -29,12 +29,12 @@ Follow Mathlib's [documentation style](https://mathlib.org/contribute/doc.html),
 
 ## Errors found in papers
 
-- An error or a gap found in a paper, and a claim that is given up as too hard, is recorded in the module doc comment of the root file `GLCinLean.lean`, under "Errors and gaps found in the sources" or "Not formalized". Its node is marked `wrong` as `prompts/rules-plan.md` says.
+- An error or a gap found in a paper, and a claim that is given up as too hard, is recorded in the module doc comment of the root file `GLCinLean.lean`, under "Errors and gaps found in the sources" or "Not formalized". Its node is marked `wrong` as `prompts/guide-plan.md` says.
 - An entry under "Errors and gaps found in the sources" has this form. Its first line gives the paper's key and number, the kind of the problem (a false claim, a missing proof or a misprint), and what the paper claims. Below it come these items, each only when it has content:
   - "Source location": the TeX file and line of the claim, as `references/papers/<id>v<version>/src/<file>.tex:<line>` (`tools/tex-locator.awk` gives the paper's number for a line);
   - "Problem": why the claim is false, or what is missing;
   - "Counterexample": the smallest case where a false claim fails;
   - "Lean counterexample": the theorem that proves it, or, until it is written, its plan node;
   - "Repair": what this project uses instead, and the declaration it concerns once that exists.
-- Every false claim in a paper that the plan uses gets a Lean counterexample, planned as a node of this project in the module `GLCinLean.Counterexamples.<key of the paper>`, with `deps` on the objects it needs (`prompts/rules-plan.md`). This holds also when a Tau Ceti roadmap covers the definition the claim concerns: the counterexample is a theorem about that definition, not a copy of it, and its tag and check are here. When the objects of the full claim are far off, a counterexample to the step that fails comes first, with objects that exist: it proves the standing hypotheses of the paper and those that the step uses, and its doc comment says which step it refutes. The counterexample to the full claim proves all of them.
+- Every false claim in a paper that the plan uses gets a Lean counterexample, planned as a node of this project in the module `GLCinLean.Counterexamples.<key of the paper>`, with `deps` on the objects it needs (`prompts/guide-plan.md`). This holds also when a Tau Ceti roadmap covers the definition the claim concerns: the counterexample is a theorem about that definition, not a copy of it, and its tag and check are here. When the objects of the full claim are far off, a counterexample to the step that fails comes first, with objects that exist: it proves the standing hypotheses of the paper and those that the step uses, and its doc comment says which step it refutes. The counterexample to the full claim proves all of them.
 - A Lean counterexample is one theorem with no hypotheses, tagged `@[counterexample]` (`GLCinLean/Placeholder.lean`), on a concrete object. It proves every hypothesis of the paper's claim, the implicit ones included, and the negation of the claim's conclusion. It uses no junk value, such as `Module.finrank` = 0 for a space that is not finite-dimensional, and no empty input (an empty type, the zero object), unless the claim is about that input. The repaired statement sits next to it: as a theorem when its objects exist, and otherwise stated in words in the doc comment, while the error entry names its plan node. The declaration check rejects a tagged theorem with hypotheses, or one whose proof uses a lemma of its list of junk values.

@@ -14,19 +14,19 @@ Agents do the work. The owner starts a session in this folder, on Claude Code (O
 
     /goal Run the workflow of `prompts/task-session.md`. The goal is met when the session's reply shows either (a) that no `@[placeholder]` is left in `GLCinLean/Statement` and the done check passes, or (b) that every remaining line of work is under "Waiting for the owner" in `STATUS.md`.
 
-[`AGENTS.md`](AGENTS.md) is short and read by every agent but the blind reader ([`CLAUDE.md`](CLAUDE.md) imports it for Claude Code): the goals, a map of the rule files, the writing rules, the sources of code (Mathlib first, then Tau Ceti; parts on a Tau Ceti roadmap are contributed to Tau Ceti), and what a big change is. The other rules are in `prompts/`, and each role reads only the files that its task needs; its definition in `.claude/agents/` names them. The names say what a file is:
+[`AGENTS.md`](AGENTS.md) is short and read by every agent but the blind reader ([`CLAUDE.md`](CLAUDE.md) imports it for Claude Code): the goals, a map of the guidance files, the writing guidance, the sources of code (Mathlib first, then Tau Ceti; parts on a Tau Ceti roadmap are contributed to Tau Ceti), and what a big change is. The other guidance is in `prompts/`, and each role reads only the files that its task needs; its definition in `.claude/agents/` names them. The names say what a file is:
 
 | Prompt | What it holds |
 |---|---|
 | [`goal-statement.md`](prompts/goal-statement.md) | the first goal: when it is reached, the statement, the placeholders |
-| [`rules-lean.md`](prompts/rules-lean.md) | doc comments, Lean code, and errors found in papers |
-| [`rules-plan.md`](prompts/rules-plan.md) | the plan and the tracker |
-| [`rules-builds.md`](prompts/rules-builds.md) | builds, worktrees and the done check |
+| [`guide-lean.md`](prompts/guide-lean.md) | doc comments, Lean code, and errors found in papers |
+| [`guide-plan.md`](prompts/guide-plan.md) | the plan and the tracker |
+| [`guide-builds.md`](prompts/guide-builds.md) | builds, worktrees and the done check |
 | [`task-session.md`](prompts/task-session.md) | the workflow of the session: the cycle of steps below, the roles with their models and efforts, briefs, merges, when to stop |
 | [`task-audit.md`](prompts/task-audit.md) | when due, judge whether the statement, the plan and the workflow still reach the goal in the simplest way |
 | [`task-clean.md`](prompts/task-clean.md) | delete the files that are no longer needed, and keep `STATUS.md` thin |
 | [`task-start.md`](prompts/task-start.md) | bring the Tau Ceti workers in line with the plan, fold in merged upstream work, and write each ready module |
-| [`task-check.md`](prompts/task-check.md) | a checker judges each commit against the papers and the rules before the push |
+| [`task-check.md`](prompts/task-check.md) | a checker judges each commit against the papers and the guidance before the push |
 | [`task-change.md`](prompts/task-change.md) | the small and the big changes; a big change of the plan: the planner proposes, the Codex checker checks, and the change is applied when both agree |
 
 ## Layout
@@ -54,19 +54,19 @@ Agents do the work. The owner starts a session in this folder, on Claude Code (O
 | `tools/deploy-worker-targets.py` | validates the target list and the author workers of `docs/worker-targets/` on the workers' host and puts them there |
 | `tools/watch-followups.sh` | the watcher of the follow-up pull requests in Tau Ceti: deploys the workers again when the set of open follow-up pull requests outside the merge queue changes; reads the workers' host from `.env` |
 | `tools/tex-locator.awk` | gives the paper's number (for example Conj. 1.6.7) of a line of its TeX |
-| `prompts/` | the rule files, the goal file and the task prompts (table above) |
+| `prompts/` | the guidance files, the goal file and the task prompts (table above) |
 | `CITATION.cff` | how to cite the library |
 | `.github/ISSUE_TEMPLATE/` | the issue form for reporting an error |
 | `formalization.yaml` | the project's metadata in the format of the Mathlib Initiative's standard: sources, automation, fidelity, review status |
-| `AGENTS.md` | the goals, the map of the rule files and the rules that every agent needs |
-| `CLAUDE.md` | one line, `@AGENTS.md`: Claude Code reads `CLAUDE.md`, and this import gives it the same rules |
+| `AGENTS.md` | the goals, the map of the guidance files and the guidance that every agent needs |
+| `CLAUDE.md` | one line, `@AGENTS.md`: Claude Code reads `CLAUDE.md`, and this import gives it the same guidance |
 | `STATUS.md` | the current state of the work |
 | `.claude/agents/` | the subagent roles of the workflow, each with its model and effort, and the files it reads |
 | `.codex/` | the session's settings on Codex (`config.toml`) and the same roles for Codex (`agents/`), with the Codex checker: each role sets its model and effort |
 | `docs/references.bib` | the papers cited, with their arXiv versions |
 | `docs/papers.md` | one line per paper on what it covers, and how to search its TeX |
 | `docs/blueprint-providers.md` | the Mathlib, Tau Ceti and roadmap snapshot the plan was checked against |
-| `docs/worker-targets/` | the rules of the Tau Ceti workers (`README.md`), their target list (`targets.md`), the author workers and their areas (`workers.tsv`), the follow-up items and their workers (`followups.md`, `followups.tsv`), and what Tau Ceti main has for each area (`notes/<Area>.txt`) |
+| `docs/worker-targets/` | the guidance of the Tau Ceti workers (`README.md`), their target list (`targets.md`), the author workers and their areas (`workers.tsv`), the follow-up items and their workers (`followups.md`, `followups.tsv`), and what Tau Ceti main has for each area (`notes/<Area>.txt`) |
 | `.lake-config/` | the Lake configuration that the builds use (`LAKE_CONFIG`): it names Tau Ceti's public build cache |
 | `notes/` | check, change and audit reports: `prompts/task-check.md`, `prompts/task-change.md` and `prompts/task-audit.md` write them, and each is deleted when its findings are applied. `notes/reviewer-impact/` holds the repair of the reviewer's lenient reviews ("Handoff" in `STATUS.md`) |
 
@@ -85,7 +85,7 @@ Report an error with the issue form "Error in the statement or the library" (in 
     export LAKE_CONFIG=$PWD/.lake-config/lake-config.toml LAKE_CACHE_DIR=$PWD/.lake/cache
     lake exe cache get
     lake cache get --service tauceti-public --repo TauCetiProject/TauCeti --package TauCeti
-    lake build                   # the first build may compile some Tau Ceti modules (see `prompts/rules-builds.md`)
+    lake build                   # the first build may compile some Tau Ceti modules (see `prompts/guide-builds.md`)
     lake exe tracker status      # progress against the plan
 
 ## Licence

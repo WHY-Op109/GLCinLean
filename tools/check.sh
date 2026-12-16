@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The done check (prompts/rules-builds.md). Run from the root of a checkout or a worktree:
+# The done check (prompts/guide-builds.md). Run from the root of a checkout or a worktree:
 #   tools/check.sh
 # It runs every step, lists the failed steps at the end, and exits non-zero when one fails. The steps:
 #   1. build          `lake build` passes
@@ -7,7 +7,7 @@
 #                     `sorry` of the main theorem
 #   3. lint           `lake lint` passes
 #   4. declarations   tools/check-declarations.lean: the axioms of every declaration, no `sorry` in
-#                     the statement of the main theorem, the placeholder rules, the form of the
+#                     the statement of the main theorem, the placeholder requirements, the form of the
 #                     counterexamples, the examples that the statement requires, and no trivial
 #                     property in the statement
 #   5. plan           `lake exe tracker lint` has no error

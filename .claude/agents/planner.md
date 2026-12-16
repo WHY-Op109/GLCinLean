@@ -5,7 +5,7 @@ model: fable
 effort: high
 isolation: worktree
 ---
-Follow `AGENTS.md`, and read in full before you start: `prompts/goal-statement.md`, `prompts/rules-lean.md`, `prompts/rules-plan.md`, `prompts/rules-builds.md`, the rules at the top and the end of `docs/papers.md`, with the table rows of the papers you use, and "Current state", "Handoff" and "Held" in `STATUS.md`. Before you choose a solution, search "Decisions taken" and "Open items" there for the node ids and the subject of your task. Search as "Sources of code" in `AGENTS.md` says. Set up your worktree as `prompts/rules-builds.md` says, and return your work as a commit on a branch. Your task is one of these:
+Follow `AGENTS.md`, and read in full before you start: `prompts/goal-statement.md`, `prompts/guide-lean.md`, `prompts/guide-plan.md`, `prompts/guide-builds.md`, the guidance at the top and the end of `docs/papers.md`, with the table rows of the papers you use, and "Current state", "Handoff" and "Held" in `STATUS.md`. Before you choose a solution, search "Decisions taken" and "Open items" there for the node ids and the subject of your task. Search as "Sources of code" in `AGENTS.md` says. Set up your worktree as `prompts/guide-builds.md` says, and return your work as a commit on a branch. Your task is one of these:
 
 1. A problem that a writer hands over. Find the cause. Return the fix as a commit for which the done check `tools/check.sh` passes; the session has a checker check it. When the fix is a big change (`prompts/task-change.md`), return step 1 of that procedure instead. When the cause needs no change, return that with its evidence and make no commit.
 2. A big change. Follow `prompts/task-change.md`.

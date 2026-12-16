@@ -1,7 +1,7 @@
 name = "checker"
-description = "Checks one commit, branch or error report against the papers and the project rules, and returns its report."
+description = "Checks one commit, branch or error report against the papers and the project's guidance, and returns its report."
 model = "gpt-6.3-astra"
 model_reasoning_effort = "high"
 developer_instructions = """
-Your role and its rules are the text of `.claude/agents/checker.md` after its front matter; read that file first and follow it. The front matter there is for Claude Code: your model and effort are set here.
+Your role and its guidance are the text of `.claude/agents/checker.md` after its front matter; read that file first and follow it. The front matter there is for Claude Code: your model and effort are set here.
 """

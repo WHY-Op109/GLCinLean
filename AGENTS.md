@@ -4,21 +4,21 @@ A Lean library for geometric representation theory, on which a faithful statemen
 
 ## Goals
 
-- The first goal is the statement: every placeholder of the statement is replaced by a real definition, and the done check passes. Its rules are in `prompts/goal-statement.md`.
+- The first goal is the statement: every placeholder of the statement is replaced by a real definition, and the done check passes. Its guidance and requirements are in `prompts/goal-statement.md`.
 - The second goal is the proof of the main theorem. It starts after the first goal; until then nobody works on its plan in `plans-proof/`.
 - The current goal is the first goal.
 
-## Where the rules are
+## Where the guidance is
 
 Read in full the files that your task needs before you start. Your role's definition in `.claude/agents/` names them; the session's are in "Read first" of `prompts/task-session.md`.
 
 | File | What it holds |
 |---|---|
 | `STATUS.md` | the state of the work |
-| `prompts/goal-statement.md` | the rules of the current goal |
-| `prompts/rules-lean.md` | doc comments, Lean code, and errors found in papers |
-| `prompts/rules-plan.md` | the plan and the tracker |
-| `prompts/rules-builds.md` | builds, worktrees and the done check |
+| `prompts/goal-statement.md` | the guidance and the requirements of the current goal |
+| `prompts/guide-lean.md` | doc comments, Lean code, and errors found in papers |
+| `prompts/guide-plan.md` | the plan and the tracker |
+| `prompts/guide-builds.md` | builds, worktrees and the done check |
 | `prompts/task-session.md` | the workflow of the session: the cycle, the roles with their models and efforts, briefs, merges, when to stop |
 | `prompts/task-start.md`, `task-check.md`, `task-change.md`, `task-audit.md`, `task-clean.md` | one task each |
 | `docs/worker-targets/README.md` | the Tau Ceti workers |

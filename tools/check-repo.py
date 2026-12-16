@@ -495,7 +495,7 @@ def check_warnings(root: str, log: str) -> list[str]:
         if path == "GLCinLean/Statement/Conjecture.lean" and msg == "declaration uses `sorry`" and sorry_seen == 0:
             sorry_seen += 1
             continue
-        failures.append(f"{path}:{m.group(2)}: {msg} (a warning). Fix it: the rules allow no warning except "
+        failures.append(f"{path}:{m.group(2)}: {msg} (a warning). Fix it: the requirements allow no warning except "
                         f"the `sorry` of the main theorem.")
     return failures
 

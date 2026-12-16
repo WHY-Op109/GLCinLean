@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The tests of the checks (prompts/rules-builds.md). Run from the root of a built checkout:
+# The tests of the checks (prompts/guide-builds.md). Run from the root of a built checkout:
 #   tools/test-checks.sh
 # Each case gives a check an input that the check must reject, or one that it must accept, so that a
 # check that stops working, or that rejects too much, is seen. Most cases work in a temporary

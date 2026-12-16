@@ -10,7 +10,7 @@ weak.linter.mathlibStandardSet = true
 # A name that is not in scope is an error, not a new implicit variable.
 autoImplicit = false
 relaxedAutoImplicit = false
-# The length limit of prompts/rules-lean.md.
+# The length limit of prompts/guide-lean.md.
 weak.linter.style.longFile = 1000
 weak.linter.style.longFileDefValue = 1000
 

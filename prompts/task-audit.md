@@ -11,7 +11,7 @@
 1. Is the statement still faithful to the paper, also after the placeholders replaced since the last audit?
 2. Does the plan still reach a fully defined statement? Which nodes are wrong, missing, held, or more than the statement needs?
 3. Is there a simpler faithful formulation or route, and what would it save?
-4. Which rule, prompt or tool got in the way, and what simpler one would do? Which files and which parts of `STATUS.md` are no longer needed?
+4. Which guidance, prompt or tool got in the way, and what simpler one would do? Which files and which parts of `STATUS.md` are no longer needed?
 5. Which of our declarations does Tau Ceti's `main` or an open pull request now have (`python3 tools/search-decls.py scan TauCeti main`, `python3 tools/open-prs.py`)?
 6. For each roadmap candidate in `docs/blueprint-providers.md`, "Roadmap candidates (deferred)": do all four triggers hold? Update its column "State", and name in the report each candidate whose triggers all hold; the session puts it under "Waiting for the owner" in `STATUS.md`.
 

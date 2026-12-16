@@ -6,12 +6,12 @@ This plan covers the statement of `GLCinLean/Statement/`: [GLC1] Conj. 1.6.7, wi
 
 Every TOML file is a tracker module plan. Every node records a paper locator (`source`), what the object is and who provides it (`desc`), and its immediate prerequisites (`deps`).
 
-- `plans/GLCinLean/` holds the nodes written here, in subject folders as in Mathlib; the statement has its own `Statement` folder. Their `desc` says "Provider: here", and names the roadmap targets that the construction uses. `plans/GLCinLean/GeometricLanglands/Examples/` holds the examples that rule out a trivial reading of the statement and of the properties it uses (`prompts/goal-statement.md`). `plans/GLCinLean/Counterexamples/` holds the Lean counterexamples to false claims of the papers, one module per paper key (`prompts/rules-lean.md`, "Errors found in papers").
+- `plans/GLCinLean/` holds the nodes written here, in subject folders as in Mathlib; the statement has its own `Statement` folder. Their `desc` says "Provider: here", and names the roadmap targets that the construction uses. `plans/GLCinLean/GeometricLanglands/Examples/` holds the examples that rule out a trivial reading of the statement and of the properties it uses (`prompts/goal-statement.md`). `plans/GLCinLean/Counterexamples/` holds the Lean counterexamples to false claims of the papers, one module per paper key (`prompts/guide-lean.md`, "Errors found in papers").
 - `plans/Roadmap/<area>/` holds the nodes that a Tau Ceti roadmap owns, with their ids unchanged. `<area>` is the roadmap's folder, which is also the Worker's `--roadmap-only` value. Their `desc` says "Provider: roadmap ⟨area⟩, ⟨target⟩", where the target is a section title or a Lean name of the roadmap. A node here may depend on a roadmap node, never the other way round.
-- `plans-proof/` holds the nodes that only the proof of the main theorem needs, in the same layout (`plans-proof/GLCinLean/`, `plans-proof/Roadmap/<area>/`). `prompts/rules-plan.md` gives its rule, and `plans-proof/README.md` says how it is used.
+- `plans-proof/` holds the nodes that only the proof of the main theorem needs, in the same layout (`plans-proof/GLCinLean/`, `plans-proof/Roadmap/<area>/`). `prompts/guide-plan.md` gives its rule, and `plans-proof/README.md` says how it is used.
 - An existing Mathlib or Tau Ceti declaration is not a node. The node that uses one names it and its import module in its `desc`, under "Upstream declarations used".
 
-When a roadmap node lands upstream, it is deleted as `prompts/rules-plan.md` says.
+When a roadmap node lands upstream, it is deleted as `prompts/guide-plan.md` says.
 
 On declarations of the statement that already exist (its placeholders, the main theorem, `isLanglandsFunctor_iff` and `DGFun.isEquivalence_iff`), `desc` and `deps` are kept although `lake exe tracker lint` reports them as superseded; `kind` is not kept, because Lean gives it. The reason: a placeholder has no real dependencies in Lean, so its suggested `deps` are the only link from the statement to the rest of the plan, and its `desc` records how it is to be replaced. Lean and its doc comments remain authoritative for the compiled object.
 

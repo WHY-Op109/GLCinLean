@@ -11,14 +11,14 @@
   - a change of route: a different construction or source for an object, or a claim of the source that the plan drops or cannot prove;
   - dropping or weakening a theorem or an example that the plan asks for;
   - a change of provider: work moved between this project and Tau Ceti (replacing a declaration of ours by an upstream one that states the same thing is small, as above);
-  - the removal of a planned definition (a roadmap node whose declaration is now at the pin is removed as `prompts/rules-plan.md` says, and a declaration of ours replaced by an upstream one as above), and holding or releasing a node under "Held" in `STATUS.md`;
+  - the removal of a planned definition (a roadmap node whose declaration is now at the pin is removed as `prompts/guide-plan.md` says, and a declaration of ours replaced by an upstream one as above), and holding or releasing a node under "Held" in `STATUS.md`;
   - a change of the claim of a node marked `wrong`.
 - A change within the scope of a decision that `STATUS.md` records needs no new agreement.
 - A *mismatch* or *unsure* verdict of a check that the writer cannot fix is handled as a big change. The session stops that line of work, runs this prompt on it, and continues with the other ready work.
 
 ## The procedure
 
-**Agreement.** Both judge the change by the papers, by Mathlib's principles and by "Sources of code" in `AGENTS.md`, by `prompts/rules-lean.md` (the natural generality among them) and by `prompts/goal-statement.md`. They agree when the Codex checker's last report has no open objection.
+**Agreement.** Both judge the change by the papers, by Mathlib's principles and by "Sources of code" in `AGENTS.md`, by `prompts/guide-lean.md` (the natural generality among them) and by `prompts/goal-statement.md`. They agree when the Codex checker's last report has no open objection.
 
 **Done when**
 - when steps 1 and 2 find that no change is needed: the planner's returned text gives the problem and the evidence; when the problem was a *mismatch* or *unsure* verdict, the Codex checker has checked that conclusion as in step 3 and has no open objection;
