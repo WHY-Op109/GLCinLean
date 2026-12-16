@@ -78,6 +78,18 @@ Agents wrote this library, and no expert has checked it yet. A definition may no
 
 Report an error with the issue form "Error in the statement or the library" (in the Issues tab): name the Lean declaration, the place in the paper, and how they differ. An example on which they differ helps most. While a session runs the work, it reads the open issues, checks each report against the paper, and answers it in the issue.
 
+## Versions
+
+The library is built and checked against the following pinned versions. The authoritative pins are `lean-toolchain` and `lake-manifest.json`; this table is updated whenever the pins move.
+
+| Dependency | Pinned version | Date of the commit |
+|---|---|---|
+| Lean 4 | [`v4.37.0-rc2`](https://github.com/leanprover/lean4/releases/tag/v4.37.0-rc2) (release candidate) | |
+| Mathlib | [`a7bad5ae42e320dcf36ebf887120108d5239c727`](https://github.com/leanprover-community/mathlib4/commit/a7bad5ae42e320dcf36ebf887120108d5239c727) (`master`) | 2026-12-09 |
+| Tau Ceti | [`b38e00ea26b2f42e0e196c69c8d0c17898deef93`](https://github.com/TauCetiProject/TauCeti/commit/b38e00ea26b2f42e0e196c69c8d0c17898deef93) (`main`) | 2026-12-14 |
+
+Tau Ceti fixes the Mathlib commit and the Lean toolchain: when the Tau Ceti pin moves, Mathlib and Lean move to the versions that Tau Ceti names.
+
 ## Build
 
     git clone --recurse-submodules https://github.com/WHY-Op109/GLCinLean
