@@ -76,9 +76,11 @@ Agents wrote this library, and no expert has reviewed it yet. A definition can d
 
 Each change goes through these checks:
 
-- **The checker** ([`prompts/task-check.md`](prompts/task-check.md)), an agent on a stronger model than the writer, judges each new or changed definition against the cited passage of the paper. Its verdict rests on a blind reading: a second agent ([`.claude/agents/blind-reader.md`](.claude/agents/blind-reader.md)) sees only the Lean code, without its doc comment, and states in plain mathematics what the code says.
-- **The second checker** ([`prompts/task-change.md`](prompts/task-change.md)), a model of the other provider (Codex when the session runs on Claude Code, Claude when it runs on Codex), checks each change to the statement or to the route of a planned definition, in rounds until it agrees.
-- **The done check** ([`tools/check.sh`](tools/check.sh)) runs before each push to `main`. It builds the library and runs the linter. Its declaration check ([`tools/check-declarations.lean`](tools/check-declarations.lean)) verifies the axioms of every declaration, the placeholders, and the examples and counterexamples that rule out a trivial reading of the statement.
+- **The checker** ([`prompts/task-check.md`](prompts/task-check.md)) compares each new or changed definition with the paper.
+- **The blind reader** ([`.claude/agents/blind-reader.md`](.claude/agents/blind-reader.md)) reads only the Lean code and says what it states, so that the checker can compare that with the paper.
+- **The second checker** ([`prompts/task-change.md`](prompts/task-change.md)) checks each change to the statement or to the plan with a model from another company.
+- **The done check** ([`tools/check.sh`](tools/check.sh)) builds the library and checks its form before each push.
+- **The declaration check** ([`tools/check-declarations.lean`](tools/check-declarations.lean)) checks the axioms, the placeholders, and the examples that rule out a trivial reading of the statement.
 
 The agents judge the meaning, and the programs check the form. A wrong reading of a paper can pass all of them, so a review by an expert remains the final test.
 
