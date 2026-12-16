@@ -1,6 +1,6 @@
 # GLCinLean
 
-A Lean library for geometric representation theory, on which a faithful statement of the geometric Langlands conjecture is built: GLC I ([GLC1], arXiv 2405.03599v3) Conj. 1.6.7, de Rham, characteristic 0, over any algebraically closed field `k`.
+A Lean formalisation of a faithful statement of the geometric Langlands conjecture, with the supporting definitions it needs: GLC I ([GLC1], arXiv 2405.03599v3) Conj. 1.6.7, de Rham, characteristic 0, over any algebraically closed field `k`.
 
 ## Goals
 

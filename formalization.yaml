@@ -7,10 +7,10 @@ version: "v0.4"
 project:
   name: "GLCinLean"
   description: >-
-    A Lean library for geometric representation theory, on which a faithful statement of the
-    geometric Langlands conjecture is built: [GLC1] Conjecture 1.6.7, de Rham, characteristic 0,
-    over an algebraically closed field k. Its main result is the statement of the conjecture as a
-    Lean theorem; the proof is a later goal.
+    A Lean formalisation of a faithful statement of the geometric Langlands conjecture, with the
+    supporting definitions it needs: [GLC1] Conjecture 1.6.7, de Rham, characteristic 0, over an
+    algebraically closed field k. Its main result is the statement of the conjecture as a Lean
+    theorem; the proof is a later goal.
   authors:
     - "The GLCinLean contributors"
   responsible_maintainers:
@@ -221,4 +221,4 @@ alignment:
       module: "GLCinLean/Statement/Enhanced.lean"
       status: "formalized"
 
-acknowledgements: "Mathlib and Tau Ceti, on which the library is built."
+acknowledgements: "Mathlib and Tau Ceti, on which the project is built."
