@@ -50,7 +50,6 @@ Agents do the work. The owner starts a session in this folder, on Claude Code (O
 | `tools/check-module-cycles.py` | checks that no module plan of `plans/` imports another in a cycle, which the tracker does not check |
 | `tools/check-upstream-names.py` | checks that each Mathlib or Tau Ceti declaration that the plan names is in the module it names, at the pins |
 | `tools/monitor.sh` | the monitor of the workflow: wakes the session when the workers, the pull requests, the disk or the workers' host need it, and once a day; its header lists the events |
-| `tools/guard-reviews.sh` | refuses a shell command of a session that would post a review from our account; `.claude/settings.json` and `.codex/hooks.json` run it |
 | `tools/keep-workers-running.sh` | keeps the Tau Ceti workers running, from cron on their host; its header lists what it does, how to install it and where it logs |
 | `tools/deploy-worker-targets.py` | validates the target list and the author workers of `docs/worker-targets/` on the workers' host and puts them there |
 | `tools/watch-followups.sh` | the watcher of the follow-up pull requests in Tau Ceti: deploys the workers again when the set of open follow-up pull requests outside the merge queue changes; reads the workers' host from `.env` |
