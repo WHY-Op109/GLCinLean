@@ -4,6 +4,8 @@
 
 A Lean 4 library for geometric representation theory, built on [Mathlib](https://github.com/leanprover-community/mathlib4) and [Tau Ceti](https://github.com/TauCetiProject/TauCeti), and on it a faithful statement of the global unramified de Rham geometric Langlands conjecture: GLC I (Gaitsgory–Raskin, [arXiv 2405.03599v3](https://arxiv.org/abs/2405.03599v3)), Conjecture 1.6.7. The proof comes after the statement.
 
+GLCinLean is a downstream project of Mathlib and Tau Ceti. It depends on both, at the versions pinned under "Versions", and uses their definitions without restating them. General results that a Tau Ceti roadmap covers are contributed to Tau Ceti as pull requests; this repository holds only what is specific to the conjecture.
+
 ## Where it stands
 
 The statement is in `GLCinLean/Statement/`. Its main theorem says that a functor with the two properties of [GLC1] Cor. 1.6.5 exists, and that every such functor is an equivalence. The objects no library has yet (DG categories, D-modules on `Bun_G`, `IndCoh_Nilp(LS_Ǧ)`, …) are placeholders. The plan in `plans/` lists every object the statement uses, down to Mathlib and Tau Ceti; the parts that a Tau Ceti roadmap owns are under `plans/Roadmap/`. [`STATUS.md`](STATUS.md) has the details.
