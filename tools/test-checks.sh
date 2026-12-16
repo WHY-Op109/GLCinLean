@@ -319,7 +319,7 @@ perl -i -pe 's/^model = .*/model = "gpt-0"/' "$r/.codex/agents/planner.toml"
 perl -i -pe 's/^service_tier = "default"/service_tier = "priority"/' "$r/.codex/config.toml"
 perl -i -pe 's/^FOLLOWUP_CLAUDE_EFFORT = .*/FOLLOWUP_CLAUDE_EFFORT = "low"/' "$r/tools/deploy-worker-targets.py"
 expect "a Claude role file that differs from the table" rejects "gives Writer, On Claude Code" repo --root "$r" roles
-expect "a command of the Codex checker without the standard speed" rejects "gives Codex checker, On Claude Code" repo --root "$r" roles
+expect "a command of the second checker without the standard speed" rejects "gives Second checker, On Claude Code" repo --root "$r" roles
 expect "a Codex role file that differs from the table" rejects "gives Planner, On Codex" repo --root "$r" roles
 expect "Fast mode in the Codex settings" rejects ".codex/config.toml: \`service_tier\` is priority" repo --root "$r" roles
 expect "an effort of the follow-up workers that differs from the table" rejects "gives Follow-up workers, On Claude Code" repo --root "$r" roles

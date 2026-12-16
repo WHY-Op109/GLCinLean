@@ -27,7 +27,7 @@ Agents do the work. The owner starts a session in this folder, on Claude Code (O
 | [`task-clean.md`](prompts/task-clean.md) | delete the files that are no longer needed, and keep `STATUS.md` thin |
 | [`task-start.md`](prompts/task-start.md) | bring the Tau Ceti workers in line with the plan, fold in merged upstream work, and write each ready module |
 | [`task-check.md`](prompts/task-check.md) | a checker judges each commit against the papers and the guidance before the push |
-| [`task-change.md`](prompts/task-change.md) | the small and the big changes; a big change of the plan: the planner proposes, the Codex checker checks, and the change is applied when both agree |
+| [`task-change.md`](prompts/task-change.md) | the small and the big changes; a big change of the plan: the planner proposes, the second checker checks, and the change is applied when both agree |
 
 ## Layout
 
@@ -62,7 +62,7 @@ Agents do the work. The owner starts a session in this folder, on Claude Code (O
 | `CLAUDE.md` | one line, `@AGENTS.md`: Claude Code reads `CLAUDE.md`, and this import gives it the same guidance |
 | `STATUS.md` | the current state of the work |
 | `.claude/agents/` | the subagent roles of the workflow, each with its model and effort, and the files it reads |
-| `.codex/` | the session's settings on Codex (`config.toml`) and the same roles for Codex (`agents/`), with the Codex checker: each role sets its model and effort |
+| `.codex/` | the session's settings on Codex (`config.toml`) and the same roles for Codex (`agents/`): each role sets its model and effort |
 | `docs/references.bib` | the papers cited, with their arXiv versions |
 | `docs/papers.md` | one line per paper on what it covers, and how to search its TeX |
 | `docs/blueprint-providers.md` | the Mathlib, Tau Ceti and roadmap snapshot the plan was checked against |
@@ -77,7 +77,7 @@ Agents wrote this library, and no expert has reviewed it yet. A definition can d
 Each change goes through these checks:
 
 - **The checker** ([`prompts/task-check.md`](prompts/task-check.md)), an agent on a stronger model than the writer, judges each new or changed definition against the cited passage of the paper. Its verdict rests on a blind reading: a second agent ([`.claude/agents/blind-reader.md`](.claude/agents/blind-reader.md)) sees only the Lean code, without its doc comment, and states in plain mathematics what the code says.
-- **The Codex checker** ([`prompts/task-change.md`](prompts/task-change.md)), a model of a second provider, checks each change to the statement or to the route of a planned definition, in rounds until it agrees.
+- **The second checker** ([`prompts/task-change.md`](prompts/task-change.md)), a model of the other provider (Codex when the session runs on Claude Code, Claude when it runs on Codex), checks each change to the statement or to the route of a planned definition, in rounds until it agrees.
 - **The done check** ([`tools/check.sh`](tools/check.sh)) runs before each push to `main`. It builds the library and runs the linter. Its declaration check ([`tools/check-declarations.lean`](tools/check-declarations.lean)) verifies the axioms of every declaration, the placeholders, and the examples and counterexamples that rule out a trivial reading of the statement.
 
 The agents judge the meaning, and the programs check the form. A wrong reading of a paper can pass all of them, so a review by an expert remains the final test.

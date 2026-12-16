@@ -42,7 +42,7 @@ This table is the one place that says which model and effort each role has. The 
 | Checker | `fable`, high | `gpt-6.3-astra`, high | Checks one commit, branch or error report with `prompts/task-check.md`. |
 | Blind reader | `opus`, high | `gpt-6.2-sol`, high | Gives the blind reading that the session passes to the checker (`prompts/task-check.md`). |
 | Searcher | `opus`, max | `gpt-6.2-sol`, max | Searches Mathlib and Tau Ceti deeply, so that nothing they have is written again, and does other tasks with a clear scope. |
-| Codex checker | `gpt-6.3-astra`, max | `gpt-6.3-astra`, max | The second checker of a big change; it changes no file. It and the planner exchange rounds until they agree, at most five rounds (`prompts/task-change.md`). |
+| Second checker | `gpt-6.3-astra`, max | `claude-opus-5-5`, max | The second checker of a big change, on the provider that the session does not run on; it changes no file. It and the planner exchange rounds until they agree, at most five rounds (`prompts/task-change.md`). |
 | Author workers | `claude-opus-5-5`, high | `gpt-6.2-sol`, high | The author workers, `repair` and the repair worker of the follow-ups of `docs/worker-targets/README.md`. They write the roadmap targets as Tau Ceti pull requests and repair them. "Quota" there says whether they run Claude or Codex; it does not depend on the session. |
 | Follow-up workers | `claude-opus-5-5`, medium | `gpt-6.2-sol`, high | The workers of `docs/worker-targets/followups.tsv`: small, exact corrections of merged code of ours. Claude or Codex as for the author workers. |
 | Monitor | no model | no model | `tools/monitor.sh`. It wakes the session, which starts it again before it waits. |
@@ -51,13 +51,13 @@ This table is the one place that says which model and effort each role has. The 
 
 Never spend the paid credits of Claude or of Codex, unless the owner allows it for that task. A week is used up even when paid credits still let a call through.
 
-At the start of the session and before starting or resuming a task that needs Codex, check `STATUS.md` and the latest weekly usage readings.
+At the start of the session and before starting or resuming a big change, check `STATUS.md` and the latest weekly usage readings.
 
 When either week is used up, run all work that can use the other provider on it. This includes the session, its subagents and the server workers. If the session itself must switch, record the handoff and stop, and ask the owner to start the session on the other provider. This is an exception to "When the session stops".
 
 Switch the workers and deploy ("Quota" in `docs/worker-targets/README.md`). Stop the workers that cannot switch. If both weeks are used up, wait for the first reset.
 
-Until the Codex week resets, start or continue no task that needs a discussion with Codex. This includes every big change (`prompts/task-change.md`) and overrides its instruction to start one at once. Leave its branch untouched, its reports unanswered and its changes unmerged. Stop any line of work that comes to need such a discussion.
+Until the week of the second checker's provider resets (Codex when the session runs on Claude Code, Claude when it runs on Codex), start or continue no task that needs a discussion with the second checker. This includes every big change (`prompts/task-change.md`) and overrides its instruction to start one at once. Leave its branch untouched, its reports unanswered and its changes unmerged. Stop any line of work that comes to need such a discussion.
 
 Record in "Handoff" of `STATUS.md` which week is used up, when it resets, what waits and which worker settings to restore. After the reset, restore those settings and take up the waiting work first.
 
@@ -65,7 +65,7 @@ Record in "Handoff" of `STATUS.md` which week is used up, when it resets, what w
 
 On Codex, these points of the tools differ:
 - Before the first cycle, start the searcher once with the task to report its model and effort. When they are not those of the table, or when the tool offers no choice of a role, Codex does not read `.codex/` (it ignores that folder in a project that it does not trust): write this under "Waiting for the owner" in `STATUS.md`, and start no other subagent.
-- The subagents are those of `.codex/agents/`. Start each with `fork_turns = "none"`: otherwise it gets the session's history, and a checker or a blind reader that has it is not independent. For the next round with the planner, send the Codex checker's report to the same planner with `followup_task`.
+- The subagents are those of `.codex/agents/`. Start each with `fork_turns = "none"`: otherwise it gets the session's history, and a checker or a blind reader that has it is not independent. For the next round with the planner, send the second checker's report to the same planner with `followup_task`.
 - Before a writer or the planner starts, the session creates its worktree (`git worktree add .claude/worktrees/<name> -b <branch> main`) and names the path in the brief.
 - Wait for a subagent with `wait_agent` and `timeout_ms: 3600000`. Run the monitor and every other long command in the foreground, and wait for it inside one `exec` call, so that the model is not called while the command runs:
 

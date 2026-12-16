@@ -69,7 +69,7 @@ automation:
         tools/check.sh is the done check. Parts covered by a Tau Ceti roadmap are written in Tau
         Ceti by its Worker (docs/worker-targets/README.md).
       prompting_notes: "AGENTS.md, the files in prompts/ and the role files in .claude/agents/ hold all the guidance and every task prompt."
-  notes: "The owner sets the goals. A big change is agreed between the planner and the Codex checker, or decided by the owner; STATUS.md records the decisions under \"Decisions taken\"."
+  notes: "The owner sets the goals. A big change is agreed between the planner and the second checker, or decided by the owner; STATUS.md records the decisions under \"Decisions taken\"."
 
 fidelity:
   divergences: >-
