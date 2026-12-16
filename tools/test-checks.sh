@@ -339,6 +339,22 @@ expect "a worker with the phase review, switched off" rejects "could review: a" 
 expect "a worker without a list of phases" rejects "could review: a" reviewing "$w"
 expect "a worker with an empty list of phases" rejects "could review: a" reviewing "$w"'only = []'
 
+echo "== the hook that refuses to post reviews"
+guard() {  # a shell command: the hook's verdict on it, as Claude Code and Codex call the hook
+  python3 -c 'import json,sys;print(json.dumps({"tool_name":"Bash","tool_input":{"command":sys.argv[1]}}))' "$1" |
+    tools/guard-reviews.sh
+}
+for c in 'gh pr review 5 --approve' 'cd x && gh pr review 5 -c -b hi' 'bash -lc "gh pr review 5"' \
+         'gh api repos/O/R/pulls/5/reviews -f event=APPROVE' 'gh api -X POST repos/O/R/pulls/5/reviews' \
+         "gh api graphql -f query='mutation{addPullRequestReview(input:{}){clientMutationId}}'" \
+         'tauceti-review 5 --post' 'ssh h "tauceti review 5 --post"'; do
+  expect "the hook refuses: $c" rejects "Refused" guard "$c"
+done
+for c in "gh api repos/O/R/pulls/5/reviews --jq '.[].state'" 'tauceti-review 5' 'gh pr view 5 --json reviews' \
+         "echo 'forbids \`gh pr review\` on Codex'"; do
+  expect "the hook allows: $c" accepts "Refused" guard "$c"
+done
+
 echo "== scope cases"
 g="$tmp/scope"
 mkdir -p "$g/tools" "$g/GLCinLean" "$g/docs"
