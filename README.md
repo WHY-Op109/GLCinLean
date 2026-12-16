@@ -39,7 +39,6 @@ Tau Ceti fixes the Mathlib commit and the Lean toolchain, so the three move toge
     lake build                   # the first build may compile some Tau Ceti modules
     lake exe tracker status      # progress against the plan
 
-
 ## Expect mistakes
 
 Agents wrote this project, and no expert has reviewed it yet. A definition can differ from the paper that it formalises even when every check passes.
@@ -54,11 +53,9 @@ Each change goes through these checks:
 
 The module doc comment of [`GLCinLean.lean`](GLCinLean.lean) lists each known difference from the papers and each error found in them. To report a new one, see "Reporting issues" below.
 
-
 ## Reporting issues
 
 Report an error with the issue form "Error in the statement or the library" (in the Issues tab): name the Lean declaration, the place in the paper, and how they differ. An example on which they differ helps most. While a session runs the work, it reads the open issues, checks each report against the paper, and answers it in the issue.
-
 
 ## How it is made
 
