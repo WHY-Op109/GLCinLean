@@ -23,13 +23,11 @@ the list changes.
 
 The script reads the host's `workers.toml`, writes one entry per line of `workers.tsv`, drops
 unlisted `author-` entries and keeps the other workers. It sets `github_account` for every worker
-and sets the model and pace of `repair` and `maintenance` as described below.
+and sets the model and pace of `repair` as described below.
 
 `AGENT` is the agent of every worker: `claude` (Claude `CLAUDE_MODEL` at
 `CLAUDE_EFFORT`; the follow-up workers at `FOLLOWUP_CLAUDE_EFFORT`) or `codex` (Codex `CODEX_MODEL`
-at `CODEX_EFFORT`). `maintenance` is off while `MAINTENANCE_ON` is `False` ("Workers" in
-`docs/worker-targets/README.md`); its `env` repeats its model and effort, because the Worker's
-phase `progress` does not read `author_model` and `author_effort`.
+at `CODEX_EFFORT`).
 One build of a worker starts at most `LEAN_THREADS` Lean processes (`LEAN_NUM_THREADS` in `env`; the
 Worker's own default is 4), because all workers together must fit in the memory of the host.
 Every worker has `ignore_quota = true`: it ignores its pace and the faults of the usage reading,
@@ -51,8 +49,8 @@ while it is in a round stays on; run the script again when the worker is between
 off. So set a worker to `off` first, and drop its line when it is off. With `--check` nothing on the
 host changes.
 
-On the host every worker has the id `ID_PREFIX` + its name (`workers.tsv`, `repair`,
-`maintenance`), because Tau Ceti's `COORDINATION.md` §6 asks for globally unique owner ids and the
+On the host every worker has the id `ID_PREFIX` + its name (`workers.tsv`, `repair`),
+because Tau Ceti's `COORDINATION.md` §6 asks for globally unique owner ids and the
 Worker writes the worker's id as the owner of its claims.
 
 `HOST_SSH` is the command that runs a shell command on the host. It is not stored in the repository.
@@ -79,7 +77,6 @@ CODEX_MODEL = "gpt-6.2-sol"
 CODEX_EFFORT = "high"
 PACE_CLAUDE = "0:90,100:90"
 LEAN_THREADS = "2"
-MAINTENANCE_ON = False
 PROMPT_LIMIT = 4096
 
 
@@ -182,19 +179,12 @@ def retained_entry(block):
     worker = base_name(block_id(block))
     block = re.sub(r"(?m)^[ \t]*github_account[ \t]*=[^\n]*(?:\n|$)", "", block)
     block = f'github_account = "{GITHUB_ACCOUNT}"\n' + block
-    if worker not in ("repair", "maintenance"):
+    if worker != "repair":
         return block
     agent = AGENT
     lines = [l for l in block.rstrip("\n").split("\n")
              if not re.match(r"(agent|author_effort|author_model|pace|ignore_quota|env) =", l)] + ["ignore_quota = true"]
-    if worker == "maintenance":
-        lines = [l for l in lines if not l.startswith("enabled =")] + [f"enabled = {'true' if MAINTENANCE_ON else 'false'}"]
-        if AGENT == "claude":
-            lines.append(env_line(TAUCETI_AUTHORING_CLAUDE_MODEL=CLAUDE_MODEL, TAUCETI_AUTHORING_CLAUDE_EFFORT=CLAUDE_EFFORT))
-        else:
-            lines.append(env_line(TAUCETI_AUTHORING_CODEX_MODEL=CODEX_MODEL, TAUCETI_AUTHORING_CODEX_EFFORT=CODEX_EFFORT))
-    else:
-        lines.append(env_line())
+    lines.append(env_line())
     return "\n".join(lines + model_lines(agent)) + "\n"
 
 
