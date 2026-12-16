@@ -40,7 +40,7 @@ Read what landed from `git log` of Tau Ceti `main`: its queue lands a pull reque
 
 Closed by our Worker, with the branch kept: #51849 and #51819 (2026-12-14, six repair rounds), whose items `quotient-stack` and `monoidal-quasicategory` are in flight again; #51900, #52738 and #52785 (2026-12-14, three rebase attempts), whose items `symmetric-monoidal-infinity-operad`, `simplex-category-opposite-sifted` and `stable-suspension-loop` are open again and name the kept branch; #55782 (2026-12-15, three repairs), whose item `derivedtensor-mem-dqcoh` is now a note, because no node of the plan needs it.
 
-Open (28). The plan node is the one that the item of the target list serves (`serves:`). No follow-up pull request of `docs/worker-targets/followups.md` is open.
+Open (28). The plan node is the one that the item of the target list serves (`serves:`). Eight follow-up pull requests of `docs/worker-targets/followups.md` are open (#61171 to #61197, branches `followup/…`); `tools/watch-followups.sh` tracks them.
 
 | Pull request | Target of the list | Plan node |
 |---|---|---|
