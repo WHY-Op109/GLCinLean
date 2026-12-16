@@ -368,7 +368,6 @@ def build(index: Path) -> None:
     dump.write_text("".join(f"import {m}\n" for m in upstream_imports()) +
                     re.sub(r"^import GLCinLean\n", "", (ROOT / "tools" / "dump-env.lean").read_text()))
     env = dict(os.environ, SEARCH_DECLS_SKIP=str(skip))
-    env.setdefault("LAKE_CONFIG", str(ROOT / ".lake-config" / "lake-config.toml"))
     env.setdefault("LAKE_CACHE_DIR", str(ROOT / ".lake" / "cache"))
     out = subprocess.run(["lake", "env", "lean", str(dump)], cwd=ROOT, env=env, capture_output=True, text=True)
     if out.returncode:

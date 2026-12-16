@@ -14,8 +14,8 @@ relaxedAutoImplicit = false
 weak.linter.style.longFile = 1000
 weak.linter.style.longFileDefValue = 1000
 
-# Tau Ceti at a fixed commit of its `main`; Mathlib and Lean come through Tau Ceti. The pin moves
-# as `prompts/task-start.md` ("The pin") says.
+# Tau Ceti at a fixed commit; Mathlib and Lean come through Tau Ceti. The pin moves to tagged
+# commits only, as `prompts/task-start.md` ("The pin") says.
 [[require]]
 name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti"

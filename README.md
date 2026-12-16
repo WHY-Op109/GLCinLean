@@ -20,7 +20,7 @@ GLCinLean is a downstream project of [Mathlib](https://github.com/leanprover-com
 | Mathlib | [`a7bad5ae42e320dcf36ebf887120108d5239c727`](https://github.com/leanprover-community/mathlib4/commit/a7bad5ae42e320dcf36ebf887120108d5239c727) (`master`) | 2026-12-09 |
 | Tau Ceti | [`b38e00ea26b2f42e0e196c69c8d0c17898deef93`](https://github.com/TauCetiProject/TauCeti/commit/b38e00ea26b2f42e0e196c69c8d0c17898deef93) (`main`) | 2026-12-14 |
 
-Tau Ceti fixes the Mathlib commit and the Lean toolchain, so the three move together. The pins themselves are in `lean-toolchain` and `lake-manifest.json`.
+Tau Ceti fixes the Mathlib commit and the Lean toolchain, so the three move together. The pin moves only to tagged Tau Ceti commits, which Tau Ceti audits and publishes compiled files for. The pins themselves are in `lean-toolchain` and `lake-manifest.json`.
 
 **Reuse.** This project uses the definitions of Mathlib and Tau Ceti as they are, and writes only what neither has.
 - [`tools/search-decls.py`](tools/search-decls.py) searches both before anything is defined, and at each move of the pins lists our declarations that now exist upstream, so that we can replace them.
@@ -33,9 +33,9 @@ Tau Ceti fixes the Mathlib commit and the Lean toolchain, so the three move toge
 
     git clone --recurse-submodules https://github.com/WHY-Op109/GLCinLean
     cd GLCinLean
-    export LAKE_CONFIG=$PWD/.lake-config/lake-config.toml LAKE_CACHE_DIR=$PWD/.lake/cache
+    export LAKE_CACHE_DIR=$PWD/.lake/cache
     lake exe cache get
-    lake cache get --service tauceti-public --repo TauCetiProject/TauCeti --package TauCeti
+    lake cache get --package=TauCeti     # Tau Ceti's trusted cache
     lake build                   # the first build may compile some Tau Ceti modules
     lake exe tracker status      # progress against the plan
 

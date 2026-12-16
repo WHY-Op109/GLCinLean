@@ -9,7 +9,6 @@
 # index in .lake/search-index/, and build it when a search with it fails.
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)" || exit 2
-export LAKE_CONFIG="${LAKE_CONFIG:-$PWD/.lake-config/lake-config.toml}"
 export LAKE_CACHE_DIR="${LAKE_CACHE_DIR:-$PWD/.lake/cache}"
 root=$PWD
 tmp=$(mktemp -d)

@@ -32,7 +32,6 @@ The owner starts a session in this folder, on Claude Code (Opus 5.5, high effort
 | `GLCinLean/` | the Lean code: the statement (`Statement/Conjecture.lean`), the definitions on which it is built, the counterexamples to errors in the papers (`Counterexamples/`), and the attributes `@[placeholder]` and `@[counterexample]` |
 | `plans/` | the plan, in the format of the [tracker](https://github.com/bridgekat/tracker): `plans/GLCinLean/` is written here, `plans/Roadmap/<area>/` belongs to a Tau Ceti roadmap |
 | `plans-proof/` | the nodes that only the proof of the main theorem needs; the tracker does not read it |
-| `.lake-config/` | the Lake configuration of the builds; it names Tau Ceti's public build cache |
 
 **Tools** (each describes itself in its header)
 
