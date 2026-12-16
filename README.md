@@ -4,7 +4,7 @@
 
 A Lean 4 library for geometric representation theory, built on [Mathlib](https://github.com/leanprover-community/mathlib4) and [Tau Ceti](https://github.com/TauCetiProject/TauCeti), and on it a faithful statement of the global unramified de Rham geometric Langlands conjecture: GLC I (Gaitsgory–Raskin, [arXiv 2405.03599v3](https://arxiv.org/abs/2405.03599v3)), Conjecture 1.6.7. The proof comes after the statement.
 
-GLCinLean is a downstream project of Mathlib and Tau Ceti. It depends on both, at the versions pinned under "Versions", and uses their definitions without restating them. General results that a Tau Ceti roadmap covers are contributed to Tau Ceti as pull requests; this repository holds only what is specific to the conjecture.
+GLCinLean is a downstream project of Mathlib and Tau Ceti, pinned at the [versions](#versions) below. It reuses their definitions ([`tools/search-decls.py`](tools/search-decls.py) finds them) and sends general results to Tau Ceti as pull requests.
 
 ## Where it stands
 
