@@ -16,9 +16,9 @@ GLCinLean is a downstream project of [Mathlib](https://github.com/leanprover-com
 
 | Dependency | Pinned version | Date of the commit |
 |---|---|---|
-| Lean 4 | [`v4.37.0-rc2`](https://github.com/leanprover/lean4/releases/tag/v4.37.0-rc2) (release candidate) | |
-| Mathlib | [`a7bad5ae42e320dcf36ebf887120108d5239c727`](https://github.com/leanprover-community/mathlib4/commit/a7bad5ae42e320dcf36ebf887120108d5239c727) (`master`) | 2026-12-09 |
-| Tau Ceti | [`b38e00ea26b2f42e0e196c69c8d0c17898deef93`](https://github.com/TauCetiProject/TauCeti/commit/b38e00ea26b2f42e0e196c69c8d0c17898deef93) (`main`) | 2026-12-14 |
+| Lean 4 | [`v4.37.0`](https://github.com/leanprover/lean4/releases/tag/v4.37.0) | |
+| Mathlib | [`b19a33db3379b26e9dd8e640ee93c4f0548fca0a`](https://github.com/leanprover-community/mathlib4/commit/b19a33db3379b26e9dd8e640ee93c4f0548fca0a) (release `v4.37.0`) | 2026-12-15 |
+| Tau Ceti | [`8da081f38942c3b2b4930ac863f772106d6ef9d8`](https://github.com/TauCetiProject/TauCeti/commit/8da081f38942c3b2b4930ac863f772106d6ef9d8) (tag `v4.37.0`) | 2026-12-16 |
 
 Tau Ceti fixes the Mathlib commit and the Lean toolchain, so the three move together. The pin moves only to tagged Tau Ceti commits, which Tau Ceti audits and publishes compiled files for. The pins themselves are in `lean-toolchain` and `lake-manifest.json`.
 
