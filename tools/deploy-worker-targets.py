@@ -80,7 +80,7 @@ LEAN_THREADS = "2"
 PROMPT_LIMIT = 4096
 # The areas whose workers set Tau Ceti's `self-tested` label after their local verification
 # (`self_tested`; "Workers" in docs/worker-targets/README.md); "*" is every worker that pushes.
-SELF_TESTED_AREAS = {"SchemeAndStackFoundations"}
+SELF_TESTED_AREAS = {"*"}
 
 
 def host(command, data=None):
