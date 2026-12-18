@@ -40,13 +40,13 @@ The owner starts a session in this folder, on Claude Code (Opus 5.5, high effort
 | `tools/check.sh` | the done check |
 | `tools/check-declarations.lean` | the declaration check, run by the done check on the compiled declarations |
 | `tools/check-repo.py` | the repository check, run by the done check on the files |
-| `tools/check-module-cycles.py`, `tools/check-upstream-names.py` | checks of the plan: no cycle between module plans; each upstream name is where the plan says |
+| `tools/check-upstream-names.py` | checks the plan: each upstream name is where the plan says |
 | `tools/check-scope.sh` | checks that a branch changes only the files of its brief |
 | `tools/test-checks.sh` | the tests of the checks |
 | `tools/pre-push.sh` | the git hook that runs the done check before a push to `main` |
 | `tools/read-lean.py` | prints a Lean file without its long proofs |
 | `tools/search-decls.py`, `tools/dump-env.lean` | search the declarations of Mathlib and Tau Ceti at the pins |
-| `tools/open-prs.py` | lists open Tau Ceti pull requests that touch files we import |
+| `tools/open-prs.py` | lists open Tau Ceti pull requests, on GitHub and on Forgejo, that touch files we import |
 | `tools/monitor.sh`, `tools/watch-followups.sh` | wake the session when the workers or the pull requests need it |
 | `tools/deploy-worker-targets.py`, `tools/keep-workers-running.sh` | put the target list and the Tau Ceti workers on their host, and keep them running |
 | `tools/tex-locator.awk` | gives the paper's number of a line of its TeX |
@@ -64,6 +64,7 @@ The owner starts a session in this folder, on Claude Code (Opus 5.5, high effort
 | `docs/blueprint-providers.md` | the Mathlib, Tau Ceti and roadmap snapshot the plan was checked against |
 | `docs/worker-targets/` | the Tau Ceti workers: their guidance, target lists, areas, and the record of the forbidden reviewer worker (`reviewer.md`) |
 | `notes/` | reports of checks, changes and audits, deleted when their findings are applied |
+| `.env.example` | the local settings of the session's host (`HOST_SSH`); copy it to `.env`, which git ignores |
 | `formalization.yaml` | the project's metadata in the format of the Mathlib Initiative's standard |
 | `CITATION.cff` | how to cite the project |
 | `.github/ISSUE_TEMPLATE/` | the issue form for reporting an error |

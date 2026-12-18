@@ -11,7 +11,7 @@
 #                     counterexamples, the examples that the statement requires, and no trivial
 #                     property in the statement
 #   5. plan           `lake exe tracker lint` has no error
-#   6. cycles         tools/check-module-cycles.py finds no cycle between the modules of the plan
+#   6. cycles         tools/check-repo.py cycles: no cycle between the modules of the plan
 #   7. source         tools/check-repo.py source, hidden, imports, paths and roles: the Lean source,
 #                     hidden characters, the imports of GLCinLean.lean, the paths in the Markdown
 #                     files, the models and efforts of the roles
@@ -72,7 +72,7 @@ else
 fi
 
 step "6. cycles"
-python3 tools/check-module-cycles.py || fail "6. cycles"
+repo cycles || fail "6. cycles"
 
 step "7. source"
 for c in source hidden imports paths roles; do repo "$c" || fail "7. source ($c)"; done

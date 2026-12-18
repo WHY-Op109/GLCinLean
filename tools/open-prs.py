@@ -5,7 +5,8 @@ Usage, from the root of the checkout: python3 tools/open-prs.py
 
 It finds the Tau Ceti modules that GLCinLean imports directly, from its `import` lines. It reads the open pull requests of the upstream
 repository (the url of Tau Ceti in lake-manifest.json) and the files that each changes, with
-`gh api` GET requests only; it never writes to GitHub. It prints each pull request that changes an
+`gh api` GET requests only, and those of Tau Ceti's Forgejo (FORGEJO, shown as `forgejo!N`), with
+public GET requests; it never writes to either. It prints each pull request that changes an
 imported file, or that adds a declaration whose last name component is that of a declaration of
 GLCinLean: the number, the title, and those names and files. The pull requests that add such a name
 come first, then those that change more imported files. The files of each pull request are kept in .lake/open-prs-cache.json by
@@ -14,12 +15,13 @@ one request per open pull request (about 1600). A request that fails is reported
 cache keeps what was fetched, and the tool exits with code 1 so that a second run fetches the rest.
 """
 
-import json, re, subprocess, sys
+import json, re, subprocess, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / ".lake" / "open-prs-cache.json"
+FORGEJO = "https://git.taucetiproject.org"
 IMPORT = re.compile(r"^(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?(\S+)", re.M)
 DECL = re.compile(r"^(?:@\[.*\]\s*)?(?:(?:private|protected|public|noncomputable|nonrec)\s+)*"
                   r"(?:theorem|lemma|def|abbrev|instance|structure|class|inductive)\s+([^\s:({\[]+)", re.M)
@@ -33,6 +35,47 @@ def gh(path: str) -> list | None:
         print(f"open-prs: gh api {path} failed: {r.stderr.strip()}", file=sys.stderr)
         return None
     return [json.loads(l) for l in r.stdout.splitlines() if l]
+
+
+def get(url: str) -> bytes | None:
+    """The body of a public GET request; None if it fails."""
+    try:
+        with urllib.request.urlopen(url, timeout=60) as response:
+            return response.read()
+    except Exception as e:
+        print(f"open-prs: {url} failed: {e}", file=sys.stderr)
+        return None
+
+
+def forgejo_prs(repo: str) -> list | None:
+    """The open pull requests of `repo` on Forgejo, as {number, title, head: {sha}}; None if a page fails."""
+    out, page = [], 1
+    while True:
+        body = get(f"{FORGEJO}/api/v1/repos/{repo}/pulls?state=open&limit=50&page={page}")
+        if body is None:
+            return None
+        items = json.loads(body)
+        if not items:
+            return out
+        out += [{"number": f"forgejo!{p['number']}", "title": p["title"], "head": {"sha": p["head"]["sha"]},
+                 "diff": p["diff_url"]} for p in items]
+        page += 1
+
+
+def diff_files(diff: str) -> list[dict]:
+    """The changed files of a unified diff, as GitHub's API gives them: filename, status,
+    previous_filename and the added lines as `patch`."""
+    files = []
+    for block in re.split(r"(?m)^diff --git ", diff)[1:]:
+        m = re.match(r"a/(\S+) b/(\S+)", block)
+        if not m:
+            continue
+        status = ("added" if "\nnew file mode" in block else "removed" if "\ndeleted file mode" in block
+                  else "renamed" if m.group(1) != m.group(2) else "modified")
+        files.append({"filename": m.group(2), "status": status,
+                      "previous_filename": m.group(1) if status == "renamed" else None,
+                      "patch": "\n".join(l for l in block.splitlines() if l.startswith("+") and not l.startswith("+++"))})
+    return files
 
 
 def imported_files() -> set[str]:
@@ -62,13 +105,21 @@ def main() -> None:
     prs = gh(f"repos/{repo}/pulls?state=open&per_page=100")
     if prs is None:
         sys.exit("open-prs: cannot list the open pull requests")
+    on_forgejo = forgejo_prs(repo)
+    if on_forgejo is None:
+        sys.exit("open-prs: cannot list the open pull requests on Forgejo")
+    prs += on_forgejo
     cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
     todo = [p for p in prs if cache.get(str(p["number"]), {}).get("sha") != p["head"]["sha"]]
     print(f"{repo}: {len(prs)} open pull requests, {len(todo)} to fetch; GLCinLean imports "
           f"{len(files)} Tau Ceti files", file=sys.stderr)
 
     def fetch(p):
-        changed = gh(f"repos/{repo}/pulls/{p['number']}/files?per_page=100")
+        if "diff" in p:
+            body = get(p["diff"])
+            changed = None if body is None else diff_files(body.decode("utf-8", "replace"))
+        else:
+            changed = gh(f"repos/{repo}/pulls/{p['number']}/files?per_page=100")
         if changed is None:
             return str(p["number"]), None
         added = {m for f in changed for m in DECL.findall(
@@ -96,9 +147,9 @@ def main() -> None:
         touched = [(s, f) for s, f, old in c["files"] if f in files or old in files]
         named = [n for n in c["added"] if n.rsplit(".", 1)[-1] in ours]
         if touched or named:
-            found.append(((-len(named), -len(touched), p["number"]), p, touched, named))
+            found.append(((-len(named), -len(touched), str(p["number"])), p, touched, named))
     for _, p, touched, named in sorted(found, key=lambda x: x[0]):
-        print(f"#{p['number']}  {p['title']}")
+        print(f"{'' if str(p['number']).startswith('forgejo') else '#'}{p['number']}  {p['title']}")
         for n in named:
             print(f"    adds {n}, named like a declaration of GLCinLean")
         for s, f in touched:
@@ -106,7 +157,7 @@ def main() -> None:
     print(f"{len(found)} of {len(prs)} open pull requests touch what GLCinLean uses.")
     if failed:
         sys.exit(f"open-prs: the files of {len(failed)} pull requests could not be read: "
-                 f"{', '.join(sorted(failed, key=int))}; run again to fetch them")
+                 f"{', '.join(sorted(failed, key=str))}; run again to fetch them")
 
 
 if __name__ == "__main__":

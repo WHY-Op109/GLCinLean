@@ -338,6 +338,20 @@ expect "a worker with the phase review, switched off" rejects "could review: a" 
 expect "a worker without a list of phases" rejects "could review: a" reviewing "$w"
 expect "a worker with an empty list of phases" rejects "could review: a" reviewing "$w"'only = []'
 
+echo "== workers that set the self-tested label"
+selftested() {  # an area: fails with "no self_tested" unless tools/deploy-worker-targets.py gives its author workers `self_tested`
+  PYTHONDONTWRITEBYTECODE=1 python3 -c '
+import importlib.util, sys
+spec = importlib.util.spec_from_file_location("deploy", "tools/deploy-worker-targets.py")
+deploy = importlib.util.module_from_spec(spec); spec.loader.exec_module(deploy)
+deploy.SELF_TESTED_AREAS = {"AreaA"} if sys.argv[1] != "*" else {"*"}
+area = "AreaA" if sys.argv[1] == "*" else sys.argv[1]
+sys.exit(0 if deploy.self_tested_lines(area) == ["self_tested = true"] else "no self_tested")' "$1"
+}
+expect "an author worker of a self-tested area" accepts "" selftested AreaA
+expect "an author worker of another area" rejects "no self_tested" selftested AreaB
+expect "every worker when the areas are *" accepts "" selftested "*"
+
 echo "== scope cases"
 g="$tmp/scope"
 mkdir -p "$g/tools" "$g/GLCinLean" "$g/docs"
@@ -401,7 +415,7 @@ p="$tmp/plan"
 mkdir -p "$p/plans"
 printf "[[node]]\nid = 'A.a'\ndeps = ['B.b']\n" >"$p/plans/A.toml"
 printf "[[node]]\nid = 'B.b'\ndeps = ['A.a']\n" >"$p/plans/B.toml"
-expect "two module plans that import each other" rejects "cycle:" bash -c 'cd "$1" && python3 "$2"' _ "$p" "$root/tools/check-module-cycles.py"
+expect "two module plans that import each other" rejects "cycle:" repo --root "$p" cycles
 cat > "$tmp/reader.lean" <<'EOF'
 /-- The first. -/
 @[simp]

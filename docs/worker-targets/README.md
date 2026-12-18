@@ -20,7 +20,7 @@ The persistent workers of the Tau Ceti Worker on the workers' host. `STATUS.md` 
 - `followups.md`: a second target list, in the same format: follow-up pull requests that improve merged code of ours.
 - `followups.tsv`: the follow-up workers, in the format of `workers.tsv`; the area `*` lets a worker take items of every area.
 - `notes/followups.txt`: the `extra_roadmap_prompt` of the follow-up workers.
-- A persistent worker is an entry of the Worker's `workers.toml`, with the fields `agent`, `only`, `roadmap_only`, `roadmap_targets`, `extra_roadmap_prompt`, `author_model`, `author_effort` and `pace` (the Worker's `docs/workers.md`) and `full_quality` (its README). `tauceti workers apply --check` validates the file.
+- A persistent worker is an entry of the Worker's `workers.toml`, with the fields `agent`, `only`, `roadmap_only`, `roadmap_targets`, `extra_roadmap_prompt`, `author_model`, `author_effort` and `pace` (the Worker's `docs/workers.md`) `full_quality` and `self_tested` (its README). `tauceti workers apply --check` validates the file.
 
 ## Workers
 
@@ -35,7 +35,21 @@ The models and the efforts are in the table "Roles" of `prompts/task-session.md`
 
 We run no `maintenance` worker (removed from the host on 2026-12-16): its own phases (`bump`, `lint-repair`, `progress`, `overlap-fix`) are upkeep of Tau Ceti that this project does not need, and the author workers and `repair` cover our pull requests. To run it again, add an entry with `id = "why-op109-maintenance"`, `only = ["bump", "lint-repair", "progress", "overlap-fix"]` and the account (`tauceti workers add`), and let `retained_entry` of `tools/deploy-worker-targets.py` set its model as it does for `repair`.
 
-The session decides how many workers each area has, from the plan. An area gets at most as many workers as it has targets that can start now and touch different files, and the areas on the longest chains of the plan come first.
+The session decides how many workers each area has, from the plan. An area gets at most as many workers as it has targets that can start now and touch different files, and the areas on the longest chains of the plan come first. `tools/deploy-worker-targets.py` prints, for each item that can start or is in flight, the length of the longest chain of open items that wait on it, counted over all items and over the targets alone (without the notes). The Worker takes an area's items in file order (its `docs/target-lists.md`, "Selection"), so the script sends the Worker a copy of `targets.md` in which each area's items that can start come first, the longest chains first; `targets.md` itself keeps its order.
+
+**Self-tested.** The workers of the areas in `SELF_TESTED_AREAS` of `tools/deploy-worker-targets.py` have `self_tested = true` (the Worker's README): after their local verification (`lake build --iofail && lake test && lake lint`), their agents set Tau Ceti's label `self-tested` on our pull request, or post the author's comment `self-tested` when they cannot set it. Tau Ceti's `README.md` defines the label: it skips PR CI, which waits hours in a queue after each push; reviews, staging tests and the diff guards at admission still run, and a failed build removes the label. With `*` in `SELF_TESTED_AREAS`, every worker that pushes has the setting.
+
+## The target pass
+
+The planner's task 4 (`.claude/agents/planner.md`): make more items of `targets.md` startable. The session starts it when the monitor reports `IDLE`, when `tools/deploy-worker-targets.py` counts fewer than 15 eligible items, and after a `LANDED` event whose landings release notes or blocked items. It aims at about 25 eligible items when the mathematics allows, and never writes an item only to reach a number.
+1. Compare the list with Tau Ceti main, the open pull requests of Tau Ceti on GitHub and on Forgejo (`python3 tools/open-prs.py`), Mathlib and the roadmaps.
+2. Move a note under its area when the pull request it waits for is on main and its full statement can be written.
+3. Split a blocked item when part of it needs only work that is on main; write an item for a prerequisite that nobody writes, also from the branch that Tau Ceti kept of a closed pull request.
+4. Remove an item of `needs:` only with a clear mathematical reason that the item does not use it.
+5. Split work so that items that can start at the same time change different files, where the mathematics allows.
+6. For an area with new substantial work, write a draft of a Tau Ceti intention (Tau Ceti's `README.md`, "Roadmaps"); the owner posts it, since agents open no issue in TauCetiRoadmap.
+
+Each item follows Tau Ceti's guidance: it advances a specific roadmap target or a prerequisite that the target needs (Tau Ceti's `AGENTS.md`, "Before you write code"); it is one topic, and it needs only items on main, since Tau Ceti forbids stacked pull requests, also ones that carry an unmerged pull request's content (`AGENTS.md`); it fits the review size of `lake lint` (Tau Ceti's `README.md`); and it repeats no open pull request of anyone. A change of the meaning, the route or the provider of a plan node is a big change (`prompts/task-change.md`).
 
 ## Quota
 

@@ -78,6 +78,9 @@ CODEX_EFFORT = "high"
 PACE_CLAUDE = "0:90,100:90"
 LEAN_THREADS = "2"
 PROMPT_LIMIT = 4096
+# The areas whose workers set Tau Ceti's `self-tested` label after their local verification
+# (`self_tested`; "Workers" in docs/worker-targets/README.md); "*" is every worker that pushes.
+SELF_TESTED_AREAS = {"SchemeAndStackFoundations"}
 
 
 def host(command, data=None):
@@ -119,7 +122,7 @@ def author_entry(worker, area, enabled, targets_path, agent, followup=False):
         f'roadmap_only = "{"" if area == "*" else area}"',
         f"roadmap_targets = {json.dumps(targets_path)}",
         "full_quality = true",
-    ]
+    ] + self_tested_lines(area)
     notes = ROOT / "notes" / ("followups.txt" if followup else f"{area}.txt")
     if notes.exists():
         text = " ".join(notes.read_text().split())
@@ -139,6 +142,7 @@ def followup_repair_entry(prs):
         'only = ["rebase", "fix-ci", "fix"]',
         "auto_refresh = true",
         "full_quality = true",
+        *self_tested_lines(None),
         "ignore_quota = true",
         env_line(TAUCETI_PR=",".join(map(str, prs))),
     ]
@@ -158,6 +162,11 @@ def open_followup_prs(text):
         if m and json.loads(m.group(1)).get("id") in slugs and not queued:
             prs.append(pr["number"])
     return sorted(prs)
+
+
+def self_tested_lines(area):
+    """The `self_tested` line of a worker of `area`; `None` for the workers of no single area."""
+    return ["self_tested = true"] if "*" in SELF_TESTED_AREAS or area in SELF_TESTED_AREAS else []
 
 
 def env_line(**variables):
@@ -183,9 +192,68 @@ def retained_entry(block):
         return block
     agent = AGENT
     lines = [l for l in block.rstrip("\n").split("\n")
-             if not re.match(r"(agent|author_effort|author_model|pace|ignore_quota|env) =", l)] + ["ignore_quota = true"]
+             if not re.match(r"(agent|author_effort|author_model|pace|ignore_quota|env|self_tested) =", l)]
+    lines += self_tested_lines(None) + ["ignore_quota = true"]
     lines.append(env_line())
     return "\n".join(lines + model_lines(agent)) + "\n"
+
+
+def chains(text):
+    """For each item of the target list `text` that can start or is in flight, its area and the length of
+    the longest chain of open items that wait on it, the item included: counted over every open item,
+    and over the items above `## Notes (not targets)` only (the notes are items that the Worker does not
+    see). An item of `needs:` that is not in the list counts as landed."""
+    items, area, in_notes = {}, None, False
+    for line in text.splitlines():
+        if line.startswith("## "):
+            area, in_notes = line[3:].strip(), line.startswith("## Notes")
+            continue
+        m = re.match(r"- \[([ ~x])\] `([^`]+)`(.*)$", line)
+        if m:
+            need = re.search(r"needs: ([^;)]*)", m.group(3))
+            items[m.group(2)] = {"state": m.group(1), "area": area, "note": in_notes,
+                                 "needs": re.findall(r"`([^`]+)`", need.group(1)) if need else []}
+    waiting = {k: [u for u, v in items.items() if k in v["needs"] and u != k and v["state"] != "x"]
+               for k in items}
+
+    def length(k, notes, seen=()):
+        if k in seen:
+            return 0
+        users = [u for u in waiting[k] if notes or not items[u]["note"]]
+        return 1 + max((length(u, notes, seen + (k,)) for u in users), default=0)
+
+    ready = [k for k, v in items.items() if v["state"] != "x" and not v["note"]
+             and all(items.get(n, {"state": "x"})["state"] == "x" for n in v["needs"])]
+    return sorted(((length(k, True), length(k, False), k, items[k]["area"], items[k]["state"]) for k in ready),
+                  reverse=True)
+
+
+def by_chains(text):
+    """`text`, the target list, with the items that can start first in each area, the longest chains
+    first (`chains`): the Worker takes an area's items in file order (its `docs/target-lists.md`)."""
+    rank = {slug: (-total, -targets) for total, targets, slug, _, _ in chains(text)}
+    out, block = [], []
+
+    def flush():
+        key = lambda line: rank.get(re.match(r"- \[.\] `([^`]+)`", line).group(1), (1, 0))
+        first = sorted((l for l in block if re.match(r"- \[ \] `([^`]+)`", l)
+                        and re.match(r"- \[ \] `([^`]+)`", l).group(1) in rank), key=key)
+        out.extend(first + [l for l in block if l not in first])
+        block.clear()
+
+    in_area = False
+    for line in text.splitlines():
+        if line.startswith("## "):
+            flush()
+            in_area = not line.startswith("## Notes")
+            out.append(line)
+        elif in_area and line.startswith("- ["):
+            block.append(line)
+        else:
+            flush()
+            out.append(line)
+    flush()
+    return "\n".join(out) + ("\n" if text.endswith("\n") else "")
 
 
 def reviewing_workers(toml_text):
@@ -219,6 +287,8 @@ def main():
                 rows.append((worker, area, state == "on", AGENT, followup))
     lists = {False: "targets.md", True: "followups.md"}
     texts = {f: (ROOT / name).read_text() for f, name in lists.items() if (ROOT / name).exists()}
+    if False in texts:
+        texts[False] = by_chains(texts[False])
     for worker, area, enabled, _, followup in rows:
         areas = set(re.findall(r"(?m)^## ([A-Za-z0-9_-]+)\s*$", texts.get(followup, "")))
         if enabled and area != "*" and area not in areas:
@@ -252,6 +322,10 @@ def main():
         host(f"cat > {paths[f]}.{tmp}", text)
         summary = json.loads(host(f"{TAUCETI} _targets-inspect --file {paths[f]}.{tmp}"))["summary"]
         print(f"{lists[f]}:", summary)
+        if not f:
+            print("longest chains waiting on an item that can start (~ in flight); all items / targets only:")
+            for total, targets, slug, area, state in chains(text)[:15]:
+                print(f"  {total:2d} {targets:2d}  [{state}] {slug} ({area})")
     host(f"cat > {REMOTE_DIR}/workers.toml.{tmp}", new)
     # No pipe here: `host` stops the script when the check refuses the settings.
     print(host(f"{TAUCETI} workers --config {REMOTE_DIR}/workers.toml.{tmp} apply --check 2>&1").strip().splitlines()[-1])

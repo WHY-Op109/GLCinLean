@@ -13,7 +13,7 @@
 set -uo pipefail
 PROTECTED=(
   tools/check.sh tools/check-declarations.lean tools/check-repo.py tools/check-scope.sh
-  tools/check-module-cycles.py tools/pre-push.sh tools/test-checks.sh tools/formalization-v0.4.schema.json
+  tools/pre-push.sh tools/test-checks.sh tools/formalization-v0.4.schema.json
   tools/tracker .gitmodules
   lakefile.toml lakefile.lean lake-manifest.json lean-toolchain
   GLCinLean/Statement/ GLCinLean/Placeholder.lean

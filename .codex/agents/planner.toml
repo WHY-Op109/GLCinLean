@@ -1,5 +1,5 @@
 name = "planner"
-description = "Solves a problem that a writer hands over, proposes a big change of the plan, and runs the audit."
+description = "Solves a problem that a writer hands over, proposes a big change of the plan, runs the audit, and makes more targets of the Tau Ceti workers startable."
 model = "gpt-6.3-astra"
 model_reasoning_effort = "high"
 developer_instructions = """

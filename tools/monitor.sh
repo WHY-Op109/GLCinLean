@@ -6,6 +6,13 @@
 #     offline (a worker that workers.toml disables is not watched, and a worker that only
 #     repairs and finds nothing to repair is no event);
 #   - a pull request of ours is closed without a merge;
+#   - pull requests of ours have landed on Tau Ceti main (LANDED; the landings are read from the
+#     `Source-PR:` trailer and the target marker of the commits of main, and a marker with
+#     `"partial":true` is shown as partial; reported together, at most every LANDED_SECONDS);
+#   - a new tag of Tau Ceti (`main-YYYY-MM-DD` or `v…`) has its trusted cache and is ahead of the pin
+#     of lake-manifest.json (TAG): the session moves the pin;
+#   - for IDLE_SECONDS, at least a third of the enabled author workers have had nothing to author
+#     (IDLE): the planner's target pass of prompts/task-start.md;
 #   - a watched pull request is merged or closed;
 #   - the free disk space of the volume that holds the repository falls below MIN_FREE_GB (checked
 #     every DISK_SECONDS): the session then runs prompts/task-clean.md;
@@ -38,15 +45,15 @@
 #   tools/monitor.sh [OWNER/REPO#NUMBER ...]
 # The arguments are the watched pull requests that STATUS.md lists under "Monitor".
 # Environment: MONITOR_STATE (default .lake/monitor-state.json), POLL_SECONDS (default 900),
-# DAY_SECONDS (default 86400), TAUCETI (default tauceti): the command of the Worker; when the
-# workers run on another host, a local command that runs the Worker there. MIN_FREE_GB (default
+# DAY_SECONDS (default 86400), LANDED_SECONDS (default 7200), IDLE_SECONDS (default 10800).
+# The Worker is polled on the workers' host through HOST_SSH, never on this host. MIN_FREE_GB (default
 # 20): a move of the pins can need about 10 GB for a new Mathlib cache and a new Lean toolchain.
 # DISK_SECONDS (default 10800): the time between two checks of the free disk space.
 # WORKER_FAULT_MINUTES (default 30): the time that a fault of a worker must last. With 0, each
 # fault and each new start of a worker is an event at the first poll that shows it.
 # HOST_SSH (default empty): a command that runs its last argument as a shell command on the
-# workers' host, for example `ssh -o BatchMode=yes USER@HOST`. When it is empty, the memory and
-# the /tmp of the host are not checked. MIN_HOST_MEM_GB (default 8): the limit for MemAvailable
+# workers' host, for example `ssh -o BatchMode=yes USER@HOST`. When it is empty, the workers, the
+# memory and the /tmp of the host are not checked. MIN_HOST_MEM_GB (default 8): the limit for MemAvailable
 # minus Shmem of /proc/meminfo; a /tmp that is kept in memory counts in Shmem, and the kernel
 # cannot free it. MAX_HOST_TMP_PERCENT (default 90): the limit for the used part of /tmp.
 
@@ -66,6 +73,15 @@ except Exception:
 new = {"workers": {}, "prs": {}, "watched": {}, "manager": True, "disk_low": False,
        "disk_checked": 0, "host_mem_low": False, "host_tmp_low": False, "week_waits": [],
        "claude_week_high": False, "daily": time.time(),
+       # Landings of our pull requests: the newest commit time of Tau Ceti main that was read, the
+       # landings not yet reported, and the time of the last report.
+       "main_read": None, "landed": [], "landed_reported": 0,
+       # Tags of Tau Ceti: the names already handled, and the new ones whose trusted cache is
+       # awaited (name: [commit, first seen]).
+       "tags_seen": None, "tags_waiting": {},
+       # The first poll of the present row of polls in which many author workers had nothing to
+       # author, and whether that row has had its event.
+       "idle_since": None, "idle_reported": False,
        # The time of our newest known review on GitHub and on the host, and of the last check that
        # worked. Our reviewer ended on 2026-12-03, so the first run reports every later review.
        "review_posted": "2026-12-03T20:00:00Z", "review_round": 1796328000, "review_checked": time.time()}
@@ -146,8 +162,11 @@ def worker_persistent(w, prev, restarts, now, fault_seconds):
 
 # A failure of a command (network, GitHub) is not an event: the old state is kept.
 try:
-    tauceti = shlex.split(os.environ.get("TAUCETI", "tauceti"))
-    d = json.loads(run(tauceti + ["workers", "status", "--json"], 120))
+    # The Worker runs on the workers' host and only there: without HOST_SSH, nothing is polled.
+    host_ssh = shlex.split(os.environ.get("HOST_SSH", ""))
+    if not host_ssh:
+        raise RuntimeError("HOST_SSH is not set")
+    d = json.loads(run(host_ssh + ["$HOME/.local/bin/tauceti workers status --json"], 120))
     fault_seconds = float(os.environ.get("WORKER_FAULT_MINUTES", "30")) * 60
     workers = {}
     for w in d.get("workers", []):
@@ -163,6 +182,19 @@ try:
                                                         fault_seconds)
         events.extend(found)
     new["workers"] = workers
+    authors = [w for w in d.get("workers", []) if w.get("desired") != "stopped"
+               and "-author-" in w["id"] and "-author-followup-" not in w["id"]]
+    idle = [w for w in authors
+            if "the target list offers nothing" in str(w.get("failure_reason") or w.get("detail") or "")]
+    if authors and 3 * len(idle) >= len(authors):
+        new["idle_since"] = new["idle_since"] or time.time()
+        if (not new["idle_reported"] and time.time() - new["idle_since"]
+                >= float(os.environ.get("IDLE_SECONDS", "10800"))):
+            new["idle_reported"] = True
+            events.append(f"IDLE {len(idle)} of {len(authors)} author workers have had nothing to "
+                          "author for 3 hours: the planner's target pass (prompts/task-start.md)")
+    else:
+        new["idle_since"], new["idle_reported"] = None, False
     new["week_waits"] = sorted({w["agent"] for w in d.get("workers", [])
                                 if w.get("agent") in ("claude", "codex")
                                 and w.get("actual") == "waiting-quota"
@@ -188,6 +220,74 @@ try:
         if known and st == "CLOSED" and known.get(key, {}).get("state") != st:
             events.append(f"PR #{key} {st}: {p['title']}")
     new["prs"] = prs
+except Exception:
+    pass
+
+# Landings of our pull requests, from the evidence that Tau Ceti's merge queue writes into each
+# commit it lands on main: the trailer `Source-PR: TauCetiProject/TauCeti#N`, and the target marker,
+# whose `"partial":true` marks a landing that does not complete its item. They are reported together,
+# at most once every LANDED_SECONDS.
+try:
+    ours = set(new["prs"])
+    since = new["main_read"] or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    commits = json.loads(run(["gh", "api", "--paginate", "--slurp",
+                              f"repos/TauCetiProject/TauCeti/commits?sha=main&since={since}&per_page=100"], 120))
+    commits = [c for page in commits for c in page]
+    for c in commits:
+        message = c["commit"]["message"]
+        m = re.search(r"(?m)^Source-PR: TauCetiProject/TauCeti#(\d+)\s*$", message)
+        if not m or m.group(1) not in ours or any(x["pr"] == m.group(1) for x in new["landed"]):
+            continue
+        marker = re.search(r"tauceti-target:v1 (\{.*?\})-->", message)
+        target = json.loads(marker.group(1)) if marker else {}
+        new["landed"].append({"pr": m.group(1), "commit": c["sha"][:10], "id": target.get("id", "?"),
+                              "partial": bool(target.get("partial"))})
+    if commits:
+        new["main_read"] = max(c["commit"]["committer"]["date"] for c in commits)
+    elif not new["main_read"]:
+        new["main_read"] = since
+    if new["landed"] and time.time() - new["landed_reported"] >= float(
+            os.environ.get("LANDED_SECONDS", "7200")):
+        events.append("LANDED " + ", ".join(
+            f"#{x['pr']} {x['id']}{' (partial)' if x['partial'] else ''}" for x in new["landed"])
+            + ": mark the items of docs/worker-targets/targets.md (prompts/task-start.md)")
+        new["landed"], new["landed_reported"] = [], time.time()
+except Exception:
+    pass
+
+# New tags of Tau Ceti (nightly `main-YYYY-MM-DD` and toolchain `v…`). A new tag waits until its
+# trusted cache is ready, for at most three days; then it is an event when it is ahead of our pin.
+try:
+    out = run(["git", "ls-remote", "--tags", "https://github.com/TauCetiProject/TauCeti",
+               "refs/tags/main-*", "refs/tags/v*"], 120)
+    tags = {}
+    for line in out.splitlines():
+        sha, ref = line.split("\t")
+        name = ref.removeprefix("refs/tags/").removesuffix("^{}")
+        if ref.endswith("^{}") or name not in tags:
+            tags[name] = sha
+    if tags:
+        if new["tags_seen"] is None:
+            new["tags_seen"] = sorted(tags)
+        for name in sorted(set(tags) - set(new["tags_seen"]) - set(new["tags_waiting"])):
+            new["tags_waiting"][name] = [tags[name], time.time()]
+        manifest = json.load(open("lake-manifest.json"))
+        pin = next(p["rev"] for p in manifest["packages"] if p["name"] == "TauCeti")
+        for name, (sha, first) in list(new["tags_waiting"].items()):
+            toolchain = run(["gh", "api", f"repos/TauCetiProject/TauCeti/contents/lean-toolchain?ref={sha}",
+                             "-H", "Accept: application/vnd.github.raw"], 60).strip()
+            tc = toolchain.replace("/", "--").replace(":", "---")
+            url = (f"https://trusted-cache.taucetiproject.org/revisions/TauCetiProject/TauCeti/tc/"
+                   f"{tc}/{sha}.jsonl")
+            code = run(["curl", "-s", "-o", "/dev/null", "-w", "%{http_code}", url], 60).strip()
+            if code == "200" or time.time() - first > 3 * 86400:
+                status = json.loads(run(["gh", "api", f"repos/TauCetiProject/TauCeti/compare/{pin}...{sha}",
+                                         "--jq", "{status: .status}"], 60))["status"]
+                del new["tags_waiting"][name]
+                new["tags_seen"] = sorted(set(new["tags_seen"]) | {name})
+                if code == "200" and status == "ahead":
+                    events.append(f"TAG {name} ({sha[:10]}, {toolchain}) has its trusted cache and is "
+                                  "ahead of our pin: move the pin (prompts/task-start.md)")
 except Exception:
     pass
 

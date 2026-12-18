@@ -23,6 +23,9 @@ with one of these checks:
                     `alignment.statements` has one entry for each node of the plan of the
                     statement (plans/GLCinLean/Statement/), with the node's source, its module and
                     its status
+    cycles          no two module plans of plans/ import each other, directly or through others: a
+                    module plan becomes one Lean file, and Lean allows no cyclic import;
+                    `lake exe tracker lint` checks cycles between nodes only
     warnings        the build log ARG has no warning for a file of this repository, apart from the
                     one `sorry` of the main theorem
 
@@ -504,10 +507,45 @@ def check_warnings(root: str, log: str) -> list[str]:
     return failures
 
 
+# --- cycles ---------------------------------------------------------------------------------------
+
+
+def check_cycles(root: str) -> list[str]:
+    import tomllib
+    nodes = {}
+    for d, _, fs in os.walk(os.path.join(root, "plans")):
+        for f in fs:
+            if f.endswith(".toml"):
+                p = os.path.relpath(os.path.join(d, f), root)
+                for n in tomllib.load(open(os.path.join(root, p), "rb")).get("node", []):
+                    nodes[n["id"]] = (p, n.get("deps", []))
+    graph = {p: set() for p, _ in nodes.values()}
+    for p, deps in nodes.values():
+        graph[p].update(nodes[d][0] for d in deps if d in nodes and nodes[d][0] != p)
+
+    def reach(f):
+        seen, todo = set(), list(graph[f])
+        while todo:
+            v = todo.pop()
+            if v not in seen:
+                seen.add(v)
+                todo.extend(graph[v])
+        return seen
+
+    r = {f: reach(f) for f in graph}
+    groups = sorted({tuple(sorted(g for g in r if f in r[g] and g in r[f])) for f in r if f in r[f]})
+    out = []
+    for group in groups:
+        edges = [f"{i} -> {d}" for i, (p, deps) in sorted(nodes.items()) for d in deps
+                 if p in group and d in nodes and nodes[d][0] in group and nodes[d][0] != p]
+        out.append(f"cycle: {', '.join(group)}: remove one of the dependencies {'; '.join(edges)}")
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", default=".")
-    ap.add_argument("check", choices=["source", "hidden", "imports", "paths", "roles", "formalization", "warnings"])
+    ap.add_argument("check", choices=["source", "hidden", "imports", "paths", "roles", "cycles", "formalization", "warnings"])
     ap.add_argument("arg", nargs="?")
     a = ap.parse_args()
     root = os.path.abspath(a.root)
@@ -519,6 +557,7 @@ def main() -> int:
         "imports": lambda: check_imports(root),
         "paths": lambda: check_paths(root),
         "roles": lambda: check_roles(root),
+        "cycles": lambda: check_cycles(root),
         "formalization": lambda: check_formalization(root, a.arg),
         "warnings": lambda: check_warnings(root, a.arg),
     }[a.check]()
