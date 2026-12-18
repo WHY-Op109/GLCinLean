@@ -258,7 +258,7 @@ except Exception:
 try:
     lists = "".join(open(p, encoding="utf-8").read() for p in (
         "docs/worker-targets/targets.md", "docs/worker-targets/followups.md"))
-    states = {m.group(2): m.group(1) for m in re.finditer(r"(?m)^- \[(.)\] `([^`]+)`", lists)}
+    states = {m.group(2): m.group(1) for m in re.finditer(r"(?m)^- \[(.)\] \x60([^\x60]+)\x60", lists)}
     pages = json.loads(run(["gh", "api", "--paginate", "--slurp",
                             "search/issues?q=repo:TauCetiProject/TauCeti+is:pr+is:open+author:@me&per_page=100"], 120))
     opened = []
