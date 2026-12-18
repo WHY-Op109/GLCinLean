@@ -18,9 +18,9 @@ public import GLCinLean.Placeholder
 /-!
 # Counterexample to the detection criterion of [CompactGeneration] §1.2.2
 
-[CompactGeneration] §1.2.2 claims that, for a cocomplete DG category C and a set of objects
-c_α of C, the condition "Hom(c_α, c) = 0 for all α implies c = 0" is equivalent to the condition
-that no proper full cocomplete DG subcategory of C contains every c_α. Here Hom is the
+[CompactGeneration] (`arXiv:1112.2402v8`) §1.2.2 claims that, for a cocomplete DG category C and a
+set of objects c_α of C, the condition "Hom(c_α, c) = 0 for all α implies c = 0" is equivalent to
+the condition that no proper full cocomplete DG subcategory of C contains every c_α. Here Hom is the
 degree-0 cohomology of the mapping complex ([CompactGeneration] §1.1.7), that is, Hom in the
 homotopy category. The paper gives no proof.
 
@@ -38,6 +38,11 @@ category of the field ℂ.
 * `GLCinLean.Counterexamples.derivedCategory_isZero_of_forall_shift_single_hom_eq_zero`: the
   repaired statement for ℂ: an object of the derived category of ℂ-vector spaces such that every
   morphism to it from every integer shift of ℂ is zero is a zero object.
+
+## References
+
+* [CompactGeneration] V. Drinfeld and D. Gaitsgory, *Compact generation of the category of
+  D-modules on the stack of G-bundles on a curve*, `arXiv:1112.2402v8`.
 -/
 
 public section
@@ -46,10 +51,10 @@ namespace GLCinLean.Counterexamples
 
 open CategoryTheory Limits
 
-/-- **The degree-0 Hom from ℂ does not see ℂ⟦1⟧.** Counterexample to a step of the false claim
-of [CompactGeneration] §1.2.2, with Hom as in [CompactGeneration] §1.1.7: the step of the
-standard argument that the full subcategory of the objects c with Hom(c, y) = 0 is stable, so
-closed under shifts.
+/-- **The degree-0 Hom from ℂ does not see ℂ⟦1⟧.** Counterexample to a step of the false claim of
+[CompactGeneration] (`arXiv:1112.2402v8`) §1.2.2, with Hom as in [CompactGeneration] §1.1.7: the
+step of the standard argument that the full subcategory of the objects c with Hom(c, y) = 0 is
+stable, so closed under shifts.
 
 The field is ℂ, which is algebraically closed and of characteristic 0, as [CompactGeneration] §0.1
 assumes. The category is Mathlib's `DerivedCategory (ModuleCat ℂ)`,
@@ -104,13 +109,13 @@ theorem derivedCategory_not_isZero_shift_and_hom_single_eq_zero :
     rw [Abelian.Ext.zero_hom] at h
     exact (Equiv.apply_symm_apply _ f).symm.trans h
 
-/-- **The shifts of ℂ detect zero** in the derived category of ℂ-vector spaces: the repaired form
-of the detection criterion of [CompactGeneration] §1.2.2 for the family {ℂ}, with every integer
-shift of ℂ tested. For any choice of the derived category of `ModuleCat ℂ`, an object E such that
-every morphism ℂ⟦n⟧ ⟶ E is zero, for every n ∈ ℤ, is a zero object. Here ℂ is ℂ in degree 0,
-`(DerivedCategory.singleFunctor (ModuleCat ℂ) 0).obj (ModuleCat.of ℂ ℂ)`. The category is the
-homotopy category of the paper's DG category Vect over ℂ, a reformulation for the reason given in
-`derivedCategory_not_isZero_shift_and_hom_single_eq_zero`. -/
+/-- **The shifts of ℂ detect zero** in the derived category of ℂ-vector spaces: the repaired form of
+the detection criterion of [CompactGeneration] (`arXiv:1112.2402v8`) §1.2.2 for the family {ℂ}, with
+every integer shift of ℂ tested. For any choice of the derived category of `ModuleCat ℂ`, an object
+E such that every morphism ℂ⟦n⟧ ⟶ E is zero, for every n ∈ ℤ, is a zero object. Here ℂ is ℂ in
+degree 0, `(DerivedCategory.singleFunctor (ModuleCat ℂ) 0).obj (ModuleCat.of ℂ ℂ)`. The category is
+the homotopy category of the paper's DG category Vect over ℂ, a reformulation for the reason given
+in `derivedCategory_not_isZero_shift_and_hom_single_eq_zero`. -/
 theorem derivedCategory_isZero_of_forall_shift_single_hom_eq_zero
     [HasDerivedCategory (ModuleCat.{0} ℂ)] (E : DerivedCategory (ModuleCat.{0} ℂ))
     (h : ∀ (n : ℤ)

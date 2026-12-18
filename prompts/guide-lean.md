@@ -5,7 +5,7 @@
 Follow Mathlib's [documentation style](https://mathlib.org/contribute/doc.html), and:
 - every definition has a doc comment;
 - mathematics is written in plain text with Unicode symbols, and LaTeX (`$ … $` inline, `$$ … $$` displayed) only for a formula that plain text cannot show clearly; Lean names are in backticks;
-- a doc comment that uses a paper cites its bracketed key of `docs/references.bib` and the paper's own numbering;
+- a doc comment that uses a paper cites its bracketed key of `docs/references.bib` and the paper's own numbering (section, theorem, printed equation number), and gives at its first citation of the paper the persistent identifier of `docs/references.bib` in backticks: the arXiv number with its version (`arXiv:1608.00284v7`), a DOI (`doi:10.1007/…`), a zbMATH number, or for an author's draft its URL and date. A module doc comment that cites papers ends with a section "References", one item per key: `* [Key] Authors, *Title*, identifier.` A citation never names a file of this project, such as a TeX file of `references/papers/` and its line, or a TeX label; `tools/tex-locator.awk` gives the paper's number for a TeX line, and `tools/check-repo.py` refuses such paths;
 - a doc comment states the mathematics so that it matches the Lean code exactly: every hypothesis, including type classes with mathematical content, the same strength of conclusion, the same order of quantifiers, and the same degenerate cases;
 - each difference from the paper is recorded in the declaration's doc comment, with its kind (correction, reading, restriction, reformulation or generalization) and the reason. The module doc comment of the root file `GLCinLean.lean` lists, one item each, every difference that affects the statement, including those in the library definitions that the statement uses;
 - the doc comment of a placeholder states the object it stands for;
@@ -31,7 +31,6 @@ Follow Mathlib's [documentation style](https://mathlib.org/contribute/doc.html),
 
 - An error or a gap found in a paper, and a claim that is given up as too hard, is recorded in the module doc comment of the root file `GLCinLean.lean`, under "Errors and gaps found in the sources" or "Not formalized". Its node is marked `wrong` as `prompts/guide-plan.md` says.
 - An entry under "Errors and gaps found in the sources" has this form. Its first line gives the paper's key and number, the kind of the problem (a false claim, a missing proof or a misprint), and what the paper claims. Below it come these items, each only when it has content:
-  - "Source location": the TeX file and line of the claim, as `references/papers/<id>v<version>/src/<file>.tex:<line>` (`tools/tex-locator.awk` gives the paper's number for a line);
   - "Problem": why the claim is false, or what is missing;
   - "Counterexample": the smallest case where a false claim fails;
   - "Lean counterexample": the theorem that proves it, or, until it is written, its plan node;

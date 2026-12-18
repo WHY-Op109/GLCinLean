@@ -260,6 +260,9 @@ EOF
 printf 'main-theorem: Test.main\nsorry-declarations: 1\nsorry-definitions: 0\naxioms-used: propext sorryAx\nmain-theorem-axioms: propext sorryAx\nstatement-placeholders: Test.P\n' >"$f/decl.out"
 mkdir -p "$f/plans/GLCinLean/Statement"
 printf '[[node]]\nid = "Test.P"\nsource = "[GLC1] §1"\n\n[[node]]\nid = "Test.main"\nsource = "[GLC1] Conj. 2"\n' >"$f/plans/GLCinLean/Statement/S.toml"
+printf '/-- [GLys] §7.1.3 (`references/papers/1608.00284v7/src/text.tex:5343`). -/\n' >"$f/GLCinLean/Cite.lean"
+mkdir -p "$f/plans/GLCinLean/Counterexamples"
+printf '[[node]]\nid = "Test.Q"\nsource = "[GLys] §7.1.3 (text.tex:5343)"\n' >"$f/plans/GLCinLean/Counterexamples/Cite.toml"
 git -C "$f" add -A
 printf 'Hidden \xe2\x80\xae in a new file.\n' >"$f/docs/new.md"
 source_out="$tmp/source.out"
@@ -292,6 +295,9 @@ expect "a path relative to its folder that does not exist there" rejects "docs/y
 repo --root "$f" paths >"$tmp/paths.out" 2>&1
 expect "an existing path is not reported" accepts "GLCinLean/A.lean\` does not exist" out "$tmp/paths.out" 0
 expect "a path in an indented code block is not reported" accepts "in-a-block.py" out "$tmp/paths.out" 0
+expect "a local paper path in a Lean doc comment" rejects "GLCinLean/Cite.lean:1: cites a local paper file" repo --root "$f" paths
+expect "a TeX line in a source field of the plan" rejects "plans/GLCinLean/Counterexamples/Cite.toml:3: the \`source\` field cites" repo --root "$f" paths
+expect "a citation by key and number is not reported" accepts "plans/GLCinLean/Statement/S.toml" out "$tmp/paths.out" 0
 expect "a key that the schema does not know" rejects "the key \`project.relationshp\` is not in the schema" repo --root "$f" formalization "$f/decl.out"
 expect "axioms that differ from the build" rejects "\`status.axioms\` is ['propext']" repo --root "$f" formalization "$f/decl.out"
 expect "a sorry count that differs from the build" rejects "\`status.sorry_count\` is 0" repo --root "$f" formalization "$f/decl.out"
