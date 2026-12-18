@@ -196,9 +196,6 @@ instead.
 
 ## References
 
-The papers that "Errors and gaps found in the sources" cites, at the version consulted
-(`docs/references.bib`):
-
 * [RaskinCPSI] S. Raskin, *Chiral principal series categories I: finite dimensional
   calculations*, author's version of 5 September 2018, https://samraskin.net/cpsi.pdf.
 * [RaskinCPSII] S. Raskin, *Chiral principal series categories II: the factorizable Whittaker
@@ -228,4 +225,11 @@ The papers that "Errors and gaps found in the sources" cites, at the version con
 * [GRQCoh] D. Gaitsgory and N. Rozenblyum, *A Study in Derived Algebraic Geometry, Chapter I.3:
   Quasi-coherent sheaves on prestacks*, author's chapter of 8 January 2016,
   https://people.mpim-bonn.mpg.de/gaitsgde/GL/QCohBook.pdf.
+* [AGKRRV] D. Arinkin, D. Gaitsgory, D. Kazhdan, S. Raskin, N. Rozenblyum and Y. Varshavsky,
+  *The stack of local systems with restricted variation and geometric Langlands theory with
+  nilpotent singular support*, `arXiv:2010.01906v2`.
+* [LurieHA] J. Lurie, *Higher Algebra*, author's version of 18 September 2017,
+  https://www.math.ias.edu/~lurie/papers/HA.pdf.
+* [HottaTakeuchiTanisaki] R. Hotta, K. Takeuchi and T. Tanisaki, *D-Modules, Perverse Sheaves,
+  and Representation Theory*, Progress in Mathematics 236, `doi:10.1007/978-0-8176-4523-6`.
 -/

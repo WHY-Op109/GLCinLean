@@ -261,6 +261,7 @@ printf 'main-theorem: Test.main\nsorry-declarations: 1\nsorry-definitions: 0\nax
 mkdir -p "$f/plans/GLCinLean/Statement"
 printf '[[node]]\nid = "Test.P"\nsource = "[GLC1] §1"\n\n[[node]]\nid = "Test.main"\nsource = "[GLC1] Conj. 2"\n' >"$f/plans/GLCinLean/Statement/S.toml"
 printf '/-- [GLys] §7.1.3 (`references/papers/1608.00284v7/src/text.tex:5343`). -/\n' >"$f/GLCinLean/Cite.lean"
+printf '/-- [GLys] (`arXiv:1608.00284v7`) §7.1.3. -/\n/-- [HottaTakeuchiTanisaki] (`doi:10.1007/978-0-8176-4523-6`) Theorem 4.6.3. -/\n' >"$f/GLCinLean/CiteGood.lean"
 mkdir -p "$f/plans/GLCinLean/Counterexamples"
 printf '[[node]]\nid = "Test.Q"\nsource = "[GLys] §7.1.3 (text.tex:5343)"\n' >"$f/plans/GLCinLean/Counterexamples/Cite.toml"
 git -C "$f" add -A
@@ -298,6 +299,8 @@ expect "a path in an indented code block is not reported" accepts "in-a-block.py
 expect "a local paper path in a Lean doc comment" rejects "GLCinLean/Cite.lean:1: cites a local paper file" repo --root "$f" paths
 expect "a TeX line in a source field of the plan" rejects "plans/GLCinLean/Counterexamples/Cite.toml:3: the \`source\` field cites" repo --root "$f" paths
 expect "a citation by key and number is not reported" accepts "plans/GLCinLean/Statement/S.toml" out "$tmp/paths.out" 0
+expect "a Lean citation with an arXiv identifier is not reported" accepts "GLCinLean/CiteGood.lean:1:" out "$tmp/paths.out" 0
+expect "a Lean citation with a DOI is not reported" accepts "GLCinLean/CiteGood.lean:2:" out "$tmp/paths.out" 0
 expect "a key that the schema does not know" rejects "the key \`project.relationshp\` is not in the schema" repo --root "$f" formalization "$f/decl.out"
 expect "axioms that differ from the build" rejects "\`status.axioms\` is ['propext']" repo --root "$f" formalization "$f/decl.out"
 expect "a sorry count that differs from the build" rejects "\`status.sorry_count\` is 0" repo --root "$f" formalization "$f/decl.out"

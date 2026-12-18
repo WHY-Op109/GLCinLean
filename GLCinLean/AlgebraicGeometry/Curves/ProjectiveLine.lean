@@ -49,7 +49,7 @@ So ℙ¹_R shows that the groupoid of theta characteristics is not empty in gene
 ## References
 
 * [GLC1] D. Gaitsgory and S. Raskin, *Proof of the geometric Langlands conjecture I:
-  construction of the functor*, §1.3.2.
+  construction of the functor*, `arXiv:2405.03599v3`, §1.3.2.
 -/
 
 @[expose] public section

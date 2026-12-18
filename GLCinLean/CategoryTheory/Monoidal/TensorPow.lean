@@ -94,7 +94,7 @@ library; the import `Mathlib.CategoryTheory.Monoidal.Types.Basic` serves only th
 ## References
 
 * [GLys] D. Gaitsgory and S. Lysenko, *Parameters and duality for the metaplectic geometric
-  Langlands theory*, §1.4.2.
+  Langlands theory*, `arXiv:1608.00284v7`, §1.4.2.
 -/
 
 @[expose] public section

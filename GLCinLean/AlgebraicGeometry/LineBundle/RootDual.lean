@@ -47,7 +47,7 @@ definition by the property needs no such fact.
 ## References
 
 * [GLys] D. Gaitsgory and S. Lysenko, *Parameters and duality for the metaplectic geometric
-  Langlands theory*, arXiv:1608.00284v7, §1.4.2.
+  Langlands theory*, `arXiv:1608.00284v7`, §1.4.2.
 -/
 
 @[expose] public section

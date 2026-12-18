@@ -14,9 +14,9 @@ with one of these checks:
                     linter and the declaration check see every file
     paths           each repository path in backticks in a tracked Markdown file exists; a path in
                     git history is written `commit:path`; and no citation in the Lean files of
-                    GLCinLean/ or in a `source` field of plans/ names a local paper file
-                    (`references/papers/`) or a TeX line (`file.tex:123`): a citation gives the
-                    paper's identifier and its own numbering (prompts/guide-lean.md)
+                    GLCinLean/ or in a `source` field of plans/ and plans-proof/ names a local paper
+                    file (`references/papers/`) or a TeX line (`file.tex:123`): a citation gives
+                    the paper's identifier and its own numbering (prompts/guide-lean.md)
     roles           the model and effort of each role in the table "Roles" of prompts/task-session.md
                     are those of the files that Claude Code, Codex and the worker script read, and
                     .codex/config.toml sets the standard speed
@@ -317,7 +317,9 @@ LOCAL_CITATION = re.compile(r"references/papers/|\.tex:\d")
 
 
 def check_citations(root: str) -> list[str]:
-    """No citation names a git-ignored paper file or a TeX line, which a reader cannot open."""
+    """No citation in the Lean files of GLCinLean/ and GLCinLean.lean, or in a `source` field of
+    plans/ and plans-proof/, names a git-ignored paper file or a TeX line, which a reader cannot
+    open."""
     failures = []
     why = ("cites a local paper file or a TeX line. Cite the paper's key, its identifier of "
            "docs/references.bib and its own numbering (prompts/guide-lean.md).")
