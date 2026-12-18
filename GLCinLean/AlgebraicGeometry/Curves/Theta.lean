@@ -37,9 +37,9 @@ the conversion for square roots of any invertible sheaf L
 ## References
 
 * [GLC1] D. Gaitsgory and S. Raskin, *Proof of the geometric Langlands conjecture I:
-  construction of the functor*, §1.3.2.
+  construction of the functor*, `arXiv:2405.03599v3`, §1.3.2.
 * [GLC2] D. Arinkin et al., *Proof of the geometric Langlands conjecture II: Kac-Moody
-  localization and the FLE*, §1.1.1.
+  localization and the FLE*, `arXiv:2405.03648v3`, §1.1.1.
 -/
 
 @[expose] public section

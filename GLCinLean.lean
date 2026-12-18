@@ -94,37 +94,32 @@ comment records the difference with its reason.
 ### Errors and gaps found in the sources
 
 Each entry names the paper, its number and the kind of the problem (a false claim, a missing proof
-or a misprint), and says what the paper claims. Below it: the line of the TeX where the claim is
-stated, the problem, for a false claim a counterexample and the Lean theorem that proves it (or its
-plan node until it is written), and the repair: what this project uses instead.
+or a misprint), and says what the paper claims; "References" below gives each paper's persistent
+identifier. Below it: the problem, for a false claim a counterexample and the Lean theorem that
+proves it (or its plan node until it is written), and the repair: what this project uses
+instead.
 
 * [RaskinCPSI] §6.10, a missing proof: the factorization functors of the category C_{X^I} are
   equivalences over the disjoint locus.
-  - Source location: `references/papers/RaskinCPSI-2018-09-05/src/cpsi.tex:1811`.
   - Problem: the proof is one sentence ("a cofinality argument"). It interchanges a tensor product
     of categories with two limits. This interchange holds for a compactly generated rigid category C
     (Lemma 6.18.1); for another category the source has no proof.
 * [RaskinCPSI] Corollary 6.18.2, a missing proof: C_{X^I} is self-dual as a module category over the
   D-modules on X^I.
-  - Source location: `references/papers/RaskinCPSI-2018-09-05/src/cpsi.tex:1945`.
   - Problem: there is no proof. Dualizability follows from Lemma 6.18.1; the pairing and its
     perfectness do not.
 * [RaskinCPSII] Lemma 9.8.1 and Appendix A.5, Step 2, a missing proof: Lemma 9.8.1 for a general
   curve reduces to the case of the affine line.
-  - Source location: `references/papers/RaskinCPSII-2018-09-05/src/cpsii-excerpt.tex:198`
-    and `:362`.
   - Problem: the reduction is one sentence, which invokes étale descent for sheaves of categories.
     The source does not carry out this descent for the categories over the powers of the curve.
 * [IndCoh] Theorem 5.6.3, a missing proof: the functor IndCoh on the correspondences of DG schemes
   almost of finite type has a natural right-lax symmetric monoidal structure.
-  - Source location: `references/papers/1105.4857v7/src/IndCohtext.tex:4318`.
   - Problem: it is stated without proof. The symmetric monoidal structure of the !-tensor product
     rests on it.
 * [DG2] §§5.2.1–5.2.3, a missing proof: the paper takes as known the de Rham direct image of
   D-modules along a quasi-compact map of DG schemes locally almost of finite type, and the functor
   of ∞-categories on the correspondences of schemes that holds the direct images, the !-pullbacks
   and their base change together.
-  - Source location: `references/papers/1108.5351v3/src/Finiteness.tex:4753` and `:4900`.
   - Problem: the direct image is quoted from the classical theory; the introduction of §5 calls this
     material well known at the level of triangulated categories. The functor on correspondences is
     used without a construction: §5.2.3 states that the literature had no reference for it when the
@@ -132,12 +127,10 @@ plan node until it is written), and the repair: what this project uses instead.
     along a general map to a later work (Introduction, §0.3).
 * [OneAffineness] Theorem 2.6.3, Step 2 of its proof (§12.1.2), a missing proof: Z_dR is 1-affine
   for every scheme Z of finite type.
-  - Source location: `references/papers/1306.4304v4/src/oneaffine.tex:5326`.
   - Problem: the proof leaves the gluing step over a finite affine open cover to the reader.
 * [CompactGeneration] §§1.1.7 and 1.2.2, a false claim: a family of objects generates the category,
   as a full stable subcategory closed under small colimits, exactly when degree-zero Hom from the
   family detects zero.
-  - Source location: `references/papers/1112.2402v8/src/DBunG.tex:1229` and `:1263`.
   - Problem: the degree-zero Hom does not see the shifts of the members. For a family of compact
     objects, the detection criterion agrees with stable generation when it tests every integer shift
     of every member.
@@ -159,7 +152,6 @@ plan node until it is written), and the repair: what this project uses instead.
   of the spherical category whose total cohomology is a projective module over the coefficient
   ring, makes the category of the representations of the group scheme of Proposition 11.1 on
   finitely generated projective modules a rigid tensor category.
-  - Source location: `references/papers/math-0401222v5/src/Satake.tex:3456`.
   - Problem: there is no proof: no evaluation map, no coevaluation map and no triangle identity.
     Over a field, every object of the spherical category has projective total cohomology. For a
     field of characteristic 0, [MV] §7 obtains rigidity from [DeligneMilne] Proposition 1.20
@@ -168,7 +160,6 @@ plan node until it is written), and the repair: what this project uses instead.
     directly, without [DeligneMilne] Proposition 1.20.
 * [GLys] §7.1.3, a false claim: the prestacks 𝔏⁺(Z) and 𝔏(Z) of arcs and loops over the Ran space
   are factorization prestacks for every prestack Z.
-  - Source location: `references/papers/1608.00284v7/src/text.tex:5343`.
   - Problem: this needs that Z sends the disjoint union of two affine schemes to the product of its
     values, because the disc of the union of two disjoint points is the disjoint union of the two
     discs, which is one affine scheme.
@@ -178,17 +169,14 @@ plan node until it is written), and the repair: what this project uses instead.
     for the full claim (`plans/GLCinLean/Counterexamples/GLys.toml`).
   - Repair: the condition that [GLC2] §§B.3.2 and B.4.1 state; planned as (3) of
     `GLCinLean.LoopGroups.RanLoopGroup` (`plans/GLCinLean/AlgebraicGeometry/LoopGroups/Ran.toml`).
-* [GLC1] §1.2.2, a misprint: the display (e:spec Loc) prints the spectral localization functor as
+* [GLC1] §1.2.2, a misprint: the display (1.2) prints the spectral localization functor as
   Loc_Ǧ^spec : Rep(Ǧ) → QCoh(LS_Ǧ).
-  - Source location: `references/papers/2405.03599v3/src/functor.tex:1440`.
-  - Problem: the next paragraph (`:1446`) says that its source Rep(Ǧ)_Ran is compactly generated,
-    Theorem 1.2.4 (`:1460`) lets the action of Rep(Ǧ)_Ran factor through it, and the cited
-    [GaitsgoryOutline] §4.3.3 (`references/papers/1302.2506v3/src/outline.tex:2968`) defines it on
-    QCoh((pt/Ǧ)_Ran) = Rep(Ǧ)_Ran.
+  - Problem: the next paragraph says that its source Rep(Ǧ)_Ran is compactly generated, Theorem
+    1.2.4 lets the action of Rep(Ǧ)_Ran factor through it, and the cited [GaitsgoryOutline] §4.3.3
+    defines it on QCoh((pt/Ǧ)_Ran) = Rep(Ǧ)_Ran.
   - Repair: Loc_Ǧ^spec : Rep(Ǧ)_Ran → QCoh(LS_Ǧ), as `GLCinLean.Statement.Loc` has it.
 * [GRQCoh] §1.1.3, a misprint: for a map f : Y′ → Y of prestacks, the last display of the section
   (page 4 of the PDF) prints "f^* : QCoh(Y′) → QCoh(Y)".
-  - Source location: `references/papers/GRQCoh-2016-01-08/src/QCohBook.tex:243`.
   - Problem: the definition before it, a functor on the opposite of the prestacks, and the formula
     of §1.1.4 give f^* : QCoh(Y) → QCoh(Y′), as [IndCoh] §0.6.7 has it.
   - Repair: f^* : QCoh(Y) → QCoh(Y′).
@@ -205,4 +193,43 @@ plan node until it is written), and the repair: what this project uses instead.
   are not formalized for the holonomic modules that are not regular, nor for the bounded
   complexes with holonomic cohomology that is not regular: nothing here uses the de Rham complex
   of such a module or complex.
+
+## References
+
+* [RaskinCPSI] S. Raskin, *Chiral principal series categories I: finite dimensional
+  calculations*, author's version of 5 September 2018, https://samraskin.net/cpsi.pdf.
+* [RaskinCPSII] S. Raskin, *Chiral principal series categories II: the factorizable Whittaker
+  category*, author's version of 5 September 2018, https://www.samraskin.net/cpsii.pdf.
+* [IndCoh] D. Gaitsgory, *Ind-coherent sheaves*, `arXiv:1105.4857v7`.
+* [DG2] V. Drinfeld and D. Gaitsgory, *On some finiteness questions for algebraic stacks*,
+  `arXiv:1108.5351v3`.
+* [Crystals] D. Gaitsgory and N. Rozenblyum, *Crystals and D-modules*, `arXiv:1111.2087v4`.
+* [OneAffineness] D. Gaitsgory, *Sheaves of categories and the notion of 1-affineness*,
+  `arXiv:1306.4304v4`.
+* [CompactGeneration] V. Drinfeld and D. Gaitsgory, *Compact generation of the category of
+  D-modules on the stack of G-bundles on a curve*, `arXiv:1112.2402v8`.
+* [MV] I. Mirković and K. Vilonen, *Geometric Langlands duality and representations of algebraic
+  groups over commutative rings*, `arXiv:math/0401222v5`.
+* [DeligneMilne] P. Deligne and J. S. Milne, *Tannakian categories*, Lecture Notes in Mathematics
+  900, `doi:10.1007/978-3-540-38955-2_4`; the numbering is also that of the authors' corrected
+  version of 11 February 2022, https://www.jmilne.org/math/xnotes/tc2022.pdf.
+* [GLys] D. Gaitsgory and S. Lysenko, *Parameters and duality for the metaplectic geometric
+  Langlands theory*, `arXiv:1608.00284v7`.
+* [GLC2] D. Arinkin, D. Beraldo, J. Campbell, L. Chen, J. Faergeman, D. Gaitsgory, K. Lin,
+  S. Raskin and N. Rozenblyum, *Proof of the geometric Langlands conjecture II: Kac-Moody
+  localization and the FLE*, `arXiv:2405.03648v3`.
+* [GLC1] D. Gaitsgory and S. Raskin, *Proof of the geometric Langlands conjecture I: construction
+  of the functor*, `arXiv:2405.03599v3`.
+* [GaitsgoryOutline] D. Gaitsgory, *Outline of the proof of the geometric Langlands conjecture
+  for GL(2)*, `arXiv:1302.2506v3`.
+* [GRQCoh] D. Gaitsgory and N. Rozenblyum, *A Study in Derived Algebraic Geometry, Chapter I.3:
+  Quasi-coherent sheaves on prestacks*, author's chapter of 8 January 2016,
+  https://people.mpim-bonn.mpg.de/gaitsgde/GL/QCohBook.pdf.
+* [AGKRRV] D. Arinkin, D. Gaitsgory, D. Kazhdan, S. Raskin, N. Rozenblyum and Y. Varshavsky,
+  *The stack of local systems with restricted variation and geometric Langlands theory with
+  nilpotent singular support*, `arXiv:2010.01906v2`.
+* [LurieHA] J. Lurie, *Higher Algebra*, author's version of 18 September 2017,
+  https://www.math.ias.edu/~lurie/papers/HA.pdf.
+* [HottaTakeuchiTanisaki] R. Hotta, K. Takeuchi and T. Tanisaki, *D-Modules, Perverse Sheaves,
+  and Representation Theory*, Progress in Mathematics 236, `doi:10.1007/978-0-8176-4523-6`.
 -/

@@ -1,6 +1,9 @@
-% The papers GLCinLean cites, at the arXiv version it uses. Docstrings cite them by key with an
-% exact locator, for example [GLC1] Cor. 1.6.5. The TeX sources are kept locally in the
-% git-ignored folder references/papers/<id>v<version>/.
+% The papers GLCinLean cites, at the version it uses. Each entry has a persistent identifier: the
+% arXiv number with its version (eprint), a DOI, a zbMATH number, or for an author's draft its URL
+% and date. Doc comments cite a paper by key and its own numbering, for example [GLC1] Cor. 1.6.5,
+% and give the identifier at the first citation and in the module's "References" section
+% (prompts/guide-lean.md). The TeX sources are kept locally in the git-ignored folder
+% references/papers/<id>v<version>/ (docs/papers.md).
 
 @misc{GLC1,
   author = {Gaitsgory, Dennis and Raskin, Sam},
@@ -394,7 +397,10 @@
   booktitle = {Analyse et topologie sur les espaces singuliers ({II}, {III})},
   series = {Ast{\'e}risque},
   volume = {101--102},
+  pages = {208--229},
   year = {1983},
+  zbmath = {0561.22013},
+  url = {https://www.numdam.org/item/AST_1983__101-102__208_0/},
   note = {Not pinned locally. Cited through [MV] Lemma 7.1 for parity vanishing of IC stalks on the affine Grassmannian (its §11)}
 }
 
@@ -475,6 +481,8 @@
   series = {Ast{\'e}risque},
   volume = {100},
   year = {1982},
+  zbmath = {0536.14011},
+  url = {https://zbmath.org/?q=an:0536.14011},
   note = {Not pinned locally. Cited by section: §§2.1–2.2 (perverse sheaves on an algebraic variety), §4.3 (the simple perverse sheaves) and §6.2 (sheaves of geometric origin and the decomposition theorem); check each number before implementation}
 }
 

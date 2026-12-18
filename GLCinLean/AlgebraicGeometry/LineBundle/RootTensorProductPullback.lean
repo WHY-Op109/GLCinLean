@@ -85,7 +85,7 @@ coherence of these isomorphisms is stated on underlying isomorphisms:
 ## References
 
 * [GLys] D. Gaitsgory and S. Lysenko, *Parameters and duality for the metaplectic geometric
-  Langlands theory*, arXiv:1608.00284v7, §§1.4.2 and 1.4.4.
+  Langlands theory*, `arXiv:1608.00284v7`, §§1.4.2 and 1.4.4.
 -/
 
 @[expose] public section

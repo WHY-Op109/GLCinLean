@@ -13,7 +13,10 @@ with one of these checks:
     imports         GLCinLean.lean imports every module under GLCinLean/, so that the build, the
                     linter and the declaration check see every file
     paths           each repository path in backticks in a tracked Markdown file exists; a path in
-                    git history is written `commit:path`
+                    git history is written `commit:path`; and no citation in the Lean files of
+                    GLCinLean/ or in a `source` field of plans/ and plans-proof/ names a local paper
+                    file (`references/papers/`) or a TeX line (`file.tex:123`): a citation gives
+                    the paper's identifier and its own numbering (prompts/guide-lean.md)
     roles           the model and effort of each role in the table "Roles" of prompts/task-session.md
                     are those of the files that Claude Code, Codex and the worker script read, and
                     .codex/config.toml sets the standard speed
@@ -310,6 +313,30 @@ def check_paths(root: str) -> list[str]:
                 elif not os.path.exists(os.path.join(root, path)):
                     failures.append(f"{rel}:{k}: `{span}` does not exist. Correct the path, or, for a deleted "
                                     f"file, write `<commit>:{path}` with a commit that has it.")
+    return failures + check_citations(root)
+
+
+LOCAL_CITATION = re.compile(r"references/papers/|\.tex:\d")
+
+
+def check_citations(root: str) -> list[str]:
+    """No citation in the Lean files of GLCinLean/ and GLCinLean.lean, or in a `source` field of
+    plans/ and plans-proof/, names a git-ignored paper file or a TeX line, which a reader cannot
+    open."""
+    failures = []
+    why = ("cites a local paper file or a TeX line. Cite the paper's key, its identifier of "
+           "docs/references.bib and its own numbering (prompts/guide-lean.md).")
+    for rel in lean_files(root, "GLCinLean") + ["GLCinLean.lean"]:
+        path = os.path.join(root, rel)
+        if os.path.exists(path):
+            for k, line in enumerate(open(path, encoding="utf-8").read().split("\n"), 1):
+                if LOCAL_CITATION.search(line):
+                    failures.append(f"{rel}:{k}: {why}")
+    for rel in tracked_files(root):
+        if rel.startswith("plans") and rel.endswith(".toml") and os.path.isfile(os.path.join(root, rel)):
+            for k, line in enumerate(open(os.path.join(root, rel), encoding="utf-8").read().split("\n"), 1):
+                if re.match(r"\s*source\s*=", line) and LOCAL_CITATION.search(line):
+                    failures.append(f"{rel}:{k}: the `source` field {why}")
     return failures
 
 

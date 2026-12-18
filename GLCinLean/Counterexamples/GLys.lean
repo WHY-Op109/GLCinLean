@@ -15,14 +15,13 @@ public import GLCinLean.Placeholder
 /-!
 # A counterexample to a claim of [GLys] §7.1.3
 
-[GLys] §7.1.3 (`references/papers/1608.00284v7/src/text.tex:5343`) claims that, for every prestack
-Z, the prestacks 𝔏⁺(Z) and 𝔏(Z) of arcs and of loops into Z over the Ran space are factorization
-prestacks. The argument of the paper is that the isomorphisms (e:disc factor) of §7.1.1
-(`text.tex:5308–5313`) imply the factorization. The paper states (e:disc factor) for the formal
-discs: D̂_I ≅ ⊔_j D̂_{I_j} for a finite family {I_j} of pairwise disjoint finite sets of points
-with union I. The factorization needs the same for the discs D_I and the punctured discs D̊_I, and
-that Z sends the disjoint union of two affine schemes to the product of its values. The last fails
-for most prestacks.
+[GLys] (`arXiv:1608.00284v7`) §7.1.3 claims that, for every prestack Z, the prestacks 𝔏⁺(Z) and
+𝔏(Z) of arcs and of loops into Z over the Ran space are factorization prestacks. The argument of
+the paper is that the isomorphisms (7.1) of §7.1.1 imply the factorization. The paper states (7.1)
+for the formal discs: D̂_I ≅ ⊔_j D̂_{I_j} for a finite family {I_j} of pairwise disjoint finite
+sets of points with union I. The factorization needs the same for the discs D_I and the punctured
+discs D̊_I, and that Z sends the disjoint union of two affine schemes to the product of its values.
+The last fails for most prestacks.
 
 ## Main statements
 
@@ -30,6 +29,14 @@ for most prestacks.
   value a set of two elements, the values of Z on the disc and on the punctured disc of two
   disjoint points are not in bijection with the products of the values on the discs of the two
   points.
+
+## References
+
+* [GLys] D. Gaitsgory and S. Lysenko, *Parameters and duality for the metaplectic geometric
+  Langlands theory*, `arXiv:1608.00284v7`.
+* [GLC2] D. Arinkin, D. Beraldo, J. Campbell, L. Chen, J. Faergeman, D. Gaitsgory, K. Lin,
+  S. Raskin and N. Rozenblyum, *Proof of the geometric Langlands conjecture II: Kac-Moody
+  localization and the FLE*, `arXiv:2405.03648v3`.
 -/
 
 public section
@@ -38,18 +45,17 @@ open CategoryTheory
 
 namespace GLCinLean.Counterexamples
 
-/-- A counterexample to the step of the argument of [GLys] §7.1.3
-(`references/papers/1608.00284v7/src/text.tex:5343`) for the claim that the prestacks 𝔏⁺(Z) and
-𝔏(Z) of arcs and of loops into a prestack Z over the Ran space are factorization prestacks. For two
-disjoint points x_1, x_2 with union I = {x_1, x_2}, the step concludes from the isomorphisms
-(e:disc factor) of [GLys] §7.1.1 (`text.tex:5308–5313`) that Z(D_I) ≅ Z(D_{x_1}) × Z(D_{x_2}),
+/-- A counterexample to the step of the argument of [GLys] (`arXiv:1608.00284v7`) §7.1.3 for the
+claim that the prestacks 𝔏⁺(Z) and 𝔏(Z) of arcs and of loops into a prestack Z over the Ran space
+are factorization prestacks. For two disjoint points x_1, x_2 with union I = {x_1, x_2}, the step
+concludes from the isomorphisms (7.1) of [GLys] §7.1.1 that Z(D_I) ≅ Z(D_{x_1}) × Z(D_{x_2}),
 and the same for the punctured discs.
 
-A difference from the paper, a reading: the paper states (e:disc factor) only for the formal
+A difference from the paper, a reading: the paper states (7.1) only for the formal
 discs, D̂_I ≅ ⊔_j D̂_{I_j} for a finite family {I_j} of pairwise disjoint finite sets of points with
 union I. This theorem uses the same decomposition for the discs D_I and the punctured discs D̊_I,
 for two points. The step needs these forms, since 𝔏⁺(Z) and 𝔏(Z) are defined by maps from D_I and
-D̊_I; the paper leaves them implicit as consequences of (e:disc factor).
+D̊_I; the paper leaves them implicit as consequences of (7.1).
 
 The objects. The ground field is ℂ, which is algebraically closed, as [GLys] §0.4.1 assumes. The
 classical affine schemes over ℂ ([GLys] §1.2.1) are the opposite of the category `CommAlgCat ℂ` of
@@ -68,13 +74,14 @@ of its conclusion:
 * the rings A and L are nonzero, so the discs and the punctured discs are nonempty;
 * the canonical maps Spec A ⨿ Spec A → Spec (A × A) and Spec L ⨿ Spec L → Spec (L × L)
   (`AlgebraicGeometry.coprodSpec`) are isomorphisms: these are the general isomorphisms
-  Spec (R × S) ≅ Spec R ⨿ Spec S for these rings, which give (e:disc factor) for D_I and D̊_I
+  Spec (R × S) ≅ Spec R ⨿ Spec S for these rings, which give (7.1) for D_I and D̊_I
   through the identification of the rings above;
 * for B = A and for B = L there is no bijection between Z(B × B) and Z(B) × Z(B), since the first
   set has 2 elements and the second has 4. So no factorization isomorphism exists, natural or not.
 
 The repaired statement is the factorization of the arcs and the loops into a classical prestack
-that sends the disjoint union of two affine schemes to the product of its values ([GLC2] §B.3.2).
+that sends the disjoint union of two affine schemes to the product of its values ([GLC2]
+(`arXiv:2405.03648v3`) §B.3.2).
 -/
 @[counterexample]
 theorem isEmpty_equiv_obj_prod_const :

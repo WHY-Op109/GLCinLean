@@ -69,7 +69,7 @@ file, in `GLCinLean.AlgebraicGeometry.LineBundle.RootDual` and in
 ## References
 
 * [GLys] D. Gaitsgory and S. Lysenko, *Parameters and duality for the metaplectic geometric
-  Langlands theory*, arXiv:1608.00284v7, §1.4.2, Remark 1.4.3 and §1.4.4.
+  Langlands theory*, `arXiv:1608.00284v7`, §1.4.2, Remark 1.4.3 and §1.4.4.
 -/
 
 @[expose] public section

@@ -45,7 +45,7 @@ formula, by `CategoryTheory.Functor.FullyFaithful.isoOfTensorIso` for the fully 
 ## References
 
 * [GLys] D. Gaitsgory and S. Lysenko, *Parameters and duality for the metaplectic geometric
-  Langlands theory*, arXiv:1608.00284v7, §1.4.2 and Remark 1.4.3.
+  Langlands theory*, `arXiv:1608.00284v7`, §1.4.2 and Remark 1.4.3.
 -/
 
 @[expose] public section
