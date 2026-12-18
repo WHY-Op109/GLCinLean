@@ -15,7 +15,7 @@ one request per open pull request (about 1600). A request that fails is reported
 cache keeps what was fetched, and the tool exits with code 1 so that a second run fetches the rest.
 """
 
-import json, re, subprocess, sys, urllib.request
+import json, re, subprocess, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -38,13 +38,16 @@ def gh(path: str) -> list | None:
 
 
 def get(url: str) -> bytes | None:
-    """The body of a public GET request; None if it fails."""
-    try:
-        with urllib.request.urlopen(url, timeout=60) as response:
-            return response.read()
-    except Exception as e:
-        print(f"open-prs: {url} failed: {e}", file=sys.stderr)
-        return None
+    """The body of a public GET request, after up to three tries; None if all fail."""
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(url, timeout=60) as response:
+                return response.read()
+        except Exception as e:
+            error = e
+            time.sleep(5 * (attempt + 1))
+    print(f"open-prs: {url} failed: {error}", file=sys.stderr)
+    return None
 
 
 def forgejo_prs(repo: str) -> list | None:
@@ -58,7 +61,8 @@ def forgejo_prs(repo: str) -> list | None:
         if not items:
             return out
         out += [{"number": f"forgejo!{p['number']}", "title": p["title"], "head": {"sha": p["head"]["sha"]},
-                 "diff": p["diff_url"]} for p in items]
+                 "diff": p["diff_url"], "files": f"{FORGEJO}/api/v1/repos/{repo}/pulls/{p['number']}/files"}
+                for p in items]
         page += 1
 
 
@@ -116,8 +120,26 @@ def main() -> None:
 
     def fetch(p):
         if "diff" in p:
+            # Forgejo's `.diff` also shows changes that main made since the pull request's base, so
+            # the changed files come from its files API, and the diff gives only their added lines.
+            names, page = {}, 1
+            while True:
+                listing = get(f"{p['files']}?limit=50&page={page}")
+                if listing is None:
+                    return str(p["number"]), None
+                rows = json.loads(listing)
+                if not rows:
+                    break
+                names.update({f["filename"]: f for f in rows})
+                page += 1
             body = get(p["diff"])
-            changed = None if body is None else diff_files(body.decode("utf-8", "replace"))
+            if body is None:
+                return str(p["number"]), None
+            patches = {f["filename"]: f["patch"] for f in diff_files(body.decode("utf-8", "replace"))}
+            status = {"changed": "modified", "deleted": "removed"}
+            changed = [{"filename": n, "status": status.get(f.get("status"), f.get("status")),
+                        "previous_filename": f.get("previous_filename"), "patch": patches.get(n, "")}
+                       for n, f in names.items()]
         else:
             changed = gh(f"repos/{repo}/pulls/{p['number']}/files?per_page=100")
         if changed is None:
