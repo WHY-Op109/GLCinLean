@@ -9,6 +9,8 @@
 #   - pull requests of ours have landed on Tau Ceti main (LANDED; the landings are read from the
 #     `Source-PR:` trailer and the target marker of the commits of main, and a marker with
 #     `"partial":true` is shown as partial; reported together, at most every LANDED_SECONDS);
+#   - open pull requests of ours whose target marker names an item that docs/worker-targets/
+#     targets.md or followups.md does not show in flight (OPENED; reported with LANDED);
 #   - a new tag of Tau Ceti (`main-YYYY-MM-DD` or `v…`) has its trusted cache and is ahead of the pin
 #     of lake-manifest.json (TAG): the session moves the pin;
 #   - for IDLE_SECONDS, at least a third of the enabled author workers have had nothing to author
@@ -75,7 +77,7 @@ new = {"workers": {}, "prs": {}, "watched": {}, "manager": True, "disk_low": Fal
        "claude_week_high": False, "daily": time.time(),
        # Landings of our pull requests: the newest commit time of Tau Ceti main that was read, the
        # landings not yet reported, and the time of the last report.
-       "main_read": None, "landed": [], "landed_reported": 0,
+       "main_read": None, "landed": [], "landed_reported": 0, "opened": [],
        # Tags of Tau Ceti: the names already handled, and the new ones whose trusted cache is
        # awaited (name: [commit, first seen]).
        "tags_seen": None, "tags_waiting": {},
@@ -248,14 +250,38 @@ try:
         new["main_read"] = max(c["commit"]["committer"]["date"] for c in commits)
     elif not new["main_read"]:
         new["main_read"] = since
-    if new["landed"] and time.time() - new["landed_reported"] >= float(
-            os.environ.get("LANDED_SECONDS", "7200")):
-        events.append("LANDED " + ", ".join(
-            f"#{x['pr']} {x['id']}{' (partial)' if x['partial'] else ''}" for x in new["landed"])
-            + ": mark the items of docs/worker-targets/targets.md (prompts/task-start.md)")
-        new["landed"], new["landed_reported"] = [], time.time()
 except Exception:
     pass
+
+# Open pull requests of ours whose item the lists do not show in flight: a worker opened them, and
+# the lists must mark them (`in flight: #N`), or a deploy offers the item again.
+try:
+    lists = "".join(open(p, encoding="utf-8").read() for p in (
+        "docs/worker-targets/targets.md", "docs/worker-targets/followups.md"))
+    states = {m.group(2): m.group(1) for m in re.finditer(r"(?m)^- \[(.)\] `([^`]+)`", lists)}
+    pages = json.loads(run(["gh", "api", "--paginate", "--slurp",
+                            "search/issues?q=repo:TauCetiProject/TauCeti+is:pr+is:open+author:@me&per_page=100"], 120))
+    opened = []
+    for item in (i for page in pages for i in page["items"]):
+        marker = re.search(r"tauceti-target:v1 (\{.*?\})-->", item.get("body") or "")
+        target = json.loads(marker.group(1)).get("id") if marker else None
+        if target in states and states[target] != "~":
+            opened.append(f"#{item['number']} {target}")
+    new["opened"] = opened
+except Exception:
+    pass
+
+if (new["landed"] or new["opened"]) and time.time() - new["landed_reported"] >= float(
+        os.environ.get("LANDED_SECONDS", "7200")):
+    parts = []
+    if new["landed"]:
+        parts.append("LANDED " + ", ".join(
+            f"#{x['pr']} {x['id']}{' (partial)' if x['partial'] else ''}" for x in new["landed"]))
+    if new["opened"]:
+        parts.append("OPENED " + ", ".join(new["opened"]))
+    events.append("; ".join(parts) + ": mark the items of docs/worker-targets/targets.md and "
+                  "followups.md, and deploy (prompts/task-start.md)")
+    new["landed"], new["opened"], new["landed_reported"] = [], [], time.time()
 
 # New tags of Tau Ceti (nightly `main-YYYY-MM-DD` and toolchain `v…`). A new tag waits until its
 # trusted cache is ready, for at most three days; then it is an event when it is ahead of our pin.
