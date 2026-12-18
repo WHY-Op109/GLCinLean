@@ -29,7 +29,7 @@ Updated 2026-12-18.
 - **Audit.** The last audit is of 2026-11-30 (commit `74738bd`, which holds its report), against TauCetiRoadmap `5131b48b`. Its findings are applied, apart from S9, the process points for `prompts/` and `tools/` (`74738bd:notes/audit-2026-11-30.md`, question 4). Since then one roadmap that owns plan nodes changed: #3798 (merged 2026-12-07) adds §0.9a and §0.9b to SchemeAndStackFoundations; no node, item or plan text cites its Layer 0, so it needs no audit.
 - **Build checks.** The done check passes at `72421eb` (2026-12-14) and at each later push to `main` (the pre-push hook runs it). Its 61 lint warnings are the superseded `desc` and `deps` of the declarations of the statement (`plans/README.md`). `python3 tools/check-upstream-names.py`, which is not a step of the done check, last confirmed every pair of a declaration and its module on 2026-12-14.
 - **Pins.** Lean `v4.37.0`, Tau Ceti `b31dc62b2a489c8c1f7904e3002eea3556927c88` (its nightly tag `main-2026-12-17`, with a trusted cache), and Mathlib `b19a33db3379b26e9dd8e640ee93c4f0548fca0a` (Mathlib's release `v4.37.0`). The pin of 2026-12-18 brought 36 more of our merged pull requests, #60788 (`Pinning/Basic.lean`; it only adds three theorems) among them; #55816 is not in it yet.
-- **Workers.** On the server ("Decisions taken", "Where the author workers run"): the 25 author workers of `docs/worker-targets/workers.tsv` (25 on), the 7 follow-up workers of `followups.tsv` (all on: the two with the area `*` and one for each of the five areas with open follow-up items), `author-followup-repair` and `repair`. No `maintenance` worker runs ("Workers" in `docs/worker-targets/README.md`). The installed Worker is its `main` of 2026-12-13 (`f0bf5c86`) with one local correction ("Where the author workers run") and TauCetiTools `322e47ef`. The target list deployed on 2026-12-15 has 214 items: 151 done, 14 in flight, 19 eligible and 49 blocked.
+- **Workers.** On the server ("Decisions taken", "Where the author workers run"): the 25 author workers of `docs/worker-targets/workers.tsv` (25 on), the 7 follow-up workers of `followups.tsv` (all on: the two with the area `*` and one for each of the five areas with open follow-up items), `author-followup-repair` and `repair`. No `maintenance` worker runs ("Workers" in `docs/worker-targets/README.md`). The installed Worker is its `main` of 2026-12-13 (`f0bf5c86`) with one local correction ("Where the author workers run") and TauCetiTools `322e47ef`. The target list deployed on 2026-12-15 has 214 items: 151 done, 32 in flight, 1 eligible and 49 blocked.
   - **Areas of the plan without an author worker.** FormalConnectionsOpers: its items are done. ComplexComparisonPartII has `author-moduli2` since 2026-12-18 (moved from ReductiveGroups, where it had nothing to start), for the free prerequisite `differential-operator-extension-to-localization` of the closed #43231. EtaleDualityAndPerverseSheaves has one item, `semisimple-object`, and `author-infinity` works on it; when it has landed, give `author-infinity` another area. No module is ready in HermitianKTheoryOfPoincareCategories, SpringerResolutionAndCharacteristicCycles, ReductiveGroupsPartII and MixedHodgeModulesAndIrregularHodgeTheory.
   - **Waits that the tracker does not see.** A worker takes `Roadmap.EnhancedDerivedSheaves.EnhancedDerivedTStructure` when `Infinity.enhancedDerivedCategory` and `Infinity.tStructure` are at the pin. Before a worker starts `Roadmap.EnhancedDerivedSheaves.AnimatedRings`, the session checks that Tau Ceti has the roadmap interfaces for spaces and space-valued presheaves, `PrL`, sifted colimits, accessible localization and the restriction theorem for left Kan extensions.
   - **Monitor.** While the workflow is active, the session runs `tools/monitor.sh` (on Claude Code as a background task; on Codex as "On Codex" in `prompts/task-session.md` says) with the variables of `.env` (`set -a; . ./.env; set +a`) and the watched pull requests as its arguments (`OWNER/REPO#NUMBER`): TauCetiRoadmap #2450 and #2270 (when one merges, its roadmap may own nodes of the plan, and the session compares it with the plan; `docs/blueprint-providers.md`), Tau Ceti #54126 (it changes `TauCeti/CategoryTheory/Monoidal/Rigid/Functor.lean`; #40961 closed without merging on 2026-12-18) #57240 and #58809 (they change `TauCeti/AlgebraicGeometry/LineBundle/Functoriality.lean`; #58967 closed without merging on 2026-12-17), files that we import directly: when one merges, the next move of the pin checks our uses of that file. At each event the session also adds our new pull requests to the table below and compares them with the plan.
@@ -40,10 +40,28 @@ Read what landed from `git log` of Tau Ceti `main`: its queue lands a pull reque
 
 Closed by our Worker, with the branch kept: #51849 and #51819 (2026-12-14, six repair rounds), whose items `quotient-stack` and `monoidal-quasicategory` are in flight again; #51900, #52738 and #52785 (2026-12-14, three rebase attempts), whose items `symmetric-monoidal-infinity-operad`, `simplex-category-opposite-sifted` and `stable-suspension-loop` are open again and name the kept branch; #55782 (2026-12-15, three repairs), whose item `derivedtensor-mem-dqcoh` is now a note, because no node of the plan needs it.
 
-Open (16). The plan node is the one that the item of the target list serves (`serves:`). Eight follow-up pull requests of `docs/worker-targets/followups.md` are open (#61171 to #61197, branches `followup/…`); `tools/watch-followups.sh` tracks them.
+Open (34). The plan node is the one that the item of the target list serves (`serves:`). Eight follow-up pull requests of `docs/worker-targets/followups.md` are open (#61171 to #61197, branches `followup/…`); `tools/watch-followups.sh` tracks them.
 
 | Pull request | Target of the list | Plan node |
 |---|---|---|
+| #61205 | `semisimple-object` | `CategoryTheory.IsSemisimpleObject` |
+| #62027 | `isperfectcomplex` | `Sheaves.IsPerfectComplex, Sheaves.derivedQCoh_perfectGenerator` |
+| #62032 | `enhanced-derived-stable` | `Infinity.enhancedDerivedCategory` |
+| #62033 | `algebraic-space-fibre-products` | `Stacks.algebraicStack` |
+| #62034 | `etale-local-on-source-and-target` | `Stacks.algebraicStack` |
+| #62037 | `stable-homotopy-category-additive` (partial) | `Infinity.homotopyCategoryPretriangulated` |
+| #62040 | `lattice-affine-line-gluing` | `AffineGrassmannian.LoopGrassmannian` |
+| #62045 | `compact-morphism-to-power-torsion` | `Sheaves.derivedQCoh_perfectGenerator` |
+| #62048 | `differential-operator-extension-to-localization` | `DModules.differentialOperators` |
+| #62086 | `weyl-orbit-convex-hull` | `Groups.simpleModule_highestWeight` |
+| #62091 | `localization-resolution-subcategory` | `Infinity.derivedModules` |
+| #62099 | `borel-subgroup-field-extension` | `Groups.pinning_exists` |
+| #62101 | `torsor-stack-abelian-banding` | `Stacks.classifyingAbelianGerbe` |
+| #62106 | `hyperplane-section-dimension` | `Groups.rootDatum` |
+| #62110 | `quasicategory-adjunction` (partial) | `Infinity.rightAdjoint` |
+| #62139 | `affine-restriction-zero-iff-power-torsion` | `Sheaves.derivedQCoh_perfectGenerator` |
+| #62142 | `tensor-compatible-localization` (partial) | `Infinity.symmetricMonoidalLocalization` |
+| #62143 | `differential-weight-shift` | `Groups.simpleModule_highestWeight` |
 | #51765 | `solvable-group-maximal-torus-decomposition` | `Groups.rootDatum`, `Groups.borelUnipotentRadical` |
 | #52685 | `quasicategory-adjunction` (partial) | `Infinity.rightAdjoint` |
 | #52784 | `pseudofunctor-extension-from-over` | `Stacks.groupTorsor` |
