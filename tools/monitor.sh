@@ -103,11 +103,13 @@ def is_idle(reason):
     # A worker that finds nothing to do reports "no eligible work" (no pull request needs a
     # repair), "not due" (its periodic report is recent), "the target list offers nothing" (no
     # target of its area can start) or "eligible target(s) ... can be taken" (another worker has
-    # each one) or "waiting out the attempt gap" (a phase waits its fixed gap between two
-    # attempts): its expected state, and no event.
+    # each one), "waiting out the attempt gap" (a phase waits its fixed gap between two
+    # attempts), "backpressure, not authoring" (Tau Ceti's Worker opens no new pull request while
+    # 32 of ours are open in its scope) or "nothing actionable on the requested PR" (the repair
+    # worker found nothing to fix): its expected state, and no event.
     return any(text in reason for text in (
         "no eligible work", "not due", "the target list offers nothing", "can be taken",
-        "waiting out the attempt gap"))
+        "waiting out the attempt gap", "backpressure, not authoring", "nothing actionable on the requested PR"))
 
 
 def worker_at_once(w, prev, restarts):
