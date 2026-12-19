@@ -47,7 +47,7 @@ isomorphism f^\*(M⁻¹) ≅ (f^\*M)⁻¹ is Tau Ceti's
 `TauCeti.AlgebraicGeometry.InvertibleSheaf.pullbackDualIso`. The pullback carries the evaluation
 M ⊗ M⁻¹ ≅ 𝟙 to the evaluation of f^\*M preceded by this isomorphism
 (`GLCinLean.InvertibleSheaf.whiskerLeftIso_pullbackDualIso_trans_tensorDualIsoTensorUnit`, from
-`CategoryTheory.Functor.whiskerLeft_ihomComparison_app_unit_comp_map_η_comp_ev`); with the
+`TauCeti.AlgebraicGeometry.InvertibleSheaf.evaluationDualIso_pullback`); with the
 monoidal square, this gives the defining property of the dual root for the pulled-back isomorphism,
 and no formula through the braiding is used.
 
