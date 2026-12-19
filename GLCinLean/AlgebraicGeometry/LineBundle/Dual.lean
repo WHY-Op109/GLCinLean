@@ -135,9 +135,10 @@ lemma tensorHom_dualCongr_hom_comp_tensorDualIsoTensorUnit_hom {L K : Invertible
   apply ObjectProperty.hom_ext
   have h₁ : (e.hom ⊗ₘ (InvertibleSheaf.dualCongr e).hom).hom =
       e.hom.hom ⊗ₘ (InvertibleSheaf.dualCongr e).hom.hom := rfl
-  have hP : (SheafOfModules.dualIso (R := X.sheaf) ((SheafOfModules.isInvertible X).ι.mapIso e)).hom
-      = (pre e.inv.hom).app (SheafOfModules.unit X.ringCatSheaf) :=
-    SheafOfModules.dualIso_hom (R := X.sheaf) _
+  have hP : (((SheafOfModules.isInvertible X).ι.mapIso e).ihomCongrLeft.app (𝟙_ X.Modules)).hom
+      = (pre e.inv.hom).app (SheafOfModules.unit X.ringCatSheaf) := by
+    rw [Iso.app_hom, Iso.ihomCongrLeft_hom]
+    rfl
   rw [ObjectProperty.FullSubcategory.comp_hom, tensorDualIsoTensorUnit_hom_hom,
     tensorDualIsoTensorUnit_hom_hom, h₁, InvertibleSheaf.dualCongr_hom_hom,
     InvertibleSheaf.dualCongrIso_hom, InvertibleSheaf.evaluationDualIso_hom,
