@@ -44,33 +44,13 @@ namespace GLCinLean.InvertibleSheaf
 
 variable {X X' : Scheme.{u}}
 
-/-- Evaluation after the comparison of a monoidal functor `P` with the duals. For objects `M` and
-M⁻¹ = (ihom M)(𝟙) of `C`, let c : P(M⁻¹) ⟶ (ihom P(M))(𝟙) be `CategoryTheory.Functor.ihomComparison`
-at the unit followed by (ihom P(M)) applied to the inverse unit comparison η of `P`. Then
-P(M) ◁ c followed by the evaluation of P(M) is the tensor comparison P(M) ⊗ P(M⁻¹) ⟶ P(M ⊗ M⁻¹),
-followed by P of the evaluation of `M` and by η. The equation is read along equalities `hDM`,
-`hA`, `hB`, `hQ` and `hDA` of objects, the form in which it occurs in the dual comparison of
-invertible sheaves. -/
-private lemma whiskerLeft_eqToHom_comp_ihomComparison_comp_ev {C D : Type*} [Category C]
-    [MonoidalCategory C] [MonoidalClosed C] [Category D] [MonoidalCategory D] [MonoidalClosed D]
-    (P : C ⥤ D) [hP : P.Monoidal] {M DM : C} {A B Q DA : D}
-    (hDM : DM = (ihom M).obj (𝟙_ C)) (hA : A = P.obj M) (hB : B = P.obj DM)
-    (hQ : Q = (ihom (P.obj M)).obj (𝟙_ D)) (hDA : DA = (ihom A).obj (𝟙_ D)) :
-    A ◁ (eqToHom (hB.trans (congrArg P.obj hDM)) ≫ (P.ihomComparison M).app (𝟙_ C) ≫
-        (ihom (P.obj M)).map (η P) ≫ eqToHom hQ.symm ≫
-        eqToHom (hQ.trans ((congrArg (fun A ↦ (ihom A).obj (𝟙_ D)) hA).symm.trans hDA.symm))) ≫
-        eqToHom (congrArg (A ⊗ ·) hDA) ≫ (ihom.ev A).app (𝟙_ D) =
-      (eqToHom hA ⊗ₘ eqToHom hB) ≫ inv (δ P M DM) ≫
-        P.map (eqToHom (congrArg (M ⊗ ·) hDM) ≫ (ihom.ev M).app (𝟙_ C)) ≫ η P := by
-  subst hDM hA hB hQ hDA
-  simp [Functor.Monoidal.inv_δ]
-
 /-- **The pullback of the evaluation of an invertible sheaf.** For `f : X' ⟶ X` and an invertible
 sheaf `M` on `X`, the evaluation f^\*M ⊗ (f^\*M)⁻¹ ≅ 𝟙 of the pullback, preceded by
 f^\*M ⊗ `pullbackDualIso f M`, is the image of the evaluation M ⊗ M⁻¹ ≅ 𝟙 under the monoidal
 functor `InvertibleSheaf.pullback f` (`CategoryTheory.Functor.Monoidal.mapTensorIsoUnit`). This is
-`CategoryTheory.Functor.whiskerLeft_ihomComparison_app_unit_comp_map_η_comp_ev` for the pullback
-of modules. Since f^\*M ⊗ - is fully faithful, the equation determines `pullbackDualIso f M`. -/
+Tau Ceti's `TauCeti.AlgebraicGeometry.InvertibleSheaf.evaluationDualIso_pullback`, an equation of
+morphisms of modules, stated as an equation of isomorphisms of invertible sheaves. Since
+f^\*M ⊗ - is fully faithful, the equation determines `pullbackDualIso f M`. -/
 lemma whiskerLeftIso_pullbackDualIso_trans_tensorDualIsoTensorUnit (f : X' ⟶ X)
     (M : InvertibleSheaf X) :
     whiskerLeftIso ((InvertibleSheaf.pullback f).obj M) (pullbackDualIso f M) ≪≫
@@ -81,23 +61,14 @@ lemma whiskerLeftIso_pullbackDualIso_trans_tensorDualIsoTensorUnit (f : X' ⟶ X
   apply ObjectProperty.hom_ext
   simp only [Iso.trans_hom, whiskerLeftIso_hom, ObjectProperty.FullSubcategory.comp_hom,
     Functor.Monoidal.mapTensorIsoUnit_hom, tensorDualIsoTensorUnit_hom_hom,
-    InvertibleSheaf.evaluationDualIso_hom, InvertibleSheaf.evaluationDualIsoSheaf_hom,
     InvertibleSheaf.pullback_μ_hom, InvertibleSheaf.pullback_map, InvertibleSheaf.pullback_η_hom,
-    eqToIso.hom, Category.assoc, eqToHom_trans_assoc]
+    Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
   -- `simp` does not see through the whiskering of the full subcategory of invertible sheaves.
   rw [show ∀ {A B C : InvertibleSheaf X'} (g : B ⟶ C), (A ◁ g).hom = A.obj ◁ g.hom from
-      fun _ ↦ rfl, InvertibleSheaf.pullbackDualIso_hom_hom]
-  simp only [FiniteLocallyFreeSheaf.pullbackDualIso_hom_hom, Category.assoc, eqToHom_trans_assoc]
-  rw [← Scheme.Modules.pullback_η]
-  -- Instance search does not identify the monoidal structures of `X.Modules` and of the
-  -- definitionally equal category of sheaves of modules, so the monoidal structure of the
-  -- pullback is found by unification with the goal.
-  exact whiskerLeft_eqToHom_comp_ihomComparison_comp_ev (Scheme.Modules.pullback f) (hP := _)
-    (InvertibleSheaf.dual_obj M) (InvertibleSheaf.pullback_obj_obj f M)
-    (InvertibleSheaf.pullback_obj_obj f _)
-    (congrArg (fun A : X'.Modules ↦ (ihom A).obj (𝟙_ X'.Modules))
-      (FiniteLocallyFreeSheaf.pullback_obj_obj f ((InvertibleSheaf.toFiniteLocallyFree X).obj M)))
-    (InvertibleSheaf.dual_obj _)
+      fun _ ↦ rfl]
+  rw [← InvertibleSheaf.evaluationDualIso_pullback f M, IsIso.inv_hom_id_assoc,
+    tensorHom_comp_tensorHom_assoc, eqToHom_trans, eqToHom_trans_assoc, eqToHom_refl,
+    eqToHom_refl, Category.id_comp, id_tensorHom]
 
 /-- **The pullback of the inverse is natural.** For an isomorphism `e : M ≅ K` of invertible
 sheaves on `X`, the pullback of its dual `InvertibleSheaf.dualCongr e`, followed by
