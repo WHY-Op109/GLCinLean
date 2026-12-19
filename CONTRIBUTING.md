@@ -47,7 +47,7 @@ The owner starts a session in this folder, on Claude Code (Opus 5.5, high effort
 | `tools/read-lean.py` | prints a Lean file without its long proofs |
 | `tools/search-decls.py`, `tools/dump-env.lean` | search the declarations of Mathlib and Tau Ceti at the pins |
 | `tools/open-prs.py` | lists open Tau Ceti pull requests, on GitHub and on Forgejo, that touch files we import |
-| `tools/monitor.sh`, `tools/watch-followups.sh` | wake the session when the workers or the pull requests need it |
+| `tools/monitor.sh` | wakes the session when the workers or the pull requests need it |
 | `tools/deploy-worker-targets.py`, `tools/keep-workers-running.sh` | put the target list and the Tau Ceti workers on their host, and keep them running |
 | `tools/tex-locator.awk` | gives the paper's number of a line of its TeX |
 | `tools/tracker` | the tracker, a git submodule |

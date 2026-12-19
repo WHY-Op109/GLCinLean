@@ -242,7 +242,6 @@ printf 'local notation "𝔾" => Nat\n' >"$f/GLCinLean/Statement/S.lean"
 printf 'scoped[Foo] notation "𝔾" => Nat\n' >"$f/GLCinLean/Statement/T.lean"
 printf '# Doc\n\nSee `tools/missing.py`, `deadbeef:tools/gone.py` and `GLCinLean/A.lean`.\nHidden \xe2\x80\xae here.\nA variation selector \xef\xb8\x8f here.\n\n  ```\n  `tools/in-a-block.py`\n  ```\n' >"$f/docs/x.md"
 mkdir -p "$f/notes" && printf 'A note.\n' >"$f/notes/n.txt"
-printf '# Doc\n\nThe workers read `notes/followups.txt`.\n' >"$f/docs/y.md"
 cp tools/formalization-v0.4.schema.json "$f/tools/"
 cat > "$f/formalization.yaml" <<'EOF'
 version: "v0.4"
@@ -292,7 +291,6 @@ repo --root "$f" imports >"$tmp/imports.out" 2>&1
 expect "a module imported with public meta import is seen" accepts "GLCinLean/D.lean:" out "$tmp/imports.out" 0
 expect "a path that does not exist" rejects "\`tools/missing.py\` does not exist" repo --root "$f" paths
 expect "a path in git history that does not exist" rejects "\`deadbeef:tools/gone.py\` is not in git history" repo --root "$f" paths
-expect "a path relative to its folder that does not exist there" rejects "docs/y.md:3: \`notes/followups.txt\` does not exist in docs/worker-targets/" repo --root "$f" paths
 repo --root "$f" paths >"$tmp/paths.out" 2>&1
 expect "an existing path is not reported" accepts "GLCinLean/A.lean\` does not exist" out "$tmp/paths.out" 0
 expect "a path in an indented code block is not reported" accepts "in-a-block.py" out "$tmp/paths.out" 0
@@ -325,12 +323,12 @@ perl -i -pe 's/ -c service_tier=default//' "$r/prompts/task-change.md"
 perl -i -pe 's/^effort: high$/effort: low/' "$r/.claude/agents/writer.md"
 perl -i -pe 's/^model = .*/model = "gpt-0"/' "$r/.codex/agents/planner.toml"
 perl -i -pe 's/^service_tier = "default"/service_tier = "priority"/' "$r/.codex/config.toml"
-perl -i -pe 's/^FOLLOWUP_CLAUDE_EFFORT = .*/FOLLOWUP_CLAUDE_EFFORT = "low"/' "$r/tools/deploy-worker-targets.py"
+perl -i -pe 's/^CLAUDE_EFFORT = .*/CLAUDE_EFFORT = "low"/' "$r/tools/deploy-worker-targets.py"
 expect "a Claude role file that differs from the table" rejects "gives Writer, On Claude Code" repo --root "$r" roles
 expect "a command of the second checker without the standard speed" rejects "gives Second checker, On Claude Code" repo --root "$r" roles
 expect "a Codex role file that differs from the table" rejects "gives Planner, On Codex" repo --root "$r" roles
 expect "Fast mode in the Codex settings" rejects ".codex/config.toml: \`service_tier\` is priority" repo --root "$r" roles
-expect "an effort of the follow-up workers that differs from the table" rejects "gives Follow-up workers, On Claude Code" repo --root "$r" roles
+expect "an effort of the author workers that differs from the table" rejects "gives Author workers, On Claude Code" repo --root "$r" roles
 
 echo "== workers that could review"
 reviewing() {  # the text of a workers.toml: fails and names the workers that tools/deploy-worker-targets.py refuses

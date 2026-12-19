@@ -261,9 +261,6 @@ PATHS_SKIPPED_FOLDERS = {
 FOREIGN_PATHS = {
     ("docs/blueprint-providers.md", "docs/workers.md"): "the Tau Ceti Worker's repository",
 }
-# Paths that a Markdown file writes relative to a folder of this repository, with the folder; the
-# check looks for them in that folder.
-RELATIVE_PATHS = {"notes/followups.txt": "docs/worker-targets/"}
 
 SPAN = re.compile(r"`([^`\n]+)`")
 PATHLIKE = re.compile(r"^(?:(?P<rev>[0-9a-f]{7,40}):)?(?P<path>\.?[A-Za-z0-9_.\-]+(?:/[A-Za-z0-9_.\-]+)*/?)(?::\d+(?:[-–]\d+)?)?$")
@@ -299,11 +296,6 @@ def check_paths(root: str) -> list[str]:
                 if first not in top or ("/" not in path and "." not in path):
                     continue
                 if (rel, path) in FOREIGN_PATHS:
-                    continue
-                if path in RELATIVE_PATHS and not rev:
-                    if not os.path.exists(os.path.join(root, RELATIVE_PATHS[path], path)):
-                        failures.append(f"{rel}:{k}: `{span}` does not exist in {RELATIVE_PATHS[path]}. Correct "
-                                        f"the path, or its folder in RELATIVE_PATHS of tools/check-repo.py.")
                     continue
                 if rev:
                     ok = subprocess.run(["git", "-C", root, "cat-file", "-e", f"{rev}:{path.rstrip('/')}"],
@@ -493,8 +485,7 @@ def check_roles(root: str) -> list[str]:
 
     files = {"Session": (None, codex(".codex/config.toml")),
              "Second checker": (second_checker(), second_checker_claude()),
-             "Author workers": (worker("CLAUDE_MODEL", "CLAUDE_EFFORT"), worker("CODEX_MODEL", "CODEX_EFFORT")),
-             "Follow-up workers": (worker("CLAUDE_MODEL", "FOLLOWUP_CLAUDE_EFFORT"), worker("CODEX_MODEL", "CODEX_EFFORT"))}
+             "Author workers": (worker("CLAUDE_MODEL", "CLAUDE_EFFORT"), worker("CODEX_MODEL", "CODEX_EFFORT"))}
     for role in ("planner", "writer", "checker", "blind-reader", "searcher"):
         files[role.capitalize().replace("-", " ")] = (claude(role), codex(f".codex/agents/{role}.toml"))
     table = {}

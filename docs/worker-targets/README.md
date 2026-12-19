@@ -17,9 +17,6 @@ The persistent workers of the Tau Ceti Worker on the workers' host. `STATUS.md` 
 - Guidance for `targets.md` that the Worker's docs do not state: a new item of `docs/worker-targets/targets.md` must not reuse a marker id that an earlier pull request of the same area carries, and `partial: #N` tells the Worker that a merged pull request did not complete the item. An item that waits for a pull request of another contributor is under the heading `## Notes (not targets)` in item syntax; the session moves its line under its area when that pull request is on main. A target is a step on the way to a roadmap target that brings its plan node closer, not a corollary or a check of it: a corollary goes into the pull request of the statement it follows from, because the rubric `scope` of Tau Ceti's review refuses it as a pull request of its own. Tau Ceti takes pull requests on GitHub and on its Forgejo site (`git.taucetiproject.org`); both land on the same `main`. Check the Forgejo pull requests that the list names when editing it or retargeting a worker.
 - `workers.tsv`: the author workers, their areas, and on or off.
 - `notes/<Area>.txt`: what Tau Ceti main has for an area. It becomes the `extra_roadmap_prompt` of the area's workers.
-- `followups.md`: a second target list, in the same format: follow-up pull requests that improve merged code of ours.
-- `followups.tsv`: the follow-up workers, in the format of `workers.tsv`; the area `*` lets a worker take items of every area.
-- `notes/followups.txt`: the `extra_roadmap_prompt` of the follow-up workers.
 - A persistent worker is an entry of the Worker's `workers.toml`, with the fields `agent`, `only`, `roadmap_only`, `roadmap_targets`, `extra_roadmap_prompt`, `author_model`, `author_effort` and `pace` (the Worker's `docs/workers.md`) `full_quality` and `self_tested` (its README). `tauceti workers apply --check` validates the file.
 
 ## Workers
@@ -30,8 +27,6 @@ The models and the efforts are in the table "Roles" of `prompts/task-session.md`
 |---|---|---|
 | Author workers | Claude, or Codex (`AGENT = "codex"`) | Each is pinned to one roadmap area. It repairs the open pull requests of its area first (`rebase`, `fix-ci`, `fix`) and writes a new target only when none needs repair (`roadmap`). It takes an open target of its area whose prerequisites are on Tau Ceti main. When the list offers none, it starts no model. |
 | `repair` | as the author workers | Only `rebase`, `fix-ci` and `fix`, for our pull requests of every area, so that a repair does not wait for an author worker that is busy or absent. |
-| Follow-up workers (`followups.tsv`) | as the author workers | Only `roadmap`, from `followups.md`. |
-| `author-followup-repair` | as the author workers | Only `rebase`, `fix-ci` and `fix`, for the open follow-up pull requests that are not in the merge queue. `tools/deploy-worker-targets.py` writes it while a follow-up worker is on, and switches it off when no such pull request is open. `tools/watch-followups.sh` deploys again when that set of pull requests changes. |
 
 We run no `maintenance` worker (removed from the host on 2026-12-16): its own phases (`bump`, `lint-repair`, `progress`, `overlap-fix`) are upkeep of Tau Ceti that this project does not need, and the author workers and `repair` cover our pull requests. To run it again, add an entry with `id = "why-op109-maintenance"`, `only = ["bump", "lint-repair", "progress", "overlap-fix"]` and the account (`tauceti workers add`), and let `retained_entry` of `tools/deploy-worker-targets.py` set its model as it does for `repair`.
 

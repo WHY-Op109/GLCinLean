@@ -10,7 +10,7 @@
 #     `Source-PR:` trailer and the target marker of the commits of main, and a marker with
 #     `"partial":true` is shown as partial; reported together, at most every LANDED_SECONDS);
 #   - open pull requests of ours whose target marker names an item that docs/worker-targets/
-#     targets.md or followups.md does not show in flight (OPENED; reported with LANDED);
+#     targets.md does not show in flight (OPENED; reported with LANDED);
 #   - a new tag of Tau Ceti (`main-YYYY-MM-DD` or `v…`) has its trusted cache and is ahead of the pin
 #     of lake-manifest.json (TAG): the session moves the pin;
 #   - for IDLE_SECONDS, at least a third of the enabled author workers have had nothing to author
@@ -187,7 +187,7 @@ try:
         events.extend(found)
     new["workers"] = workers
     authors = [w for w in d.get("workers", []) if w.get("desired") != "stopped"
-               and "-author-" in w["id"] and "-author-followup-" not in w["id"]]
+               and "-author-" in w["id"]]
     idle = [w for w in authors
             if "the target list offers nothing" in str(w.get("failure_reason") or w.get("detail") or "")]
     if authors and 3 * len(idle) >= len(authors):
@@ -256,8 +256,7 @@ except Exception:
 # Open pull requests of ours whose item the lists do not show in flight: a worker opened them, and
 # the lists must mark them (`in flight: #N`), or a deploy offers the item again.
 try:
-    lists = "".join(open(p, encoding="utf-8").read() for p in (
-        "docs/worker-targets/targets.md", "docs/worker-targets/followups.md"))
+    lists = open("docs/worker-targets/targets.md", encoding="utf-8").read()
     states = {m.group(2): m.group(1) for m in re.finditer(r"(?m)^- \[(.)\] \x60([^\x60]+)\x60", lists)}
     pages = json.loads(run(["gh", "api", "--paginate", "--slurp",
                             "search/issues?q=repo:TauCetiProject/TauCeti+is:pr+is:open+author:@me&per_page=100"], 120))
@@ -279,8 +278,8 @@ if (new["landed"] or new["opened"]) and time.time() - new["landed_reported"] >= 
             f"#{x['pr']} {x['id']}{' (partial)' if x['partial'] else ''}" for x in new["landed"]))
     if new["opened"]:
         parts.append("OPENED " + ", ".join(new["opened"]))
-    events.append("; ".join(parts) + ": mark the items of docs/worker-targets/targets.md and "
-                  "followups.md, and deploy (prompts/task-start.md)")
+    events.append("; ".join(parts) + ": mark the items of docs/worker-targets/targets.md, and deploy "
+                  "(prompts/task-start.md)")
     new["landed"], new["opened"], new["landed_reported"] = [], [], time.time()
 
 # New tags of Tau Ceti (nightly `main-YYYY-MM-DD` and toolchain `v…`). A new tag waits until its
