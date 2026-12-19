@@ -264,7 +264,8 @@ try:
     for item in (i for page in pages for i in page["items"]):
         marker = re.search(r"tauceti-target:v1 (\{.*?\})-->", item.get("body") or "")
         target = json.loads(marker.group(1)).get("id") if marker else None
-        if target in states and states[target] != "~":
+        named = re.search(rf"#{item['number']}(?!\d)", lists)  # a list that names the pull request knows it
+        if target in states and states[target] != "~" and not named:
             opened.append(f"#{item['number']} {target}")
     new["opened"] = opened
 except Exception:
