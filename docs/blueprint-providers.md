@@ -53,6 +53,7 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 
 ### Mathlib.CategoryTheory
 
+- `CategoryTheory.Abelian.hasFiniteBiproducts` (`Mathlib.CategoryTheory.Abelian.Basic`)
 - `CategoryTheory.IsGrothendieckAbelian` (`Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Basic`)
 - `CategoryTheory.Pseudofunctor.StrongTrans` (`Mathlib.CategoryTheory.Bicategory.NaturalTransformation.Pseudo`)
 - `CategoryTheory.EnrichedCategory`, `CategoryTheory.EnrichedFunctor` (`Mathlib.CategoryTheory.Enriched.Basic`)
@@ -100,6 +101,7 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `TauCeti.GrpObj.Action.coordinateHopfAlgebra` (`TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.SemidirectProduct`)
 - `TauCeti.HopfAlgebra.congruenceSubgroup` (`TauCeti.Algebra.AlgebraicGroup.CongruenceSubgroup.Basic`)
 - `TauCeti.HopfAlgebra.congruenceQuotientEquiv` (`TauCeti.Algebra.AlgebraicGroup.CongruenceSubgroup.Quotient`)
+- `TauCeti.geometricallyConnectedCommHopfAlgProperty.of_connectedSpace` (`TauCeti.Algebra.AlgebraicGroup.Connected.BaseChange`)
 - `TauCeti.geometricallyConnectedCommHopfAlgProperty` (`TauCeti.Algebra.AlgebraicGroup.Connected.CommHopfAlgCat`)
 - `IsIdempotentElem.exists_isHopfSubalgebra_finiteDimensional_mem` (`TauCeti.Algebra.AlgebraicGroup.Connected.HopfSubalgebra`)
 - `TauCeti.CommHopfAlgCat.derivedGroupScheme` (`TauCeti.Algebra.AlgebraicGroup.Derived.Basic`)
@@ -142,6 +144,7 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `TauCeti.FGComoduleCat.TensorPresentation.CoefficientCompatibility`, `TauCeti.FGComoduleCat.TensorPresentation.CoefficientCompatibility.bialgebra` (`TauCeti.Algebra.Coalgebra.Comodule.Finite.BialgebraCoherence`)
 - `TauCeti.FGComoduleCat.corestrict` (`TauCeti.Algebra.Coalgebra.Comodule.Finite.Corestrict.Basic`)
 - `TauCeti.TensorCoaction.comodule_eq_corestrict`, `TauCeti.TensorCoaction.equivCoalgHom` (`TauCeti.Algebra.Coalgebra.Comodule.Finite.Corestrict.ExternalTensor`)
+- `TauCeti.FGComoduleCat.instMonoidalCorestrict` (`TauCeti.Algebra.Coalgebra.Comodule.Finite.Corestrict.StrongMonoidal`)
 - `CoalgHom.surjective_iff_forall_exists_mono_epi` (`TauCeti.Algebra.Coalgebra.Comodule.Finite.Corestrict.Surjective`)
 - `TauCeti.FGComoduleCat.externalTensorBifunctor` (`TauCeti.Algebra.Coalgebra.Comodule.Finite.ExternalTensor`)
 - `TauCeti.FGComoduleCat.moduleFiberFunctor` (`TauCeti.Algebra.Coalgebra.Comodule.Finite.FiberFunctor`)
@@ -408,9 +411,10 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `CategoryTheory.ShortComplex.shortExact_of_isLocallySurjective` (`TauCeti.CategoryTheory.Sites.ShortExact`)
 - `TauCeti.Tannaka.connectedSpace_primeSpectrum_iff_forall_not_tensorLE_subquotientHull`, `TauCeti.Tannaka.connectedSpace_primeSpectrum_of_forall_not_tensorLE_subquotientHull` (`TauCeti.CategoryTheory.Tannaka.Connected`)
 - `CategoryTheory.Functor.hullEquivalence` (`TauCeti.CategoryTheory.Tannaka.Hull.Equivalence`)
-- `CategoryTheory.Functor.reconstructionCoalgebra_matrixCoefficient_mul` (`TauCeti.CategoryTheory.Tannaka.Reconstruction.Bialgebra`)
-- `CategoryTheory.Functor.ReconstructionCoalgebra` (`TauCeti.CategoryTheory.Tannaka.Reconstruction.Coalgebra`)
+- `CategoryTheory.Functor.reconstructionCoalgebra_matrixCoefficient_mul`, `CategoryTheory.Functor.reconstructionCoalgebra_one`, `CategoryTheory.Functor.reconstructionCoalgebra_toCoalgebra` (`TauCeti.CategoryTheory.Tannaka.Reconstruction.Bialgebra`)
+- `CategoryTheory.Functor.ReconstructionCoalgebra`, `CategoryTheory.Functor.reconstructionFiberIso` (`TauCeti.CategoryTheory.Tannaka.Reconstruction.Coalgebra`)
 - `CategoryTheory.Functor.reconstructionEquivalence` (`TauCeti.CategoryTheory.Tannaka.Reconstruction.Equivalence`)
+- `CategoryTheory.Functor.reconstructionCoalgebra_toBialgebra`, `TauCeti.FGModuleCat.forget₂ReconstructionBialgEquiv`, `TauCeti.FGModuleCat.antipode_forget₂_reconstructionCoalgebra` (`TauCeti.CategoryTheory.Tannaka.Reconstruction.HopfAlgebra`)
 - `CategoryTheory.ObjectProperty.localizingClosure` (`TauCeti.CategoryTheory.Triangulated.LocalizingClosure`)
 
 ### TauCeti.LinearAlgebra
@@ -539,7 +543,8 @@ Snapshot of 2026-12-21. [GitHub](https://github.com/TauCetiProject/TauCeti/pulls
 | Straightening and `Infinity.symmetricMonoidalLocalization` | #59095 constructs the category of coCartesian fibrations. #59039, #59089, #59094, #59096, #59100, #59112, #59120, #59123 and #59140 cover lifts, markings, enrichment and straightening inputs. The comparison with localized fibres is still needed. |
 | `Infinity.homotopyCategoryPretriangulated` | #61110 characterizes exact functors of stable quasicategories. The additive and triangulated structures and the compatibility with shifts still need proofs. |
 | `CategoryTheory.IsSemisimpleObject` | The retained branch of #61205 addresses the finite-biproduct definition and abelian closure results. Check all clauses before removing the node. |
-| `Tannaka.finiteType_iff_exists_tensorGenerator`, `Tannaka.connected_iff_not_tensorClosed_hull` | The retained branch of #62381 concerns the two criteria for the reconstructed Hopf algebra in the rigid neutral setting. The points and uniqueness of reconstruction need a separate check. |
+| `Tannaka.neutralReconstruction`, `Tannaka.reconstructionMap` | The pin supplies the commutative Hopf algebra, the braided equivalence and the monoidal fibre comparison (#61686). The retained branch of #62361 concerns points and uniqueness. Check the object universes and compatibility with the equivalences. Corestriction along a bialgebra map is strong monoidal. The map and the closed immersion criterion for two neutral categories need transport. |
+| `Tannaka.finiteType_iff_exists_tensorGenerator`, `Tannaka.connected_iff_not_tensorClosed_hull` | The retained branch of #62381 concerns tensor generators and the application of the connectedness results to the reconstructed group. The pinned connectedness criteria take the reconstruction equivalence directly. |
 | `Groups.rootDatum`, `Groups.pinning_exists`, `Groups.splitReductiveGroup` | #64504 treats the Weyl action of the centralizer of a character kernel. The retained branch of #62447 addresses conjugacy of maximal tori over algebraically closed fields of characteristic zero. #62289 treats extension of the field. #61633 covers the Kostant basis and Hopf operations. #61741 treats unipotent groups in characteristic zero. |
 | `Groups.simpleModule_highestWeight` | #61857 gives Weyl modules with simple heads for GLₙ. #61629, #61554 and #61519 concern distributions. The general existence theorem for dominant characters remains. |
 | `Stacks.algebraicStack` | #64314 constructs the associated fppf stack, #62345 compares diagonal and point representability, and #62485 treats composition. The branch of #62498 for étale locality is retained. !17952 addresses scheme descent in a special case. |
@@ -554,7 +559,7 @@ Snapshot of 2026-12-21. [GitHub](https://github.com/TauCetiProject/TauCeti/pulls
 ### What is already available
 
 - **At the pin.** The torsors of affine group schemes form an fppf stack (#61579). Perfectness of complexes of module sheaves agrees with perfectness of their images in the derived category (#62027 and #62412). There are site-level quotients (#60463), change of band with universal property (#55770), strictly perfect complexes (#60663), pointwise right Kan extensions (#52115), suspension and loop (#60652), the zero object and shift on the homotopy category (#61581), monoidal quasicategories (#60441), commutative algebra objects with forgetful functor (#60698) and the reconstruction bialgebra with braided equivalence (#60935). Check the extra hypotheses, examples and remaining clauses of each node.
-- **Also at the pin.** The left-tensored category of #61559 encodes a module over a specified monoidal category when the full pullback along the nerve of `Assoc.toLM` is given. Full symmetric monoidal subcategories (#61697), relative operadic algebras (#62204), linear functors (#62427), mapping-space comparisons for adjunctions (#62110), the reconstructed Hopf algebra (#61686), extension of differential operators to localized modules (#62048), the maximal-torus decomposition for connected solvable affine groups over algebraically closed fields of characteristic zero (#51765), the GLₙ loop orbit map (#62354) and patching of lattices over the power series ring (#62040) are available for interface checks.
+- **Also at the pin.** The left-tensored category of #61559 encodes a module over a specified monoidal category when the full pullback along the nerve of `Assoc.toLM` is given. Full symmetric monoidal subcategories (#61697), relative operadic algebras (#62204), linear functors (#62427), mapping-space comparisons for adjunctions (#62110), extension of differential operators to localized modules (#62048), the maximal-torus decomposition for connected solvable affine groups over algebraically closed fields of characteristic zero (#51765), the GLₙ loop orbit map (#62354) and patching of lattices over the power series ring (#62040) are available for interface checks.
 
 ## Prior art in AxiomMath Stacks and Weil
 
