@@ -3,7 +3,7 @@
 author-infinity	EtaleDualityAndPerverseSheaves	on
 author-stable	EnhancedDerivedSheaves	on
 author-infinity2	GeneralizedCohomology	off
-author-infinity3	GeneralizedCohomology	off
+author-infinity3	AlgebraicTopology	on
 author-stacks	SchemeAndStackFoundations	on
 author-torsors	ReductiveGroups	off
 author-dqcoh	SchemeAndStackFoundations	off
@@ -14,10 +14,10 @@ author-tannaka	MotivesAndAlgebraicCycles	on
 author-tannaka2	EnhancedDerivedSheaves	off
 author-groups	ReductiveGroups	on
 author-enhanced	AlgebraicModuliForArithmeticGeometry	on
-author-kostant	ReductiveGroups	off
+author-kostant	ReductiveGroups	on
 author-cohom3	GeneralizedCohomology	off
 author-cohom4	SchemeKTheoryOperations	off
-author-enhanced3	EnhancedDerivedSheaves	off
+author-enhanced3	EnhancedDerivedSheaves	on
 author-stacks4	SchemeAndStackFoundations	off
 author-topology	AlgebraicTopology	on
 author-smith3	SheafTheoreticSmithTheory	off
