@@ -16,10 +16,10 @@ author-groups	ReductiveGroups	on
 author-enhanced	AlgebraicModuliForArithmeticGeometry	on
 author-kostant	EnhancedDerivedSheaves	on
 author-cohom3	GeneralizedCohomology	off
-author-cohom4	SchemeKTheoryOperations	on
+author-cohom4	SchemeKTheoryOperations	off
 author-enhanced3	EnhancedDerivedSheaves	on
 author-stacks4	SchemeAndStackFoundations	off
-author-topology	AlgebraicTopology	on
+author-topology	AlgebraicModuliForArithmeticGeometry	on
 author-smith3	SheafTheoreticSmithTheory	off
 author-smith4	SchemeKTheoryOperations	off
 author-smith5	SheafTheoreticSmithTheory	on
