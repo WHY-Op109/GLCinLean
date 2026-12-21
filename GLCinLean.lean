@@ -24,6 +24,7 @@ public import GLCinLean.Counterexamples.GLys
 public import GLCinLean.GeometricLanglands.Examples.PerfectAffineLine
 public import GLCinLean.GeometricLanglands.Examples.PerfectDualNumbers
 public import GLCinLean.GeometricLanglands.Examples.TorsorAffineLine
+public import GLCinLean.GeometricLanglands.Examples.Torsors
 public import GLCinLean.Placeholder
 public import GLCinLean.Statement.Enhanced
 public import GLCinLean.Statement.Conjecture
@@ -53,6 +54,9 @@ the theorem has no example here.
 * `GLCinLean.Examples.not_isTorsor_gm_affineLine`: the affine line over ℂ with its scaling
   action of 𝔾ₘ has local sections for the fppf topology, but is not a 𝔾ₘ-torsor over Spec ℂ.
   The pair of ℂ-points (1, 0) is missing from the image of (t, x) ↦ (tx, x).
+* `GLCinLean.Examples.isTorsor_puncturedPlane_projectiveLine`: the punctured plane over ℂ is a
+  nontrivial fppf 𝔾ₘ-torsor over the projective line for the scaling action. It has sections on
+  the two standard charts and is the frame torsor of 𝒪(1), using inverse multiplication on frames.
 
 ## Differences from the sources
 

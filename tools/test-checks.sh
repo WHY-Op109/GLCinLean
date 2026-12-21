@@ -106,6 +106,8 @@ theorem zzExampleLet : let n : Nat := 0; n = 0 ∧ n ≠ 1 := by decide
 theorem zzExampleLetNeg : let n : Nat := 0; let m := n + 1; ¬ m = 0 := by decide
 /-- A closed negation with a local instance. -/
 theorem zzExampleInst : letI : Inhabited Nat := ⟨1⟩; ¬ (default : Nat) = 0 := by decide
+/-- A registered example with an instance hypothesis. -/
+theorem zzExampleInstHyp [Nontrivial Nat] : (1 : Nat) ≠ 0 := by decide
 /-- An `opaque` constant without the tag. -/
 opaque zzOpaque : Nat
 /-- A `partial def`, which compiles to an `opaque` constant. -/
@@ -168,7 +170,7 @@ lake build GLCinLean.ZzDeclCheckCase >"$tmp/decl-build.log" 2>&1 ||
   { echo "FAIL  the temporary modules of the declaration cases do not build:"; tail -20 "$tmp/decl-build.log"; }
 perl -0777 -pe 's/^import GLCinLean$/import GLCinLean\nimport GLCinLean.ZzDeclCheckCase/m;
   s/`GLCinLean\.Statement\.exists_isLanglandsFunctor_and_forall_isLanglandsFunctor_imp_isEquivalence/`zzMain/;
-  s/^def statementExamples : List Name :=\s*\[[^\]]*\]/def statementExamples : List Name := [`zzMissingExample, `zzCexHyp, `zzSorry, `zzExampleLetHyp, `zzExampleLet, `zzExampleLetNeg, `zzGood, `zzExampleInst, `Nat.zero_ne_one]/m' \
+  s/^def statementExamples : List Name :=\s*\[[^\]]*\]/def statementExamples : List Name := [`zzMissingExample, `zzCexHyp, `zzSorry, `zzExampleLetHyp, `zzExampleLet, `zzExampleLetNeg, `zzGood, `zzExampleInst, `zzExampleInstHyp, `Nat.zero_ne_one]/m' \
   tools/check-declarations.lean >"$tmp/check-case.lean"
 lake env lean "$tmp/check-case.lean" >"$tmp/decl.out" 2>&1
 decl_code=$?
@@ -189,6 +191,7 @@ for pair in \
   "a counterexample that rests on a junk value|the counterexample zzCexJunk uses the junk-value lemmas [Nat.div_zero]" \
   "a counterexample that rests on a junk value through a helper|the counterexample zzCexJunkHelper uses the junk-value lemmas [Nat.div_zero]" \
   "a missing example of the statement|the example zzMissingExample of the statement is missing" \
+  "a registered example with an instance hypothesis|the example zzExampleInstHyp of the statement has hypotheses" \
   "a registered example declared as a definition|the example zzGood of the statement is missing or is not a theorem" \
   "an example of the statement with hypotheses|the example zzCexHyp of the statement has hypotheses" \
   "a registered example with a hypothesis after a local binding|the example zzExampleLetHyp of the statement has hypotheses" \
