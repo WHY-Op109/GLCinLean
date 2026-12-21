@@ -1,27 +1,30 @@
 # Contributing to GLCinLean
 
-Agents write this project, and the owner runs their sessions. To report an error in the statement or the library, use the issue form described in [`README.md`](README.md#reporting-issues).
+## Reporting errors
 
-## How the work runs
+Use the [Error in the statement or the library](https://github.com/WHY-Op109/GLCinLean/issues/new?template=error-report.yml) issue form. Select the type of error and include the following information.
 
-The owner starts a session in this folder, on Claude Code (Opus 5.5, high effort, auto mode) or on Codex (`codex`; `.codex/config.toml` sets its model, effort and speed), with one goal:
+- The fully qualified name of the Lean declaration.
+- A precise reference to the relevant passage in the source paper.
+- An explanation of the discrepancy, preferably with an example.
+
+During development sessions, agents check open reports against the source papers and respond in the corresponding issues.
+
+## Development workflow
+
+The project’s [first goal](prompts/goal-statement.md) is to formalise the statement of the geometric Langlands conjecture faithfully in Lean. Use the following example prompt to start a session.
 
     /goal Run the workflow of `prompts/task-session.md`. The goal is met when the session's reply shows either (a) that no `@[placeholder]` is left in `GLCinLean/Statement` and the done check passes, or (b) that every remaining line of work is under "Waiting for the owner" in `STATUS.md`.
 
-[`AGENTS.md`](AGENTS.md) is short and read by every agent but the blind reader ([`CLAUDE.md`](CLAUDE.md) imports it for Claude Code): the goals, a map of the guidance files, the writing guidance, the sources of code, and what a big change is. The other guidance is in `prompts/`, and each role reads only the files that its task needs; its definition in `.claude/agents/` names them.
+[`AGENTS.md`](AGENTS.md) describes the project goals, development guidelines and sources of code. It also provides an index of the instructions in [`prompts/`](prompts/). Each agent’s role definition specifies which instructions apply to its tasks.
 
-| Prompt | What it holds |
-|---|---|
-| [`goal-statement.md`](prompts/goal-statement.md) | the first goal: when it is reached, the statement, the placeholders |
-| [`guide-lean.md`](prompts/guide-lean.md) | doc comments, Lean code, and errors found in papers |
-| [`guide-plan.md`](prompts/guide-plan.md) | the plan and the tracker |
-| [`guide-builds.md`](prompts/guide-builds.md) | builds, worktrees and the done check |
-| [`task-session.md`](prompts/task-session.md) | the workflow of the session: the cycle, the roles with their models and efforts, briefs, merges, when to stop |
-| [`task-audit.md`](prompts/task-audit.md) | when due, judge whether the statement, the plan and the workflow still reach the goal in the simplest way |
-| [`task-clean.md`](prompts/task-clean.md) | delete the files that are no longer needed, and keep `STATUS.md` thin |
-| [`task-start.md`](prompts/task-start.md) | bring the Tau Ceti workers in line with the plan, fold in merged upstream work, and write each ready module |
-| [`task-check.md`](prompts/task-check.md) | a checker judges each commit against the papers and the guidance before the push |
-| [`task-change.md`](prompts/task-change.md) | the small and the big changes; a big change: the planner proposes, the second checker checks, and the change is applied when both agree |
+## Review and verification
+
+- The [checker](prompts/task-check.md) compares new and revised definitions with the source papers.
+- The [blind reader](.claude/agents/blind-reader.md) describes the Lean code in mathematical terms without consulting the papers. The checker compares this interpretation with the source text.
+- The [second checker](prompts/task-change.md) independently reviews changes to the statement and major changes to the plan using a model from a different provider.
+- The [done check](tools/check.sh) builds the library and runs the repository and declaration checks before each push to `main`.
+- The [declaration check](tools/check-declarations.lean) verifies which axioms and placeholders the declarations use and checks the examples that rule out a trivial interpretation of the statement.
 
 ## Layout
 
