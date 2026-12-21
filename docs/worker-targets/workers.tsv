@@ -2,21 +2,21 @@
 # The number of workers per area: "Workers" in docs/worker-targets/README.md.
 author-infinity	EtaleDualityAndPerverseSheaves	on
 author-stable	EnhancedDerivedSheaves	on
-author-infinity2	GeneralizedCohomology	off
+author-infinity2	GeneralizedCohomology	on
 author-infinity3	AlgebraicTopology	on
 author-stacks	SchemeAndStackFoundations	on
 author-torsors	ReductiveGroups	off
 author-dqcoh	SchemeAndStackFoundations	off
 author-moduli	AlgebraicModuliForArithmeticGeometry	off
 author-roots	SchemeAndStackFoundations	on
-author-moduli2	ComplexComparisonPartII	off
+author-moduli2	ComplexComparisonPartII	on
 author-tannaka	MotivesAndAlgebraicCycles	on
 author-tannaka2	EnhancedDerivedSheaves	off
 author-groups	ReductiveGroups	on
 author-enhanced	AlgebraicModuliForArithmeticGeometry	on
 author-kostant	ReductiveGroups	on
 author-cohom3	GeneralizedCohomology	off
-author-cohom4	SchemeKTheoryOperations	off
+author-cohom4	SchemeKTheoryOperations	on
 author-enhanced3	EnhancedDerivedSheaves	on
 author-stacks4	SchemeAndStackFoundations	off
 author-topology	AlgebraicTopology	on
