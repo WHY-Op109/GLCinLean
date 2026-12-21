@@ -1,0 +1,7 @@
+desc = 'The residue field of the dual numbers over ℂ fails to be perfect in the derived category of module sheaves.'
+
+[[node]]
+id = 'GLCinLean.Examples.not_isPerfectComplex_residueField_dualNumbers'
+kind = 'theorem'
+desc = 'Let D = Spec ℂ[ε]/(ε²), the scheme of the dual numbers over ℂ (`DualNumber ℂ`), and let ℂ be its residue field, as the sheaf of O_D-modules of the module ℂ[ε]/(ε²)/(ε), in degree 0, as an object of `DerivedCategory D.Modules`. Then ℂ is not perfect (¬ `isPerfect`). Proof: D has one point, so a perfect complex on D is quasi-isomorphic to a bounded complex of finite free ℂ[ε]/(ε²)-modules, and then Tor_i(ℂ, ℂ) over ℂ[ε]/(ε²) is zero for i large. But the free resolution ⋯ → ℂ[ε]/(ε²) → ℂ[ε]/(ε²) → ℂ, each map multiplication by ε, gives Tor_i(ℂ, ℂ) = ℂ for every i ≥ 0. The object is bounded, nonzero and has coherent cohomology, so the failure is the finite Tor-amplitude and not boundedness or finiteness. Provider: here. Upstream declarations used: `AlgebraicGeometry.Scheme.Modules.isPerfect`, `AlgebraicGeometry.Scheme.Modules.isPerfect_Q_obj_iff` (`TauCeti.AlgebraicGeometry.Modules.Perfect.Basic`), `AlgebraicGeometry.Scheme.Modules.isPerfect_mapDerivedCategory_tilde_obj_iff` (`TauCeti.AlgebraicGeometry.Modules.Perfect.LocalRing`), `DualNumber` (`Mathlib.Algebra.DualNumber`), `AlgebraicGeometry.tilde` (`Mathlib.AlgebraicGeometry.Modules.Tilde`), `DerivedCategory` (`Mathlib.Algebra.Homology.DerivedCategory.Basic`).'
+source = '[StacksProject] Definition 20.49.1 (tag 08CM)'

@@ -9,7 +9,7 @@ Read on 2026-12-21. The last full comparison with the plan covers the audited re
 | Mathlib, Lean `v4.38.0-rc2` | `3b556f815b813d7d43e156c4ffc2c07abb413ce0` |
 | Tau Ceti, pinned | `234714a1a489a8e5fb9e014c0882eb7973da31ee` |
 | Tau Ceti, last full audit | `1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc` |
-| Tau Ceti main, declaration scan | `158368fae077f8a205ba5e719301c313f12b12de` |
+| Tau Ceti main, declaration scan | `3c617657e090a3467fe8e4fc8f539a06adcf977d` |
 | TauCetiRoadmap main, last compared | `57ac747d4222d422e36cbe92820099124c295294` |
 
 Tau Ceti contributions go through the Worker from `WHY-Op109/TauCeti`. See `STATUS.md` for the installed revision and local correction. Contributions advance an accepted target or a genuine prerequisite. If the review declines, restricts or changes a prerequisite, follow `prompts/task-change.md`.
@@ -207,7 +207,8 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `TauCeti.SchemeAction.toOrbit` (`TauCeti.AlgebraicGeometry.GroupAction.Orbit.Scheme`)
 - `TauCeti.SchemeAction.smooth_toOrbit_of_charZero` (`TauCeti.AlgebraicGeometry.GroupAction.Orbit.Stabilizer`)
 - `TauCeti.GroupScheme.classifyingStack`, `TauCeti.GroupScheme.isStack_torsorPseudofunctor`, `TauCeti.GroupScheme.torsorOverEquivalence`, `TauCeti.GroupScheme.torsorPseudofunctor` (`TauCeti.AlgebraicGeometry.GroupScheme.ClassifyingStack`)
-- `CategoryTheory.Sheaf.Torsor.contractedProductScheme`, `CategoryTheory.Sheaf.Torsor.pullbackContractedProductSchemeIsoOfSection`, `TauCeti.GroupScheme.pushforwardTorsor` (`TauCeti.AlgebraicGeometry.GroupScheme.ContractedProduct`)
+- `CategoryTheory.Sheaf.Torsor.contractedProductScheme`, `CategoryTheory.Sheaf.Torsor.pullbackContractedProductSchemeIsoOfSection`, `TauCeti.GroupScheme.pullbackContractedProductSchemeIso`, `TauCeti.GroupScheme.pushforwardTorsor` (`TauCeti.AlgebraicGeometry.GroupScheme.ContractedProduct`)
+- `TauCeti.GroupScheme.exists_isTorsor_nonempty_toTorsor_iso`, `TauCeti.GroupScheme.isEquivalence_toTorsorFunctor`, `TauCeti.GroupScheme.isTorsor_pullback_obj` (`TauCeti.AlgebraicGeometry.GroupScheme.Torsor`)
 - `TauCeti.AlgebraicGeometry.InvertibleSheaf` (`TauCeti.AlgebraicGeometry.LineBundle.Basic`)
 - `TauCeti.AlgebraicGeometry.InvertibleSheaf.dual` (`TauCeti.AlgebraicGeometry.LineBundle.Dual`)
 - `AlgebraicGeometry.Scheme.Modules.frameSheafObjEquiv_smul` (`TauCeti.AlgebraicGeometry.LineBundle.FrameTorsor`)
@@ -241,6 +242,8 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `AlgebraicGeometry.Scheme.Modules.isQuasicoherent_kernel` (`TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Kernels`)
 - `AlgebraicGeometry.Scheme.Modules.extendByZero` (`TauCeti.AlgebraicGeometry.Modules.Restriction.ExtensionByZero.Basic`)
 - `AlgebraicGeometry.Scheme.Modules.extendByZeroProjectionIso` (`TauCeti.AlgebraicGeometry.Modules.Restriction.ProjectionFormula`)
+- `AlgebraicGeometry.Scheme.Modules.isPerfect`, `AlgebraicGeometry.Scheme.Modules.isPerfectComplex`, `AlgebraicGeometry.Scheme.Modules.isPerfect_Q_obj_iff`, `AlgebraicGeometry.Scheme.Modules.isPerfect_iff_exists_isPerfectComplex` (`TauCeti.AlgebraicGeometry.Modules.Perfect.Basic`)
+- `AlgebraicGeometry.Scheme.Modules.isPerfect_mapDerivedCategory_tilde_obj_iff` (`TauCeti.AlgebraicGeometry.Modules.Perfect.LocalRing`)
 - `AlgebraicGeometry.Scheme.Modules.isStrictlyPerfect` (`TauCeti.AlgebraicGeometry.Modules.StrictlyPerfect.Basic`)
 - `TauCeti.AlgebraicGeometry.tildeDerivedTensorIso` (`TauCeti.AlgebraicGeometry.Modules.Tilde.DerivedTensor`)
 - `TauCeti.AlgebraicGeometry.isKFlat_tildeFunctor_mapHomologicalComplex_kFlatResolutionFunctor_obj` (`TauCeti.AlgebraicGeometry.Modules.Tilde.KFlat`)
@@ -392,7 +395,8 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `CategoryTheory.Sheaf.MulActionSheaf.actionGroupoid`, `TauCeti.CategoryTheory.GroupoidObject` (`TauCeti.CategoryTheory.Sites.GroupoidObject`)
 - `CategoryTheory.Sheaf.IsLocallyConstantIn` (`TauCeti.CategoryTheory.Sites.LocallyConstant.Basic`)
 - `CategoryTheory.Sheaf.Torsor.mul` (`TauCeti.CategoryTheory.Sites.NonabelianCohomology.Abelian.ContractedProduct`)
-- `CategoryTheory.Sheaf.Torsor.map` (`TauCeti.CategoryTheory.Sites.NonabelianCohomology.ContractedProduct`)
+- `CategoryTheory.Sheaf.Torsor.contractedProduct`, `CategoryTheory.Sheaf.Torsor.map` (`TauCeti.CategoryTheory.Sites.NonabelianCohomology.ContractedProduct`)
+- `CategoryTheory.GrothendieckTopology.IsTorsor`, `CategoryTheory.GrothendieckTopology.toTorsorFunctor`, `CategoryTheory.Sheaf.Torsor.toTorsorFunctor_essImage_iff` (`TauCeti.CategoryTheory.Sites.NonabelianCohomology.GrpObj`)
 - `CategoryTheory.Sheaf.Torsor.LiftingFiber.abelianBandEquiv` (`TauCeti.CategoryTheory.Sites.NonabelianCohomology.LiftingGerbe.AbelianBand`)
 - `CategoryTheory.Sheaf.Torsor.LiftingFiber.kernelTranslationEquiv` (`TauCeti.CategoryTheory.Sites.NonabelianCohomology.LiftingGerbe.Band`)
 - `CategoryTheory.Sheaf.Torsor.LiftingFiber` (`TauCeti.CategoryTheory.Sites.NonabelianCohomology.LiftingGerbe.Fiber`)
@@ -436,6 +440,7 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `TauCeti.ProjectiveLattice.jetAction` (`TauCeti.RingTheory.AffineGrassmannian.Lattice.JetAction`)
 - `TauCeti.mul_le_ringChooseFilteredSpan`, `TauCeti.ringChoose_sum_zsmul_add_intCast_mem_ringChooseFilteredSpan` (`TauCeti.RingTheory.Binomial.FilteredSpan`)
 - `TauCeti.differentialOperators` (`TauCeti.RingTheory.Derivation.DifferentialOperator`)
+- `TauCeti.differentialOperators.extendOfIsLocalizationEquiv` (`TauCeti.RingTheory.Derivation.DifferentialOperator.Localization`)
 - `TauCeti.Amitsur.exact_d₀_d₁` (`TauCeti.RingTheory.Flat.Amitsur.Basic`)
 - `TauCeti.HahnModule.latticeQuotientInclusion`, `TauCeti.HahnModule.latticeQuotientProjection` (`TauCeti.RingTheory.LaurentSeries.Module.CoefficientWindow`)
 - `TauCeti.LaurentSeries.rescale` (`TauCeti.RingTheory.LaurentSeries.Rescale`)
@@ -453,7 +458,7 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 
 ## Roadmaps that own plan nodes
 
-The counts follow the folders `plans/Roadmap/<area>/` and `plans-proof/Roadmap/<area>/` at `91d2895`. A roadmap specifies work. The index above records what can already be used at the pin. For each node, its `desc` distinguishes named targets from prerequisites.
+The counts follow the folders `plans/Roadmap/<area>/` and `plans-proof/Roadmap/<area>/` for the statement and proof respectively. A roadmap specifies work. The index above records what can already be used at the pin. For each node, its `desc` distinguishes named targets from prerequisites.
 
 | Area | Statement | Proof only | Sections and scope |
 |---|---:|---:|---|
@@ -462,8 +467,8 @@ The counts follow the folders `plans/Roadmap/<area>/` and `plans-proof/Roadmap/<
 | HermitianKTheoryOfPoincareCategories | 1 | 0 | §6.0 uses a t-structure on the triangulated homotopy category. |
 | AnalyticStacks | 3 | 0 | §0.6 for sheafification, §§1.1–1.2 for QCoh as a prerequisite over ℤ, §1.5 for the t-structure on the classifying stack of a flat affine group. The plan needs QCoh over a commutative base ring. |
 | LanglandsParameterStacks | 1 | 2 | §1.7 for faithfully flat descent of enhanced modules. The proof uses §1.12 on coadjoint quotients. |
-| SchemeAndStackFoundations | 4 | 2 | §§1.15–1.16 for torsors, §§1.18–1.21 for algebraic and quotient stacks, §2.18 for `perfect_generator`. The proof uses étale units and Tsen. |
-| SchemeKTheoryOperations | 2 | 0 | §§1.1 and 1.3 for perfect complexes on schemes and the comparison with E1.8. |
+| SchemeAndStackFoundations | 3 | 2 | §§1.18–1.21 for algebraic and quotient stacks, §2.18 for `perfect_generator`. The proof uses étale units and Tsen. |
+| SchemeKTheoryOperations | 1 | 0 | §1.3 compares perfect objects of E1.8 with perfect objects of the derived category of module sheaves. |
 | AlgebraicModuliForArithmeticGeometry | 5 | 0 | §§4.1–4.3 and 4.20–4.24 cover abelian gerbes, neutralization, change of band, contracted sums and the root gerbe on a scheme. |
 | ReductiveGroups | 8 | 4 | §§7.1–7.2, 7C, 8.2 and 9D.3–9D.5 for reductive groups, their root data and pinnings. Layer 10 for highest weights. The proof uses complex points, parabolics, isogenies and covers. |
 | ReductiveGroupsPartII | 6 | 2 | RG2.5.1 for the dual based root datum, dual group, changes of pinning and the adjoint torus. For coweight parity use the lattice results in RG2.1.5 and RG2.5.1 and compare GeometricSatakeAndFusion §3.3. The identification in the dual centre still needs checking. The proof uses z-extensions. |
@@ -475,7 +480,7 @@ The counts follow the folders `plans/Roadmap/<area>/` and `plans-proof/Roadmap/<
 | EtaleDualityAndPerverseSheaves | 1 | 1 | §5.5 for semisimple objects in an abelian category. The proof uses §5.10 on the complex decomposition theorem. |
 | MixedHodgeModulesAndIrregularHodgeTheory | 0 | 4 | §§1.2–1.5 for constructible complexes, perverse sheaves and regular Riemann–Hilbert on smooth complex varieties. |
 | AffineLieAlgebras | 0 | 1 | A2.2 for the critical level of a simple Lie algebra. |
-| **Total** | **91** | **19** | |
+| **Total** | **89** | **19** | |
 
 ### Limits of existing providers
 
@@ -546,8 +551,8 @@ Snapshot of 2026-12-21. [GitHub](https://github.com/TauCetiProject/TauCeti/pulls
 
 ### What is already available
 
-- **At the pin.** The torsors of affine group schemes form an fppf stack (#61579). There are site-level quotients (#60463), change of band with universal property (#55770), strictly perfect complexes (#60663), pointwise right Kan extensions (#52115), suspension and loop (#60652), the zero object and shift on the homotopy category (#61581), monoidal quasicategories (#60441), commutative algebra objects with forgetful functor (#60698) and the reconstruction bialgebra with braided equivalence (#60935). Check the extra hypotheses, examples and remaining clauses of each node.
-- **Also at the pin.** Left-tensored categories (#61559), full symmetric monoidal subcategories (#61697), relative operadic algebras (#62204), linear functors (#62427), mapping-space comparisons for adjunctions (#62110), the reconstructed Hopf algebra (#61686), perfect complexes and their field checks (#62027 and #62412), extension of differential operators to localized modules (#62048), the maximal-torus decomposition for connected solvable affine groups over algebraically closed fields of characteristic zero (#51765), the GLₙ loop orbit map (#62354) and patching of lattices over the power series ring (#62040) are available for interface checks.
+- **At the pin.** The torsors of affine group schemes form an fppf stack (#61579). Perfectness of complexes of module sheaves agrees with perfectness of their images in the derived category (#62027 and #62412). There are site-level quotients (#60463), change of band with universal property (#55770), strictly perfect complexes (#60663), pointwise right Kan extensions (#52115), suspension and loop (#60652), the zero object and shift on the homotopy category (#61581), monoidal quasicategories (#60441), commutative algebra objects with forgetful functor (#60698) and the reconstruction bialgebra with braided equivalence (#60935). Check the extra hypotheses, examples and remaining clauses of each node.
+- **Also at the pin.** Left-tensored categories (#61559), full symmetric monoidal subcategories (#61697), relative operadic algebras (#62204), linear functors (#62427), mapping-space comparisons for adjunctions (#62110), the reconstructed Hopf algebra (#61686), extension of differential operators to localized modules (#62048), the maximal-torus decomposition for connected solvable affine groups over algebraically closed fields of characteristic zero (#51765), the GLₙ loop orbit map (#62354) and patching of lattices over the power series ring (#62040) are available for interface checks.
 
 ## Prior art in AxiomMath Stacks and Weil
 

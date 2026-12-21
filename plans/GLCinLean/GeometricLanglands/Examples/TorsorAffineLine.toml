@@ -1,0 +1,7 @@
+desc = 'The scaling action of 𝔾ₘ on the affine line over ℂ fails the fppf torsor condition.'
+
+[[node]]
+id = 'GLCinLean.Examples.not_isTorsor_gm_affineLine'
+kind = 'theorem'
+desc = 'Let 𝔾ₘ act on the affine line 𝔸¹ over ℂ by multiplication, t · x = tx, over the base Spec ℂ. Then 𝔸¹ is not a 𝔾ₘ-torsor over Spec ℂ for the fppf topology (¬ `IsTorsor`): the map 𝔾ₘ × 𝔸¹ → 𝔸¹ × 𝔸¹, (t, x) ↦ (tx, x), is not an isomorphism, because the ℂ-point (1, 0) is not in its image. 𝔸¹ has a ℂ-point, so it has sections locally, and the failure is the condition that the action is simply transitive. Provider: here. Upstream declarations used: `CategoryTheory.GrothendieckTopology.IsTorsor.existsUnique_smul_eq` (`TauCeti.CategoryTheory.Sites.NonabelianCohomology.GrpObj`), `TauCeti.ModObj.ofRepresentableBy` (`TauCeti.CategoryTheory.Monoidal.Cartesian.Mod`), `CategoryTheory.GrothendieckTopology.IsTorsor` (`TauCeti.CategoryTheory.Sites.NonabelianCohomology.GrpObj`).'
+source = '[GLC1] §1.3.1'
