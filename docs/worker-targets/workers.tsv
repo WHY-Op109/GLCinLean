@@ -7,12 +7,12 @@ author-infinity3	GeneralizedCohomology	off
 author-stacks	SchemeAndStackFoundations	off
 author-torsors	ReductiveGroups	off
 author-dqcoh	SchemeAndStackFoundations	off
-author-moduli	AlgebraicModuliForArithmeticGeometry	off
+author-moduli	AlgebraicModuliForArithmeticGeometry	on
 author-roots	SchemeAndStackFoundations	off
 author-moduli2	ComplexComparisonPartII	off
-author-tannaka	MotivesAndAlgebraicCycles	off
+author-tannaka	MotivesAndAlgebraicCycles	on
 author-tannaka2	EnhancedDerivedSheaves	off
-author-groups	ReductiveGroups	off
+author-groups	ReductiveGroups	on
 author-enhanced	AlgebraicModuliForArithmeticGeometry	off
 author-kostant	ReductiveGroups	off
 author-cohom3	GeneralizedCohomology	off
@@ -22,6 +22,6 @@ author-stacks4	SchemeAndStackFoundations	off
 author-topology	AlgebraicTopology	off
 author-smith3	SheafTheoreticSmithTheory	off
 author-smith4	SchemeKTheoryOperations	off
-author-smith5	SheafTheoreticSmithTheory	off
-author-tannaka3	SchemeAndStackFoundations	off
-author-tannaka4	GeneralizedCohomology	off
+author-smith5	SheafTheoreticSmithTheory	on
+author-tannaka3	SchemeAndStackFoundations	on
+author-tannaka4	GeneralizedCohomology	on
