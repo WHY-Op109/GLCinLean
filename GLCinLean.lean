@@ -23,6 +23,7 @@ public import GLCinLean.Counterexamples.CompactGeneration
 public import GLCinLean.Counterexamples.GLys
 public import GLCinLean.GeometricLanglands.Examples.PerfectAffineLine
 public import GLCinLean.GeometricLanglands.Examples.PerfectDualNumbers
+public import GLCinLean.GeometricLanglands.Examples.TorsorAffineLine
 public import GLCinLean.Placeholder
 public import GLCinLean.Statement.Enhanced
 public import GLCinLean.Statement.Conjecture
@@ -49,6 +50,9 @@ the theorem has no example here.
 * On the spectrum of the dual numbers over ℂ, the residue field in degree zero is not perfect
   ([StacksProject] Definition 20.49.1), as
   `GLCinLean.Examples.not_isPerfectComplex_residueField_dualNumbers` proves.
+* `GLCinLean.Examples.not_isTorsor_gm_affineLine`: the affine line over ℂ with its scaling
+  action of 𝔾ₘ has local sections for the fppf topology, but is not a 𝔾ₘ-torsor over Spec ℂ.
+  The pair of ℂ-points (1, 0) is missing from the image of (t, x) ↦ (tx, x).
 
 ## Differences from the sources
 

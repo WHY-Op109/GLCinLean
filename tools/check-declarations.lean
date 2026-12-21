@@ -83,7 +83,8 @@ are written (`prompts/goal-statement.md`). The session adds each when it merges 
 is a big change. -/
 def statementExamples : List Name :=
   [`GLCinLean.Examples.isPerfectComplex_skyscraper_affineLine,
-   `GLCinLean.Examples.not_isPerfectComplex_residueField_dualNumbers]
+   `GLCinLean.Examples.not_isPerfectComplex_residueField_dualNumbers,
+   `GLCinLean.Examples.not_isTorsor_gm_affineLine]
 
 /-- The junk-value lemmas that the proof of `c` uses, directly or through declarations of
 `GLCinLean` (in `mine`). -/
