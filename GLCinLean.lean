@@ -21,6 +21,7 @@ public import GLCinLean.CategoryTheory.Monoidal.TensorPow
 public import GLCinLean.CategoryTheory.Presentable.Basic
 public import GLCinLean.Counterexamples.CompactGeneration
 public import GLCinLean.Counterexamples.GLys
+public import GLCinLean.GeometricLanglands.Examples.PerfectAffineLine
 public import GLCinLean.Placeholder
 public import GLCinLean.Statement.Enhanced
 public import GLCinLean.Statement.Conjecture
@@ -38,6 +39,12 @@ characteristic 0: for each setting, a continuous functor with the two properties
 The objects that `GLCinLean.Statement` declares have the attribute `placeholder`: each is an
 `opaque` constant or is built over opaque constants. The declarations construct no setting, so
 the theorem has no example here.
+
+## Examples
+
+* `GLCinLean.Examples.isPerfectComplex_skyscraper_affineLine`: the skyscraper sheaf at the origin
+  of the affine line over ℂ, placed in degree zero, is a nonzero perfect derived object, and
+  its module sheaf is not locally free.
 
 ## Differences from the sources
 

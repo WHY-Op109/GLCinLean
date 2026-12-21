@@ -98,6 +98,10 @@ cat > GLCinLean/ZzDeclCheckCase.lean <<'EOF'
 import GLCinLean.Statement.ZzDeclCheckCase
 /-- A theorem with a `sorry`. -/
 theorem zzSorry : 1 = 1 := sorry
+/-- A hypothesis after a local definition. -/
+theorem zzExampleLetHyp : let n := 0; ∀ m : Nat, m = n → n = m := fun _ h => h.symm
+/-- A closed conjunction about a concrete object. -/
+theorem zzExampleLet : let n : Nat := 0; n = 0 ∧ n ≠ 1 := by decide
 /-- An `opaque` constant without the tag. -/
 opaque zzOpaque : Nat
 /-- A `partial def`, which compiles to an `opaque` constant. -/
@@ -160,7 +164,7 @@ lake build GLCinLean.ZzDeclCheckCase >"$tmp/decl-build.log" 2>&1 ||
   { echo "FAIL  the temporary modules of the declaration cases do not build:"; tail -20 "$tmp/decl-build.log"; }
 perl -0777 -pe 's/^import GLCinLean$/import GLCinLean\nimport GLCinLean.ZzDeclCheckCase/m;
   s/`GLCinLean\.Statement\.exists_isLanglandsFunctor_and_forall_isLanglandsFunctor_imp_isEquivalence/`zzMain/;
-  s/^def statementExamples : List Name :=\s*\[[^\]]*\]/def statementExamples : List Name := [`zzMissingExample, `zzCexHyp, `zzSorry]/m' \
+  s/^def statementExamples : List Name :=\s*\[[^\]]*\]/def statementExamples : List Name := [`zzMissingExample, `zzCexHyp, `zzSorry, `zzExampleLetHyp, `zzExampleLet, `Nat.zero_ne_one]/m' \
   tools/check-declarations.lean >"$tmp/check-case.lean"
 lake env lean "$tmp/check-case.lean" >"$tmp/decl.out" 2>&1
 decl_code=$?
@@ -182,6 +186,8 @@ for pair in \
   "a counterexample that rests on a junk value through a helper|the counterexample zzCexJunkHelper uses the junk-value lemmas [Nat.div_zero]" \
   "a missing example of the statement|the example zzMissingExample of the statement is missing" \
   "an example of the statement with hypotheses|the example zzCexHyp of the statement has hypotheses" \
+  "a registered example with a hypothesis after a local binding|the example zzExampleLetHyp of the statement has hypotheses" \
+  "a registered example from another library|the example Nat.zero_ne_one of the statement is outside GLCinLean" \
   "a property that unfolds to True|zzTrivT, which the statement uses, is trivially \`True\`" \
   "a property that unfolds to True under a binder|zzTrivAll, which the statement uses, is trivially \`True\`" \
   "a property that unfolds to False|zzTrivF, which the statement uses, is trivially \`False\`" \
@@ -197,6 +203,7 @@ expect "a property that says something is not reported" accepts "zzGood, which" 
 expect "an indexed property with one constructor is not reported" accepts "ZzIsZero, which" out "$tmp/decl.out" 0
 expect "a set equal to the whole type is not reported" accepts "zzWhole, which" out "$tmp/decl.out" 0
 expect "a theorem of the statement's examples without hypotheses is not reported" accepts "example zzSorry" out "$tmp/decl.out" 0
+expect "a closed example with a local binding passes" accepts "example zzExampleLet of the statement" out "$tmp/decl.out" 0
 lake env lean tools/check-declarations.lean >"$tmp/lib.out" 2>&1
 lib_code=$?
 expect "the declaration check passes on the library" accepts "" out "$tmp/lib.out" "$lib_code"

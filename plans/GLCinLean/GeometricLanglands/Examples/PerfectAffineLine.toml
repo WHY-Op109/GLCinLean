@@ -1,7 +1,3 @@
-desc = 'The skyscraper sheaf at the origin of the affine line over ℂ is perfect in the derived category of module sheaves.'
-
 [[node]]
 id = 'GLCinLean.Examples.isPerfectComplex_skyscraper_affineLine'
-kind = 'theorem'
-desc = 'Let 𝔸¹ = Spec ℂ[x] over ℂ, as a scheme, and let ℂ₀ be the sheaf of O_{𝔸¹}-modules of the ℂ[x]-module ℂ[x]/(x), in degree 0, as an object of `DerivedCategory (𝔸¹).Modules`. Then ℂ₀ is perfect (`isPerfect`): the Koszul complex 0 → O → O → 0, with the map multiplication by x in degrees −1 and 0, is a strictly perfect complex on all of 𝔸¹, with a quasi-isomorphism to ℂ₀. The skyscraper ℂ₀ is nonzero and fails to be locally free. With Examples.not_isPerfectComplex_residueField_dualNumbers it shows that the predicate is neither always true nor always false on bounded complexes with coherent cohomology. Provider: here. Upstream declarations used: `AlgebraicGeometry.Scheme.Modules.isPerfect`, `AlgebraicGeometry.Scheme.Modules.isPerfect_Q_obj_iff`, `AlgebraicGeometry.Scheme.Modules.isPerfect_mapDerivedCategory_tilde_obj` (`TauCeti.AlgebraicGeometry.Modules.Perfect.Basic`), `AlgebraicGeometry.Scheme.Modules.isStrictlyPerfect_double` (`TauCeti.AlgebraicGeometry.Modules.StrictlyPerfect.Basic`), `Polynomial` (`Mathlib.Algebra.Polynomial.Basic`), `AlgebraicGeometry.tilde` (`Mathlib.AlgebraicGeometry.Modules.Tilde`), `DerivedCategory` (`Mathlib.Algebra.Homology.DerivedCategory.Basic`).'
 source = '[StacksProject] Definition 20.49.1 (tag 08CM)'

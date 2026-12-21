@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 The GLCinLean contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: The GLCinLean contributors, Claude Opus 5.5
+Authors: The GLCinLean contributors, Claude Opus 5.5, GPT-6.3-astra
 -/
 import GLCinLean
 
@@ -81,7 +81,8 @@ def junkLemmas : List Name :=
 /-- The theorems that the plan asks for to rule out a trivial reading of the statement, once they
 are written (`prompts/goal-statement.md`). The session adds each when it merges it; removing one
 is a big change. -/
-def statementExamples : List Name := []
+def statementExamples : List Name :=
+  [`GLCinLean.Examples.isPerfectComplex_skyscraper_affineLine]
 
 /-- The junk-value lemmas that the proof of `c` uses, directly or through declarations of
 `GLCinLean` (in `mine`). -/
@@ -353,7 +354,12 @@ run_cmd do
   for e in statementExamples do
     match env.find? e with
     | some (.thmInfo v) =>
-      if v.type.isForall then
+      unless mineSet.contains e do
+        failures := failures.push s!"the example {e} of the statement is outside GLCinLean"
+      -- Local names for the concrete objects can precede a hypothesis. Expand those
+      -- bindings, leaving a closed negation in the form `¬ P`.
+      let type ← liftTermElabM <| Meta.zetaReduce v.type
+      if type.consumeMData.isForall then
         failures := failures.push s!"the example {e} of the statement has hypotheses: \
           state it on a concrete object"
     | _ => failures := failures.push s!"the example {e} of the statement is missing or is not \
