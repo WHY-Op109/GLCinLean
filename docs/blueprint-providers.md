@@ -547,7 +547,7 @@ Related proposals have narrower scope. #3787 (`465abc42bdbb`) §§6.5–6.6 deal
 
 ## Tau Ceti pull requests toward plan nodes
 
-Snapshot of 2026-12-21, 12:54–12:58 UTC. [GitHub](https://github.com/TauCetiProject/TauCeti/pulls) numbers use # and [Forgejo](https://git.taucetiproject.org/TauCetiProject/TauCeti/pulls) numbers use !. Check the head before starting a dependent target. `STATUS.md` tracks the workers' own pull requests.
+Snapshot of 2026-12-21, 12:54–12:58 UTC. The checks of #64556, #64709, #64711 and #64718 include the submissions and their diffs through 13:34 UTC. [GitHub](https://github.com/TauCetiProject/TauCeti/pulls) numbers use # and [Forgejo](https://git.taucetiproject.org/TauCetiProject/TauCeti/pulls) numbers use !. Check the head before starting a dependent target. `STATUS.md` tracks the workers' own pull requests.
 
 | Node or input | Open work, retained branches and limits |
 |---|---|
