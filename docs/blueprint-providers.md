@@ -530,23 +530,23 @@ Related proposals have narrower scope. #3787 (`465abc42bdbb`) §§6.5–6.6 deal
 
 Snapshot of 2026-12-21. [GitHub](https://github.com/TauCetiProject/TauCeti/pulls) numbers use # and [Forgejo](https://git.taucetiproject.org/TauCetiProject/TauCeti/pulls) numbers use !. Check the head before starting a dependent target. `STATUS.md` tracks the workers' own pull requests.
 
-| Node or input | Open work and limits |
+| Node or input | Open work, retained branches and limits |
 |---|---|
 | `Infinity.mappingSpaces`, `Infinity.linearEquivalence` | #59138 proves the trivial fibration criterion with **intrinsic** weak equivalences of right mapping spaces. #59154 factors an arbitrary map through a categorical fibration. The plan uses Kan–Quillen weak equivalences and still needs the comparison. |
-| `Infinity.presheafCategory`, `Infinity.rightKanExtension` | #62470 detects limit cones by evaluation. #59088 gives Yoneda for right fibrations. #59113 lifts colimits to slices and limits to coslices. |
+| `Infinity.presheafCategory`, `Infinity.rightKanExtension` | The retained branch of #62470 addresses detection of limit cones by evaluation. #59088 gives Yoneda for right fibrations. #59113 lifts colimits to slices and limits to coslices. |
 | Straightening and `Infinity.symmetricMonoidalLocalization` | #59095 constructs the category of coCartesian fibrations. #59039, #59089, #59094, #59096, #59100, #59112, #59120, #59123 and #59140 cover lifts, markings, enrichment and straightening inputs. The comparison with localized fibres is still needed. |
 | `Infinity.homotopyCategoryPretriangulated` | #61110 characterizes exact functors of stable quasicategories. The additive and triangulated structures and the compatibility with shifts still need proofs. |
-| `CategoryTheory.IsSemisimpleObject` | #61205 defines the property by finite biproducts of simples and proves the abelian closure results. Check all clauses before removing the node. |
-| `Tannaka.finiteType_iff_exists_tensorGenerator`, `Tannaka.connected_iff_not_tensorClosed_hull` | #62381 treats both criteria for the reconstructed Hopf algebra in the rigid neutral setting. The points and uniqueness of reconstruction need a separate check. |
-| `Groups.rootDatum`, `Groups.pinning_exists`, `Groups.splitReductiveGroup` | #62447 proves conjugacy of maximal tori over algebraically closed fields of characteristic zero. #62289 treats extension of the field. #61633 covers the Kostant basis and Hopf operations. #61741 treats unipotent groups in characteristic zero. |
+| `CategoryTheory.IsSemisimpleObject` | The retained branch of #61205 addresses the finite-biproduct definition and abelian closure results. Check all clauses before removing the node. |
+| `Tannaka.finiteType_iff_exists_tensorGenerator`, `Tannaka.connected_iff_not_tensorClosed_hull` | The retained branch of #62381 concerns the two criteria for the reconstructed Hopf algebra in the rigid neutral setting. The points and uniqueness of reconstruction need a separate check. |
+| `Groups.rootDatum`, `Groups.pinning_exists`, `Groups.splitReductiveGroup` | The retained branch of #62447 addresses conjugacy of maximal tori over algebraically closed fields of characteristic zero. #62289 treats extension of the field. #61633 covers the Kostant basis and Hopf operations. #61741 treats unipotent groups in characteristic zero. |
 | `Groups.simpleModule_highestWeight` | #61857 gives Weyl modules with simple heads for GLₙ. #61629, #61554 and #61519 concern distributions. The general existence theorem for dominant characters remains. |
-| `Stacks.algebraicStack` | #64314 constructs the associated fppf stack, #62345 compares diagonal and point representability, #62485 treats composition and #62498 étale locality. !17952 addresses scheme descent in a special case. |
+| `Stacks.algebraicStack` | #64314 constructs the associated fppf stack, #62345 compares diagonal and point representability, and #62485 treats composition. The branch of #62498 for étale locality is retained. !17952 addresses scheme descent in a special case. |
 | `Stacks.quotientStack`, `Stacks.classifyingAbelianGerbe` | #61620 identifies objects of the quotient by a group action with torsors carrying an equivariant map. |
-| `Stacks.gerbeChangeOfBand`, `Stacks.neutralGerbeEquiv`, `Stacks.schemeRootGerbe` | #61075 gives functoriality, composition, unit and restriction to a slice. #62486 compares restriction and contracted products. #62460 constructs the pseudofunctor of lifts as a fibre product. |
-| `Sheaves.derivedQCoh_perfectGenerator` | #62473 proves perfect objects compact on quasi-compact quasi-separated schemes. One perfect generator remains to be constructed. #62502 is a finite free model over a Noetherian base. |
+| `Stacks.gerbeChangeOfBand`, `Stacks.neutralGerbeEquiv`, `Stacks.schemeRootGerbe` | The retained branch of #61075 addresses functoriality, composition, unit and restriction to a slice. #62486 compares restriction and contracted products. #62460 constructs the pseudofunctor of lifts as a fibre product. |
+| `Sheaves.derivedQCoh_perfectGenerator` | The retained branch of #62473 concerns compactness of perfect objects on quasi-compact quasi-separated schemes. One perfect generator remains to be constructed. #62502 is a finite free model over a Noetherian base. |
 | `Sheaves.determinant` and curve inputs | !3826 gives determinant additivity for constant-rank finite projectives. #59287 treats norms of lines along finite locally free maps. #57395, #60436 and #62458 concern direct images and base change. #59537 compares traces on ℙ¹, #62144 treats finite trace duality and #62503 constructs Ω¹ for a morphism of schemes. |
 | `Sheaves.QCoh`, `Infinity.rightAdjoint_linear` | #63093 and #63019 address ordinary module categories and linear functors. Enhanced comparisons remain. |
-| `AffineGrassmannian.LoopGrassmannian` | #61079 constructs the fpqc quotient of loops by positive loops. #62464 proves the filtered-colimit step for the ind-scheme presentation. |
+| `AffineGrassmannian.LoopGrassmannian` | #61079 constructs the fpqc quotient of loops by positive loops. The retained branch of #62464 addresses filtered colimits in the ind-scheme presentation. |
 | `Constructible.ComplexPoints` | #46346 gives the analytic Lie group of points of a smooth affine group. The general variety case has wider scope. |
 
 ### What is already available
