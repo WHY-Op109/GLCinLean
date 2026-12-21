@@ -8,9 +8,9 @@ Read on 2026-12-21. The last full comparison with the plan covers the audited re
 |---|---|
 | Mathlib, Lean `v4.38.0-rc2` | `3b556f815b813d7d43e156c4ffc2c07abb413ce0` |
 | Tau Ceti, pinned | `234714a1a489a8e5fb9e014c0882eb7973da31ee` |
-| Tau Ceti, last full audit | `1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc` |
+| Tau Ceti, last full audit | `234714a1a489a8e5fb9e014c0882eb7973da31ee` |
 | Tau Ceti main, declaration scan | `0325f1d96e0a2e63a9b1b5d55c3a775363d3398a` |
-| TauCetiRoadmap main, last compared | `57ac747d4222d422e36cbe92820099124c295294` |
+| TauCetiRoadmap main, last compared | `8c9484b1fba15fad1f1d86c9c107200621e78e59` |
 
 Tau Ceti contributions go through the Worker from `WHY-Op109/TauCeti`. See `STATUS.md` for the installed revision and local correction. Contributions advance an accepted target or a genuine prerequisite. If the review declines, restricts or changes a prerequisite, follow `prompts/task-change.md`.
 
@@ -105,6 +105,7 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `TauCeti.geometricallyConnectedCommHopfAlgProperty` (`TauCeti.Algebra.AlgebraicGroup.Connected.CommHopfAlgCat`)
 - `IsIdempotentElem.exists_isHopfSubalgebra_finiteDimensional_mem` (`TauCeti.Algebra.AlgebraicGroup.Connected.HopfSubalgebra`)
 - `TauCeti.CommHopfAlgCat.derivedGroupScheme` (`TauCeti.Algebra.AlgebraicGroup.Derived.Basic`)
+- `BialgHom.lieSubalgebra_parabolicDefiningHopfIdeal_toSubmodule`, `BialgHom.lieSubalgebra_unipotentDefiningHopfIdeal_toSubmodule`, `BialgHom.lieSubalgebra_leviDefiningHopfIdeal_toSubmodule` (`TauCeti.Algebra.AlgebraicGroup.Dynamic.Tangent.Weights`)
 - `TauCeti.FiniteTypeCommHopfAlgCat` (`TauCeti.Algebra.AlgebraicGroup.FiniteType.CommHopfAlgCat`)
 - `CommHopfAlgCat.fppfHomogeneousQuotient` (`TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Homogeneous.Basic`)
 - `AlgHom.mapValue` (`TauCeti.Algebra.AlgebraicGroup.FunctorOfPoints`)
@@ -125,6 +126,7 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `TauCeti.Tannaka.pointsFunctorIsoTensorAutFunctor` (`TauCeti.Algebra.AlgebraicGroup.Representation.Tannaka.GroupFunctor`)
 - `TauCeti.simplyConnectedSemisimpleCommHopfAlgProperty` (`TauCeti.Algebra.AlgebraicGroup.SimplyConnected.Basic`)
 - `TauCeti.smoothCommHopfAlgProperty_of_charZero` (`TauCeti.Algebra.AlgebraicGroup.Smooth.CharZero`)
+- `TauCeti.HopfIdeal.IsMaximalTorus.isIso_productMapOfNormal_unipotentRadical`, `TauCeti.HopfIdeal.IsMaximalTorus.exists_eq_conjugate` (`TauCeti.Algebra.AlgebraicGroup.Solvable.MaximalTorus`)
 - `TauCeti.SplitMaximalTorus` (`TauCeti.Algebra.AlgebraicGroup.SplitTorus.Maximal`)
 - `TauCeti.coadjointNilpotentConeIdeal` (`TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Adjoint.Coadjoint.NilpotentCone`)
 - `Derivation.differential_adjointComodule` (`TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Adjoint.Differential`)
@@ -225,6 +227,7 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProduct` (`TauCeti.AlgebraicGeometry.LineBundle.TensorProduct`)
 - `TauCeti.AlgebraicGeometry.Coherent.DQCoh.affineEquiv` (`TauCeti.AlgebraicGeometry.Modules.Derived.DQCoh.Affine`)
 - `TauCeti.AlgebraicGeometry.Coherent.DQCoh` (`TauCeti.AlgebraicGeometry.Modules.Derived.DQCoh.Basic`)
+- `AlgebraicGeometry.Scheme.Modules.derivedRestrictExtendByZeroTriangle_distinguished` (`TauCeti.AlgebraicGeometry.Modules.Derived.ExtensionByZero.MayerVietoris`)
 - `TauCeti.AlgebraicGeometry.Coherent.derivedTensorInternalHomAdj` (`TauCeti.AlgebraicGeometry.Modules.Derived.InternalHom`)
 - `AlgebraicGeometry.Scheme.Modules.isKFlat_restrictFunctor_mapHomologicalComplex_obj` (`TauCeti.AlgebraicGeometry.Modules.Derived.KFlat`)
 - `AlgebraicGeometry.Scheme.relativeDifferentials` (`TauCeti.AlgebraicGeometry.Modules.Differentials.Basic`)
@@ -274,6 +277,7 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `TauCeti.dgNerve.leftMappingSpaceIso` (`TauCeti.AlgebraicTopology.DGNerve.LeftMappingSpace.Basic`)
 - `TauCeti.dgNerve.opIso` (`TauCeti.AlgebraicTopology.DGNerve.Opposite`)
 - `CochainComplex.SimplexChainMap.reverse`, `CochainComplex.simplexChainMapsOpIso`, `CochainComplex.simplexChainMapsOpNatIso` (`TauCeti.AlgebraicTopology.DoldKan.SimplexChainMap.Opposite`)
+- `CategoryTheory.Bicategory.Adjunction.isWeakHomotopyEquivalence_map_comp_precomp` (`TauCeti.AlgebraicTopology.Quasicategory.Adjunction.MappingSpace`)
 - `SSet.HasCardinalFilteredColimits`, `SSet.PreservesCardinalFilteredColimits` (`TauCeti.AlgebraicTopology.Quasicategory.CardinalFilteredColimit`)
 - `SSet.CartesianFibration` (`TauCeti.AlgebraicTopology.Quasicategory.Cartesian.Basic`)
 - `SSet.Edge.isCartesian_iff_forall_isWeakHomotopyEquivalence_relativeComparison` (`TauCeti.AlgebraicTopology.Quasicategory.Cartesian.MappingSpace`)
@@ -302,9 +306,11 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `SSet.LeftTensoredQuasicategory`, `SSet.leftTensoredQuasicategory_iff`, `SSet.LeftTensoredQuasicategory.monoidalQuasicategory_of_isPullback`, `SSet.LeftTensoredQuasicategory.algebraFiber`, `SSet.LeftTensoredQuasicategory.moduleFiber`, `SSet.LeftTensoredQuasicategory.algebraFiberIsoOfIsPullback` (`TauCeti.AlgebraicTopology.Quasicategory.LeftTensored`)
 - `SSet.slice.IsLimit` (`TauCeti.AlgebraicTopology.Quasicategory.Limit.Basic`)
 - `SSet.slice.isLimit_iff_forall_isWeakHomotopyEquivalence_postcomp` (`TauCeti.AlgebraicTopology.Quasicategory.Limit.MappingSpace`)
+- `SSet.linearFunctors`, `SSet.colimitPreservingLinearFunctors`, `SSet.mem_colimitPreservingLinearFunctors_obj_zero_iff`, `SSet.colimitPreservingLinearFunctors.id`, `SSet.colimitPreservingLinearFunctors.comp` (`TauCeti.AlgebraicTopology.Quasicategory.LinearFunctors`)
 - `SSet.IsLocalization` (`TauCeti.AlgebraicTopology.Quasicategory.Localization`)
 - `SSet.equivalenceAttachment` (`TauCeti.AlgebraicTopology.Quasicategory.Localization.Attachment`)
 - `SSet.exists_isLocalization` (`TauCeti.AlgebraicTopology.Quasicategory.Localization.Existence`)
+- `SSet.IsLocalization.exists_isCategoricalEquivalence_of_resolution` (`TauCeti.AlgebraicTopology.Quasicategory.Localization.Resolution`)
 - `SSet.IsLocalization.exists_isCategoricalEquivalence` (`TauCeti.AlgebraicTopology.Quasicategory.Localization.Uniqueness`)
 - `SSet.mappingSpace.kanComplex` (`TauCeti.AlgebraicTopology.Quasicategory.MappingSpace.Basic`)
 - `SSet.coslice.precomp`, `SSet.slice.exists_homotopy_postcomp`, `SSet.slice.postcomp` (`TauCeti.AlgebraicTopology.Quasicategory.MappingSpace.ConeComposition`)
@@ -314,6 +320,7 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `SSet.MonoidalQuasicategory`, `SSet.monoidalQuasicategory_iff`, `SSet.SymmetricMonoidal.monoidalQuasicategory_of_isPullback`, `SSet.MonoidalFunctor`, `SSet.LaxMonoidalFunctor`, `SSet.MonoidalFunctor.toLax` (`TauCeti.AlgebraicTopology.Quasicategory.Monoidal`)
 - `SSet.core.kanComplex` (`TauCeti.AlgebraicTopology.Quasicategory.OuterHorn.Basic`)
 - `SSet.RightFibration.rlp_monomorphisms_iff_forall_isWeakHomotopyEquivalence_fiber_map`, `SSet.RightFibration.rlp_monomorphisms_iff_forall_rlp_monomorphisms_fiber_map` (`TauCeti.AlgebraicTopology.Quasicategory.RightFibration.Fiberwise`)
+- `SSet.sliceModel.exists_homotopy_of_edge`, `SSet.sliceModel.exists_comp_eq_of_mem_fiber` (`TauCeti.AlgebraicTopology.Quasicategory.RightFibration.Yoneda`)
 - `SSet.IsRightKanExtension`, `SSet.IsRightKanExtension.exists_edge_isEquivalence`, `SSet.exists_isRightKanExtension`, `SSet.exists_isRightKanExtension_of_hasLimitsOfSize`, `SSet.isRightKanExtension_iff_forall` (`TauCeti.AlgebraicTopology.Quasicategory.RightKanExtension.Basic`)
 - `SSet.comma.pointwiseCone` (`TauCeti.AlgebraicTopology.Quasicategory.RightKanExtension.Comma`)
 - `SSet.rightMappingSpace`, `SSet.rightMappingSpace.kanComplex`, `SSet.rightMappingSpaceOver` (`TauCeti.AlgebraicTopology.Quasicategory.RightMappingSpace`)
@@ -480,7 +487,7 @@ The counts follow the folders `plans/Roadmap/<area>/` and `plans-proof/Roadmap/<
 | SchemeAndStackFoundations | 3 | 2 | §§1.18–1.21 for algebraic and quotient stacks, §2.18 for `perfect_generator`. The proof uses étale units and Tsen. |
 | SchemeKTheoryOperations | 1 | 0 | §1.3 compares perfect objects of E1.8 with perfect objects of the derived category of module sheaves. |
 | AlgebraicModuliForArithmeticGeometry | 5 | 0 | §§4.1–4.3 and 4.20–4.24 cover abelian gerbes, neutralization, change of band, contracted sums and the root gerbe on a scheme. |
-| ReductiveGroups | 8 | 4 | §§7.1–7.2, 7C, 8.2 and 9D.3–9D.5 for reductive groups, their root data and pinnings. Layer 10 for highest weights. The proof uses complex points, parabolics, isogenies and covers. |
+| ReductiveGroups | 8 | 4 | §§7.1–7.2, 7C, 8.2 and 9D.3–9D.5 for reductive groups, their root data and pinnings. §7.6(1,3) for root spaces and the Lie algebra of the unipotent radical. Layer 10 for highest weights. The proof uses complex points, parabolics, isogenies and covers. |
 | ReductiveGroupsPartII | 6 | 2 | RG2.5.1 for the dual based root datum, dual group, changes of pinning and the adjoint torus. For coweight parity use the lattice results in RG2.1.5 and RG2.5.1 and compare GeometricSatakeAndFusion §3.3. The identification in the dual centre still needs checking. The proof uses z-extensions. |
 | MotivesAndAlgebraicCycles | 4 | 0 | §§6.1–6.3 for neutral Tannakian reconstruction over a field, maps and the finite type and connectedness criteria. |
 | FormalConnectionsOpers | 1 | 0 | F3.1–F3.2 for formal loops, arcs, congruence subgroups, presentations and descent. |
@@ -495,11 +502,13 @@ The counts follow the folders `plans/Roadmap/<area>/` and `plans-proof/Roadmap/<
 ### Limits of existing providers
 
 - **Enhanced categories.** G2.11 owns the symmetric monoidal foundation also cited as BordismFormalGroups F6.5. EnhancedDerivedSheaves E5:abstract.1–.2 gives the operadic generality for associative monoidal categories, left modules and linear maps. E0.6 and E5:abstract.4 need a triangulated homotopy category.
+- **Continuity.** The plan lists `Infinity.continuousLinearFunctor` under G2.11. #62427 landed under E5:presentability.2. Its full subcategory tests preservation for diagrams in the ambient universe (`LinearFunctors.lean:159–164`). For E0.8 the objects live one universe above the small indices. Check the comparison on presentable categories before any decision about the node.
+- **Right Kan extensions.** #52115 supplies a functor and a transformation with pointwise limit cones. G2.11 also asks for the mapping-space universal property. The restriction target for a full inclusion has narrower hypotheses than the general node.
 - **Relative duality.** RefinedTraceMethods §§4.1, 4.3 extend EnhancedDerivedSheaves E5:presentability.4. They construct a relative dual for an absolutely dualizable stable category with a strongly continuous action of a rigid base. Verify the base, the action and the passage to preservation of limits on all modules before assigning this clause of `Infinity.dualizableCategory`.
 - **Linear right adjoints.** E5:presentability.4 treats strong symmetric monoidal functors between rigid categories. G2.11 constructs mates that can fail to be invertible. Keep the general assertion of `Infinity.rightAdjoint_linear` out of active targets until its hypotheses and provider are settled.
 - **Derived geometry.** SchemeAndStackFoundations §2.18 supplies the ordinary derived category with quasi-coherent cohomology. E1.8 supplies its enhancement. E2.8 uses the finite Zariski limit in the proof of `descendableCover_zariski`. E1.9 gives perfect pushforward under its hypotheses on algebraic spaces. Comparing these constructions with prestacks, handling the derived base and constructing the determinant on bundles remain necessary.
-- **Groups.** Keep the full lattices, including the central torus and rank zero. ReductiveGroups §7.2 uses a split maximal torus and rank-one subgroups. §9D.3 includes existence for root-free data and uniqueness with compatible pinnings. RG2.5.1 uses the flipped datum over ℤ. The finite group characters of §7i.1 alone do not construct the normalized maps to 𝔾ₐ used by `Whittaker.character`.
-- **Tannaka.** The neutral arguments of MotivesAndAlgebraicCycles §§6.1–6.5 are independent of its geometric Layer 5. TannakianCategories and NonsymmetricTannakaReconstruction leave the field case with its existing provider. For Satake, the symmetric tensor structure, fibre functor and identification of the reconstructed group still require proofs here.
+- **Groups.** Keep the full lattices, including the central torus and rank zero. ReductiveGroups §7.2 uses a split maximal torus and rank-one subgroups. With P = B and Levi T, §7.6(3) gives all the positive root spaces in Lie(N) for `Groups.borelUnipotentRadical`. It assumes the root datum and the Borel positive system. The splitting B = N ⋊ T still needs the group theorem. §9D.3 includes existence for root-free data and uniqueness with compatible pinnings. RG2.5.1 uses the flipped datum over ℤ. The finite group characters of §7i.1 alone do not construct the normalized maps to 𝔾ₐ used by `Whittaker.character`.
+- **Tannaka.** The neutral arguments of MotivesAndAlgebraicCycles §§6.1–6.5 are independent of its geometric Layer 5. TannakianCategories §§6.1–6.3 (#6890) cover rational representations, proalgebraic descent and local systems for open covers. These supply ordinary inputs to `Groups.RepresentationCategory`. The enhancement and de Rham moduli remain here. This roadmap and NonsymmetricTannakaReconstruction leave field reconstruction with MotivesAndAlgebraicCycles. For Satake, the symmetric tensor structure, fibre functor and identification of the reconstructed group still require proofs here.
 - **D-modules and Satake.** The enhanced theory of right crystals, comparison across embeddings of singular schemes, half twist, de Rham Satake over a curve and Hecke action over the Ran space are local work. GeometricSatakeAndFusion uses torsion or ℓ-adic coefficients. Its Part II treats integral local models. GlobalShtukasAndFunctionFieldLanglands uses curves over finite fields.
 
 ## Accepted roadmaps that cover nodes written here
@@ -529,36 +538,39 @@ The counts follow the folders `plans/Roadmap/<area>/` and `plans-proof/Roadmap/<
 | [#2270](https://github.com/TauCetiProject/TauCetiRoadmap/pull/2270) InfinityCategoryTheory | `a6d792879dcb` | Check G2.11, E0.4–E0.7, presentability, Ind, Kan extensions, adjunctions, sheafification and t-structures against the relevant parts. StableInfinityCategories §§1.5–1.7 and Layer 2 name the triangulation and exact functors used by `Infinity.homotopyCategoryPretriangulated`. |
 | [#5273](https://github.com/TauCetiProject/TauCetiRoadmap/pull/5273) InfinityCategoryTheory | `8734bf69001a` | A second proposal for foundations, Cartesian fibrations and straightening. Compare mapping spaces, the categorical equivalence criterion and the presheaf construction with #2270 and G2.11. |
 | [#5464](https://github.com/TauCetiProject/TauCetiRoadmap/pull/5464) AdjointFunctorsAndLocalizations | `bd0b9dccee31` | §§2–3 compare mapping-space adjunctions with the homotopy 2-category. Check `Infinity.rightAdjoint`. §11.1 deduces total localization from fibre localizations, so the construction of the localized coCartesian fibration is still needed. |
-| [#5451](https://github.com/TauCetiProject/TauCetiRoadmap/pull/5451) PresentableNCategories | `20d763dce4d2` | Layers 0–3 develop κ-compact generation and module categories using E5. Check the additional linear adjoint assertions of §7.4 against `Infinity.rightAdjoint_linear`. |
-| [#7173](https://github.com/TauCetiProject/TauCetiRoadmap/pull/7173) DGAndStableInfinityCategories | `c5ebbbaababb` | §2.2 asks for the triangulation and the dg nerve comparison including signs, generalizing E0.6. Coordinate with #2270. |
+| [#5451](https://github.com/TauCetiProject/TauCetiRoadmap/pull/5451) PresentableNCategories | `20d763dce4d2` | Layers 0–3 develop κ-compact generation and module categories using E5. For adjoints in h₂^κ, §7.4 requires the right adjoint to preserve colimits and κ-compact objects and have invertible linearity maps. Check its sufficient condition using dualizable generators. |
+| [#7173](https://github.com/TauCetiProject/TauCetiRoadmap/pull/7173) DGAndStableInfinityCategories | `c5ebbbaababb` | §2.2 asks for the triangulation and the dg nerve comparison including signs, generalizing E0.6. Coordinate with #2270. §§3.1–3.2 treat compactly generated categories and compact-preserving maps. |
 | [#6633](https://github.com/TauCetiProject/TauCetiRoadmap/pull/6633) MotivicHomotopyAndCobordismDictionary | `40a30ebb5ddd` | §6.5 states the triangulation and exact functor results in full generality and assigns them to StableInfinityCategories. #6850 (`3b71ffd9f8ce`) uses the generated t-structure results. |
-| [#2450](https://github.com/TauCetiProject/TauCetiRoadmap/pull/2450) QuasicoherentSheavesOnPrestacks | `409f0a4e6e37` | §§1.2 and 2.2 supply the ℤ case of `Sheaves.QCoh` within the existing decision. Recheck `Derived.Sheafification`, `Sheaves.qcoh_descent` and the scheme comparison against §§3.1–3.4 and 5.1–5.4. Check §§6.2–6.3, 7.2–7.4 and 8.1–8.4 for t-structures, perfection, quotients and generation, with the size and base hypotheses. |
+| [#2450](https://github.com/TauCetiProject/TauCetiRoadmap/pull/2450) QuasicoherentSheavesOnPrestacks | `409f0a4e6e37` | §§1.2 and 2.2 supply the ℤ case of `Sheaves.QCoh` within the existing decision. Recheck `Derived.Sheafification`, `Sheaves.qcoh_descent` and the scheme comparison against §§3.1–3.4 and 5.1–5.4. Check §§6.2–6.3, 7.2–7.4 and 8.1–8.4 for t-structures, perfection, quotients and generation, with the size and base hypotheses. §6.2 tests connectivity at points under the small affine presentation or fpqc hypothesis. |
 
-Related proposals have narrower scope. #3787 (`465abc42bdbb`) §§6.5–6.6 deals with bounded monoidal realization, #3788 (`1ad6b337a013`) with dg localization. #7182 (`8720b593883f`) uses #2450 on ordinary test rings. #6890 (`236b41c7706b`) concerns rational representations, proalgebraic descent and local systems on the open-cover site. #6894 (`3e1b18cc847f`) gives the ordinary affine tensor comparison. None of these supplies the full enhanced construction over the Ran space.
+Related proposals have narrower scope. #3787 (`465abc42bdbb`) §§6.5–6.6 deals with bounded monoidal realization, #3788 (`1ad6b337a013`) with dg localization. #7182 (`8720b593883f`) uses #2450 on ordinary test rings. #6894 (`73174ec6d913`) treats the ordinary affine QCoh tensor equivalence, monoidal scalar extension and duals, and coherent sheaves in the locally Noetherian case. #6771 (`7bfbea6e7fbf`) concerns finite-rank complex local systems. None of these supplies the full enhanced construction over the Ran space.
 
 ## Tau Ceti pull requests toward plan nodes
 
-Snapshot of 2026-12-21. [GitHub](https://github.com/TauCetiProject/TauCeti/pulls) numbers use # and [Forgejo](https://git.taucetiproject.org/TauCetiProject/TauCeti/pulls) numbers use !. Check the head before starting a dependent target. `STATUS.md` tracks the workers' own pull requests.
+Snapshot of 2026-12-21, 12:54–12:58 UTC. [GitHub](https://github.com/TauCetiProject/TauCeti/pulls) numbers use # and [Forgejo](https://git.taucetiproject.org/TauCetiProject/TauCeti/pulls) numbers use !. Check the head before starting a dependent target. `STATUS.md` tracks the workers' own pull requests.
 
 | Node or input | Open work, retained branches and limits |
 |---|---|
 | `Infinity.mappingSpaces`, `Infinity.linearEquivalence` | #59138 proves the trivial fibration criterion with **intrinsic** weak equivalences of right mapping spaces. #59154 factors an arbitrary map through a categorical fibration. The plan uses Kan–Quillen weak equivalences and still needs the comparison. |
-| `Infinity.presheafCategory`, `Infinity.rightKanExtension` | The retained branch of #62470 addresses detection of limit cones by evaluation. #59088 gives Yoneda for right fibrations. #59113 lifts colimits to slices and limits to coslices. |
+| `Infinity.presheafCategory`, `Infinity.rightKanExtension` | The retained branch of #62470 addresses detection of limit cones by evaluation. #59088 strengthens the pinned Yoneda results for right fibrations to a trivial Kan fibration of evaluation. #59113 lifts colimits to slices and limits to coslices. |
 | Straightening and `Infinity.symmetricMonoidalLocalization` | #59095 constructs the category of coCartesian fibrations. #59039, #59089, #59094, #59096, #59100, #59112, #59120, #59123 and #59140 cover lifts, markings, enrichment and straightening inputs. The comparison with localized fibres is still needed. |
+| `Infinity.barrBeckLurie` | #59493 constructs cocones with identity leg at a terminal vertex, one input to E5:abstract.5. |
 | `Infinity.homotopyCategoryPretriangulated` | #61110 characterizes exact functors of stable quasicategories. The additive and triangulated structures and the compatibility with shifts still need proofs. |
 | `CategoryTheory.IsSemisimpleObject` | The retained branch of #61205 addresses the finite-biproduct definition and abelian closure results. Check all clauses before removing the node. |
 | `Tannaka.neutralReconstruction`, `Tannaka.reconstructionMap` | The pin supplies the commutative Hopf algebra, the braided equivalence and the monoidal fibre comparison (#61686). The retained branch of #62361 concerns points and uniqueness. Check the object universes and compatibility with the equivalences. Corestriction along a bialgebra map is strong monoidal. The map and the closed immersion criterion for two neutral categories need transport. |
 | `Tannaka.finiteType_iff_exists_tensorGenerator`, `Tannaka.connected_iff_not_tensorClosed_hull` | The retained branch of #62381 concerns tensor generators and the application of the connectedness results to the reconstructed group. The pinned connectedness criteria take the reconstruction equivalence directly. |
-| `Groups.rootDatum`, `Groups.pinning_exists`, `Groups.splitReductiveGroup` | #64504 treats the Weyl action of the centralizer of a character kernel. #64680 addresses conjugacy of maximal tori and normalizer transitivity over algebraically closed fields of characteristic zero. #62289 treats extension of the field. #61633 covers the Kostant basis and Hopf operations. #61741 treats unipotent groups in characteristic zero. |
-| `Groups.simpleModule_highestWeight` | #61857 gives Weyl modules with simple heads for GLₙ. #61629, #61554 and #61519 concern distributions. The general existence theorem for dominant characters remains. |
-| `Stacks.algebraicStack` | #64314 constructs the associated fppf stack, #62345 compares diagonal and point representability, and #62485 treats composition. The branch of #62498 for étale locality is retained. !17952 addresses scheme descent in a special case. |
+| `Groups.rootDatum`, `Groups.pinning_exists`, `Groups.splitReductiveGroup` | #64504 treats the Weyl action of the centralizer of a character kernel. #64680 addresses conjugacy of maximal tori and normalizer transitivity over algebraically closed fields of characteristic zero. #62289 treats extension of the field. #61633 covers the Kostant basis and Hopf operations. #61279 and #63768 treat generation on points and big cell monicity for Chevalley groups. #61741 treats unipotent groups in characteristic zero. |
+| `Groups.simpleModule_highestWeight` | #61857 gives Weyl modules with simple heads for GLₙ. #61629, #61554 and #61519 concern distributions. #61708 treats coefficient spaces for SL₂. #63661 and #63697 concern induction of comodules. The general existence theorem for dominant characters remains. |
+| `Stacks.algebraicStack` | #64314 constructs the associated fppf stack, #62345 compares diagonal and point representability, #64379 treats equivalences of the source and #62485 treats composition. The branch of #62498 for étale locality is retained. !17952 addresses scheme descent in a special case. |
 | `Stacks.quotientStack`, `Stacks.classifyingAbelianGerbe` | #61620 identifies objects of the quotient by a group action with torsors carrying an equivariant map. |
 | `Stacks.gerbeChangeOfBand`, `Stacks.neutralGerbeEquiv`, `Stacks.schemeRootGerbe` | The retained branch of #61075 addresses functoriality, composition, unit and restriction to a slice. #64556 constructs the transformation to Isom torsors. #62486 compares restriction and contracted products. #62460 constructs the pseudofunctor of lifts as a fibre product. |
-| `Sheaves.derivedQCoh_perfectGenerator` | #64499 addresses the Koszul criterion for the unit of restriction. The retained branch of #62473 concerns compactness of perfect objects on quasi-compact quasi-separated schemes. One perfect generator remains to be constructed. #62502 is a finite free model over a Noetherian base. |
+| `Sheaves.derivedQCoh_perfectGenerator` | #64027 generalizes ordinary extension by zero. #64499 addresses the Koszul criterion for the unit of restriction. The retained branch of #62473 concerns compactness of perfect objects on quasi-compact quasi-separated schemes. One perfect generator remains to be constructed. #62502 is a finite free model over a Noetherian base. |
 | `Sheaves.determinant` and curve inputs | !3826 gives determinant additivity for constant-rank finite projectives. #59287 treats norms of lines along finite locally free maps. #57395, #60436 and #62458 concern direct images and base change. #59537 compares traces on ℙ¹, #62144 treats finite trace duality and #62503 constructs Ω¹ for a morphism of schemes. |
-| `Sheaves.QCoh`, `Infinity.rightAdjoint_linear` | #63093 and #63019 address ordinary module categories and linear functors. Enhanced comparisons remain. |
+| `Sheaves.QCoh`, `Infinity.rightAdjoint_linear` | #63093 and #63019 address ordinary module categories and linear functors. #62479 concerns the ordinary projection formula. #64598 proves exactness and monoidal laws for derived tensor products. Enhanced comparisons remain. |
 | `AffineGrassmannian.LoopGrassmannian` | #64567 constructs the GLₙ lattice functor. #61079 constructs the fpqc quotient of loops by positive loops. The retained branch of #62464 addresses filtered colimits in the ind-scheme presentation. |
 | `Constructible.ComplexPoints` | #46346 gives the analytic Lie group of points of a smooth affine group. The general variety case has wider scope. |
+
+The five open changes to direct imports are #54126 on rigid functors, #59287 on duals of lines, #59537 and #62503 on differentials and #63960 on projective-line bundles. None supplies a local declaration.
 
 ### What is already available
 
@@ -582,14 +594,14 @@ On 2026-12-21 triggers 3 and 4 fail for **every** row. The next work is on accep
 
 | No. | Candidate | Rests on | State |
 |---|---|---|---|
-| 1 | Algebraic D-modules on smooth varieties, duality and Riemann–Hilbert (math.AG) | Mathlib differentials, SchemeAndStackFoundations | Trigger 1 holds for the foundations. Trigger 2 fails for the smooth case under ComplexComparisonPartII C5.1, SpringerResolutionAndCharacteristicCycles Layers 8–9, FormalConnectionsOpers F2.2 and MixedHodgeModulesAndIrregularHodgeTheory §1.5. |
-| 2 | Derived prestacks, completions, ind-schemes, mapping stacks and the de Rham prestack (math.AG) | EnhancedDerivedSheaves E5:animation, G2.11, DerivedModuleAlgebra | Trigger 1 fails without animated rings and their modules. Trigger 2 fails by overlap with AnalyticStacks §§1.2, 1.4–1.5 and #2450. General mapping stacks and the de Rham prestack remain open. |
-| 3 | QCoh, IndCoh, Ψ and singular support on prestacks (math.AG) | 2 | Trigger 1 awaits candidate 2. Trigger 2 fails by overlap with AnalyticStacks, PrismaticCohomologyPartII §4.0, LanglandsParameterStacks §§1.16–1.17 on classical complete intersections, and #2450. IndCoh with Ψ remains open. |
-| 4 | Crystals and D-modules on prestacks (math.AG) | 1–3 | Trigger 1 awaits candidates 2 and 3. Trigger 2 holds for right crystals in this generality. |
-| 5 | Ran space, factorization categories and chiral homology (math.AG) | 3, 4 | Trigger 1 awaits candidates 3 and 4. Trigger 2 holds for the Ran construction. |
-| 6 | Bundles, determinant and square root, de Rham local systems and global nilpotent cone on a curve (math.AG) | 2, 3, ReductiveGroups, JacobianChallenge | Trigger 1 awaits candidates 2 and 3. Trigger 2 fails by overlap with JacobianChallengePartII §1.3a and LanglandsParameterStacks §1.12. The de Rham moduli problem remains open. |
-| 7 | Loop groups, Beilinson–Drinfeld Grassmannians, de Rham Satake, fusion and Hecke action (math.RT) | 1, 4–6 | Trigger 1 awaits candidates 4–6. Trigger 2 fails by overlap with FormalConnectionsOpers, SheafTheoreticSmithTheory §§3.0 and 6.2 and MotivesAndAlgebraicCycles §§6.1–6.3. The de Rham family over a curve remains open. |
-| 8 | Whittaker models, semi-infinite geometry and Eisenstein series (math.RT) | 4, 6, 7 | Trigger 1 awaits candidates 4, 6 and 7. Trigger 2 fails by overlap with local semi-infinite geometry in SheafTheoreticSmithTheory §6.2. The vacuum Poincaré object remains open. |
-| 9 | Proof of de Rham geometric Langlands (math.AG) | 1–8 | Trigger 1 awaits the preceding subjects. Trigger 2 holds for the full proof. Defer to the second goal. |
+| 1 | Algebraic D-modules on smooth varieties, duality and Riemann–Hilbert (math.AG) | Mathlib differentials, SchemeAndStackFoundations | Trigger 1 holds for the ordinary foundations, including principal parts and localization of differential operators (#62048). Trigger 2 fails for the smooth case under ComplexComparisonPartII C5.1, SpringerResolutionAndCharacteristicCycles Layers 8–9, FormalConnectionsOpers F2.2 and MixedHodgeModulesAndIrregularHodgeTheory §1.5. |
+| 2 | Derived prestacks, completions, ind-schemes, mapping stacks and the de Rham prestack (math.AG) | EnhancedDerivedSheaves E5:animation, G2.11, DerivedModuleAlgebra | Trigger 1 fails. #52115 supplies pointwise extensions, while E5:animation.1 and .4 still need animated rings and modules. Trigger 2 fails by overlap with AnalyticStacks §§1.2, 1.4–1.5 and #2450. General mapping stacks and the de Rham prestack remain open. |
+| 3 | QCoh, IndCoh, Ψ and singular support on prestacks (math.AG) | 2 | Trigger 1 awaits candidate 2 even with ordinary perfect complexes at the pin (#62027 and #62412). Trigger 2 fails by overlap with AnalyticStacks, PrismaticCohomologyPartII §4.0, LanglandsParameterStacks §§1.16–1.17 on classical complete intersections, and #2450. IndCoh with Ψ remains open. |
+| 4 | Crystals and D-modules on prestacks (math.AG) | 1–3 | Trigger 1 awaits derived prestacks and IndCoh in 2–3. Trigger 2 holds for right crystals on prestacks. Ordinary differential operators on schemes cover only an input. |
+| 5 | Ran space, factorization categories and chiral homology (math.AG) | 3, 4 | Trigger 1 awaits coefficients from 3–4. Trigger 2 holds for the Ran construction with these coefficients. The local convolution targets of SheafTheoreticSmithTheory do not cover it. |
+| 6 | Bundles, determinant and square root, de Rham local systems and global nilpotent cone on a curve (math.AG) | 2, 3, ReductiveGroups, JacobianChallenge | Trigger 1 awaits 2–3 and the reductive group results. Trigger 2 fails by overlap with JacobianChallengePartII §1.3a and LanglandsParameterStacks §1.12. TannakianCategories §6.3 uses open covers. The de Rham moduli problem remains open. |
+| 7 | Loop groups, Beilinson–Drinfeld Grassmannians, de Rham Satake, fusion and Hecke action (math.RT) | 1, 4–6 | Trigger 1 awaits 4–6. The GLₙ orbit map (#62354) is a special case. Trigger 2 fails by overlap with FormalConnectionsOpers, SheafTheoreticSmithTheory §§3.0 and 6.2 and MotivesAndAlgebraicCycles §§6.1–6.3. The de Rham family over a curve remains open. |
+| 8 | Whittaker models, semi-infinite geometry and Eisenstein series (math.RT) | 4, 6, 7 | Trigger 1 awaits 4, 6 and 7. ReductiveGroups §7.6 covers Lie(N). Normalized simple root characters still require the root subgroups. Trigger 2 fails by overlap with local semi-infinite geometry in SheafTheoreticSmithTheory §6.2. The vacuum Poincaré object remains open. |
+| 9 | Proof of de Rham geometric Langlands (math.AG) | 1–8 | Trigger 1 fails while 2–8 await foundations. Trigger 2 holds for the full de Rham proof. The statement takes precedence until the first goal passes. |
 
 The first goal uses parts of candidates 1–8. Keep the statement, `Spectral.localization` and the examples here.
