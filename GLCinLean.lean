@@ -22,6 +22,7 @@ public import GLCinLean.CategoryTheory.Presentable.Basic
 public import GLCinLean.Counterexamples.CompactGeneration
 public import GLCinLean.Counterexamples.GLys
 public import GLCinLean.GeometricLanglands.Examples.PerfectAffineLine
+public import GLCinLean.GeometricLanglands.Examples.PerfectDualNumbers
 public import GLCinLean.Placeholder
 public import GLCinLean.Statement.Enhanced
 public import GLCinLean.Statement.Conjecture
@@ -45,6 +46,9 @@ the theorem has no example here.
 * `GLCinLean.Examples.isPerfectComplex_skyscraper_affineLine`: the skyscraper sheaf at the origin
   of the affine line over ℂ, placed in degree zero, is a nonzero perfect derived object, and
   its module sheaf is not locally free.
+* On the spectrum of the dual numbers over ℂ, the residue field in degree zero is not perfect
+  ([StacksProject] Definition 20.49.1), as
+  `GLCinLean.Examples.not_isPerfectComplex_residueField_dualNumbers` proves.
 
 ## Differences from the sources
 
@@ -237,6 +241,8 @@ instead.
   nilpotent singular support*, `arXiv:2010.01906v2`.
 * [LurieHA] J. Lurie, *Higher Algebra*, author's version of 18 September 2017,
   https://www.math.ias.edu/~lurie/papers/HA.pdf.
+* [StacksProject] The Stacks Project Authors, *The Stacks Project*,
+  `https://stacks.math.columbia.edu/`.
 * [HottaTakeuchiTanisaki] R. Hotta, K. Takeuchi and T. Tanisaki, *D-Modules, Perverse Sheaves,
   and Representation Theory*, Progress in Mathematics 236, `doi:10.1007/978-0-8176-4523-6`.
 -/
