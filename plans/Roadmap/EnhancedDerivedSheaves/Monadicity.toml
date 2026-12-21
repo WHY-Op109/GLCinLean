@@ -3,8 +3,8 @@ desc = 'The Barr–Beck–Lurie theorem and its application to finite products o
 [[node]]
 id = 'GLCinLean.Infinity.barrBeckLurie'
 kind = 'theorem'
-desc = 'Construct the monad and comparison of an enhanced adjunction and prove the comparison an equivalence exactly when the right adjoint is conservative and preserves geometric realizations of its split simplicial objects, which must exist. Use the split augmented bar resolution. Do not replace this by preservation of arbitrary colimits. Provider: roadmap EnhancedDerivedSheaves, `barrBeckLurie` (“Monadicity”). Upstream declarations used: the colimit cocones of a diagram in a quasicategory, `SSet.coslice.IsColimit` (`TauCeti.AlgebraicTopology.Quasicategory.Limit.Basic`), for the geometric realizations.'
-deps = ['GLCinLean.Infinity.rightAdjoint', 'GLCinLean.Infinity.moduleCategory']
+desc = 'Construct the monad and comparison of an enhanced adjunction and prove the comparison an equivalence exactly when the right adjoint is conservative and preserves geometric realizations of its split simplicial objects, which must exist. Use the split augmented bar resolution. Do not replace this by preservation of arbitrary colimits. Provider: roadmap EnhancedDerivedSheaves, `barrBeckLurie` (“Monadicity”). Upstream declarations used: the colimit cocones of a diagram in a quasicategory, `SSet.coslice.IsColimit` (`TauCeti.AlgebraicTopology.Quasicategory.Limit.Basic`), for the geometric realizations. For a module category over a specified monoidal category a : A ⟶ nerve Assoc, use `SSet.LeftTensoredQuasicategory` (`TauCeti.AlgebraicTopology.Quasicategory.LeftTensored`) on p : X ⟶ nerve LM with i : A ⟶ X and `IsPullback i a p (nerveMap Assoc.toLM)`.'
+deps = ['GLCinLean.Infinity.rightAdjoint', 'GLCinLean.Infinity.monoidalCategory']
 source = '[OneAffineness] §7.2.9 (the Barr–Beck–Lurie input cited there)'
 
 [[node]]

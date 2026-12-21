@@ -3,6 +3,6 @@ desc = 'Dualizable presentable categories. Owner: the Tau Ceti roadmap EnhancedD
 [[node]]
 id = 'GLCinLean.Infinity.dualizableCategory'
 kind = 'definition'
-desc = 'Dualizable objects of presentable k-linear categories under tensor product, with evaluation/coevaluation, triangle identities and Funct_cont(C,D)=C^vee tensor D. Prove compactly generated categories dualizable and retracts dualizable; for modules over a rigid monoidal category, prove the dualizable relative-tensor functor preserves limits. Provider: roadmap EnhancedDerivedSheaves, “Dualizable, compactly assembled and rigid categories” and “Stable monoidal structures”.'
-deps = ['GLCinLean.Infinity.presentableCategory', 'GLCinLean.Infinity.moduleCategory', 'GLCinLean.Infinity.internalHom', 'GLCinLean.Infinity.compactGeneration']
+desc = 'Dualizable objects of presentable k-linear categories under tensor product, with evaluation/coevaluation, triangle identities and Funct_cont(C,D)=C^vee tensor D. Prove compactly generated categories dualizable and retracts dualizable; for modules over a rigid monoidal category, prove the dualizable relative-tensor functor preserves limits. Provider: roadmap EnhancedDerivedSheaves, “Dualizable, compactly assembled and rigid categories” and “Stable monoidal structures”. Upstream declarations used: For a module category over a specified monoidal category a : A ⟶ nerve Assoc, use `SSet.LeftTensoredQuasicategory` (`TauCeti.AlgebraicTopology.Quasicategory.LeftTensored`) on p : X ⟶ nerve LM with i : A ⟶ X and `IsPullback i a p (nerveMap Assoc.toLM)`.'
+deps = ['GLCinLean.Infinity.presentableCategory', 'GLCinLean.Infinity.internalHom', 'GLCinLean.Infinity.compactGeneration']
 source = '[DG2] §§4.1, 4.3; [GRQCoh] proof of Proposition 3.5.3'
