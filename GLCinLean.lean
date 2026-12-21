@@ -177,6 +177,26 @@ instead.
     instead.
   - Repair: the evaluation map, the coevaluation map and the triangle identities are constructed
     directly, without [DeligneMilne] Proposition 1.20.
+* [DeligneMilne] Theorem 2.11, proof on page 21, has a misprint in the source of β. It gives
+  β as a natural isomorphism from γ ∘ ι to the identity of Vec_k.
+  - **Problem.** The inclusion ι of the skeleton into Vec_k and the functor γ from Vec_k to the
+    skeleton make γ ∘ ι an endofunctor of the skeleton. The components β_V have target V for
+    every finite-dimensional vector space V.
+  - **Repair.** Read β as ι ∘ γ ≅ id on Vec_k.
+* [DeligneMilne] Theorem 2.11, proof after Proposition 2.16 on page 24, has a misprint in the
+  description of tensor endomorphisms. The text takes λ in Hom_k(B_X, R).
+  - **Problem.** A single stage B_X of the coalgebra of Proposition 2.14 need not carry the
+    multiplication of B. The preceding display identifies an endomorphism with a compatible
+    family of linear maps on all the stages.
+  - **Repair.** Take λ in Hom_k(B, R). The tensor endomorphisms correspond to the k-algebra
+    maps B → R, as in the next display. Rigidity makes them automorphisms, as required by
+    clause (4) of `GLCinLean.Tannaka.neutralReconstruction`.
+* [DeligneMilne] Proposition 2.21(b), proof on page 26, has a misprint in the restriction map.
+  For X′ in Rep_k(G′), the source is printed as End(ω|⟨ω^f(X)⟩).
+  - **Problem.** X is unbound. The functor ω^f sends the subquotients of finite direct sums of
+    X′ into the subquotients of finite direct sums of ω^f(X′).
+  - **Repair.** Read End(ω|⟨ω^f(X′)⟩) → End(ω′|⟨X′⟩), for the criterion used in
+    `GLCinLean.Tannaka.reconstructionMap`.
 * [GLys] §7.1.3, a false claim: the prestacks 𝔏⁺(Z) and 𝔏(Z) of arcs and loops over the Ran space
   are factorization prestacks for every prestack Z.
   - Problem: this needs that Z sends the disjoint union of two affine schemes to the product of its

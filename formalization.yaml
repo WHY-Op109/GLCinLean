@@ -83,7 +83,9 @@ fidelity:
     equivalence exactly when 𝕃_G is. Some other objects are reformulated, read or corrected. The
     module doc comment of GLCinLean.lean lists every difference from the sources that affects the
     statement, with its kind and the declaration it concerns, and every error and gap found in the
-    sources.
+    sources. The Tannakian reconstruction plan uses the 2022 version of [DeligneMilne].
+    The three misprints recorded in the proofs of Theorem 2.11 and Proposition 2.21(b) leave
+    the statements of those results unchanged.
 
 review:
   status: "agent-reviewed"
