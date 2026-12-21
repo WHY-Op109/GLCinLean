@@ -9,7 +9,7 @@ Read on 2026-12-21. The last full comparison with the plan covers the audited re
 | Mathlib, Lean `v4.38.0-rc2` | `3b556f815b813d7d43e156c4ffc2c07abb413ce0` |
 | Tau Ceti, pinned | `234714a1a489a8e5fb9e014c0882eb7973da31ee` |
 | Tau Ceti, last full audit | `1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc` |
-| Tau Ceti main, declaration scan | `fb8329992a763bea3e8cb743f54c2ff8d840dd44` |
+| Tau Ceti main, declaration scan | `0325f1d96e0a2e63a9b1b5d55c3a775363d3398a` |
 | TauCetiRoadmap main, last compared | `57ac747d4222d422e36cbe92820099124c295294` |
 
 Tau Ceti contributions go through the Worker from `WHY-Op109/TauCeti`. See `STATUS.md` for the installed revision and local correction. Contributions advance an accepted target or a genuine prerequisite. If the review declines, restricts or changes a prerequisite, follow `prompts/task-change.md`.
@@ -289,12 +289,14 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `SSet.coslice.isColimit_map_iff_of_isFinal` (`TauCeti.AlgebraicTopology.Quasicategory.Final.Colimit`)
 - `SSet.fullEnhancedSubcategory` (`TauCeti.AlgebraicTopology.Quasicategory.FullSubcategory`)
 - `SSet.HasLimitsOfSize` (`TauCeti.AlgebraicTopology.Quasicategory.HasLimits`)
-- `SSet.InfinityOperad.commAlgebras`, `SSet.InfinityOperad.commAlgebras.forget` (`TauCeti.AlgebraicTopology.Quasicategory.InfinityOperad.Algebras`)
+- `SSet.InfinityOperad.commAlgebras`, `SSet.InfinityOperad.commAlgebras_eq_fullEnhancedSubcategory`, `SSet.InfinityOperad.commAlgebras.forget` (`TauCeti.AlgebraicTopology.Quasicategory.InfinityOperad.Algebras`)
 - `TauCeti.Assoc.infinityOperad` (`TauCeti.AlgebraicTopology.Quasicategory.InfinityOperad.Assoc`)
 - `SSet.InertProjectionLifts.exists_homotopy_segalMap`, `SSet.InfinityOperad` (`TauCeti.AlgebraicTopology.Quasicategory.InfinityOperad.Basic`)
 - `SSet.OperadicCoCartesianFibration` (`TauCeti.AlgebraicTopology.Quasicategory.InfinityOperad.CoCartesianFibration`)
+- `SSet.InfinityOperad.functors.evalColor`, `SSet.InfinityOperad.functors.isTerminalOfIsIso` (`TauCeti.AlgebraicTopology.Quasicategory.InfinityOperad.Functors`)
 - `TauCeti.LM.infinityOperad` (`TauCeti.AlgebraicTopology.Quasicategory.InfinityOperad.LM`)
 - `SSet.InfinityOperad.of_nerveMap` (`TauCeti.AlgebraicTopology.Quasicategory.InfinityOperad.Nerve`)
+- `SSet.InfinityOperad.functorsOver.quasicategory` (`TauCeti.AlgebraicTopology.Quasicategory.InfinityOperad.RelativeAlgebras`)
 - `SSet.IsInitialVertex` (`TauCeti.AlgebraicTopology.Quasicategory.InitialVertex`)
 - `SSet.leftMappingSpace` (`TauCeti.AlgebraicTopology.Quasicategory.LeftMappingSpace`)
 - `SSet.LeftTensoredQuasicategory`, `SSet.leftTensoredQuasicategory_iff`, `SSet.LeftTensoredQuasicategory.monoidalQuasicategory_of_isPullback`, `SSet.LeftTensoredQuasicategory.algebraFiber`, `SSet.LeftTensoredQuasicategory.moduleFiber`, `SSet.LeftTensoredQuasicategory.algebraFiberIsoOfIsPullback` (`TauCeti.AlgebraicTopology.Quasicategory.LeftTensored`)
@@ -321,6 +323,7 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `SSet.IsPullbackSquare`, `SSet.IsPushoutSquare`, `SSet.IsStable` (`TauCeti.AlgebraicTopology.Quasicategory.Stable`)
 - `SSet.HomotopyCategory.hasZeroObject`, `SSet.HomotopyCategory.shiftFunctorNegOneIso`, `SSet.HomotopyCategory.shiftFunctorOneIso` (`TauCeti.AlgebraicTopology.Quasicategory.Stable.HomotopyCategory`)
 - `SSet.SymmetricMonoidal`, `SSet.isSegal_iff_isCategoricalEquivalence_piFunctor` (`TauCeti.AlgebraicTopology.Quasicategory.SymmetricMonoidal`)
+- `SSet.SymmetricMonoidal.fullSubcategory`, `SSet.SymmetricMonoidal.IsTensorClosed`, `SSet.SymmetricMonoidal.isTensorClosed_of_unit_of_tensor`, `SSet.SymmetricMonoidal.fiberFullSubcategoryIso`, `SSet.SymmetricMonoidal.IsTensorClosed.coCartesianFibration`, `SSet.SymmetricMonoidal.IsTensorClosed.isCoCartesian_iff`, `SSet.SymmetricMonoidal.IsTensorClosed.inclusion`, `SSet.SymmetricMonoidal.range_le_fullSubcategory_iff` (`TauCeti.AlgebraicTopology.Quasicategory.SymmetricMonoidal.FullSubcategory`)
 - `SSet.IsTerminalVertex` (`TauCeti.AlgebraicTopology.Quasicategory.TerminalVertex`)
 - `SSet.IsZeroVertex` (`TauCeti.AlgebraicTopology.Quasicategory.ZeroVertex`)
 - `SSet.IsCardinalFiltered` (`TauCeti.AlgebraicTopology.SimplicialSet.CardinalFiltered`)
@@ -347,6 +350,7 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `Pseudofunctor.precomp` (`TauCeti.CategoryTheory.Bicategory.FunctorBicategory.Precomp`)
 - `CategoryTheory.Pseudofunctor.StrongTrans.equivalenceOfIsEquivalence` (`TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Cat`)
 - `StrongTrans.equivalenceMk` (`TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Equivalence`)
+- `TauCeti.CategoryOfOperators.commAlgebraOfCommMon` (`TauCeti.CategoryTheory.CategoryOfOperators.CommMon.Quasicategory`)
 - `TauCeti.CategoryOfOperators.nerveFiberProjectionCylinder` (`TauCeti.CategoryTheory.CategoryOfOperators.Segal`)
 - `TauCeti.CategoryOfOperators` (`TauCeti.CategoryTheory.CategoryOfOperators.SymmetricMonoidal`)
 - `TauCeti.DGCategory`, `TauCeti.dgHomComplex` (`TauCeti.CategoryTheory.DG.Basic`)
@@ -559,7 +563,7 @@ Snapshot of 2026-12-21. [GitHub](https://github.com/TauCetiProject/TauCeti/pulls
 ### What is already available
 
 - **At the pin.** The torsors of affine group schemes form an fppf stack (#61579). Perfectness of complexes of module sheaves agrees with perfectness of their images in the derived category (#62027 and #62412). There are site-level quotients (#60463), change of band with universal property (#55770), strictly perfect complexes (#60663), pointwise right Kan extensions (#52115), suspension and loop (#60652), the zero object and shift on the homotopy category (#61581), monoidal quasicategories (#60441), commutative algebra objects with forgetful functor (#60698) and the reconstruction bialgebra with braided equivalence (#60935). Check the extra hypotheses, examples and remaining clauses of each node.
-- **Also at the pin.** The left-tensored category of #61559 encodes a module over a specified monoidal category when the full pullback along the nerve of `Assoc.toLM` is given. Full symmetric monoidal subcategories (#61697), relative operadic algebras (#62204), linear functors (#62427), mapping-space comparisons for adjunctions (#62110), extension of differential operators to localized modules (#62048), the maximal-torus decomposition for connected solvable affine groups over algebraically closed fields of characteristic zero (#51765), the GLₙ loop orbit map (#62354) and patching of lattices over the power series ring (#62040) are available for interface checks.
+- **Also at the pin.** The left-tensored category of #61559 encodes a module over a specified monoidal category when the full pullback along the nerve of `Assoc.toLM` is given. For full subcategories, #61697 gives the coCartesian fibration, the inclusion and the test on algebra objects. The Segal condition and the full subcomplex comparison for commutative algebras remain open. Relative operadic algebras (#62204), linear functors (#62427), mapping-space comparisons for adjunctions (#62110), extension of differential operators to localized modules (#62048), the maximal-torus decomposition for connected solvable affine groups over algebraically closed fields of characteristic zero (#51765), the GLₙ loop orbit map (#62354) and patching of lattices over the power series ring (#62040) are available for interface checks.
 
 ## Prior art in AxiomMath Stacks and Weil
 
