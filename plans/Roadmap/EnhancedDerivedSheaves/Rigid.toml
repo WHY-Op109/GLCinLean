@@ -13,3 +13,4 @@ kind = 'theorem'
 desc = 'Right adjoints of module functors over rigid monoidal categories inherit compatible module structures. Provider: roadmap EnhancedDerivedSheaves, the rigid module-category adjunctions of “Dualizable, compactly assembled and rigid categories”.'
 deps = ['GLCinLean.Infinity.rigidMonoidalCategory', 'GLCinLean.Infinity.rightAdjoint']
 source = '[GLC1] §1.4.5'
+wrong = 'Over D(k) acting on itself, tensor by V = ⊕_ℕ k is continuous and linear. Its right adjoint Hom(V, −) fails to preserve this coproduct, since the identity of V has infinite rank. A linear endofunctor F of the regular module satisfies F(X) ≃ X ⊗ F(k) and preserves coproducts. [GLC1] §1.4.5 establishes continuity first.'
