@@ -6,8 +6,8 @@ author-infinity2	GeneralizedCohomology	on
 author-infinity3	AlgebraicTopology	on
 author-stacks	SchemeAndStackFoundations	on
 author-torsors	ReductiveGroups	off
-author-dqcoh	SchemeAndStackFoundations	off
-author-moduli	AlgebraicModuliForArithmeticGeometry	off
+author-dqcoh	ComplexComparisonPartII	on
+author-moduli	AlgebraicModuliForArithmeticGeometry	on
 author-roots	SchemeAndStackFoundations	on
 author-moduli2	ComplexComparisonPartII	on
 author-tannaka	MotivesAndAlgebraicCycles	on
