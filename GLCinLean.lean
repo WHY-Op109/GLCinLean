@@ -214,6 +214,19 @@ instead.
     1.2.4 lets the action of Rep(Ǧ)_Ran factor through it, and the cited [GaitsgoryOutline] §4.3.3
     defines it on QCoh((pt/Ǧ)_Ran) = Rep(Ǧ)_Ran.
   - Repair: Loc_Ǧ^spec : Rep(Ǧ)_Ran → QCoh(LS_Ǧ), as `GLCinLean.Statement.Loc` has it.
+* [GLC1] §§1.4.5–1.4.6, misprints in the subscripts of the coarse functor. After defining
+  𝕃_{G,coarse} as the right adjoint on all of D-mod₁/₂(Bun_G), §1.4.5 writes 𝕃_{G,temp} in
+  the assertions of continuity and linearity. The first condition of §1.4.6 writes 𝕃_G.
+  - Problem — §5.1.4 gives 𝕃_{G,temp} the tempered subcategory as its source. Proposition 5.2.4
+    uses 𝕃_{G,temp} ∘ uᴿ ≃ 𝕃_{G,coarse}. Corollary 1.6.5 gives 𝕃_G the target IndCoh_Nilp(LS_Ǧ),
+    whereas §1.4.6 characterizes the functor to QCoh(LS_Ǧ).
+  - Repair — Read 𝕃_{G,coarse} in all three places. Proposition 1.7.2 uses this linear structure
+    on 𝕃_{G,coarse}.
+* [GLC1] §5.1.4, a misprint in the target of 𝕃_{G,temp}. The factorization of 𝕃_{G,coarse}
+  through the tempered subcategory and the next display both give QCoh(LS_G) as the target.
+  - Problem — The coarse functor takes values in QCoh(LS_Ǧ) by §1.4.5. The commutative diagram
+    in §5.1.4 and Proposition 5.2.4 use the same target for the tempered functor.
+  - Repair — Read QCoh(LS_Ǧ) in both displays.
 * [GRQCoh] §1.1.3, a misprint: for a map f : Y′ → Y of prestacks, the last display of the section
   (page 4 of the PDF) prints "f^* : QCoh(Y′) → QCoh(Y)".
   - Problem: the definition before it, a functor on the opposite of the prestacks, and the formula
