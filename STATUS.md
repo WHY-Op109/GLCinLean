@@ -72,11 +72,11 @@ A node on this list is not started, here or through the Worker (`plans-proof/REA
   - *AlgebraicTopology §8.2.* Prove invariance of simplicial relative homotopy classes under weak equivalences of pairs. Apply it to iterated last-vertex maps on simplices with fixed boundary.
   - *GeneralizedCohomology G2.11.* For a linear functor fixed on the algebra colour, detect equivalences on all LM fibres by the module fibre.
   - *ReductiveGroups §7.2.* Bound the Weyl action of a character kernel centralizer by two elements and identify the integral reflection functional for the nontrivial sign.
-  - *EnhancedDerivedSheaves E0.4 and E1.8.* Prove pushout and pullback pasting, the adjacent cofibre comparison, and stability and limit comparisons for full subcategories closed under the relevant squares.
+  - *EnhancedDerivedSheaves E0.4 and E1.8.* Prove pushout and pullback pasting, the adjacent cofibre comparison, and stability and limit comparisons for full subcategories containing a zero object and closed under the relevant squares.
   - *SchemeAndStackFoundations §2.18.* Prove the Koszul criterion for the restriction adjunction unit on a finite union of basic opens in an affine scheme.
-  - *SchemeKTheoryOperations §3.2.* Factor maps from compact objects to complexes supported on a finite common zero locus through compact objects with the same support condition.
+  - *SchemeKTheoryOperations §3.2.* Factor maps from compact objects to complexes supported on the common zero locus of finitely many elements through compact objects with the same support condition.
   - *AlgebraicModuliForArithmeticGeometry §4.3.* Assemble neutralization by Isom torsors, prove full faithfulness of evaluation at a neutralization, construct the root banding and compare tensor powers with extension of frame torsors.
-  - *SheafTheoreticSmithTheory §3.0.* Construct the lattice functor of GLₙ, its bounded filtration and natural loop action. Compare change of coefficients for Beauville–Laszlo gluing, present the lattice functor as an ind-projective ind-scheme (#62464) and identify it with the fpqc quotient (#61079).
+  - *SheafTheoreticSmithTheory §3.0.* Construct the lattice functor of GLₙ, its bounded filtration and natural loop action. Compare change of coefficients for Beauville–Laszlo gluing. Use the fpqc sheaf results of #62464 and the quotient of #61079, once available, to present the lattice functor as an ind-projective ind-scheme and identify it with the quotient.
 
 ## Open items
 
