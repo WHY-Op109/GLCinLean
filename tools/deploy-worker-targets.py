@@ -61,7 +61,7 @@ CLAUDE_EFFORT = "high"
 CODEX_MODEL = "gpt-6.2-sol"
 CODEX_EFFORT = "high"
 PACE_CLAUDE = "0:90,100:90"
-LEAN_THREADS = "2"
+LEAN_THREADS = "1"
 PROMPT_LIMIT = 4096
 # The areas whose workers set Tau Ceti's `self-tested` label after their local verification
 # (`self_tested`; "Workers" in docs/worker-targets/README.md); "*" is every worker that pushes.
