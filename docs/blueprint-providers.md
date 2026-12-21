@@ -2,12 +2,13 @@
 
 ## Snapshot
 
-Read on 2026-12-21. The last comparison with the plan ends at the pin. Use the scan of main to avoid doing work twice. A declaration can replace a roadmap node only at the pin, after the interface and meaning checks in `prompts/guide-plan.md`.
+Read on 2026-12-21. The last full comparison with the plan covers the audited revision below. Use the scan of main to avoid doing work twice. A declaration can replace a roadmap node only at the pin, after the interface and meaning checks in `prompts/guide-plan.md`.
 
 | Source | Revision |
 |---|---|
-| Mathlib, Lean `v4.37.0` | `b19a33db3379b26e9dd8e640ee93c4f0548fca0a` |
-| Tau Ceti, pinned and last compared | `1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc` |
+| Mathlib, Lean `v4.38.0-rc2` | `3b556f815b813d7d43e156c4ffc2c07abb413ce0` |
+| Tau Ceti, pinned | `234714a1a489a8e5fb9e014c0882eb7973da31ee` |
+| Tau Ceti, last full audit | `1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc` |
 | Tau Ceti main, declaration scan | `158368fae077f8a205ba5e719301c313f12b12de` |
 | TauCetiRoadmap main, last compared | `57ac747d4222d422e36cbe92820099124c295294` |
 
@@ -123,7 +124,7 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `TauCeti.simplyConnectedSemisimpleCommHopfAlgProperty` (`TauCeti.Algebra.AlgebraicGroup.SimplyConnected.Basic`)
 - `TauCeti.smoothCommHopfAlgProperty_of_charZero` (`TauCeti.Algebra.AlgebraicGroup.Smooth.CharZero`)
 - `TauCeti.SplitMaximalTorus` (`TauCeti.Algebra.AlgebraicGroup.SplitTorus.Maximal`)
-- `TauCeti.coadjointNilpotentConeIdeal` (`TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Adjoint.CoadjointNilpotentCone`)
+- `TauCeti.coadjointNilpotentConeIdeal` (`TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Adjoint.Coadjoint.NilpotentCone`)
 - `Derivation.differential_adjointComodule` (`TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Adjoint.Differential`)
 - `TauCeti.adjointInvariantPolynomials`, `TauCeti.nilpotentConeIdeal` (`TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Adjoint.NilpotentCone`)
 - `IsSl2Triple.sl2GroupSchemeHom` (`TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Sl2Triple.Basic`)
@@ -197,7 +198,7 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `AlgebraicGeometry.Scheme.Modules.finiteDimensional_cohomology_of_smooth`, `AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_of_two_le_of_smooth` (`TauCeti.AlgebraicGeometry.Curves.Cohomology.Disconnected.Basic`)
 - `TauCeti.AlgebraicGeometry.relativeDifferentialsResidueTraceOverGroundField`, `TauCeti.AlgebraicGeometry.relativeDifferentialsResidueTraceOverGroundField_surjective` (`TauCeti.AlgebraicGeometry.Curves.Cohomology.Trace.Basic`)
 - `TauCeti.AlgebraicGeometry.InvertibleSheaf.groundFieldResidueCupPairing`, `TauCeti.AlgebraicGeometry.existsUnique_residueTraceOverGroundField_comp_cohomologyMapBaseLinear_eq` (`TauCeti.AlgebraicGeometry.Curves.Cohomology.Trace.Duality.Basic`)
-- `InvertibleSheaf.high_degree_hypotheses_of_smooth` (`TauCeti.AlgebraicGeometry.Curves.HighDegree`)
+- `InvertibleSheaf.high_degree_hypotheses_of_smooth` (`TauCeti.AlgebraicGeometry.Curves.Cohomology.HighDegree.Basic`)
 - `LinearMap.grassmannianStableComap` (`TauCeti.AlgebraicGeometry.Grassmannian.Comap`)
 - `LinearMap.grassmannianStableMap` (`TauCeti.AlgebraicGeometry.Grassmannian.Map`)
 - `Module.Grassmannian.isProjectiveOver_scheme` (`TauCeti.AlgebraicGeometry.Grassmannian.Projective`)
@@ -212,7 +213,7 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `AlgebraicGeometry.Scheme.Modules.frameSheafObjEquiv_smul` (`TauCeti.AlgebraicGeometry.LineBundle.FrameTorsor`)
 - `TauCeti.AlgebraicGeometry.InvertibleSheaf.pullbackBraided`, `TauCeti.AlgebraicGeometry.InvertibleSheaf.pullbackTensorProductIso` (`TauCeti.AlgebraicGeometry.LineBundle.Functoriality`)
 - `TauCeti.AlgebraicGeometry.SheafOfModules.isMonoidal_isInvertible`, `tensorProductIsoTensor`, `trivialIsoTensorUnit` (`TauCeti.AlgebraicGeometry.LineBundle.Monoidal`)
-- `TauCeti.AlgebraicGeometry.picardGroupoid` (`TauCeti.AlgebraicGeometry.LineBundle.PicardGroupoid`)
+- `TauCeti.AlgebraicGeometry.picardGroupoid` (`TauCeti.AlgebraicGeometry.LineBundle.PicardGroupoid.Basic`)
 - `TauCeti.AlgebraicGeometry.projectiveLine.eulerDegree_twistingSheaf`, `TauCeti.AlgebraicGeometry.projectiveLine.nonempty_iso_twistingSheaf_iff` (`TauCeti.AlgebraicGeometry.LineBundle.ProjectiveLine.Basic`)
 - `InvertibleSheaf.pullbackDualIso` (`TauCeti.AlgebraicGeometry.LineBundle.Pullback.Dual`)
 - `TauCeti.AlgebraicGeometry.LineBundle.Root` (`TauCeti.AlgebraicGeometry.LineBundle.Root.Basic`)
@@ -238,7 +239,7 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `QuasicoherentSheaf.isMonoidal_pullbackId_hom` (`TauCeti.AlgebraicGeometry.Modules.Pullback.Monoidal.Identity`)
 - `AlgebraicGeometry.Scheme.Modules.isQuasicoherent_sigma` (`TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Colimits`)
 - `AlgebraicGeometry.Scheme.Modules.isQuasicoherent_kernel` (`TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Kernels`)
-- `AlgebraicGeometry.Scheme.Modules.extendByZero` (`TauCeti.AlgebraicGeometry.Modules.Restriction.ExtensionByZero`)
+- `AlgebraicGeometry.Scheme.Modules.extendByZero` (`TauCeti.AlgebraicGeometry.Modules.Restriction.ExtensionByZero.Basic`)
 - `AlgebraicGeometry.Scheme.Modules.extendByZeroProjectionIso` (`TauCeti.AlgebraicGeometry.Modules.Restriction.ProjectionFormula`)
 - `AlgebraicGeometry.Scheme.Modules.isStrictlyPerfect` (`TauCeti.AlgebraicGeometry.Modules.StrictlyPerfect.Basic`)
 - `TauCeti.AlgebraicGeometry.tildeDerivedTensorIso` (`TauCeti.AlgebraicGeometry.Modules.Tilde.DerivedTensor`)
@@ -264,7 +265,7 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `TauCeti.KInjectiveDGCategory.mappingCoconeSquare`, `TauCeti.KInjectiveDGCategory.mappingConeSquare` (`TauCeti.AlgebraicTopology.DGNerve.ConeSquare.KInjective`)
 - `TauCeti.DGFullSubcategory.dgNerveIso` (`TauCeti.AlgebraicTopology.DGNerve.FullSubcategory`)
 - `TauCeti.dgNerve.homotopyCategoryEquiv` (`TauCeti.AlgebraicTopology.DGNerve.HomotopyCategory`)
-- `TauCeti.dgNerve.leftMappingSpaceIso` (`TauCeti.AlgebraicTopology.DGNerve.LeftMappingSpace`)
+- `TauCeti.dgNerve.leftMappingSpaceIso` (`TauCeti.AlgebraicTopology.DGNerve.LeftMappingSpace.Basic`)
 - `TauCeti.dgNerve.opIso` (`TauCeti.AlgebraicTopology.DGNerve.Opposite`)
 - `CochainComplex.SimplexChainMap.reverse`, `CochainComplex.simplexChainMapsOpIso`, `CochainComplex.simplexChainMapsOpNatIso` (`TauCeti.AlgebraicTopology.DoldKan.SimplexChainMap.Opposite`)
 - `SSet.HasCardinalFilteredColimits`, `SSet.PreservesCardinalFilteredColimits` (`TauCeti.AlgebraicTopology.Quasicategory.CardinalFilteredColimit`)
@@ -387,7 +388,7 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `TauCeti.Stack.stackification` (`TauCeti.CategoryTheory.Sites.Descent.Stackification.Pseudofunctor`)
 - `TauCeti.Stack.toStackification` (`TauCeti.CategoryTheory.Sites.Descent.Stackification.StrongTrans`)
 - `TauCeti.Stack.stackificationUniversal` (`TauCeti.CategoryTheory.Sites.Descent.Stackification.Universal`)
-- `TauCeti.CategoryTheory.SheafExtensionByZero.isRightAdjoint_sheafPushforwardContinuous_forget` (`TauCeti.CategoryTheory.Sites.ExtensionByZero.Basic`)
+- `TauCeti.CategoryTheory.SheafExtensionByZero.sheafPullbackIsoSheafify`, `TauCeti.CategoryTheory.SheafExtensionByZero.preservesFiniteLimits_sheafPullback` (`TauCeti.CategoryTheory.Sites.ExtensionByZero.Basic`)
 - `CategoryTheory.Sheaf.MulActionSheaf.actionGroupoid`, `TauCeti.CategoryTheory.GroupoidObject` (`TauCeti.CategoryTheory.Sites.GroupoidObject`)
 - `CategoryTheory.Sheaf.IsLocallyConstantIn` (`TauCeti.CategoryTheory.Sites.LocallyConstant.Basic`)
 - `CategoryTheory.Sheaf.Torsor.mul` (`TauCeti.CategoryTheory.Sites.NonabelianCohomology.Abelian.ContractedProduct`)
@@ -546,7 +547,7 @@ Snapshot of 2026-12-21. [GitHub](https://github.com/TauCetiProject/TauCeti/pulls
 ### What is already available
 
 - **At the pin.** The torsors of affine group schemes form an fppf stack (#61579). There are site-level quotients (#60463), change of band with universal property (#55770), strictly perfect complexes (#60663), pointwise right Kan extensions (#52115), suspension and loop (#60652), the zero object and shift on the homotopy category (#61581), monoidal quasicategories (#60441), commutative algebra objects with forgetful functor (#60698) and the reconstruction bialgebra with braided equivalence (#60935). Check the extra hypotheses, examples and remaining clauses of each node.
-- **On main beyond the pin.** Left-tensored categories (#61559), full symmetric monoidal subcategories (#61697), relative operadic algebras (#62204), linear functors (#62427), mapping-space comparisons for adjunctions (#62110), the reconstructed Hopf algebra (#61686), perfect complexes and their field checks (#62027 and #62412), extension of differential operators to localized modules (#62048), the maximal-torus decomposition for connected solvable affine groups over algebraically closed fields of characteristic zero (#51765), the GLₙ loop orbit map (#62354) and patching of lattices over the power series ring (#62040) are inputs for the next pin review.
+- **Also at the pin.** Left-tensored categories (#61559), full symmetric monoidal subcategories (#61697), relative operadic algebras (#62204), linear functors (#62427), mapping-space comparisons for adjunctions (#62110), the reconstructed Hopf algebra (#61686), perfect complexes and their field checks (#62027 and #62412), extension of differential operators to localized modules (#62048), the maximal-torus decomposition for connected solvable affine groups over algebraically closed fields of characteristic zero (#51765), the GLₙ loop orbit map (#62354) and patching of lattices over the power series ring (#62040) are available for interface checks.
 
 ## Prior art in AxiomMath Stacks and Weil
 

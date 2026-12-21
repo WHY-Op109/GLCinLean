@@ -19,7 +19,7 @@ weak.linter.style.longFileDefValue = 1000
 [[require]]
 name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti"
-rev = "1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc"
+rev = "234714a1a489a8e5fb9e014c0882eb7973da31ee"
 
 # bridgekat/tracker @ c223b67, a git submodule: reads the plan in plans/ and the compiled code.
 [[require]]
