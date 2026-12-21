@@ -482,7 +482,7 @@ The counts follow the folders `plans/Roadmap/<area>/` and `plans-proof/Roadmap/<
 | EtaleDualityAndPerverseSheaves | 1 | 1 | §5.5 for semisimple objects in an abelian category. The proof uses §5.10 on the complex decomposition theorem. |
 | MixedHodgeModulesAndIrregularHodgeTheory | 0 | 4 | §§1.2–1.5 for constructible complexes, perverse sheaves and regular Riemann–Hilbert on smooth complex varieties. |
 | AffineLieAlgebras | 0 | 1 | A2.2 for the critical level of a simple Lie algebra. |
-| **Total** | **89** | **19** | |
+| **Total** | **88** | **19** | |
 
 ### Limits of existing providers
 
