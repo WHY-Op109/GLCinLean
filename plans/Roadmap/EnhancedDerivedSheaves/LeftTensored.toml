@@ -1,0 +1,8 @@
+desc = 'Coherent module categories over a monoidal enhanced category. Owner: the Tau Ceti roadmap EnhancedDerivedSheaves, E5:abstract.1 (`OMonoidalCategory` for LM).'
+
+[[node]]
+id = 'GLCinLean.Infinity.moduleCategory'
+kind = 'definition'
+desc = 'A coherent module category for a specified monoidal enhanced category, with action, unit and associativity data. Provider: EnhancedDerivedSheaves E5:abstract.1 over the operad LM. At the pin, take a map p : X ⟶ nerve LM with `SSet.LeftTensoredQuasicategory p`. This is a coCartesian fibration with the product equivalences along the inert projections ([LurieHA] Proposition 2.1.2.12(b), Definition 4.2.1.19 and Remarks 4.2.1.20–21). For the specified monoidal category a : A ⟶ nerve Assoc, include i : A ⟶ X and `IsPullback i a p (nerveMap Assoc.toLM)`. This identifies the entire algebra restriction with a, whose fibre over the one-letter word is isomorphic to the algebra fibre of p. The module fibre gives the underlying category. The fibration encodes the action and its coherences. Separate constructions are needed to extract operations or prove the composite to N(Fin_*) is an ∞-operad in Lean. Upstream declarations used: `SSet.OperadicCoCartesianFibration` (`TauCeti.AlgebraicTopology.Quasicategory.InfinityOperad.CoCartesianFibration`), `SSet.LeftTensoredQuasicategory`, `SSet.leftTensoredQuasicategory_iff`, `SSet.LeftTensoredQuasicategory.monoidalQuasicategory_of_isPullback`, `SSet.LeftTensoredQuasicategory.algebraFiber`, `SSet.LeftTensoredQuasicategory.moduleFiber`, `SSet.LeftTensoredQuasicategory.algebraFiberIsoOfIsPullback` (`TauCeti.AlgebraicTopology.Quasicategory.LeftTensored`).'
+deps = ['GLCinLean.Infinity.monoidalCategory']
+source = '[AGKRRV] §0.9.4; [ArinkinGaitsgory] §1.5.2(viii)'

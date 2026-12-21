@@ -9,7 +9,7 @@ Read on 2026-12-21. The last full comparison with the plan covers the audited re
 | Mathlib, Lean `v4.38.0-rc2` | `3b556f815b813d7d43e156c4ffc2c07abb413ce0` |
 | Tau Ceti, pinned | `234714a1a489a8e5fb9e014c0882eb7973da31ee` |
 | Tau Ceti, last full audit | `1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc` |
-| Tau Ceti main, declaration scan | `3c617657e090a3467fe8e4fc8f539a06adcf977d` |
+| Tau Ceti main, declaration scan | `fb8329992a763bea3e8cb743f54c2ff8d840dd44` |
 | TauCetiRoadmap main, last compared | `57ac747d4222d422e36cbe92820099124c295294` |
 
 Tau Ceti contributions go through the Worker from `WHY-Op109/TauCeti`. See `STATUS.md` for the installed revision and local correction. Contributions advance an accepted target or a genuine prerequisite. If the review declines, restricts or changes a prerequisite, follow `prompts/task-change.md`.
@@ -289,10 +289,12 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `SSet.InfinityOperad.commAlgebras`, `SSet.InfinityOperad.commAlgebras.forget` (`TauCeti.AlgebraicTopology.Quasicategory.InfinityOperad.Algebras`)
 - `TauCeti.Assoc.infinityOperad` (`TauCeti.AlgebraicTopology.Quasicategory.InfinityOperad.Assoc`)
 - `SSet.InertProjectionLifts.exists_homotopy_segalMap`, `SSet.InfinityOperad` (`TauCeti.AlgebraicTopology.Quasicategory.InfinityOperad.Basic`)
+- `SSet.OperadicCoCartesianFibration` (`TauCeti.AlgebraicTopology.Quasicategory.InfinityOperad.CoCartesianFibration`)
 - `TauCeti.LM.infinityOperad` (`TauCeti.AlgebraicTopology.Quasicategory.InfinityOperad.LM`)
 - `SSet.InfinityOperad.of_nerveMap` (`TauCeti.AlgebraicTopology.Quasicategory.InfinityOperad.Nerve`)
 - `SSet.IsInitialVertex` (`TauCeti.AlgebraicTopology.Quasicategory.InitialVertex`)
 - `SSet.leftMappingSpace` (`TauCeti.AlgebraicTopology.Quasicategory.LeftMappingSpace`)
+- `SSet.LeftTensoredQuasicategory`, `SSet.leftTensoredQuasicategory_iff`, `SSet.LeftTensoredQuasicategory.monoidalQuasicategory_of_isPullback`, `SSet.LeftTensoredQuasicategory.algebraFiber`, `SSet.LeftTensoredQuasicategory.moduleFiber`, `SSet.LeftTensoredQuasicategory.algebraFiberIsoOfIsPullback` (`TauCeti.AlgebraicTopology.Quasicategory.LeftTensored`)
 - `SSet.slice.IsLimit` (`TauCeti.AlgebraicTopology.Quasicategory.Limit.Basic`)
 - `SSet.slice.isLimit_iff_forall_isWeakHomotopyEquivalence_postcomp` (`TauCeti.AlgebraicTopology.Quasicategory.Limit.MappingSpace`)
 - `SSet.IsLocalization` (`TauCeti.AlgebraicTopology.Quasicategory.Localization`)
@@ -304,7 +306,7 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `SSet.leftMappingSpace.isWeakHomotopyEquivalence_toMappingSpace` (`TauCeti.AlgebraicTopology.Quasicategory.MappingSpace.LeftComparison`)
 - `SSet.rightMappingSpaceOver.exists_homotopy_postcomp`, `SSet.rightMappingSpaceOver.postcompSpace` (`TauCeti.AlgebraicTopology.Quasicategory.MappingSpace.OverPostcomposition`)
 - `SSet.isFullyFaithful_iff_weakEquivalence_mappingSpace_map`, `SSet.rightMappingSpace.isWeakHomotopyEquivalence_toMappingSpace` (`TauCeti.AlgebraicTopology.Quasicategory.MappingSpace.RightComparison`)
-- `SSet.MonoidalQuasicategory`, `SSet.SymmetricMonoidal.monoidalQuasicategory_of_isPullback` (`TauCeti.AlgebraicTopology.Quasicategory.Monoidal`)
+- `SSet.MonoidalQuasicategory`, `SSet.monoidalQuasicategory_iff`, `SSet.SymmetricMonoidal.monoidalQuasicategory_of_isPullback`, `SSet.MonoidalFunctor`, `SSet.LaxMonoidalFunctor`, `SSet.MonoidalFunctor.toLax` (`TauCeti.AlgebraicTopology.Quasicategory.Monoidal`)
 - `SSet.core.kanComplex` (`TauCeti.AlgebraicTopology.Quasicategory.OuterHorn.Basic`)
 - `SSet.RightFibration.rlp_monomorphisms_iff_forall_isWeakHomotopyEquivalence_fiber_map`, `SSet.RightFibration.rlp_monomorphisms_iff_forall_rlp_monomorphisms_fiber_map` (`TauCeti.AlgebraicTopology.Quasicategory.RightFibration.Fiberwise`)
 - `SSet.IsRightKanExtension`, `SSet.IsRightKanExtension.exists_edge_isEquivalence`, `SSet.exists_isRightKanExtension`, `SSet.exists_isRightKanExtension_of_hasLimitsOfSize`, `SSet.isRightKanExtension_iff_forall` (`TauCeti.AlgebraicTopology.Quasicategory.RightKanExtension.Basic`)
@@ -462,8 +464,8 @@ The counts follow the folders `plans/Roadmap/<area>/` and `plans-proof/Roadmap/<
 
 | Area | Statement | Proof only | Sections and scope |
 |---|---:|---:|---|
-| GeneralizedCohomology | 8 | 0 | G2.11 covers mapping spaces, presheaves, Kan extensions, monoidal localization and the foundations for linear functors. See the division with E5 below. |
-| EnhancedDerivedSheaves | 34 | 0 | E0.4–E0.7 for stability and the dg nerve, E1.4 and E1.8 for derived operations and scheme QCoh, E2.8 for Zariski descent as a prerequisite, E3.2 for adjoints, E5 for operads, presentability, descent and animation. |
+| GeneralizedCohomology | 6 | 0 | G2.11 covers mapping spaces, presheaves, Kan extensions, monoidal localization and the foundations for linear functors. See the division with E5 below. |
+| EnhancedDerivedSheaves | 36 | 0 | E0.4–E0.7 for stability and the dg nerve, E1.4 and E1.8 for derived operations and scheme QCoh, E2.8 for Zariski descent as a prerequisite, E3.2 for adjoints, E5 for operads, presentability, descent and animation. |
 | HermitianKTheoryOfPoincareCategories | 1 | 0 | §6.0 uses a t-structure on the triangulated homotopy category. |
 | AnalyticStacks | 3 | 0 | §0.6 for sheafification, §§1.1–1.2 for QCoh as a prerequisite over ℤ, §1.5 for the t-structure on the classifying stack of a flat affine group. The plan needs QCoh over a commutative base ring. |
 | LanglandsParameterStacks | 1 | 2 | §1.7 for faithfully flat descent of enhanced modules. The proof uses §1.12 on coadjoint quotients. |
@@ -552,7 +554,7 @@ Snapshot of 2026-12-21. [GitHub](https://github.com/TauCetiProject/TauCeti/pulls
 ### What is already available
 
 - **At the pin.** The torsors of affine group schemes form an fppf stack (#61579). Perfectness of complexes of module sheaves agrees with perfectness of their images in the derived category (#62027 and #62412). There are site-level quotients (#60463), change of band with universal property (#55770), strictly perfect complexes (#60663), pointwise right Kan extensions (#52115), suspension and loop (#60652), the zero object and shift on the homotopy category (#61581), monoidal quasicategories (#60441), commutative algebra objects with forgetful functor (#60698) and the reconstruction bialgebra with braided equivalence (#60935). Check the extra hypotheses, examples and remaining clauses of each node.
-- **Also at the pin.** Left-tensored categories (#61559), full symmetric monoidal subcategories (#61697), relative operadic algebras (#62204), linear functors (#62427), mapping-space comparisons for adjunctions (#62110), the reconstructed Hopf algebra (#61686), extension of differential operators to localized modules (#62048), the maximal-torus decomposition for connected solvable affine groups over algebraically closed fields of characteristic zero (#51765), the GLₙ loop orbit map (#62354) and patching of lattices over the power series ring (#62040) are available for interface checks.
+- **Also at the pin.** The left-tensored category of #61559 encodes a module over a specified monoidal category when the full pullback along the nerve of `Assoc.toLM` is given. Full symmetric monoidal subcategories (#61697), relative operadic algebras (#62204), linear functors (#62427), mapping-space comparisons for adjunctions (#62110), the reconstructed Hopf algebra (#61686), extension of differential operators to localized modules (#62048), the maximal-torus decomposition for connected solvable affine groups over algebraically closed fields of characteristic zero (#51765), the GLₙ loop orbit map (#62354) and patching of lattices over the power series ring (#62040) are available for interface checks.
 
 ## Prior art in AxiomMath Stacks and Weil
 
