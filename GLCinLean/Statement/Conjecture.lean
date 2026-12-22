@@ -67,28 +67,30 @@ sources. The module doc comment of `GLCinLean` lists the differences that affect
 
 [GLC1] §0.1.1 takes a field k of characteristic 0. The declarations after `Setting` ask in addition
 that k is algebraically closed: the eight opaque constants, `IsLanglandsFunctor` and the two
-theorems. This is a restriction of [GLC1]. The reason: [GLC1] largely follows the conventions of
-[AGKRRV] ([GLC1] §0.5.7), where the ground field is algebraically closed ([AGKRRV] §0.9.1), and
-[GLC2] §0.4.1 works over an algebraically closed field of characteristic 0. The constant
-`RootDatumDuality`, the structure `Setting` and its projections take any field.
+theorems. This is a restriction of [GLC1]. The reason: [GLC1] §0.5.7 largely follows the conventions
+of [AGKRRV], where the ground field is algebraically closed ([AGKRRV] §0.9.1), and [GLC2] §0.4.1
+works over an algebraically closed field of characteristic 0. The constant `RootDatumDuality`, the
+structure `Setting` and its projections take any field.
 
 ## References
 
-* [D. Gaitsgory, S. Raskin, *Proof of the geometric Langlands conjecture I: construction of the
-  functor*][GLC1]
-* [D. Arinkin, D. Beraldo, L. Chen, J. Faergeman, D. Gaitsgory, K. Lin, S. Raskin,
-  N. Rozenblyum, *Proof of the geometric Langlands conjecture II: Kac-Moody localization and the
-  FLE*][GLC2]
-* [D. Arinkin, D. Gaitsgory, D. Kazhdan, S. Raskin, N. Rozenblyum, Y. Varshavsky, *The stack of
-  local systems with restricted variation and geometric Langlands theory with nilpotent singular
-  support*][AGKRRV]
-* [D. Arinkin, D. Gaitsgory, *Singular support of coherent sheaves, and the geometric Langlands
-  conjecture*][ArinkinGaitsgory]
-* [D. Gaitsgory, *Outline of the proof of the geometric Langlands conjecture for
-  GL(2)*][GaitsgoryOutline]
-* [B. Conrad, *Reductive group schemes*][ConradRGS]
-* [D. Gaitsgory, N. Rozenblyum, *Crystals and D-modules*][Crystals]
-* [J. Lurie, *Higher Algebra*][LurieHA]
+* [GLC1] D. Gaitsgory and S. Raskin, *Proof of the geometric Langlands conjecture I: construction
+  of the functor*, `arXiv:2405.03599v3`.
+* [GLC2] D. Arinkin, D. Beraldo, J. Campbell, L. Chen, J. Faergeman, D. Gaitsgory, K. Lin,
+  S. Raskin and N. Rozenblyum, *Proof of the geometric Langlands conjecture II: Kac-Moody
+  localization and the FLE*, `arXiv:2405.03648v3`.
+* [AGKRRV] D. Arinkin, D. Gaitsgory, D. Kazhdan, S. Raskin, N. Rozenblyum and Y. Varshavsky,
+  *The stack of local systems with restricted variation and geometric Langlands theory with
+  nilpotent singular support*, `arXiv:2010.01906v2`.
+* [ArinkinGaitsgory] D. Arinkin and D. Gaitsgory, *Singular support of coherent sheaves, and the
+  geometric Langlands conjecture*, `arXiv:1201.6343v4`.
+* [GaitsgoryOutline] D. Gaitsgory, *Outline of the proof of the geometric Langlands conjecture
+  for GL(2)*, `arXiv:1302.2506v3`.
+* [ConradRGS] B. Conrad, *Reductive group schemes*, the author's version retrieved on
+  `9 November 2026`, `https://math.stanford.edu/~conrad/papers/luminysga3.pdf`.
+* [Crystals] D. Gaitsgory and N. Rozenblyum, *Crystals and D-modules*, `arXiv:1111.2087v4`.
+* [LurieHA] J. Lurie, *Higher Algebra*, the author's version of
+  `18 September 2017`, `https://www.math.ias.edu/~lurie/papers/HA.pdf`.
 -/
 
 @[expose] public noncomputable section
@@ -104,14 +106,17 @@ given in this order by their coordinate Hopf algebras. A duality datum for G and
 isomorphism from the dual of the based root datum of G to the based root datum of G′. The based root
 data are those of the groups over a separable closure kₛ of k, so a duality datum identifies the
 dual root data of G_{kₛ} and G′\_{kₛ}. Over an algebraically closed field, as in the statement, a
-duality datum makes G′ a Langlands dual group of G ([GLC1] §0.1.1), and it determines G′ up to
-isomorphism. Over a general field a duality datum need not determine G′ up to isomorphism over k.
+duality datum makes G′ a Langlands dual group of G ([GLC1] (`arXiv:2405.03599v3`) §0.1.1), and it
+determines G′ up to isomorphism. Over a general field a duality datum need not determine G′ up to
+isomorphism over k.
 
-The based root datum of a connected reductive group G over k is the one of [ConradRGS] Rem. 7.1.2.
-Let kₛ be the separable closure of k in a fixed algebraic closure of k. A maximal torus of G_{kₛ}
-and a Borel subgroup of G_{kₛ} that contains it give a based root datum. The based root data of two
-such pairs are identified by a conjugation, and the identification does not depend on the
-conjugating element. The based root datum of G is the limit over all pairs.
+The based root datum of a connected reductive group G over k is the one of [ConradRGS] (the author's
+version retrieved on `9 November 2026`,
+`https://math.stanford.edu/~conrad/papers/luminysga3.pdf`)
+Rem. 7.1.2. Let kₛ be the separable closure of k in a fixed algebraic closure of k. A maximal torus
+of G_{kₛ} and a Borel subgroup of G_{kₛ} that contains it give a based root datum. The based root
+data of two such pairs are identified by a conjugation, and the identification does not depend on
+the conjugating element. The based root datum of G is the limit over all pairs.
 
 The constant takes the field and the two groups and nothing else: no torus, Borel subgroup or
 pinning enters. A duality datum is an isomorphism of based root data and not an isomorphism of
@@ -139,7 +144,8 @@ Differences from [GLC1]:
 @[placeholder] opaque RootDatumDuality {k : Type u} [Field k] :
     TauCeti.ReductiveCommHopfAlgCat k → TauCeti.ReductiveCommHopfAlgCat k → Type u
 
-/-- The data on which the statement depends, over a field k ([GLC1] §§0.1.1, 1.3.2):
+/-- The data on which the statement depends, over a field k ([GLC1] (`arXiv:2405.03599v3`)
+§§0.1.1, 1.3.2):
 
 * a curve X: a scheme over Spec k that is smooth of relative dimension 1, proper and connected, so
   in particular nonempty;
@@ -157,9 +163,9 @@ Differences from [GLC1]:
 
 Differences from [GLC1]:
 
-* Reading: the curve is connected. [GLC1] §0.1.1 asks for a smooth and complete curve and does
-  not say that it is connected. [AGKRRV] §14.1.1 takes the curve connected, and [GLC1] §0.5.7
-  largely follows the conventions of [AGKRRV].
+* Reading: the curve is connected. [GLC1] §0.1.1 asks for a smooth and complete curve and does not
+  say that it is connected. [AGKRRV] (`arXiv:2010.01906v2`) §14.1.1 takes the curve connected, and
+  [GLC1] §0.5.7 largely follows the conventions of [AGKRRV].
 * Reformulation: G and Ǧ are given by their coordinate Hopf algebras, which are terms of
   `TauCeti.ReductiveCommHopfAlgCat k`: the finitely generated commutative Hopf algebras over k that
   are smooth and geometrically connected, and whose geometric fibre has no nontrivial connected
@@ -206,10 +212,11 @@ Differences from [GLC1]:
   reductive. A pinning also has the field `reductive` of `TauCeti.Pinning`, a proposition: G is
   smooth over k, and every geometric fibre of G is a connected reductive group. This is no further
   condition on G: the base change of a connected reductive group over a field to an algebraically
-  closed field is a connected reductive group ([ConradRGS] §3.1, the paragraph after Def. 3.1.1, and
-  Exercise 3.4.1). -/
+  closed field is a connected reductive group ([ConradRGS] (the author's version retrieved on
+  `9 November 2026`, `https://math.stanford.edu/~conrad/papers/luminysga3.pdf`) §3.1, the paragraph
+  after Def. 3.1.1, and Exercise 3.4.1). -/
   pinning : @TauCeti.Pinning k _ G.obj.obj _ G.property.smooth _ rank
-  /-- The invertible sheaf ω_X^{1/2} on X ([GLC1] §1.3.2). -/
+  /-- The invertible sheaf ω_X^{1/2} on X ([GLC1] (`arXiv:2405.03599v3`) §1.3.2). -/
   sqrtOmega : TauCeti.AlgebraicGeometry.InvertibleSheaf X
   /-- The isomorphism ω_X^{1/2} ⊗ ω_X^{1/2} ≅ Ω¹_{X/k} of 𝒪_X-modules, which makes ω_X^{1/2} a
   square root of the canonical line bundle of X. -/
@@ -225,43 +232,46 @@ attribute [instance] Setting.over Setting.smooth Setting.proper Setting.connecte
 variable {k : Type u} [Field k]
 
 /-- The DG category QCoh(LS_Ǧ) of quasi-coherent sheaves on the moduli stack LS_Ǧ of de Rham Ǧ-local
-systems on X, which is a derived stack ([GLC1] §§0.1.1, 1.2.2; [ArinkinGaitsgory] §10.1), for a
-setting `S` over an algebraically closed field k of characteristic 0.
+systems on X, which is a derived stack ([GLC1] (`arXiv:2405.03599v3`) §§0.1.1, 1.2.2;
+[ArinkinGaitsgory] (`arXiv:1201.6343v4`) §10.1), for a setting `S` over an algebraically closed
+field k of characteristic 0.
 
 Differences from the sources:
 
 * Reformulation: the derived stack LS_Ǧ is a functor on the animated commutative k-algebras, whose
-  spectra are the derived affine schemes over k. [AGKRRV] §0.9.6 takes the connective commutative
-  algebra objects of Vect_e, for its field of coefficients e, which is k for D-modules
-  ([AGKRRV] §0.9.1), and [Crystals] §0.6.4 takes the connective commutative DG algebras over k. The
-  reason: animation gives the category of the derived affine schemes without the derived tensor
-  product and without module categories. Over k, which has characteristic 0, the three categories of
-  algebras are equivalent ([LurieHA] Theorem 7.1.2.13, Propositions 7.1.4.11 and 7.1.4.20 and
-  Warning 7.1.4.21).
+  spectra are the derived affine schemes over k. [AGKRRV] (`arXiv:2010.01906v2`) §0.9.6 takes the
+  connective commutative algebra objects of Vect_e, for its field of coefficients e, which is k for
+  D-modules ([AGKRRV] §0.9.1), and [Crystals] (`arXiv:1111.2087v4`) §0.6.4 takes the connective
+  commutative DG algebras over k. The reason: animation gives the category of the derived affine
+  schemes without the derived tensor product and without module categories. Over k, which has
+  characteristic 0, the three categories of algebras are equivalent ([LurieHA] (the author's version
+  of `18 September 2017`, `https://www.math.ias.edu/~lurie/papers/HA.pdf`) Theorem 7.1.2.13,
+  Propositions 7.1.4.11 and 7.1.4.20 and Warning 7.1.4.21).
 * Restriction: k is algebraically closed, which [GLC1] §0.1.1 does not ask. The reason: [GLC1]
-  largely follows the conventions of [AGKRRV] ([GLC1] §0.5.7), where the ground field is
-  algebraically closed ([AGKRRV] §0.9.1), and [GLC2] §0.4.1 works over an algebraically closed field
-  of characteristic 0. -/
+  §0.5.7 largely follows the conventions of [AGKRRV], where the ground field is algebraically closed
+  ([AGKRRV] §0.9.1), and [GLC2] (`arXiv:2405.03648v3`) §0.4.1 works over an algebraically closed
+  field of characteristic 0. -/
 @[placeholder] opaque QCohLS [CharZero k] [IsAlgClosed k] (S : Setting k) : DGCat k
 
 /-- The DG category Dmod_½(Bun_G) of half-twisted D-modules on the moduli stack Bun_G of G-bundles
 on X, for a setting `S` over an algebraically closed field k of characteristic 0: the D-modules
 twisted by the μ₂-gerbe det_{Bun_G}^½ of square roots of the determinant line bundle det_{Bun_G},
 whose fibre at a G-bundle 𝒫 is det Γ(X, 𝔤_𝒫) ⊗ det Γ(X, 𝔤_{𝒫⁰})^{⊗-1} for the trivial G-bundle 𝒫⁰
-([GLC1] §§1.1.1–1.1.4). The square root ω_X^{1/2} of `S` gives a square root of det_{Bun_G}, and
-with it an equivalence of this category with Dmod(Bun_G) ([GLC1] §§1.1.2, 1.1.5).
+([GLC1] (`arXiv:2405.03599v3`) §§1.1.1–1.1.4). The square root ω_X^{1/2} of `S` gives a square root
+of det_{Bun_G}, and with it an equivalence of this category with Dmod(Bun_G)
+([GLC1] §§1.1.2, 1.1.5).
 
-Restriction: k is algebraically closed, which [GLC1] §0.1.1 does not ask. The reason: [GLC1]
-largely follows the conventions of [AGKRRV] ([GLC1] §0.5.7), where the ground field is
-algebraically closed ([AGKRRV] §0.9.1), and [GLC2] §0.4.1 works over an algebraically closed field
-of characteristic 0. -/
+Restriction: k is algebraically closed, which [GLC1] §0.1.1 does not ask. The reason: [GLC1] §0.5.7
+largely follows the conventions of [AGKRRV] (`arXiv:2010.01906v2`), where the ground field is
+algebraically closed ([AGKRRV] §0.9.1), and [GLC2] (`arXiv:2405.03648v3`) §0.4.1 works over an
+algebraically closed field of characteristic 0. -/
 @[placeholder] opaque DmodHalf [CharZero k] [IsAlgClosed k] (S : Setting k) : DGCat k
 
 /-- The DG category IndCoh_Nilp(LS_Ǧ) of ind-coherent sheaves on LS_Ǧ with singular support in the
-global nilpotent cone ([GLC1] §§0.1.1, 1.6.3; [ArinkinGaitsgory] §§11.1.1, 11.1.5), with a
-t-structure, for a setting `S` over an algebraically closed field k of characteristic 0. The
-connective objects of the t-structure are the objects whose image under Ψ_{Nilp,{0}} (`Psi`) is
-connective in QCoh(LS_Ǧ).
+global nilpotent cone ([GLC1] (`arXiv:2405.03599v3`) §§0.1.1, 1.6.3; [ArinkinGaitsgory]
+(`arXiv:1201.6343v4`) §§11.1.1, 11.1.5), with a t-structure, for a setting `S` over an algebraically
+closed field k of characteristic 0. The connective objects of the t-structure are the objects whose
+image under Ψ_{Nilp,{0}} (`Psi`) is connective in QCoh(LS_Ǧ).
 
 This is the t-structure of [GLC1] §1.6.3 and Cor. 1.6.5. [GLC1] §1.6.3 does not define it, and
 states that Ψ_{Nilp,{0}} is t-exact and restricts to an equivalence on eventually coconnective
@@ -276,95 +286,99 @@ Differences from the sources:
 * Reformulation: the derived stack LS_Ǧ is a functor on the animated commutative k-algebras, whose
   spectra are the derived affine schemes over k, as for `QCohLS`. The reason: animation gives the
   category of the derived affine schemes without the derived tensor product and without module
-  categories. The doc comment of `QCohLS` compares this with [AGKRRV] §0.9.6 and [Crystals] §0.6.4.
+  categories. The doc comment of `QCohLS` compares this with [AGKRRV] (`arXiv:2010.01906v2`) §0.9.6
+  and [Crystals] (`arXiv:1111.2087v4`) §0.6.4.
 * Restriction: k is algebraically closed, which [GLC1] §0.1.1 does not ask. The reason: [GLC1]
-  largely follows the conventions of [AGKRRV] ([GLC1] §0.5.7), where the ground field is
-  algebraically closed ([AGKRRV] §0.9.1), and [GLC2] §0.4.1 works over an algebraically closed field
-  of characteristic 0. -/
+  §0.5.7 largely follows the conventions of [AGKRRV], where the ground field is algebraically closed
+  ([AGKRRV] §0.9.1), and [GLC2] (`arXiv:2405.03648v3`) §0.4.1 works over an algebraically closed
+  field of characteristic 0. -/
 @[placeholder] opaque IndCohNilp [CharZero k] [IsAlgClosed k] (S : Setting k) :
     TStructuredDGCat k
 
-/-- The continuous functor Ψ_{Nilp,{0}} : IndCoh_Nilp(LS_Ǧ) → QCoh(LS_Ǧ) of [GLC1] §1.6.3, for a
-setting `S` over an algebraically closed field k of characteristic 0: the right adjoint of the
-functor Ξ_{{0},Nilp}, by which QCoh(LS_Ǧ) is a full subcategory of IndCoh_Nilp(LS_Ǧ) ([GLC1] §5.4.4;
-[ArinkinGaitsgory] §11.1.5 for the embedding). [GLC1] §1.6.3 states that Ψ_{Nilp,{0}} is t-exact and
-that it restricts to an equivalence between the full subcategories of eventually coconnective
-objects.
+/-- The continuous functor Ψ_{Nilp,{0}} : IndCoh_Nilp(LS_Ǧ) → QCoh(LS_Ǧ) of [GLC1]
+(`arXiv:2405.03599v3`) §1.6.3, for a setting `S` over an algebraically closed field k of
+characteristic 0: the right adjoint of the functor Ξ_{{0},Nilp}, by which QCoh(LS_Ǧ) is a full
+subcategory of IndCoh_Nilp(LS_Ǧ) ([GLC1] §5.4.4; [ArinkinGaitsgory] (`arXiv:1201.6343v4`) §11.1.5
+for the embedding). [GLC1] §1.6.3 states that Ψ_{Nilp,{0}} is t-exact and that it restricts to an
+equivalence between the full subcategories of eventually coconnective objects.
 
-[GLC1] §1.6.3 cites [ArinkinGaitsgory] Prop. 4.4.5 for these two statements. That proposition and
-the pair of adjoint functors Ξ_Z^Y : QCoh(Z) ⇄ IndCoh_Y(Z) : Ψ_Z^Y of [ArinkinGaitsgory] §4.3.7 are
-about a quasi-smooth affine DG scheme Z and a conical Zariski-closed subset Y of Sing(Z) that
-contains the zero-section.
+[GLC1] §1.6.3 cites [ArinkinGaitsgory] Prop. 4.4.5 for these two statements. There the t-exactness
+is Cor. 4.4.3, and Prop. 4.4.5 is the equivalence between the coconnective objects,
+IndCoh_Y(Z)^{≥0} → QCoh(Z)^{≥0}. These two results and the pair of adjoint functors
+Ξ_Z^Y : QCoh(Z) ⇄ IndCoh_Y(Z) : Ψ_Z^Y of [ArinkinGaitsgory] §4.3.7 are about a quasi-smooth affine
+DG scheme Z and a conical Zariski-closed subset Y of Sing(Z) that contains the zero-section.
 
-Restriction: k is algebraically closed, which [GLC1] §0.1.1 does not ask. The reason: [GLC1]
-largely follows the conventions of [AGKRRV] ([GLC1] §0.5.7), where the ground field is
-algebraically closed ([AGKRRV] §0.9.1), and [GLC2] §0.4.1 works over an algebraically closed field
-of characteristic 0. -/
+Restriction: k is algebraically closed, which [GLC1] §0.1.1 does not ask. The reason: [GLC1] §0.5.7
+largely follows the conventions of [AGKRRV] (`arXiv:2010.01906v2`), where the ground field is
+algebraically closed ([AGKRRV] §0.9.1), and [GLC2] (`arXiv:2405.03648v3`) §0.4.1 works over an
+algebraically closed field of characteristic 0. -/
 @[placeholder] opaque Psi [CharZero k] [IsAlgClosed k] (S : Setting k) :
     DGFun (IndCohNilp S).toDGCat (QCohLS S)
 
 /-- The DG category Rep(Ǧ)\_Ran, for a setting `S` over an algebraically closed field k of
 characteristic 0: the de Rham version of the category Rep(Ǧ) of representations of Ǧ, spread over
-the Ran space of X ([GLC1] §1.2.1). [GaitsgoryOutline] §4.2.4 defines it as the category of
-quasi-coherent sheaves on the prestack (pt/Ǧ)\_{Ran(X)}.
+the Ran space of X ([GLC1] (`arXiv:2405.03599v3`) §1.2.1). [GaitsgoryOutline] (`arXiv:1302.2506v3`)
+§4.2.4 defines it as the category of quasi-coherent sheaves on the prestack (pt/Ǧ)\_{Ran(X)}.
 
 Reformulation: this constant is the DG category alone. In [GLC1] §1.2.1 the category Rep(Ǧ)\_Ran
 acts on Dmod_½(Bun_G), so it has a monoidal structure ([GaitsgoryOutline] §§4.2.3–4.2.4: a symmetric
 monoidal structure without unit). The reason: `IsLanglandsFunctor` uses the action only through the
 functors `heckeActionRight S M`.
 
-Restriction: k is algebraically closed, which [GLC1] §0.1.1 does not ask. The reason: [GLC1]
-largely follows the conventions of [AGKRRV] ([GLC1] §0.5.7), where the ground field is
-algebraically closed ([AGKRRV] §0.9.1), and [GLC2] §0.4.1 works over an algebraically closed field
-of characteristic 0. -/
+Restriction: k is algebraically closed, which [GLC1] §0.1.1 does not ask. The reason: [GLC1] §0.5.7
+largely follows the conventions of [AGKRRV] (`arXiv:2010.01906v2`), where the ground field is
+algebraically closed ([AGKRRV] §0.9.1), and [GLC2] (`arXiv:2405.03648v3`) §0.4.1 works over an
+algebraically closed field of characteristic 0. -/
 @[placeholder] opaque RepRan [CharZero k] [IsAlgClosed k] (S : Setting k) : DGCat k
 
-/-- The spectral localization functor Loc_Ǧ^spec : Rep(Ǧ)\_Ran → QCoh(LS_Ǧ) ([GLC1] §1.2.2;
-[GaitsgoryOutline] §4.3.3), as a continuous functor, for a setting `S` over an algebraically closed
-field k of characteristic 0.
+/-- The spectral localization functor Loc_Ǧ^spec : Rep(Ǧ)\_Ran → QCoh(LS_Ǧ) ([GLC1]
+(`arXiv:2405.03599v3`) §1.2.2; [GaitsgoryOutline] (`arXiv:1302.2506v3`) §4.3.3), as a continuous
+functor, for a setting `S` over an algebraically closed field k of characteristic 0.
 
 Differences from [GLC1]:
 
-* Correction: the display of [GLC1] §1.2.2 writes the source of this functor as Rep(Ǧ). The source
-  is Rep(Ǧ)\_Ran: [GLC1] §1.2.2 obtains the right adjoint of the functor from the compact generation
-  of Rep(Ǧ)\_Ran, [GLC1] Thm. 1.2.4 states that the action of Rep(Ǧ)\_Ran factors through the
-  functor, and [GaitsgoryOutline] §4.3.3 defines the functor on Rep(Ǧ)\_Ran.
+* Correction: the display (1.2) of [GLC1] §1.2.2 writes the source of this functor as Rep(Ǧ). The
+  source is Rep(Ǧ)\_Ran: [GLC1] §1.2.2 obtains the right adjoint of the functor from the compact
+  generation of Rep(Ǧ)\_Ran, [GLC1] Thm. 1.2.4 states that the action of Rep(Ǧ)\_Ran factors through
+  the functor, and [GaitsgoryOutline] §4.3.3 defines the functor on Rep(Ǧ)\_Ran.
 * Reformulation: this constant is the continuous functor alone. In [GLC1] §1.2.2 the functor is
   symmetric monoidal. The symmetric monoidal structure is not part of the constant. The reason:
   `IsLanglandsFunctor` uses only the continuous functor.
 * Restriction: k is algebraically closed, which [GLC1] §0.1.1 does not ask. The reason: [GLC1]
-  largely follows the conventions of [AGKRRV] ([GLC1] §0.5.7), where the ground field is
-  algebraically closed ([AGKRRV] §0.9.1), and [GLC2] §0.4.1 works over an algebraically closed field
-  of characteristic 0. -/
+  §0.5.7 largely follows the conventions of [AGKRRV] (`arXiv:2010.01906v2`), where the ground field
+  is algebraically closed ([AGKRRV] §0.9.1), and [GLC2] (`arXiv:2405.03648v3`) §0.4.1 works over an
+  algebraically closed field of characteristic 0. -/
 @[placeholder] opaque Loc [CharZero k] [IsAlgClosed k] (S : Setting k) : DGFun (RepRan S) (QCohLS S)
 
 /-- The continuous functor V ↦ V ⋆ M from Rep(Ǧ)\_Ran to Dmod_½(Bun_G), for a setting `S` over an
 algebraically closed field k of characteristic 0 and an object M of Dmod_½(Bun_G). Here ⋆ is the
 Hecke action of Rep(Ǧ)\_Ran on Dmod_½(Bun_G), which the naive geometric Satake functor and the Hecke
-functors define ([GLC1] §1.2.1; [GaitsgoryOutline] §§4.4.2–4.4.4, for the category Dmod(Bun_G)
-without the twist).
+functors define ([GLC1] (`arXiv:2405.03599v3`) §1.2.1; [GaitsgoryOutline] (`arXiv:1302.2506v3`)
+§§4.4.2–4.4.5, for the category Dmod(Bun_G) without the twist).
 
 Reformulation: this constant is one continuous functor for each object M. [GLC1] §1.2.1 has an
 action of the monoidal category Rep(Ǧ)\_Ran. The monoidal structure of Rep(Ǧ)\_Ran, the
 functoriality in M and the associativity of the action are not part of the constant. The reason:
 `IsLanglandsFunctor` uses only the functor V ↦ V ⋆ M for the vacuum Poincaré object M.
 
-Restriction: k is algebraically closed, which [GLC1] §0.1.1 does not ask. The reason: [GLC1]
-largely follows the conventions of [AGKRRV] ([GLC1] §0.5.7), where the ground field is
-algebraically closed ([AGKRRV] §0.9.1), and [GLC2] §0.4.1 works over an algebraically closed field
-of characteristic 0. -/
+Restriction: k is algebraically closed, which [GLC1] §0.1.1 does not ask. The reason: [GLC1] §0.5.7
+largely follows the conventions of [AGKRRV] (`arXiv:2010.01906v2`), where the ground field is
+algebraically closed ([AGKRRV] §0.9.1), and [GLC2] (`arXiv:2405.03648v3`) §0.4.1 works over an
+algebraically closed field of characteristic 0. -/
 @[placeholder] opaque heckeActionRight [CharZero k] [IsAlgClosed k] (S : Setting k)
     (M : (DmodHalf S).Obj) : DGFun (RepRan S) (DmodHalf S)
 
-/-- The vacuum Poincaré object Poinc_{G,!}^{Vac,glob} = 𝔭_! χ^*(exp) of Dmod_½(Bun_G)
-([GLC1] §1.3.7), for a setting `S` over an algebraically closed field k of characteristic 0. Here:
+/-- The vacuum Poincaré object Poinc_{G,!}^{Vac,glob} = 𝔭_! χ^*(exp) of Dmod_½(Bun_G) ([GLC1]
+(`arXiv:2405.03599v3`) §1.3.7), for a setting `S` over an algebraically closed field k of
+characteristic 0. Here:
 
 * Bun_{N,ρ(ω_X)} = Bun_B ×\_{Bun_T} pt ([GLC1] §1.3.1), where B is the Borel subgroup of the pinning
   of `S`, N is its unipotent radical, T = B/N, and the point of Bun_T is the T-bundle ρ(ω_X);
 * ρ(ω_X) is the T-bundle induced from the square root ω_X^{1/2} of `S` ([GLC1] §1.3.2), as a
-  𝔾ₘ-bundle, by the cocharacter 2ρ : 𝔾ₘ → T ([GLC2] §1.2.4). Here 2ρ is the sum of the positive
-  coroots of G with respect to B. Each simple root αᵢ has ⟨αᵢ, 2ρ⟩ = 2, so αᵢ sends ρ(ω_X) to the
-  line bundle ω_X^{1/2} ⊗ ω_X^{1/2} ≅ Ω¹_{X/k}: this is the twist by ω_X of [GLC2] §9.6.2;
+  𝔾ₘ-bundle, by the cocharacter 2ρ : 𝔾ₘ → T ([GLC2] (`arXiv:2405.03648v3`) §1.2.4). Here 2ρ is the
+  sum of the positive coroots of G with respect to B. Each simple root αᵢ has ⟨αᵢ, 2ρ⟩ = 2, so αᵢ
+  sends ρ(ω_X) to the line bundle ω_X^{1/2} ⊗ ω_X^{1/2} ≅ Ω¹_{X/k}: this is the twist by ω_X of
+  [GLC2] §9.6.2;
 * 𝔭 : Bun_{N,ρ(ω_X)} → Bun_G is the projection, and 𝔭^! : Dmod_½(Bun_G) → Dmod(Bun_{N,ρ(ω_X)}) is
   the functor of [GLC1] §1.3.5, from half-twisted D-modules to D-modules without twist, which the
   square root of [GLC1] Cor. 1.3.4 defines;
@@ -383,17 +397,18 @@ Differences from [GLC1]:
   2ρ is. It is read as the sum of the positive coroots, the usual meaning, with which each simple
   root gives the twist by ω_X that [GLC2] §9.6.2 uses.
 * Restriction: k is algebraically closed, which [GLC1] §0.1.1 does not ask. The reason: [GLC1]
-  largely follows the conventions of [AGKRRV] ([GLC1] §0.5.7), where the ground field is
-  algebraically closed ([AGKRRV] §0.9.1), and [GLC2] §0.4.1 works over an algebraically closed field
-  of characteristic 0. -/
+  §0.5.7 largely follows the conventions of [AGKRRV] (`arXiv:2010.01906v2`), where the ground field
+  is algebraically closed ([AGKRRV] §0.9.1), and [GLC2] §0.4.1 works over an algebraically closed
+  field of characteristic 0. -/
 @[placeholder] opaque vacuumPoincare [CharZero k] [IsAlgClosed k] (S : Setting k) : (DmodHalf S).Obj
 
 variable [CharZero k] [IsAlgClosed k]
 
 /-- The two properties of a continuous functor that this file uses in place of the two properties of
-[GLC1] Cor. 1.6.5, which characterize the Langlands functor. Let `S` be a setting over an
-algebraically closed field k of characteristic 0, and let F : Dmod_½(Bun_G) → IndCoh_Nilp(LS_Ǧ) be a
-continuous functor. Then `IsLanglandsFunctor S F` states that both properties hold:
+[GLC1] (`arXiv:2405.03599v3`) Cor. 1.6.5, which characterize the Langlands functor. Let `S` be a
+setting over an algebraically closed field k of characteristic 0, and let
+F : Dmod_½(Bun_G) → IndCoh_Nilp(LS_Ǧ) be a continuous functor. Then `IsLanglandsFunctor S F` states
+that both properties hold:
 
 1. For every compact object c of Dmod_½(Bun_G), the object F(c) is eventually coconnective for the
    t-structure of IndCoh_Nilp(LS_Ǧ). The bound may depend on c. This property asks nothing about
@@ -413,9 +428,9 @@ neither the action of QCoh(LS_Ǧ) on Dmod_½(Bun_G) nor the functor 𝕃_{G,coar
 
 * The second property of [GLC1] Cor. 1.6.5 gives property 2. By [GLC1] Thm. 1.2.4 the Hecke action
   factors through Loc. This gives the action of QCoh(LS_Ǧ), with Loc(V) ⋆ M ≃ V ⋆ M ([GLC1] §1.2.5).
-  The functor 𝕃_{G,coarse} is the right adjoint of E ↦ E ⋆ Poinc ([GLC1] §§1.4.2, 1.4.5). So there
-  is an equivalence Maps(V ⋆ Poinc, M) ≃ Maps(Loc(V), 𝕃_{G,coarse}(M)) that is natural in V and M
-  together, and an equivalence Ψ_{Nilp,{0}} ∘ F ≃ 𝕃_{G,coarse} turns it into property 2.
+  The functor 𝕃_{G,coarse} is the right adjoint of E ↦ E ⋆ Poinc ([GLC1] §§1.4.1–1.4.2, 1.4.5). So
+  there is an equivalence Maps(V ⋆ Poinc, M) ≃ Maps(Loc(V), 𝕃_{G,coarse}(M)) that is natural in V
+  and M together, and an equivalence Ψ_{Nilp,{0}} ∘ F ≃ 𝕃_{G,coarse} turns it into property 2.
 * Property 2 gives an equivalence Ψ_{Nilp,{0}} ∘ F ≃ 𝕃_{G,coarse} of the underlying functors of
   ∞-categories, because the right adjoint of Loc is fully faithful ([GLC1] §1.2.2). This comparison
   supplies no compatibility of the equivalence with the module structures over Vect_k, which an
@@ -430,10 +445,10 @@ neither the action of QCoh(LS_Ǧ) on Dmod_½(Bun_G) nor the functor 𝕃_{G,coar
   functor of ∞-categories is an equivalence. So a continuous functor with properties 1 and 2 is an
   equivalence exactly when 𝕃_G is.
 
-Restriction: k is algebraically closed, which [GLC1] §0.1.1 does not ask. The reason: [GLC1]
-largely follows the conventions of [AGKRRV] ([GLC1] §0.5.7), where the ground field is
-algebraically closed ([AGKRRV] §0.9.1), and [GLC2] §0.4.1 works over an algebraically closed field
-of characteristic 0. -/
+Restriction: k is algebraically closed, which [GLC1] §0.1.1 does not ask. The reason: [GLC1] §0.5.7
+largely follows the conventions of [AGKRRV] (`arXiv:2010.01906v2`), where the ground field is
+algebraically closed ([AGKRRV] §0.9.1), and [GLC2] (`arXiv:2405.03648v3`) §0.4.1 works over an
+algebraically closed field of characteristic 0. -/
 @[placeholder] def IsLanglandsFunctor (S : Setting k)
     (F : DGFun (DmodHalf S) (IndCohNilp S).toDGCat) : Prop :=
   (∀ c : (DmodHalf S).Obj,
@@ -447,10 +462,10 @@ only if F(c) is eventually coconnective for every compact object c, and there ex
 Maps(V ⋆ Poinc, M) ≃ Maps(Loc(V), Ψ(F(M))) of mapping spaces that is natural in V and M together.
 This unfolds the definition of `IsLanglandsFunctor`.
 
-Restriction: k is algebraically closed, which [GLC1] §0.1.1 does not ask, as in
-`IsLanglandsFunctor`. The reason: [GLC1] largely follows the conventions of [AGKRRV] ([GLC1]
-§0.5.7), where the ground field is algebraically closed ([AGKRRV] §0.9.1), and [GLC2] §0.4.1 works
-over an algebraically closed field of characteristic 0. -/
+Restriction: k is algebraically closed, which [GLC1] (`arXiv:2405.03599v3`) §0.1.1 does not ask, as
+in `IsLanglandsFunctor`. The reason: [GLC1] §0.5.7 largely follows the conventions of [AGKRRV]
+(`arXiv:2010.01906v2`), where the ground field is algebraically closed ([AGKRRV] §0.9.1), and [GLC2]
+(`arXiv:2405.03648v3`) §0.4.1 works over an algebraically closed field of characteristic 0. -/
 theorem isLanglandsFunctor_iff (S : Setting k)
     (F : DGFun (DmodHalf S) (IndCohNilp S).toDGCat) :
     IsLanglandsFunctor S F ↔
@@ -459,9 +474,9 @@ theorem isLanglandsFunctor_iff (S : Setting k)
           Nonempty (DGFun.MapsEquiv (heckeActionRight S (vacuumPoincare S)) (Loc S)
             (F.comp (Psi S))) := Iff.rfl
 
-/-- **The de Rham geometric Langlands conjecture** ([GLC1] Conj. 1.6.7, with the existence part of
-[GLC1] Cor. 1.6.5). Let `S` be a setting over an algebraically closed field k of characteristic 0.
-Then:
+/-- **The de Rham geometric Langlands conjecture** ([GLC1] (`arXiv:2405.03599v3`) Conj. 1.6.7, with
+the existence part of [GLC1] Cor. 1.6.5). Let `S` be a setting over an algebraically closed field k
+of characteristic 0. Then:
 
 * there exists a continuous functor F : Dmod_½(Bun_G) → IndCoh_Nilp(LS_Ǧ) with the two properties of
   `IsLanglandsFunctor`; and
@@ -486,9 +501,9 @@ Differences from [GLC1]:
   Hecke action of Rep(Ǧ)\_Ran. The doc comment of `IsLanglandsFunctor` gives the reason and compares
   it with the second property of [GLC1] Cor. 1.6.5.
 * Restriction: k is algebraically closed. [GLC1] §0.1.1 takes a field of characteristic 0. The
-  reason: [GLC1] largely follows the conventions of [AGKRRV] ([GLC1] §0.5.7), where the ground field
-  is algebraically closed ([AGKRRV] §0.9.1), and [GLC2] §0.4.1 works over an algebraically closed
-  field of characteristic 0.
+  reason: [GLC1] §0.5.7 largely follows the conventions of [AGKRRV] (`arXiv:2010.01906v2`), where
+  the ground field is algebraically closed ([AGKRRV] §0.9.1), and [GLC2] (`arXiv:2405.03648v3`)
+  §0.4.1 works over an algebraically closed field of characteristic 0.
 * The doc comment of `Setting` records the differences in the data: the curve is connected, the
   groups are given by their coordinate Hopf algebras, G has a pinning, and Ǧ is chosen with a
   duality datum for G and Ǧ. -/
