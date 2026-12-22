@@ -16,8 +16,9 @@ and sets the model of `repair` as described below.
 (Codex `CODEX_MODEL` at `CODEX_EFFORT`).
 One build of a worker starts at most `LEAN_THREADS` Lean processes (`LEAN_NUM_THREADS` in `env`; the
 Worker's own default is 4), because all workers together must fit in the memory of the host.
-The entries set no pace, so the Worker's default pacing holds. "Quota" in
-`docs/worker-targets/README.md` says when `AGENT` changes.
+With `claude` every author entry and the entry of `repair` have `ignore_quota = true`: a worker starts
+its rounds without pacing, also while the usage service refuses its readings. With `codex` the Worker's default pacing holds. "Quota"
+in `docs/worker-targets/README.md` has the reason and the condition, and says when `AGENT` changes.
 
 No worker reviews ("No reviews" in `docs/worker-targets/README.md`). The script stops, and changes
 nothing on the host, in two cases:
@@ -128,9 +129,10 @@ def env_line(**variables):
 
 
 def model_lines(agent):
-    """The lines of a worker's entry that set its agent, its model and its effort."""
+    """The lines of a worker's entry that set its agent, its model, its effort and its pacing."""
     model, effort = (CLAUDE_MODEL, CLAUDE_EFFORT) if agent == "claude" else (CODEX_MODEL, CODEX_EFFORT)
-    return [f'agent = "{agent}"', f'author_model = "{model}"', f'author_effort = "{effort}"']
+    pacing = ["ignore_quota = true"] if agent == "claude" else []
+    return [f'agent = "{agent}"', f'author_model = "{model}"', f'author_effort = "{effort}"'] + pacing
 
 
 def retained_entry(block):
