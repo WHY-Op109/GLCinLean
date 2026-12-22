@@ -3,6 +3,6 @@ desc = 'Coherent complexes on derived schemes.'
 [[node]]
 id = 'GLCinLean.Sheaves.Coherent'
 kind = 'definition'
-desc = 'Bounded complexes with coherent cohomology on noetherian derived schemes, descended to stacks. Provider: here.'
+desc = 'Bounded complexes with coherent cohomology on noetherian derived schemes, descended to stacks. Provider: here. Open point: this node and Examples.pointQCohEquivVect use a t-structure on QCoh of a prestack, which no node defines. In [GRQCoh] §1.5.1 an object is connective when its values at all points are. No accepted roadmap names it for prestacks on animated algebras; TauCetiRoadmap #2450 §6.2 would.'
 deps = ['GLCinLean.Sheaves.QCoh', 'GLCinLean.Infinity.tStructure', 'GLCinLean.Derived.IsArtinStack']
 source = '[IndCoh] §§1.1.1–1.1.2, 11'

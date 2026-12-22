@@ -17,7 +17,7 @@ source = '[IndCoh] Theorem 5.2.2; §§6, 8'
 [[node]]
 id = 'GLCinLean.Sheaves.IndCoh'
 kind = 'definition'
-desc = 'IndCoh on locally almost finite type PRESTACKS, defined as right Kan extension of the affine !-pullback diagram: its value is the limit of IndCoh(S) over eventually coconnective almost finite type affines S mapping to Y. Include evaluation, functorial !-pullback, and agreement with the scheme and smooth-descent Artin-stack constructions. No Artin atlas is assumed for a general de Rham prestack. Provider: here.'
+desc = 'IndCoh on locally almost finite type PRESTACKS, defined as right Kan extension of the affine !-pullback diagram: its value is the limit of IndCoh(S) over eventually coconnective almost finite type affines S mapping to Y. Include evaluation, functorial !-pullback, and agreement with the scheme and smooth-descent Artin-stack constructions. No Artin atlas is assumed for a general de Rham prestack. Provider: here. Open point: state that the prestack is accessible; see Derived.IsAccessible.'
 deps = ['GLCinLean.Sheaves.indcohShriekOnSchemes', 'GLCinLean.Derived.Prestack', 'GLCinLean.Derived.LocallyAlmostFiniteType', 'GLCinLean.Infinity.rightKanExtension']
 source = '[IndCoh] §§10.1.2–10.1.4, 10.5, 11.2'
 

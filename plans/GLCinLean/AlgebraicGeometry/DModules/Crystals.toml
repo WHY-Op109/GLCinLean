@@ -3,7 +3,7 @@ desc = 'Right crystals (D-modules) on prestacks locally almost of finite type, t
 [[node]]
 id = 'GLCinLean.DModules.RightCrystals'
 kind = 'definition'
-desc = 'Right crystals on a locally almost finite type prestack Y: Dmod(Y) = IndCoh(Y_dR), with the !-pullback DModules.extraordinaryPullback. The comparison with modules over differential operators on smooth schemes is DModules.rightCrystals_equiv_dModules. Provider: here.'
+desc = 'Right crystals on a locally almost finite type prestack Y: Dmod(Y) = IndCoh(Y_dR), with the !-pullback DModules.extraordinaryPullback. The comparison with modules over differential operators on smooth schemes is DModules.rightCrystals_equiv_dModules. Provider: here. Open point: state that the prestack is accessible; see Derived.IsAccessible.'
 deps = ['GLCinLean.Derived.DeRhamPrestack', 'GLCinLean.Sheaves.IndCoh', 'GLCinLean.Derived.deRhamPrestack_locallyAlmostFiniteType']
 source = '[Crystals] §§2.3.1–2.3.2; [IndCoh] §10.1.2'
 
