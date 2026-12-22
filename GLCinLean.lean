@@ -20,6 +20,7 @@ public import GLCinLean.CategoryTheory.Monoidal.InvertibleObject
 public import GLCinLean.CategoryTheory.Monoidal.TensorPow
 public import GLCinLean.CategoryTheory.Presentable.Basic
 public import GLCinLean.Counterexamples.CompactGeneration
+public import GLCinLean.Counterexamples.ConradRGS
 public import GLCinLean.Counterexamples.GLys
 public import GLCinLean.Placeholder
 public import GLCinLean.Statement.Enhanced
@@ -262,9 +263,8 @@ instead.
     λ the character diag(t, t⁻¹) ↦ t⁻¹, which is not in C. The matrix with rows (0, −1) and (1, 0)
     normalizes T and carries the weight space of μ onto that of −μ. So a representation with the
     weight λ has the weight −λ, which is not λ minus a multiple n ≥ 0 of the simple root −2λ.
-  - Lean counterexample: planned as
-    `GLCinLean.Counterexamples.specialLinear_two_not_exists_highestWeight_neg_one`
-    (`plans/GLCinLean/Counterexamples/ConradRGS.toml`).
+  - Lean counterexample:
+    `GLCinLean.Counterexamples.specialLinear_two_not_exists_highestWeight_neg_one`.
   - Repair: existence for the characters λ in C, the dominant ones, and uniqueness up to
     isomorphism; planned as (5) and (3) of `GLCinLean.Groups.simpleModule_highestWeight`
     (`plans/Roadmap/ReductiveGroups/HighestWeight.toml`).
