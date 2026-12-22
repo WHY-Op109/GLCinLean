@@ -7,7 +7,7 @@ Read on 2026-12-21. The last full comparison with the plan covers the audited re
 | Source | Revision |
 |---|---|
 | Mathlib, Lean `v4.38.0-rc2` | `3b556f815b813d7d43e156c4ffc2c07abb413ce0` |
-| Tau Ceti, pinned | `234714a1a489a8e5fb9e014c0882eb7973da31ee` |
+| Tau Ceti, pinned | `24869322a9108e15c50b3b1279c6d286145f1907` |
 | Tau Ceti, last full audit | `234714a1a489a8e5fb9e014c0882eb7973da31ee` |
 | Tau Ceti main, declaration scan | `0325f1d96e0a2e63a9b1b5d55c3a775363d3398a` |
 | TauCetiRoadmap main, last compared | `8c9484b1fba15fad1f1d86c9c107200621e78e59` |
