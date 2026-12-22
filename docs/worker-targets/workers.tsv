@@ -11,7 +11,7 @@ author-moduli	AlgebraicModuliForArithmeticGeometry	off
 author-roots	EnhancedDerivedSheaves	off
 author-moduli2	ComplexComparisonPartII	on
 author-tannaka	FormalConnectionsOpers	off
-author-tannaka2	EnhancedDerivedSheaves	on
+author-tannaka2	ReductiveGroups	on
 author-groups	ReductiveGroups	on
 author-enhanced	AlgebraicModuliForArithmeticGeometry	off
 author-kostant	EnhancedDerivedSheaves	on
@@ -19,7 +19,7 @@ author-cohom3	GeneralizedCohomology	off
 author-cohom4	GeneralizedCohomology	off
 author-enhanced3	EnhancedDerivedSheaves	off
 author-stacks4	SchemeAndStackFoundations	on
-author-topology	AlgebraicModuliForArithmeticGeometry	on
+author-topology	SchemeAndStackFoundations	on
 author-smith3	SheafTheoreticSmithTheory	off
 author-smith4	ReductiveGroups	off
 author-smith5	SheafTheoreticSmithTheory	on
