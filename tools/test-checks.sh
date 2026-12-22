@@ -484,6 +484,79 @@ expect "the reader finds a declaration after a mutual block by the end of its na
 expect "the reader refuses a declaration that the file does not have" rejects "no declaration zzNone" \
   python3 "$root/tools/read-lean.py" --decl zzNone "$tmp/reader2.lean"
 
+echo "== monitor cases"
+# The monitor runs once against stand-ins for GitHub, git and the workers' host. The daily event of the
+# prepared state always ends it, so a case reads which other events it prints.
+mkdir -p "$tmp/monitor/bin"
+cat > "$tmp/monitor/bin/gh" <<'EOF'
+#!/bin/bash
+case "$*" in *search/issues*is:open*) cat "$MONITOR_CASE/opened";; *) echo "[]";; esac
+EOF
+printf '#!/bin/bash\n' > "$tmp/monitor/bin/git"
+cat > "$tmp/monitor/bin/host" <<'EOF'
+#!/bin/bash
+case "$*" in *meminfo*) printf 'MemAvailable: 40000000 kB\nShmem: 0 kB\ntmpfs 100 1 99 1%% /tmp\n'; cat "$MONITOR_CASE/slice";; esac
+EOF
+chmod +x "$tmp/monitor/bin/"*
+# monitor_case STATE SLICE OPENED: STATE is JSON in which "@N" stands for the time N seconds ago,
+# SLICE is the line that the host prints for the workers' slice, OPENED is yes or no. It prints the
+# events, and then the part of the new state on the standstill.
+monitor_case() {
+  export MONITOR_CASE="$tmp/monitor"
+  echo "$2" > "$MONITOR_CASE/slice"
+  python3 - "$1" "$3" "$MONITOR_CASE" <<'EOF'
+import json, re, sys, time
+state, opened, folder = sys.argv[1:]
+now = time.time()
+state = json.loads(re.sub(r'"@(\d+)"', lambda m: str(now - int(m.group(1))), state))
+state = {"daily": 0, "disk_checked": now, "review_checked": now, "landed_reported": now, **state}
+json.dump(state, open(f"{folder}/state.json", "w"))
+done = re.search(r"(?m)^- \[x\] `([^`]+)`", open("docs/worker-targets/targets.md", encoding="utf-8").read()).group(1)
+body = f'<!--tauceti-target:v1 {{"focus":"Case","id":"{done}"}}-->'
+items = [{"number": 999999999, "body": body}] if opened == "yes" else []
+json.dump([{"items": items}], open(f"{folder}/opened", "w"))
+EOF
+  env -u CODEX_THREAD_ID -u RESET_AT -u LANDED_SECONDS -u OPENED_SECONDS -u STALL_SECONDS -u DAY_SECONDS \
+    PATH="$MONITOR_CASE/bin:$PATH" HOST_SSH="$MONITOR_CASE/bin/host" MONITOR_STATE="$MONITOR_CASE/state.json" \
+    "$root/tools/monitor.sh" || return 1
+  python3 -c 'import json, sys; s = json.load(open(sys.argv[1])); print("standstill", bool(s["stall_since"]), s["stall_reported"])' "$MONITOR_CASE/state.json"
+}
+# monitor_expect NAME prints|omits PATTERN STATE SLICE OPENED
+monitor_expect() {
+  local out
+  out=$(monitor_case "$4" "$5" "$6" 2>&1)
+  if [ "$2" = prints ]; then
+    expect "$1" accepts "" grep -F -- "$3" <<<"$out"
+  else
+    expect "$1" accepts "" awk -v p="$3" 'index($0, p) {bad = 1} /^DAILY/ {ran = 1} {print} END {exit bad || !ran}' <<<"$out"
+  fi
+}
+landing='"landed": [{"pr": "1", "commit": "c", "id": "case-item", "partial": false}]'
+busy="slice 32212254720 12 3"
+still="slice 32212254720 12 0"
+monitor_expect "the monitor reports a landing after an hour" prints "LANDED #1 case-item" \
+  "{$landing, \"landed_reported\": \"@3700\"}" "$busy" no
+monitor_expect "the monitor holds a landing back within the hour" omits "LANDED" \
+  "{$landing, \"landed_reported\": \"@1800\"}" "$busy" no
+monitor_expect "the monitor holds an opening alone back for four hours" omits "OPENED" \
+  '{"landed_reported": "@7200"}' "$busy" yes
+monitor_expect "the monitor reports an opening alone after four hours" prints "OPENED #999999999" \
+  '{"landed_reported": "@14500"}' "$busy" yes
+monitor_expect "the monitor reports an opening together with a landing" prints "; OPENED #999999999" \
+  "{$landing, \"landed_reported\": \"@3700\"}" "$busy" yes
+monitor_expect "the monitor reports a standstill of the builds after 15 minutes" prints "STALL 12 builds" \
+  '{"stall_since": "@960"}' "$still" no
+monitor_expect "the monitor does not report a standstill at its first poll" omits "STALL" '{}' "$still" no
+monitor_expect "the monitor remembers the first poll of a standstill" prints "standstill True False" '{}' "$still" no
+monitor_expect "the monitor reports a standstill once" omits "STALL" \
+  '{"stall_since": "@9600", "stall_reported": true}' "$still" no
+monitor_expect "a running Lean process ends a standstill" prints "standstill False False" \
+  '{"stall_since": "@9600", "stall_reported": true}' "$busy" no
+monitor_expect "builds without Lean below the memory limit are no standstill" omits "STALL" \
+  '{"stall_since": "@960"}' "slice 21474836480 12 0" no
+monitor_expect "a poll that cannot read the slice keeps a standstill" prints "standstill True False" \
+  '{"stall_since": "@960"}' "" no
+
 echo "== search cases"
 search=("python3" "$root/tools/search-decls.py")
 "${search[@]}" name tensorPowMapIso >/dev/null 2>&1 ||

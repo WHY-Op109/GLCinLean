@@ -10,7 +10,8 @@
 #     `Source-PR:` trailer and the target marker of the commits of main, and a marker with
 #     `"partial":true` is shown as partial; reported together, at most every LANDED_SECONDS);
 #   - open pull requests of ours whose target marker names an item that docs/worker-targets/
-#     targets.md does not show in flight (OPENED; reported with LANDED);
+#     targets.md does not show in flight (OPENED; reported with LANDED, or alone when the last
+#     report of either is OPENED_SECONDS old);
 #   - a new tag of Tau Ceti (`main-YYYY-MM-DD` or `v…`) has its trusted cache and is ahead of the pin
 #     of lake-manifest.json (TAG): the session moves the pin;
 #   - for IDLE_SECONDS, at least a third of the enabled author workers have had nothing to author
@@ -20,6 +21,10 @@
 #     every DISK_SECONDS): the session then runs prompts/task-clean.md;
 #   - the workers' host has less than MIN_HOST_MEM_GB of memory that can be freed, or its /tmp is
 #     more than MAX_HOST_TMP_PERCENT full (checked at each poll, only when HOST_SSH is set);
+#   - every build of the workers seems to wait for memory (STALL; fault 14 in
+#     docs/worker-targets/README.md): polls at least STALL_SECONDS apart, with no other result
+#     between them, show at least two `lake build` and no `lean` process in the workers' slice, and
+#     more than 29 GiB of memory in use there (only when HOST_SSH is set);
 #   - 90% of the Claude week is used, by the Worker's last reading on the workers' host (only when
 #     HOST_SSH is set), or workers of Claude or of Codex begin to wait for the provider's week
 #     because it is exhausted (QUOTA; "Quota" in docs/worker-targets/README.md says what the session then does);
@@ -47,7 +52,8 @@
 #   tools/monitor.sh [OWNER/REPO#NUMBER ...]
 # The arguments are the watched pull requests that STATUS.md lists under "Monitor".
 # Environment: MONITOR_STATE (default .lake/monitor-state.json), POLL_SECONDS (default 900),
-# DAY_SECONDS (default 86400), LANDED_SECONDS (default 14400), IDLE_SECONDS (default 10800).
+# DAY_SECONDS (default 86400), LANDED_SECONDS (default 3600), OPENED_SECONDS (default 14400),
+# IDLE_SECONDS (default 10800), STALL_SECONDS (default 900).
 # RESET_AT (optional Unix timestamp) wakes the session once at a provider reset.
 # The Worker is polled on the workers' host through HOST_SSH, never on this host. MIN_FREE_GB (default
 # 20): a move of the pins can need about 10 GB for a new Mathlib cache and a new Lean toolchain.
@@ -85,6 +91,9 @@ new = {"workers": {}, "prs": {}, "watched": {}, "manager": True, "disk_low": Fal
        # The first poll of the present row of polls in which many author workers had nothing to
        # author, and whether that row has had its event.
        "idle_since": None, "idle_reported": False,
+       # The first poll of the present row of polls in which every build waited for memory, and
+       # whether that row has had its event.
+       "stall_since": None, "stall_reported": False,
        # The time of our newest known review on GitHub and on the host, and of the last check that
        # worked. Our reviewer ended on 2026-12-03, so the first run reports every later review.
        "review_posted": "2026-12-03T20:00:00Z", "review_round": 1796328000, "review_checked": time.time()}
@@ -272,8 +281,10 @@ try:
 except Exception:
     pass
 
-if (new["landed"] or new["opened"]) and time.time() - new["landed_reported"] >= float(
-        os.environ.get("LANDED_SECONDS", "14400")):
+# A landing can free other items, so it is reported sooner than an opening alone.
+wait = float(os.environ.get("LANDED_SECONDS", "3600") if new["landed"]
+             else os.environ.get("OPENED_SECONDS", "14400"))
+if (new["landed"] or new["opened"]) and time.time() - new["landed_reported"] >= wait:
     parts = []
     if new["landed"]:
         parts.append("LANDED " + ", ".join(
@@ -392,12 +403,18 @@ try:
 except Exception:
     pass
 
-# The memory and the /tmp of the workers' host, when HOST_SSH is set. Each of the two events is
-# reported once, when its value passes its limit.
+# The memory and the /tmp of the workers' host, and the builds in the workers' slice, when HOST_SSH
+# is set. Each event is reported once, when its value passes its limit; STALL again only after a poll
+# that shows no standstill. A poll that cannot read the slice changes nothing.
+SLICE = ("s=$(find /sys/fs/cgroup/user.slice -maxdepth 5 -name tauceti-workers.slice | head -1); "
+         "[ -n \"$s\" ] && a=$(awk '$1 == \"anon\" {print $2}' \"$s/memory.stat\") && "
+         "p=$(find \"$s\" -name cgroup.procs -exec cat {} + | paste -sd, -) && [ -n \"$p\" ] && "
+         "ps -o comm=,args= -p \"$p\" | awk -v a=\"$a\" '$1 == \"lean\" {n++} "
+         "$1 == \"lake\" && $3 == \"build\" {b++} END {print \"slice\", a, b + 0, n + 0}'")
 try:
     host_ssh = shlex.split(os.environ.get("HOST_SSH", ""))
     if host_ssh:
-        out = run(host_ssh + ["cat /proc/meminfo; df -P /tmp"], 60)
+        out = run(host_ssh + ["cat /proc/meminfo; df -P /tmp; " + SLICE], 60)
         kb = {m.group(1): int(m.group(2)) for m in re.finditer(r"^(\w+):\s+(\d+) kB", out, re.M)}
         mem_gb = (kb["MemAvailable"] - kb.get("Shmem", 0)) / 2**20
         tmp_percent = int(re.findall(r"\s(\d+)%\s+/", out)[-1])
@@ -411,6 +428,20 @@ try:
         if new["host_tmp_low"] and not was_tmp:
             events.append(f"HOST /tmp is {tmp_percent} % full, above {max_tmp:.0f} %, on the "
                           "workers' host")
+        m = re.search(r"(?m)^slice (\d+) (\d+) (\d+)$", out)
+        if m:
+            used, builds, leans = int(m.group(1)) / 2**30, int(m.group(2)), int(m.group(3))
+            if builds >= 2 and leans == 0 and used > 29:
+                new["stall_since"] = new["stall_since"] or time.time()
+                minutes = (time.time() - new["stall_since"]) / 60
+                if not new["stall_reported"] and 60 * minutes >= float(
+                        os.environ.get("STALL_SECONDS", "900")):
+                    new["stall_reported"] = True
+                    events.append(f"STALL {builds} builds and no Lean process for {minutes:.0f} minutes, "
+                                  f"with {used:.0f} GiB in use by the workers: fault 14 in "
+                                  "docs/worker-targets/README.md")
+            else:
+                new["stall_since"], new["stall_reported"] = None, False
 except Exception:
     pass
 
