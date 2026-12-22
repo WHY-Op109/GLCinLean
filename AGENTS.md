@@ -38,5 +38,6 @@ Read in full the files that your task needs before you start. Your role's defini
 
 ## Changes
 
+- Every commit message ends with a signature that names the model and its reasoning effort: `Co-Authored-By: Claude <model id>-<effort> <noreply@anthropic.com>` or `Co-Authored-By: Codex <model id>-<effort> <noreply@openai.com>`, for example `Claude claude-opus-5-6-high`. The agent that makes the commit gives its own model and effort, in place of a signature with only a model name. In Claude Code, `$CLAUDE_EFFORT` in the shell holds the effort; in Codex, it is the `model_reasoning_effort` of the run.
 - A change to `GLCinLean/Statement/`, the replacement of a placeholder included, or to the meaning, the route or the provider of a planned definition, is a big change: stop that line of work; the change is made only through `prompts/task-change.md`, which lists the small and the big changes. When unsure whether a change is big, treat it as big.
 - A subagent may finish without completing its task if the task is ill-specified, impossible, or far larger than expected, and may raise suspicions about its task or nearby code.
