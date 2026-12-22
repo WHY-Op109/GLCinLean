@@ -16,7 +16,7 @@ author-groups	ReductiveGroups	on
 author-enhanced	AlgebraicModuliForArithmeticGeometry	on
 author-kostant	EnhancedDerivedSheaves	on
 author-cohom3	GeneralizedCohomology	on
-author-cohom4	SchemeKTheoryOperations	off
+author-cohom4	GeneralizedCohomology	on
 author-enhanced3	EnhancedDerivedSheaves	on
 author-stacks4	SchemeAndStackFoundations	on
 author-topology	AlgebraicModuliForArithmeticGeometry	on
@@ -25,3 +25,7 @@ author-smith4	ReductiveGroups	on
 author-smith5	SheafTheoreticSmithTheory	on
 author-tannaka3	MotivesAndAlgebraicCycles	on
 author-tannaka4	GeneralizedCohomology	on
+author-topology2	AlgebraicTopology	on
+author-groups2	ReductiveGroups	on
+author-stacks5	SchemeAndStackFoundations	on
+author-moduli3	AlgebraicModuliForArithmeticGeometry	on
