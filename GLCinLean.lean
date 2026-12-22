@@ -129,6 +129,31 @@ instead.
 * [OneAffineness] Theorem 2.6.3, Step 2 of its proof (§12.1.2), a missing proof: Z_dR is 1-affine
   for every scheme Z of finite type.
   - Problem: the proof leaves the gluing step over a finite affine open cover to the reader.
+* [OneAffineness] §D.1.3, with the footnote of §0.4.4, a false claim: a compactly generated monoidal
+  DG category is rigid exactly when every compact object of it has a left and a right monoidal
+  dual.
+  - Problem: rigidity (§D.1.1) asks that the right adjoint of the unit functor is continuous, which
+    says that the unit is compact. The duals of the compact objects do not give this. The direction
+    from rigidity to the duals holds.
+  - Counterexample: the product of countably many copies of the category of complexes of ℂ-vector
+    spaces, with the tensor product at each index. It is compactly generated. Its compact objects
+    have finitely many nonzero components, which are perfect, so they have duals. Its unit is not
+    compact.
+  - Lean counterexample: planned as
+    `GLCinLean.Counterexamples.vectPowNat_compact_hasDual_and_not_isRigid`
+    (`plans/GLCinLean/Counterexamples/OneAffineness.toml`).
+  - Repair: the unit is compact and every compact object has both a left and a right monoidal
+    dual. For a symmetric monoidal category the two duals are one dual, and [RaskinCPSI] §6.15
+    states rigidity in this form. This is the criterion of
+    `GLCinLean.Infinity.rigidMonoidalCategory`, planned in
+    `plans/Roadmap/EnhancedDerivedSheaves/Rigid.toml`.
+* [OneAffineness] Proposition D.5.4, a misprint: the second sentence prints "the DG category
+  underlying the O-module dual of O is canonically equivalent to (C^l)^∨".
+  - Problem: the proof constructs the dual of the module category C^l, as a right O-module
+    structure on (C^l)^∨.
+  - Repair: read "the O-module dual of C^l", as (3) of
+    `GLCinLean.Infinity.dualizableModule_iff_of_rigid` has it, planned in
+    `plans/Roadmap/RefinedTraceMethods/RelativeDual.toml`.
 * [CompactGeneration] §§1.1.7 and 1.2.2, a false claim: a family of objects generates the category,
   as a full stable subcategory closed under small colimits, exactly when degree-zero Hom from the
   family detects zero.
@@ -214,6 +239,12 @@ instead.
   - Problem: the definition before it, a functor on the opposite of the prestacks, and the formula
     of §1.1.4 give f^* : QCoh(Y) → QCoh(Y′), as [IndCoh] §0.6.7 has it.
   - Repair: f^* : QCoh(Y) → QCoh(Y′).
+* [GRQCoh] Proposition 3.4.2, a misprint: condition (iii) prints "the category Y is rigid as a
+  stable monoidal category".
+  - Problem: Y is the prestack. The proof shows that the monoidal category QCoh(Y) is rigid, and
+    §3.5.1 uses the proposition in this form.
+  - Repair: read "the category QCoh(Y)", as `GLCinLean.Sheaves.qcoh_rigid_of_passable` has it,
+    planned in `plans/GLCinLean/AlgebraicGeometry/Sheaves/PassableRigid.toml`.
 * [ConradRGS] Theorem 1.5.6, a misprint: for a connected reductive group G over an algebraically
   closed field, with a maximal torus T and a Borel subgroup B ⊃ T, the last sentence of the theorem
   (printed page 43) is "For each λ ∈ X(T) there exists a unique irreducible representation V_λ of G
