@@ -87,10 +87,10 @@ structure `Setting` and its projections take any field.
 * [GaitsgoryOutline] D. Gaitsgory, *Outline of the proof of the geometric Langlands conjecture
   for GL(2)*, `arXiv:1302.2506v3`.
 * [ConradRGS] B. Conrad, *Reductive group schemes*, the author's version retrieved on
-  9 November 2026, `https://math.stanford.edu/~conrad/papers/luminysga3.pdf`.
+  `9 November 2026`, `https://math.stanford.edu/~conrad/papers/luminysga3.pdf`.
 * [Crystals] D. Gaitsgory and N. Rozenblyum, *Crystals and D-modules*, `arXiv:1111.2087v4`.
-* [LurieHA] J. Lurie, *Higher Algebra*, the author's version of 18 September 2017,
-  `https://www.math.ias.edu/~lurie/papers/HA.pdf`.
+* [LurieHA] J. Lurie, *Higher Algebra*, the author's version of
+  `18 September 2017`, `https://www.math.ias.edu/~lurie/papers/HA.pdf`.
 -/
 
 @[expose] public noncomputable section
@@ -111,7 +111,8 @@ determines G′ up to isomorphism. Over a general field a duality datum need not
 isomorphism over k.
 
 The based root datum of a connected reductive group G over k is the one of [ConradRGS] (the author's
-version retrieved on 9 November 2026, `https://math.stanford.edu/~conrad/papers/luminysga3.pdf`)
+version retrieved on `9 November 2026`,
+`https://math.stanford.edu/~conrad/papers/luminysga3.pdf`)
 Rem. 7.1.2. Let kₛ be the separable closure of k in a fixed algebraic closure of k. A maximal torus
 of G_{kₛ} and a Borel subgroup of G_{kₛ} that contains it give a based root datum. The based root
 data of two such pairs are identified by a conjugation, and the identification does not depend on
@@ -211,8 +212,8 @@ Differences from [GLC1]:
   reductive. A pinning also has the field `reductive` of `TauCeti.Pinning`, a proposition: G is
   smooth over k, and every geometric fibre of G is a connected reductive group. This is no further
   condition on G: the base change of a connected reductive group over a field to an algebraically
-  closed field is a connected reductive group ([ConradRGS] (the author's version retrieved on 9
-  November 2026, `https://math.stanford.edu/~conrad/papers/luminysga3.pdf`) §3.1, the paragraph
+  closed field is a connected reductive group ([ConradRGS] (the author's version retrieved on
+  `9 November 2026`, `https://math.stanford.edu/~conrad/papers/luminysga3.pdf`) §3.1, the paragraph
   after Def. 3.1.1, and Exercise 3.4.1). -/
   pinning : @TauCeti.Pinning k _ G.obj.obj _ G.property.smooth _ rank
   /-- The invertible sheaf ω_X^{1/2} on X ([GLC1] (`arXiv:2405.03599v3`) §1.3.2). -/
@@ -244,7 +245,7 @@ Differences from the sources:
   commutative DG algebras over k. The reason: animation gives the category of the derived affine
   schemes without the derived tensor product and without module categories. Over k, which has
   characteristic 0, the three categories of algebras are equivalent ([LurieHA] (the author's version
-  of 18 September 2017, `https://www.math.ias.edu/~lurie/papers/HA.pdf`) Theorem 7.1.2.13,
+  of `18 September 2017`, `https://www.math.ias.edu/~lurie/papers/HA.pdf`) Theorem 7.1.2.13,
   Propositions 7.1.4.11 and 7.1.4.20 and Warning 7.1.4.21).
 * Restriction: k is algebraically closed, which [GLC1] §0.1.1 does not ask. The reason: [GLC1]
   §0.5.7 largely follows the conventions of [AGKRRV], where the ground field is algebraically closed
@@ -353,7 +354,7 @@ Differences from [GLC1]:
 algebraically closed field k of characteristic 0 and an object M of Dmod_½(Bun_G). Here ⋆ is the
 Hecke action of Rep(Ǧ)\_Ran on Dmod_½(Bun_G), which the naive geometric Satake functor and the Hecke
 functors define ([GLC1] (`arXiv:2405.03599v3`) §1.2.1; [GaitsgoryOutline] (`arXiv:1302.2506v3`)
-§§4.4.2–4.4.4, for the category Dmod(Bun_G) without the twist).
+§§4.4.2–4.4.5, for the category Dmod(Bun_G) without the twist).
 
 Reformulation: this constant is one continuous functor for each object M. [GLC1] §1.2.1 has an
 action of the monoidal category Rep(Ǧ)\_Ran. The monoidal structure of Rep(Ǧ)\_Ran, the
