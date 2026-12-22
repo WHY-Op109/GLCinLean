@@ -213,6 +213,27 @@ instead.
   - Problem: the definition before it, a functor on the opposite of the prestacks, and the formula
     of §1.1.4 give f^* : QCoh(Y) → QCoh(Y′), as [IndCoh] §0.6.7 has it.
   - Repair: f^* : QCoh(Y) → QCoh(Y′).
+* [ConradRGS] Theorem 1.5.6, a misprint: for a connected reductive group G over an algebraically
+  closed field, with a maximal torus T and a Borel subgroup B ⊃ T, the last sentence of the theorem
+  (printed page 43) is "For each λ ∈ X(T) there exists a unique irreducible representation V_λ of G
+  with highest weight λ."
+  - Problem: the first sentence of the theorem places the highest weight λ_V of an irreducible
+    representation V in Ω_V ∩ C. Here Ω_V is the set of the weights of V, and C is the closed Weyl
+    chamber of (1.5.3), printed above the theorem: the λ in X(T) with ⟨λ, a^∨⟩ ≥ 0 for every a in
+    the base Δ. So a λ outside C is the highest weight of no irreducible representation, and the
+    sentence must read "For each λ ∈ C". The two theorems after it restrict λ in this way: Theorem
+    1.5.7 begins "For each dominant integral λ", and Theorem 1.5.8 takes "each λ in the Weyl
+    chamber of X(T) corresponding to B (see (1.5.3))".
+  - Counterexample: G = SL_2 over ℂ with the diagonal torus and the upper triangular matrices, and
+    λ the character diag(t, t⁻¹) ↦ t⁻¹, which is not in C. The matrix with rows (0, −1) and (1, 0)
+    normalizes T and carries the weight space of μ onto that of −μ. So a representation with the
+    weight λ has the weight −λ, which is not λ minus a multiple n ≥ 0 of the simple root −2λ.
+  - Lean counterexample: planned as
+    `GLCinLean.Counterexamples.specialLinear_two_not_exists_highestWeight_neg_one`
+    (`plans/GLCinLean/Counterexamples/ConradRGS.toml`).
+  - Repair: existence for the characters λ in C, the dominant ones, and uniqueness up to
+    isomorphism; planned as (5) and (3) of `GLCinLean.Groups.simpleModule_highestWeight`
+    (`plans/Roadmap/ReductiveGroups/HighestWeight.toml`).
 
 ## Not formalized
 
@@ -261,6 +282,8 @@ instead.
 * [AGKRRV] D. Arinkin, D. Gaitsgory, D. Kazhdan, S. Raskin, N. Rozenblyum and Y. Varshavsky,
   *The stack of local systems with restricted variation and geometric Langlands theory with
   nilpotent singular support*, `arXiv:2010.01906v2`.
+* [ConradRGS] B. Conrad, *Reductive group schemes*, author's version,
+  https://math.stanford.edu/~conrad/papers/luminysga3.pdf, retrieved on 9 November 2026.
 * [LurieHA] J. Lurie, *Higher Algebra*, author's version of 18 September 2017,
   https://www.math.ias.edu/~lurie/papers/HA.pdf.
 * [HottaTakeuchiTanisaki] R. Hotta, K. Takeuchi and T. Tanisaki, *D-Modules, Perverse Sheaves,
