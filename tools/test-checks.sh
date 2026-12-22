@@ -504,7 +504,7 @@ chmod +x "$tmp/monitor/bin/"*
 monitor_case() {
   export MONITOR_CASE="$tmp/monitor"
   echo "$2" > "$MONITOR_CASE/slice"
-  python3 - "$1" "$3" "$MONITOR_CASE" <<'EOF'
+  python3 - "$1" "$3" "$MONITOR_CASE" <<'EOF' || return 1
 import json, re, sys, time
 state, opened, folder = sys.argv[1:]
 now = time.time()
@@ -554,6 +554,8 @@ monitor_expect "a running Lean process ends a standstill" prints "standstill Fal
   '{"stall_since": "@9600", "stall_reported": true}' "$busy" no
 monitor_expect "builds without Lean below the memory limit are no standstill" omits "STALL" \
   '{"stall_since": "@960"}' "slice 21474836480 12 0" no
+monitor_expect "one build without Lean is no standstill" omits "STALL" \
+  '{"stall_since": "@960"}' "slice 32212254720 1 0" no
 monitor_expect "a poll that cannot read the slice keeps a standstill" prints "standstill True False" \
   '{"stall_since": "@960"}' "" no
 

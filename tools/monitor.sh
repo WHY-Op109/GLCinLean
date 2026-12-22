@@ -409,7 +409,7 @@ except Exception:
 SLICE = ("s=$(find /sys/fs/cgroup/user.slice -maxdepth 5 -name tauceti-workers.slice | head -1); "
          "[ -n \"$s\" ] && a=$(awk '$1 == \"anon\" {print $2}' \"$s/memory.stat\") && "
          "p=$(find \"$s\" -name cgroup.procs -exec cat {} + | paste -sd, -) && [ -n \"$p\" ] && "
-         "ps -o comm=,args= -p \"$p\" | awk -v a=\"$a\" '$1 == \"lean\" {n++} "
+         "ps -ww -o comm=,args= -p \"$p\" | awk -v a=\"$a\" '$1 == \"lean\" {n++} "
          "$1 == \"lake\" && $3 == \"build\" {b++} END {print \"slice\", a, b + 0, n + 0}'")
 try:
     host_ssh = shlex.split(os.environ.get("HOST_SSH", ""))
@@ -437,8 +437,8 @@ try:
                 if not new["stall_reported"] and 60 * minutes >= float(
                         os.environ.get("STALL_SECONDS", "900")):
                     new["stall_reported"] = True
-                    events.append(f"STALL {builds} builds and no Lean process for {minutes:.0f} minutes, "
-                                  f"with {used:.0f} GiB in use by the workers: fault 14 in "
+                    events.append(f"STALL {builds} builds and no Lean process at polls {minutes:.0f} minutes "
+                                  f"apart, with {used:.0f} GiB in use by the workers: fault 14 in "
                                   "docs/worker-targets/README.md")
             else:
                 new["stall_since"], new["stall_reported"] = None, False
