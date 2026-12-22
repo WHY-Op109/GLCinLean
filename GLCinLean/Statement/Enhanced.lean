@@ -173,9 +173,10 @@ underlying type of `DGFunCarrier C D`. [GLC1] (`arXiv:2405.03599v3`) Cor. 1.6.5 
 functors.
 
 A term has one linear structure and no other: its compatibility with the module structures over
-Vect_k. This does not exclude the functors that are linear over more. When a monoidal DG category A
-acts on C and on D, an A-linear continuous functor C → D has an underlying continuous functor, which
-is a term of `DGFun C D`, and the term does not record the A-linear structure. For example,
+Vect_k. This does not exclude a functor that is also linear over another monoidal DG category. When
+a monoidal DG category A acts on C and on D, an A-linear continuous functor C → D has an underlying
+continuous functor, which is a term of `DGFun C D`, and the term does not record the A-linear
+structure. For example,
 [GLC1] Prop. 1.7.2 gives the continuous functor 𝕃_G of [GLC1] Cor. 1.6.5 a QCoh(LS_Ǧ)-linear
 structure, and this structure is not part of 𝕃_G as a term of this type. -/
 @[placeholder] def DGFun (C D : DGCat k) : Type (u + 2) := (DGFunCarrier C D).type
