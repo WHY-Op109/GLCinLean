@@ -223,7 +223,10 @@ instead.
     the base Δ. So a λ outside C is the highest weight of no irreducible representation, and the
     sentence must read "For each λ ∈ C". The two theorems after it restrict λ in this way: Theorem
     1.5.7 begins "For each dominant integral λ", and Theorem 1.5.8 takes "each λ in the Weyl
-    chamber of X(T) corresponding to B (see (1.5.3))".
+    chamber of X(T) corresponding to B (see (1.5.3))". Example 1.5.10 (printed page 45) is the
+    case of SL_2 in characteristic 0, with the upper triangular Borel subgroup and X(T) = Z: it has
+    "Φ(B, T) = {2}", "The Weyl chamber C is Z_{⩾0}" and "The irreducible representation of G with
+    highest weight n ⩾ 0 is the symmetric power V_n = Sym^n(k^2)".
   - Counterexample: G = SL_2 over ℂ with the diagonal torus and the upper triangular matrices, and
     λ the character diag(t, t⁻¹) ↦ t⁻¹, which is not in C. The matrix with rows (0, −1) and (1, 0)
     normalizes T and carries the weight space of μ onto that of −μ. So a representation with the
