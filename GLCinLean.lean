@@ -141,8 +141,10 @@ instead.
   - Lean counterexample: planned as
     `GLCinLean.Counterexamples.vectPowNat_compact_hasDual_and_not_isRigid`
     (`plans/GLCinLean/Counterexamples/OneAffineness.toml`).
-  - Repair: the unit is compact and every compact object has a dual, as [RaskinCPSI] §6.15 states
-    rigidity. This is the criterion of `GLCinLean.Infinity.rigidMonoidalCategory`, planned in
+  - Repair: the unit is compact and every compact object has both a left and a right monoidal
+    dual. For a symmetric monoidal category the two duals are one dual, and [RaskinCPSI] §6.15
+    states rigidity in this form. This is the criterion of
+    `GLCinLean.Infinity.rigidMonoidalCategory`, planned in
     `plans/Roadmap/EnhancedDerivedSheaves/Rigid.toml`.
 * [OneAffineness] Proposition D.5.4, a misprint: the second sentence prints "the DG category
   underlying the O-module dual of O is canonically equivalent to (C^l)^∨".
