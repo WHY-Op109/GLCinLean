@@ -6,7 +6,9 @@
 
 ## The cycle
 
-The session repeats these steps in order, one cycle after another:
+Each cycle covers the handoff, the monitor event and the modules ready in the tracker. Group related administrative changes into one commit and one check where the workflow allows.
+
+The session does these steps in order:
 1. `prompts/task-audit.md`: when an audit is due: before the first placeholder is replaced, when a Tau Ceti roadmap that owns plan nodes is merged, changed or replaced, and otherwise after about ten cycles.
 2. `prompts/task-clean.md`: after an audit that names files or text that are no longer needed, and when the monitor reports that the free disk space of the session's host is below its limit.
 3. `prompts/task-start.md`: bring the Tau Ceti workers in line with the plan, move the pin, fold in merged upstream work, and write each ready module.
@@ -62,11 +64,11 @@ Record in "Handoff" of `STATUS.md` which week is used up, when it resets, what w
 
 ## On Codex
 
-On Codex, these points of the tools differ:
-- Before the first cycle, start the searcher once with the task to report its model and effort. When they are not those of the table, or when the tool offers no choice of a role, Codex does not read `.codex/` (it ignores that folder in a project that it does not trust): write this under "Waiting for the owner" in `STATUS.md`, and start no other subagent.
+The workflow is the same as on Claude Code. These points of the tools differ:
+- **When to wait.** Work is ready when "Handoff" in `STATUS.md` names it, when an event names it, when an audit or a change of the plan is due ("The cycle"), or when the tracker has a module to write in this repository. Do all ready work first, with the searches and checks that it needs. Then wait: for a running subagent, or otherwise for the monitor's next event. Do not search for new work. An entry under "Open items" is not ready work by itself.
 - The subagents are those of `.codex/agents/`. Start each with `fork_turns = "none"`: otherwise it gets the session's history, and a checker or a blind reader that has it is not independent. For the next round with the planner, send the second checker's report to the same planner with `followup_task`.
 - Before a writer or the planner starts, the session creates its worktree (`git worktree add .claude/worktrees/<name> -b <branch> main`) and names the path in the brief.
-- Wait for a subagent with `wait_agent` and `timeout_ms: 3600000`. Run the monitor and every other long command in the foreground, and wait for it inside one `exec` call, so that the model is not called while the command runs:
+- Wait for a subagent with `wait_agent` and `timeout_ms: 3600000`. Run the monitor and every other long command in the foreground, and wait for it inside one `exec` call, so that the model is not called while the command runs. Stay in the monitor's call until it returns an event:
 
   ```js
   // @exec: {"yield_time_ms": 90000000}
@@ -79,7 +81,6 @@ On Codex, these points of the tools differ:
   ```
 
   Send no progress update while you wait. When a message of the owner ends the call early, answer it, and continue the same cell with `wait`, its `cell_id` and `yield_time_ms: 90000000`; do not start the command again.
-- Each commit to which Codex contributed ends with the line `Co-Authored-By: Codex <noreply@openai.com>`.
 
 ## Briefs and merges
 

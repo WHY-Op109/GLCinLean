@@ -22,13 +22,13 @@
 #     more than MAX_HOST_TMP_PERCENT full (checked at each poll, only when HOST_SSH is set);
 #   - 90% of the Claude week is used, by the Worker's last reading on the workers' host (only when
 #     HOST_SSH is set), or workers of Claude or of Codex begin to wait for the provider's week
-#     (QUOTA; "Quota" in docs/worker-targets/README.md says what the session then does);
+#     because it is exhausted (QUOTA; "Quota" in docs/worker-targets/README.md says what the session then does);
 #   - our GitHub account posted or edited a review (a scoreboard) in Tau Ceti, or a worker on the
 #     host ran a review round (the second only when HOST_SSH is set). None of our workers may review
 #     ("No reviews" in docs/worker-targets/README.md), so each such review is an event (REVIEW). When
 #     this check did not work for a day, the daily event says so;
 #   - DAY_SECONDS (one day) have passed since the last daily event, whatever other events came between.
-# It runs no model. The state is kept in a file, so a new run reports only what changed.
+# On Codex it prints a reminder of what to do next after the events. It runs no model. The state is kept in a file, so a new run reports only what changed.
 #
 # The faults of a worker. An enabled worker has a fault when its state is `failed`, `stopped`,
 # `exited`, `crashed` or `backoff`, when it shows a failure reason, when it has no process, or when
@@ -47,7 +47,8 @@
 #   tools/monitor.sh [OWNER/REPO#NUMBER ...]
 # The arguments are the watched pull requests that STATUS.md lists under "Monitor".
 # Environment: MONITOR_STATE (default .lake/monitor-state.json), POLL_SECONDS (default 900),
-# DAY_SECONDS (default 86400), LANDED_SECONDS (default 7200), IDLE_SECONDS (default 10800).
+# DAY_SECONDS (default 86400), LANDED_SECONDS (default 14400), IDLE_SECONDS (default 10800).
+# RESET_AT (optional Unix timestamp) wakes the session once at a provider reset.
 # The Worker is polled on the workers' host through HOST_SSH, never on this host. MIN_FREE_GB (default
 # 20): a move of the pins can need about 10 GB for a new Mathlib cache and a new Lean toolchain.
 # DISK_SECONDS (default 10800): the time between two checks of the free disk space.
@@ -74,7 +75,7 @@ except Exception:
     old = None  # the first run records the state and reports no pull request
 new = {"workers": {}, "prs": {}, "watched": {}, "manager": True, "disk_low": False,
        "disk_checked": 0, "host_mem_low": False, "host_tmp_low": False, "week_waits": [],
-       "claude_week_high": False, "daily": time.time(),
+       "claude_week_high": False, "daily": time.time(), "reset_reported": None,
        # Landings of our pull requests: the newest commit time of Tau Ceti main that was read, the
        # landings not yet reported, and the time of the last report.
        "main_read": None, "landed": [], "landed_reported": 0, "opened": [],
@@ -202,7 +203,7 @@ try:
     new["week_waits"] = sorted({w["agent"] for w in d.get("workers", [])
                                 if w.get("agent") in ("claude", "codex")
                                 and w.get("actual") == "waiting-quota"
-                                and "weekly" in str(w.get("detail") or "")})
+                                and "weekly exhausted" in str(w.get("detail") or "")})
     for agent in new["week_waits"]:
         if agent not in (old or {}).get("week_waits", []):
             events.append(f"QUOTA workers on {agent} wait for the week: "
@@ -272,7 +273,7 @@ except Exception:
     pass
 
 if (new["landed"] or new["opened"]) and time.time() - new["landed_reported"] >= float(
-        os.environ.get("LANDED_SECONDS", "7200")):
+        os.environ.get("LANDED_SECONDS", "14400")):
     parts = []
     if new["landed"]:
         parts.append("LANDED " + ", ".join(
@@ -413,6 +414,11 @@ try:
 except Exception:
     pass
 
+reset = os.environ.get("RESET_AT")
+if reset and reset.isdecimal() and time.time() >= int(reset) and new["reset_reported"] != reset:
+    new["reset_reported"] = reset
+    events.append("RESET check provider usage and the handoff in STATUS.md")
+
 if time.time() - new["daily"] >= float(os.environ["DAY_SECONDS"]):
     events.append("DAILY do the daily work of prompts/task-session.md")
     if time.time() - new["review_checked"] > 86400:
@@ -425,6 +431,9 @@ EOF
 ) || exit 1
   if [ -n "$events" ]; then
     echo "$events"
+    if [ -n "$CODEX_THREAD_ID" ]; then
+      echo "Do the work that these events name and any other ready work, and record it. Then run the monitor again and wait (\"When to wait\" in prompts/task-session.md)."
+    fi
     exit 0
   fi
   sleep "$POLL_SECONDS"

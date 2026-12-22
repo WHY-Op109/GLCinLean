@@ -6,7 +6,7 @@
 - each step under "Handoff" in `STATUS.md` is done, in its order and before the work below, or the entry says what it waits for;
 - the target list `docs/worker-targets/targets.md` is in line with the plan and with Tau Ceti main: each roadmap node that is not held has its items, an item whose work is on main is marked done, an item that waited for a merged pull request of another contributor is open, and no item repeats an open pull request;
 - the author workers of `docs/worker-targets/workers.tsv` are spread over the areas as `docs/worker-targets/README.md` says, and `tools/deploy-worker-targets.py` has put the list and the workers on their host;
-- when the monitor reported `IDLE`, or the deploy counts fewer than 15 eligible items, the planner has done its target pass ("The target pass" in `docs/worker-targets/README.md`), a checker has checked it, and the changed list is deployed;
+- when the monitor reported `IDLE`, the planner has done its target pass ("The target pass" in `docs/worker-targets/README.md`), a checker has checked it, and the changed list is deployed;
 - each merged Tau Ceti pull request that supplies a plan node is folded in (`prompts/guide-plan.md`);
 - each ready module here is written, checked with `prompts/task-check.md` and pushed, or its line of work is with `prompts/task-change.md`;
 - `STATUS.md` records the state.

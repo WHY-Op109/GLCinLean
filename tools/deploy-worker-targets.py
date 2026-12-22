@@ -10,15 +10,14 @@ Inputs, all under `docs/worker-targets/`:
 
 The script reads the host's `workers.toml`, writes one entry per line of `workers.tsv`, drops
 unlisted `author-` entries and keeps the other workers. It sets `github_account` for every worker
-and sets the model and pace of `repair` as described below.
+and sets the model of `repair` as described below.
 
 `AGENT` is the agent of every worker: `claude` (Claude `CLAUDE_MODEL` at `CLAUDE_EFFORT`) or `codex`
 (Codex `CODEX_MODEL` at `CODEX_EFFORT`).
 One build of a worker starts at most `LEAN_THREADS` Lean processes (`LEAN_NUM_THREADS` in `env`; the
 Worker's own default is 4), because all workers together must fit in the memory of the host.
-Every worker has `ignore_quota = true`: it ignores its pace and the faults of the usage reading,
-and stops only at the provider's hard limit. "Quota" in `docs/worker-targets/README.md` says when
-`AGENT` changes.
+The entries set no pace, so the Worker's default pacing holds. "Quota" in
+`docs/worker-targets/README.md` says when `AGENT` changes.
 
 No worker reviews ("No reviews" in `docs/worker-targets/README.md`). The script stops, and changes
 nothing on the host, in two cases:
@@ -60,7 +59,6 @@ CLAUDE_MODEL = "claude-opus-5-5"
 CLAUDE_EFFORT = "high"
 CODEX_MODEL = "gpt-6.2-sol"
 CODEX_EFFORT = "high"
-PACE_CLAUDE = "0:90,100:90"
 LEAN_THREADS = "1"
 PROMPT_LIMIT = 4096
 # The areas whose workers set Tau Ceti's `self-tested` label after their local verification
@@ -114,7 +112,7 @@ def author_entry(worker, area, enabled, targets_path, agent):
         if len(text) > PROMPT_LIMIT:
             sys.exit(f"{notes}: {len(text)} characters, the limit is {PROMPT_LIMIT}")
         lines.append("extra_roadmap_prompt = " + json.dumps(text, ensure_ascii=False))
-    lines += ["ignore_quota = true", env_line()]
+    lines.append(env_line())
     return "\n".join(lines + model_lines(agent)) + "\n"
 
 
@@ -130,14 +128,13 @@ def env_line(**variables):
 
 
 def model_lines(agent):
-    """The lines of a worker's entry that set its agent, its effort and its pace."""
-    if agent == "claude":
-        return [f'agent = "{agent}"', f'author_model = "{CLAUDE_MODEL}"', f'author_effort = "{CLAUDE_EFFORT}"', f'pace = "{PACE_CLAUDE}"']
-    return [f'agent = "{agent}"', f'author_model = "{CODEX_MODEL}"', f'author_effort = "{CODEX_EFFORT}"', 'pace = "0:100"']
+    """The lines of a worker's entry that set its agent, its model and its effort."""
+    model, effort = (CLAUDE_MODEL, CLAUDE_EFFORT) if agent == "claude" else (CODEX_MODEL, CODEX_EFFORT)
+    return [f'agent = "{agent}"', f'author_model = "{model}"', f'author_effort = "{effort}"']
 
 
 def retained_entry(block):
-    """Pin a retained worker's GitHub account and set its model or pace where specified."""
+    """Pin a retained worker's GitHub account and set the model of `repair`."""
     worker = base_name(block_id(block))
     block = re.sub(r"(?m)^[ \t]*github_account[ \t]*=[^\n]*(?:\n|$)", "", block)
     block = f'github_account = "{GITHUB_ACCOUNT}"\n' + block
@@ -145,8 +142,8 @@ def retained_entry(block):
         return block
     agent = AGENT
     lines = [l for l in block.rstrip("\n").split("\n")
-             if not re.match(r"(agent|author_effort|author_model|pace|ignore_quota|env|self_tested) =", l)]
-    lines += self_tested_lines(None) + ["ignore_quota = true"]
+             if not re.match(r"(agent|author_effort|author_model|pace(_codex|_claude)?|ignore_quota|env|self_tested) =", l)]
+    lines += self_tested_lines(None)
     lines.append(env_line())
     return "\n".join(lines + model_lines(agent)) + "\n"
 
