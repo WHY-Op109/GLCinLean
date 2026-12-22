@@ -21,10 +21,6 @@ public import GLCinLean.CategoryTheory.Monoidal.TensorPow
 public import GLCinLean.CategoryTheory.Presentable.Basic
 public import GLCinLean.Counterexamples.CompactGeneration
 public import GLCinLean.Counterexamples.GLys
-public import GLCinLean.GeometricLanglands.Examples.PerfectAffineLine
-public import GLCinLean.GeometricLanglands.Examples.PerfectDualNumbers
-public import GLCinLean.GeometricLanglands.Examples.TorsorAffineLine
-public import GLCinLean.GeometricLanglands.Examples.Torsors
 public import GLCinLean.Placeholder
 public import GLCinLean.Statement.Enhanced
 public import GLCinLean.Statement.Conjecture
@@ -42,21 +38,6 @@ characteristic 0: for each setting, a continuous functor with the two properties
 The objects that `GLCinLean.Statement` declares have the attribute `placeholder`: each is an
 `opaque` constant or is built over opaque constants. The declarations construct no setting, so
 the theorem has no example here.
-
-## Examples
-
-* `GLCinLean.Examples.isPerfectComplex_skyscraper_affineLine`: the skyscraper sheaf at the origin
-  of the affine line over ℂ, placed in degree zero, is a nonzero perfect derived object, and
-  its module sheaf is not locally free.
-* On the spectrum of the dual numbers over ℂ, the residue field in degree zero is not perfect
-  ([StacksProject] Definition 20.49.1), as
-  `GLCinLean.Examples.not_isPerfectComplex_residueField_dualNumbers` proves.
-* `GLCinLean.Examples.not_isTorsor_gm_affineLine`: the affine line over ℂ with its scaling
-  action of 𝔾ₘ has local sections for the fppf topology, but is not a 𝔾ₘ-torsor over Spec ℂ.
-  The pair of ℂ-points (1, 0) is missing from the image of (t, x) ↦ (tx, x).
-* `GLCinLean.Examples.isTorsor_puncturedPlane_projectiveLine`: the punctured plane over ℂ is a
-  nontrivial fppf 𝔾ₘ-torsor over the projective line for the scaling action. It has sections on
-  the two standard charts and is the frame torsor of 𝒪(1), using inverse multiplication on frames.
 
 ## Differences from the sources
 
@@ -282,8 +263,6 @@ instead.
   nilpotent singular support*, `arXiv:2010.01906v2`.
 * [LurieHA] J. Lurie, *Higher Algebra*, author's version of 18 September 2017,
   https://www.math.ias.edu/~lurie/papers/HA.pdf.
-* [StacksProject] The Stacks Project Authors, *The Stacks Project*,
-  `https://stacks.math.columbia.edu/`.
 * [HottaTakeuchiTanisaki] R. Hotta, K. Takeuchi and T. Tanisaki, *D-Modules, Perverse Sheaves,
   and Representation Theory*, Progress in Mathematics 236, `doi:10.1007/978-0-8176-4523-6`.
 -/
