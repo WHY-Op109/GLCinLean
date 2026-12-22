@@ -15,13 +15,13 @@ author-tannaka2	EnhancedDerivedSheaves	on
 author-groups	ReductiveGroups	on
 author-enhanced	AlgebraicModuliForArithmeticGeometry	on
 author-kostant	EnhancedDerivedSheaves	on
-author-cohom3	GeneralizedCohomology	off
+author-cohom3	GeneralizedCohomology	on
 author-cohom4	SchemeKTheoryOperations	off
 author-enhanced3	EnhancedDerivedSheaves	on
-author-stacks4	SchemeAndStackFoundations	off
+author-stacks4	SchemeAndStackFoundations	on
 author-topology	AlgebraicModuliForArithmeticGeometry	on
-author-smith3	SheafTheoreticSmithTheory	off
-author-smith4	SchemeKTheoryOperations	off
+author-smith3	SheafTheoreticSmithTheory	on
+author-smith4	ReductiveGroups	on
 author-smith5	SheafTheoreticSmithTheory	on
 author-tannaka3	MotivesAndAlgebraicCycles	on
 author-tannaka4	GeneralizedCohomology	on
