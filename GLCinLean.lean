@@ -22,6 +22,7 @@ public import GLCinLean.CategoryTheory.Presentable.Basic
 public import GLCinLean.Counterexamples.CompactGeneration
 public import GLCinLean.Counterexamples.ConradRGS
 public import GLCinLean.Counterexamples.GLys
+public import GLCinLean.GeometricLanglands.Examples.FinsetModule
 public import GLCinLean.Placeholder
 public import GLCinLean.Statement.Enhanced
 public import GLCinLean.Statement.Conjecture
@@ -184,8 +185,9 @@ instead.
     degree; its homology is the Tor of W and A/𝔪. It has a basis indexed by the pairs of finite sets
     of indices. For each i, the inclusion of the subcomplex spanned by the basis elements that do
     not involve i is null-homotopic over k; the homotopy is not A-linear. Every cycle lies in one of
-    these subcomplexes. Planned as `GLCinLean.Examples.exactAt_koszulComplex_tensor_finsetModule`
-    (`plans/GLCinLean/GeometricLanglands/Examples/FinsetModule.toml`). [OneAffinenessErratum] §1.8
+    these subcomplexes. For k = ℂ, and for W given by its basis of the finite sets of indices, the
+    exactness is `GLCinLean.Examples.exactAt_koszulComplex_tensor_finsetModule`.
+    [OneAffinenessErratum] §1.8
     gives a deduction of [OneAffineness] Theorem 2.4.5 from its Theorem 1 by passage to
     𝔾ₘ-equivariant categories and a change of grading; its Theorem 1 follows from its Theorem 2.
 * [OneAffineness] §D.1.3, with the footnote of §0.4.4, a false claim: a compactly generated monoidal
