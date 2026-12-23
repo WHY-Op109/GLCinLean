@@ -67,7 +67,7 @@ The project’s [first goal](prompts/goal-statement.md) is to formalise the stat
 | `docs/blueprint-providers.md` | the Mathlib, Tau Ceti and roadmap snapshot the plan was checked against |
 | `docs/worker-targets/` | the Tau Ceti workers: their guidance, target lists, areas, and the record of the forbidden reviewer worker (`reviewer.md`) |
 | `notes/` | reports of checks, changes and audits, deleted when their findings are applied |
-| `.env.example` | the local settings of the session's host (`HOST_SSH`); copy it to `.env`, which git ignores |
+| `.env` | the local settings of the session's host; git ignores it, so write it by hand. Its one line is `HOST_SSH='<command>'`: the command that runs its last argument as a shell command on the workers' host, for example `ssh -o BatchMode=yes USER@HOST`. `tools/deploy-worker-targets.py` and `tools/monitor.sh` use it |
 | `formalization.yaml` | the project's metadata in the format of the Mathlib Initiative's standard |
 | `CITATION.cff` | how to cite the project |
 | `.github/ISSUE_TEMPLATE/` | the issue form for reporting an error |
