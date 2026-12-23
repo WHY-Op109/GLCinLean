@@ -84,7 +84,7 @@ PLACES_DIR = ".local/state/tauceti/lean-places"
 # (fault 14 in docs/worker-targets/README.md).
 AUTHOR_LIMIT = 17
 # An author worker that `--assign` keeps out of an area; the entry "Workers" of STATUS.md has the reason.
-KEPT_OUT = {("author-smith5", "ComplexComparisonPartII")}
+KEPT_OUT = set()
 # The areas whose workers set Tau Ceti's `self-tested` label after their local verification
 # (`self_tested`; "Workers" in docs/worker-targets/README.md); "*" is every worker that pushes.
 SELF_TESTED_AREAS = {"*"}
