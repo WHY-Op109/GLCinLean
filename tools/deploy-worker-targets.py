@@ -49,6 +49,7 @@ Worker writes the worker's id as the owner of its claims.
 `HOST_SSH` is the command that runs a shell command on the host, and `AGENT_LOGIN_DIR` the folder below
 its home with the login of the agents. They are in `.env`, not in the repository.
 """
+import contextlib
 import datetime
 import json
 import os
@@ -413,31 +414,35 @@ def main():
                  "so nothing was deployed: " + ", ".join(prepared))
 
     tmp = f"new-{os.getpid()}"  # each run has its own files: a check may run during a deployment
-    host(f"cat > {path}.{tmp}", text)
-    summary = json.loads(host(f"{TAUCETI} _targets-inspect --file {path}.{tmp}"))["summary"]
-    print("targets.md:", summary)
-    print("longest chains waiting on an item that can start (~ in flight); all items / targets only:")
-    for total, targets, slug, area, state in chains(text)[:15]:
-        print(f"  {total:2d} {targets:2d}  [{state}] {slug} ({area})")
-    host(f"cat > {REMOTE_DIR}/workers.toml.{tmp}", new)
-    # No pipe here: `host` stops the script when the check refuses the settings.
-    print(host(f"{TAUCETI} workers --config {REMOTE_DIR}/workers.toml.{tmp} apply --check 2>&1").strip().splitlines()[-1])
-    if check_only:
-        host(f"rm -f {REMOTE_DIR}/*.{tmp}")
-        print("checked; nothing changed on the host")
-        return
-    host(f"mkdir -p {home}/{PLACES_DIR} && cd {home}/{PLACES_DIR} && for i in $(seq 0 31); do : >> slot-$i; done"
-         f" && echo {LEAN_PLACES} > limit.new && mv limit.new limit")
-    host(
-        f"cd {REMOTE_DIR} && cp -p workers.toml workers.toml.before-deploy"
-        + f" && mv targets.md.{tmp} targets.md"
-        + f" && mv workers.toml.{tmp} workers.toml"
-    )
-    print(host(f"{TAUCETI} workers apply 2>&1").strip().splitlines()[-1])
-    for worker, area, enabled, agent in rows:
-        print(f"{host_id(worker)}: {area}, {'on' if enabled else 'off'}, {agent}")
-    if finishing:
-        print("switched off, but in a round; kept on until a later run:", ", ".join(map(host_id, finishing)))
+    try:
+        host(f"cat > {path}.{tmp}", text)
+        summary = json.loads(host(f"{TAUCETI} _targets-inspect --file {path}.{tmp}"))["summary"]
+        print("targets.md:", summary)
+        print("longest chains waiting on an item that can start (~ in flight); all items / targets only:")
+        for total, targets, slug, area, state in chains(text)[:15]:
+            print(f"  {total:2d} {targets:2d}  [{state}] {slug} ({area})")
+        host(f"cat > {REMOTE_DIR}/workers.toml.{tmp}", new)
+        # No pipe here: `host` stops the script when the check refuses the settings.
+        print(host(f"{TAUCETI} workers --config {REMOTE_DIR}/workers.toml.{tmp} apply --check 2>&1").strip().splitlines()[-1])
+        if check_only:
+            print("checked; nothing changed on the host")
+            return
+        host(f"mkdir -p {home}/{PLACES_DIR} && cd {home}/{PLACES_DIR} && for i in $(seq 0 31); do : >> slot-$i; done"
+             f" && echo {LEAN_PLACES} > limit.new && mv limit.new limit")
+        host(
+            f"cd {REMOTE_DIR} && cp -p workers.toml workers.toml.before-deploy"
+            + f" && mv targets.md.{tmp} targets.md"
+            + f" && mv workers.toml.{tmp} workers.toml"
+        )
+        print(host(f"{TAUCETI} workers apply 2>&1").strip().splitlines()[-1])
+        for worker, area, enabled, agent in rows:
+            print(f"{host_id(worker)}: {area}, {'on' if enabled else 'off'}, {agent}")
+        if finishing:
+            print("switched off, but in a round; kept on until a later run:", ", ".join(map(host_id, finishing)))
+    finally:
+        # A run that fails leaves none of its files on the host, and its own message stays the last one.
+        with contextlib.suppress(SystemExit):
+            host(f"rm -f {REMOTE_DIR}/*.{tmp}")
 
 
 if __name__ == "__main__":
