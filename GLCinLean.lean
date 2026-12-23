@@ -204,11 +204,22 @@ instead.
     X′ into the subquotients of finite direct sums of ω^f(X′).
   - **Repair.** Read End(ω|⟨ω^f(X′)⟩) → End(ω′|⟨X′⟩), for the criterion used in
     `GLCinLean.Tannaka.reconstructionMap`.
+* [GLys] §§2.1.3–2.1.4, a misprint: the disjoint locus of a power of the Ran space is "the open
+  substack corresponding to the following condition", and the condition printed for an S-point is
+  that the maps S → X of different factors "have non-intersecting images".
+  - Problem: for a general S this condition does not define an open substack, because it is not
+    local on S. Let a and b be distinct k-points of X, and S = Spec (k × k). The S-points (a, b)
+    and (b, a) of X have the same image, but their restrictions to each component of S have
+    disjoint images.
+  - Repair: the condition that the graphs in S × X do not meet, as [GLC2] §B.1.5 has it. For
+    S = Spec k the two conditions agree. Planned in (1) and (3) of
+    `GLCinLean.LoopGroups.RanLoopGroup` (`plans/GLCinLean/AlgebraicGeometry/LoopGroups/Ran.toml`).
 * [GLys] §7.1.3, a false claim: the prestacks 𝔏⁺(Z) and 𝔏(Z) of arcs and loops over the Ran space
   are factorization prestacks for every prestack Z.
-  - Problem: this needs that Z sends the disjoint union of two affine schemes to the product of its
-    values, because the disc of the union of two disjoint points is the disjoint union of the two
-    discs, which is one affine scheme.
+  - Problem: the disc of the union of two disjoint points is the disjoint union of the two discs,
+    and the same holds for the punctured discs. This does not imply that restriction gives a product
+    decomposition of the values of an arbitrary prestack. It is sufficient to assume that Z sends
+    the disjoint union of two affine schemes to the product of its values.
   - Counterexample: the constant functor with value a set of two elements.
   - Lean counterexample: `GLCinLean.Counterexamples.isEmpty_equiv_obj_prod_const`, for the step
     that fails; planned as `GLCinLean.Counterexamples.not_nonempty_iso_pullback_union_prod_const`,
