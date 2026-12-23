@@ -22,6 +22,7 @@ public import GLCinLean.CategoryTheory.Presentable.Basic
 public import GLCinLean.Counterexamples.CompactGeneration
 public import GLCinLean.Counterexamples.ConradRGS
 public import GLCinLean.Counterexamples.GLys
+public import GLCinLean.GeometricLanglands.Examples.FinsetModule
 public import GLCinLean.Placeholder
 public import GLCinLean.Statement.Enhanced
 public import GLCinLean.Statement.Conjecture
