@@ -146,10 +146,11 @@ instead.
     of the Hom(Sym^j V, k[−2i]), because these lie in different degrees; so T_J(M) is the coproduct
     of the T_J(k[−2i]). The plan node
     `GLCinLean.Counterexamples.affineSpaceInfinity_fibreMonad_trivialModule_sum_isCoproduct`
-    (`plans/GLCinLean/Counterexamples/OneAffinenessErratum.toml`) has the full proof. This project
-    does not use the claim: `GLCinLean.Examples.not_isOneAffine_affineSpaceInfinity`
-    (`plans/GLCinLean/GeometricLanglands/Examples/OneAffine.toml`) proves Theorem 2.4.5 from an
-    object of QCoh(Y) that is not zero and has zero global sections.
+    (`plans/GLCinLean/Counterexamples/OneAffinenessErratum.toml`) gives the proof of the claim. This
+    project does not use the claim: the planned proof of
+    `GLCinLean.Examples.not_isOneAffine_affineSpaceInfinity`
+    (`plans/GLCinLean/GeometricLanglands/Examples/OneAffine.toml`), the case over ℂ of Theorem
+    2.4.5, uses instead an object of QCoh(Y) that is not zero and has zero global sections.
 * [OneAffinenessErratum] §1.2, a false claim: it says that a claim of [OneAffineness] §9.4.3, the
   one called "easy to see" there, is not true.
   - Problem: we understand this to mean the assertion of the entry above, about the underlying
