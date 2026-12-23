@@ -83,7 +83,7 @@ PLACES_DIR = ".local/state/tauceti/lean-places"
 # The author workers that are on together: with `repair` 18, the number that the memory of the host allows
 # (fault 14 in docs/worker-targets/README.md).
 AUTHOR_LIMIT = 17
-# An author worker that `--assign` keeps out of an area; the entry "Workers" of STATUS.md has the reason.
+# The pairs (author worker, area) that `--assign` keeps apart; the entry "Workers" of STATUS.md has the reason of each.
 KEPT_OUT = set()
 # The areas whose workers set Tau Ceti's `self-tested` label after their local verification
 # (`self_tested`; "Workers" in docs/worker-targets/README.md); "*" is every worker that pushes.
