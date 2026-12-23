@@ -129,19 +129,40 @@ instead.
 * [OneAffineness] Theorem 2.6.3, Step 2 of its proof (§12.1.2), a missing proof: Z_dR is 1-affine
   for every scheme Z of finite type.
   - Problem: the proof leaves the gluing step over a finite affine open cover to the reader.
-* [OneAffineness] Lemma 9.3.4, in its proof (§9.4.3), a missing proof: let p be the map to the
-  point from pt ×_{𝔸^∞} pt, H = p_* ∘ p^* the monad on the complexes of vector spaces, and k the
+* [OneAffineness] Lemma 9.3.4, in its proof (§9.4.3), a missing proof: let p be the map to the point
+  from Y = pt ×_{𝔸^∞} pt, H = p_* ∘ p^* the monad on the complexes of vector spaces, and k the
   H-module with the trivial action. The vector space that underlies the coproduct of the H-modules
   k[−2i], for i ≥ 0, formed in the category of the H-modules, is ⊕_i k[−2i].
-  - Problem: the paper says "it is easy to see" and gives no proof. The coproduct is not formed in
-    the vector spaces: §9.4.3 itself says that the forgetful functor from the H-modules does not
-    commute with direct sums. The proof of Lemma 9.3.4, that p_* is not monadic, compares this
-    vector space with p_* of a direct sum, which has cohomology in degree 1 (§§9.4.4–9.4.5); without
-    the claim it proves nothing. [OneAffinenessErratum] §1.2 says that the claim is not true and
-    that the argument fails. Lemma 9.3.4 itself holds, and so does Theorem 2.4.5, which rests on it:
-    𝔸^∞ is not 1-affine.
-  - Repair: p_* is not conservative, so it is not monadic: an object of QCoh(pt ×_{𝔸^∞} pt) that is
-    not zero has zero global sections; planned as
+  - Problem: the paper says "it is easy to see" and gives no proof. The forgetful functor from the
+    H-modules does not commute with direct sums, as §9.4.3 itself says, so the claim needs a proof.
+    [OneAffinenessErratum] §1.2 says that the claim is not true, and gives no reason. The claim
+    holds, by this proof. Let V be the union of the V_n = 𝔸^n and C the exterior coalgebra on V in
+    degree 1, the union of the duals C_n of the algebras Sym(V_n^*[1]); then H(M) = Hom(C, M). Let
+    δ : pt → Y be the point of Y over 0; the H-module with the trivial action on a complex M is the
+    image of δ_* M under the functor (p_*)^enh of §9.4.1. The Koszul complex C ⊗ Sym V, with Sym^j V
+    in degree 2j and the differential that lowers the degree in C by 1 and raises j by 1, is a
+    resolution of the comodule k. Let F_J be its quotient by the part with j > J. For a complex M,
+    the modules Hom(C_n ⊗ Sym^{≤J} V, M) over the algebras Sym(V_n^*[1]), with the differential of
+    F_J, are an object E_J(M) of QCoh(Y). It is a finite extension of the objects
+    p^* Hom(Sym^j V, M)[2j] with j ≤ J, so the H-module T_J(M) = (p_*)^enh E_J(M), which underlies
+    Hom(F_J, M), is a finite extension of free H-modules. There are maps
+    E_J(M) → E_{J+1}(M) → δ_* M. The fibre of T_J(M) → M underlies Hom(F_J/k, M). The cohomology of
+    F_J/k lies in the part with j = J, so F_{J+1}/k → F_J/k is zero on cohomology, and the maps
+    between the fibres are zero in the derived category of vector spaces. A sequence of H-modules
+    whose maps are zero on the underlying complexes has the colimit zero: an H-module N is the
+    colimit of a simplicial object whose terms are the free H-modules on the complexes H(…H(N)…),
+    with any number of copies of H, naturally in N (the bar construction; [LurieHA], the proof of
+    Lemma 4.7.3.13), and the free functor preserves colimits. So M with the trivial action is the
+    colimit of the T_J(M) in the H-modules. Now let M be the sum of the k[−2i]. The sum of the
+    Hom(Sym^j V, k[−2i]) is Hom(Sym^j V, M), because each of them lies in one degree and these
+    degrees differ. So E_J(M) is the sum of the E_J(k[−2i]), and T_J(M) is the coproduct of the
+    T_J(k[−2i]), because the free functor preserves coproducts. So the coproduct of the k[−2i] is M
+    with the trivial action. For infinitely many copies of k in one degree, the map from the sum of
+    the vector spaces to the vector space that underlies the coproduct is not an isomorphism:
+    Hom(V, −) does not commute with that sum, and composition with the map from the coproduct to
+    the sum with the trivial action is not injective on the maps to the trivial module k[2].
+  - Repair: this project does not use the claim. p_* is not conservative, so it is not monadic: an
+    object of QCoh(Y) that is not zero has zero global sections; planned as
     `GLCinLean.Examples.exists_not_isZero_and_isZero_qcohGlobalSections_affineSpaceInfinity_fibre`,
     which `GLCinLean.Examples.not_isOneAffine_affineSpaceInfinity` uses
     (`plans/GLCinLean/GeometricLanglands/Examples/OneAffine.toml`). [OneAffinenessErratum] §1.8
@@ -162,8 +183,9 @@ instead.
   - Lean counterexample: planned as
     `GLCinLean.Counterexamples.mvPolynomial_tor_one_map_quotient_mul_X_ne_zero`
     (`plans/GLCinLean/Counterexamples/OneAffinenessErratum.toml`).
-  - Repair: the Koszul complex of the colimit of the A/I_n on the variables is exact, by a
-    contracting homotopy on each subcomplex that does not involve one of the variables; planned as
+  - Repair: the Koszul complex of the colimit of the A/I_n on the variables is exact. For each
+    variable, the inclusion of the subcomplex that does not involve this variable is null-homotopic,
+    and every element lies in such a subcomplex. Planned as
     `GLCinLean.Examples.exactAt_koszulComplex_tensor_finsetModule`
     (`plans/GLCinLean/GeometricLanglands/Examples/FinsetModule.toml`).
 * [OneAffineness] §D.1.3, with the footnote of §0.4.4, a false claim: a compactly generated monoidal
