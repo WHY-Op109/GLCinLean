@@ -537,9 +537,20 @@ EOF
 printf '#!/bin/bash\n' > "$tmp/monitor/bin/git"
 cat > "$tmp/monitor/bin/host" <<'EOF'
 #!/bin/bash
-case "$*" in *meminfo*) printf 'MemAvailable: 40000000 kB\nShmem: 0 kB\ntmpfs 100 1 99 1%% /tmp\n'; cat "$MONITOR_CASE/slice";; esac
+case "$*" in *fix-*) cat "$MONITOR_CASE/attempts";; *meminfo*) printf 'MemAvailable: 40000000 kB\nShmem: 0 kB\ntmpfs 100 1 99 1%% /tmp\n'; cat "$MONITOR_CASE/slice";; esac
 EOF
 chmod +x "$tmp/monitor/bin/"*
+printf './w1/fix-999999998-abcdef012345:2\n./w2/fix-999999998-000000000000:3\n./w2/fix-999999997-abcdef012345:1\n' > "$tmp/monitor/attempts"
+# A small target list, for the cases whose name begins with "list:".
+mkdir -p "$tmp/monitor/list/docs/worker-targets"
+cat > "$tmp/monitor/list/docs/worker-targets/targets.md" <<'EOF'
+## Case
+- [x] `done-one` — t. (needs: none; done: #5)
+- [~] `flying` — t. (needs: none; in flight: #999999996)
+- [ ] `waiter` — t. (needs: `releaser`, `done-one`)
+- [ ] `waiter-of-two` — t. (needs: `half`, `outside`)
+- [ ] `outside` — t. (needs: none; waits for: Forgejo #77 of another contributor)
+EOF
 # monitor_case STATE SLICE OPENED: STATE is JSON in which "@N" stands for the time N seconds ago,
 # SLICE is the line that the host prints for the workers' slice, OPENED is yes or no. It prints the
 # events, and then the part of the new state on the standstill.
@@ -560,12 +571,15 @@ items = [{"number": 999999999, "body": body}] if opened == "yes" else []
 json.dump([{"items": items}], open(f"{folder}/opened", "w"))
 lists = open("docs/worker-targets/targets.md", encoding="utf-8").read()
 marked = re.search(r"; done: #(\d+)\)", lists).group(1)
-json.dump([{"number": int(n), "title": "t", "state": "OPEN"} for n in (999999997, 999999998, marked)],
+json.dump([{"number": int(n), "title": "t", "state": st, "headRefOid": "abcdef0123456789"}
+           for n, st in ((999999996, "MERGED"), (999999997, "OPEN"), (999999998, "OPEN"), (marked, "OPEN"))],
           open(f"{folder}/prs", "w"))
 main = [("new", "23", 0), ("landing", "20", 999999998), ("marked", "20", marked), ("known", "22", 0), ("old", "21", 999999997)]
 json.dump([{"sha": sha, "commit": {"committer": {"date": f"2026-12-22T{hour}:00:00Z"},
-            "message": f"t\n\nSource-PR: TauCetiProject/TauCeti#{n}\n{body}"}} for sha, hour, n in main],
-          open(f"{folder}/commits", "w"))
+            "message": f"t\n\nSource-PR: TauCetiProject/TauCeti#{n}\n{body}"}} for sha, hour, n in main]
+          [:1] + [{"sha": "theirs", "commit": {"message": "t\n\nSource-PR: forgejo:https://example.org/T/T@12#77\n"}}]
+          + [{"sha": sha, "commit": {"message": f"t\n\nSource-PR: TauCetiProject/TauCeti#{n}\n{body}"}}
+             for sha, _, n in main[1:]], open(f"{folder}/commits", "w"))
 EOF
   env -u CODEX_THREAD_ID -u RESET_AT -u LANDED_SECONDS -u OPENED_SECONDS -u STALL_SECONDS -u DAY_SECONDS \
     PATH="$MONITOR_CASE/bin:$PATH" HOST_SSH="$MONITOR_CASE/bin/host" MONITOR_STATE="$MONITOR_CASE/state.json" \
@@ -574,8 +588,9 @@ EOF
 }
 # monitor_expect NAME prints|omits PATTERN STATE SLICE OPENED
 monitor_expect() {
-  local out
-  out=$(monitor_case "$4" "$5" "$6" 2>&1)
+  local out folder=.
+  case "$1" in list:*) folder="$tmp/monitor/list";; esac
+  out=$(cd "$folder" && monitor_case "$4" "$5" "$6" 2>&1)
   if [ "$2" = prints ]; then
     expect "$1" accepts "" grep -F -- "$3" <<<"$out"
   else
@@ -613,6 +628,30 @@ monitor_expect "one build without Lean is no standstill" omits "STALL" \
   '{"stall_since": "@960"}' "slice 32212254720 1 0" no
 monitor_expect "a poll that cannot read the slice keeps a standstill" prints "standstill True False" \
   '{"stall_since": "@960"}' "" no
+of() { echo "\"landed\": [{\"pr\": \"1\", \"commit\": \"c\", \"id\": \"$1\", \"partial\": $2${3:-}}]"; }
+monitor_expect "list: a landing that releases an item is reported at once" prints "LANDED #1 releaser" \
+  "{$(of releaser false), \"landed_reported\": \"@60\"}" "$busy" no
+monitor_expect "list: a landing that leaves its item waiting is held back" omits "LANDED" \
+  "{$(of half false), \"landed_reported\": \"@60\"}" "$busy" no
+monitor_expect "list: a partial landing is reported at once" prints "LANDED #1 half (partial)" \
+  "{$(of half true), \"landed_reported\": \"@60\"}" "$busy" no
+monitor_expect "list: a reported landing that is not marked is reported again" prints "still not marked" \
+  "{$(of waiter false ', "told": "@3700"'), \"landed_reported\": \"@3700\"}" "$busy" no
+monitor_expect "list: a reported landing waits an hour for its mark" omits "LANDED" \
+  "{$(of releaser false ', "told": "@600"'), \"landed_reported\": \"@600\"}" "$busy" no
+monitor_expect "list: an item in flight whose pull request is closed as merged has landed" prints "#999999996 flying (closed as merged" \
+  '{"landed_reported": "@3700"}' "$busy" no
+monitor_expect "list: a landing of another contributor that a note waits for" prints "WAITED Forgejo #77" \
+  '{"main_head": "known"}' "$busy" no
+monitor_expect "the monitor passes over a landing of others that nothing waits for" omits "WAITED" \
+  '{"main_head": "known"}' "$busy" no
+monitor_expect "the monitor reports the second repair round at the present head" prints "ATTEMPTS #999999998: w1 has started 2" \
+  '{}' "$busy" no
+monitor_expect "the monitor passes over repair rounds at an earlier head" omits ": w2" '{}' "$busy" no
+monitor_expect "the monitor reports a repair round once" omits "ATTEMPTS" \
+  '{"attempts": [["w1", "999999998", "abcdef012345", "2"]]}' "$busy" no
+monitor_expect "the monitor reports killed processes" prints "KILL 3 processes" '{"kills": 4}' "$busy"$'\nkills 7' no
+monitor_expect "the monitor passes over kills that it knows" omits "KILL" '{"kills": 7}' "$busy"$'\nkills 7' no
 
 echo "== search cases"
 search=("python3" "$root/tools/search-decls.py")

@@ -8,8 +8,16 @@
 #   - a pull request of ours is closed without a merge;
 #   - pull requests of ours have landed on Tau Ceti main (LANDED; the landings are read from the
 #     `Source-PR:` trailer and the target marker of the commits of main, and a marker with
-#     `"partial":true` is shown as partial; reported together, at most every LANDED_SECONDS; a landing that
-#     targets.md shows already is passed over);
+#     `"partial":true` is shown as partial; reported together, at most every LANDED_SECONDS, but at once
+#     when one of them is partial or releases an open item or a note of targets.md; a landing that
+#     targets.md shows already is passed over, and one that it still does not show is reported again
+#     after LANDED_SECONDS; an item in flight whose pull request is closed as merged counts too);
+#   - a pull request of another contributor, on GitHub or on Forgejo, that an open item or a note of
+#     targets.md waits for has landed on Tau Ceti main (WAITED);
+#   - a worker has started its second or third repair round at the present head of an open pull request
+#     of ours (ATTEMPTS; at the third the Worker's next selection closes it; only when HOST_SSH is set);
+#   - the kernel killed a process of the workers for lack of memory since the last poll (KILL; only
+#     when HOST_SSH is set);
 #   - open pull requests of ours whose target marker names an item that docs/worker-targets/
 #     targets.md does not show in flight (OPENED; reported with LANDED, or alone when the last
 #     report of either is OPENED_SECONDS old);
@@ -51,7 +59,8 @@
 #
 # Usage, from the root of the repository; it ends at the first event:
 #   tools/monitor.sh [OWNER/REPO#NUMBER ...]
-# The arguments are the watched pull requests that STATUS.md lists under "Monitor".
+# The arguments are the watched pull requests that STATUS.md lists under "Monitor". `forgejo#NUMBER` is
+# one of Tau Ceti's Forgejo site; its event comes when it lands on Tau Ceti main.
 # Environment: MONITOR_STATE (default .lake/monitor-state.json), POLL_SECONDS (default 900),
 # DAY_SECONDS (default 86400), LANDED_SECONDS (default 3600), OPENED_SECONDS (default 14400),
 # IDLE_SECONDS (default 10800), STALL_SECONDS (default 900).
@@ -88,6 +97,9 @@ new = {"workers": {}, "prs": {}, "watched": {}, "manager": True, "disk_low": Fal
        "main_head": None, "landed": [], "landed_reported": 0, "opened": [],
        # Tags of Tau Ceti: the names already handled, and the new ones whose trusted cache is
        # awaited (name: [commit, first seen]).
+       # The repair rounds that were reported (worker, pull request, head, count), and the number of
+       # processes that the kernel has killed in the workers' slice.
+       "attempts": [], "kills": None,
        "tags_seen": None, "tags_waiting": {},
        # The first poll of the present row of polls in which many author workers had nothing to
        # author, and whether that row has had its event.
@@ -228,9 +240,9 @@ try:
     prs = {}
     for p in json.loads(run(["gh", "pr", "list", "-R", "TauCetiProject/TauCeti", "--author", "@me",
                              "--state", "all", "--limit", "300",
-                             "--json", "number,title,state"], 120)):
+                             "--json", "number,title,state,headRefOid"], 120)):
         key, st = str(p["number"]), pr_state(p)
-        prs[key] = {"state": st}
+        prs[key] = {"state": st, "head": (p.get("headRefOid") or "")[:12]}
         known = (old or {}).get("prs", {})
         if known and st == "CLOSED" and known.get(key, {}).get("state") != st:
             events.append(f"PR #{key} {st}: {p['title']}")
@@ -246,7 +258,29 @@ except Exception:
 # commits that are up to a day and a half older than those below them. A poll that knows no commit
 # reads the last 800. Landings that targets.md shows already (`done: #N` or `partial: #N`) are passed
 # over.
+def item_lines(text):
+    """The items and notes of the target list: id, state, the ids it needs, and what it waits for."""
+    for line in text.splitlines():
+        m = re.match(r"- \[(.)\] \x60([^\x60]+)\x60(.*)$", line)
+        if m:
+            need = re.search(r"needs: ([^;)]*)", m.group(3))
+            yield (m.group(2), m.group(1), re.findall(r"\x60([^\x60]+)\x60", need.group(1)) if need else [],
+                   " ".join(re.findall(r"waits for:? ([^;]*)", m.group(3))), m.group(3))
+
+
+def releases(landed, items):
+    """Whether the landed items `landed` complete what an open item or a note needs or waits for."""
+    state = {slug: "x" if slug in landed else st for slug, st, _, _, _ in items}
+    for slug, st, needs, waits, _ in items:
+        names = needs + [n for n in re.findall(r"\x60([^\x60]+)\x60", waits) if n in state]
+        if st == " " and slug not in landed and landed & set(names) and all(state.get(n, "x") == "x" for n in names):
+            return True
+    return False
+
+
+items = []
 try:
+    items = list(item_lines(open("docs/worker-targets/targets.md", encoding="utf-8").read()))
     ours = set(new["prs"])
     marked = set()
     for refs in re.findall(r"(?:done|partial): ((?:#\d+(?:, )?)+)",
@@ -264,6 +298,14 @@ try:
         if len(got) < 100 or page == (40 if known else 8):
             break
         page += 1
+    waited = {f"{forge} #{n}": slug for slug, st, _, waits, _ in items if st == " "
+              for forge, n in re.findall(r"(GitHub|Forgejo) #(\d+)", waits)}
+    waited.update({"Forgejo #" + w.split("#")[1]: "the watched list" for w in watched if w.startswith("forgejo#")})
+    for c in commits if known else []:
+        m = re.search(r"(?m)^Source-PR: (forgejo:)?\S*#(\d+)\s*$", c["commit"]["message"])
+        name = m and f"{'Forgejo' if m.group(1) else 'GitHub'} #{m.group(2)}"
+        if name in waited:
+            events.append(f"WAITED {name} has landed on Tau Ceti main; {waited[name]} waits for it")
     for c in commits:
         message = c["commit"]["message"]
         m = re.search(r"(?m)^Source-PR: TauCetiProject/TauCeti#(\d+)\s*$", message)
@@ -275,6 +317,11 @@ try:
                               "partial": bool(target.get("partial"))})
     if commits:
         new["main_head"] = commits[0]["sha"]
+    for slug, st, _, _, rest in items:
+        m = re.search(r"in flight: #(\d+)", rest)
+        if (st == "~" and m and new["prs"].get(m.group(1), {}).get("state") == "MERGED" and m.group(1) not in marked
+                and not any(x["pr"] == m.group(1) for x in new["landed"])):
+            new["landed"].append({"pr": m.group(1), "commit": "", "id": slug, "partial": False, "closed": True})
 except Exception:
     pass
 
@@ -296,23 +343,36 @@ try:
 except Exception:
     pass
 
-# A landing can free other items, so it is reported sooner than an opening alone.
+# A landing can free other items, so it is reported sooner than an opening alone, and at once when it
+# does. A reported landing stays in the state (`told`) until targets.md shows it.
 try:
     new["landed"] = [x for x in new["landed"] if x["pr"] not in marked]
 except NameError:
     pass
-wait = float(os.environ.get("LANDED_SECONDS", "3600") if new["landed"]
-             else os.environ.get("OPENED_SECONDS", "14400"))
-if (new["landed"] or new["opened"]) and time.time() - new["landed_reported"] >= wait:
+landed_seconds = float(os.environ.get("LANDED_SECONDS", "3600"))
+due = [x for x in new["landed"] if time.time() - x.get("told", 0) >= landed_seconds]
+fresh = {x["id"] for x in due if not x.get("told")}
+if any(x["partial"] and not x.get("told") for x in due) or releases(fresh, items):
+    wait = 0
+else:
+    wait = landed_seconds if due else float(os.environ.get("OPENED_SECONDS", "14400"))
+if (due or new["opened"]) and time.time() - new["landed_reported"] >= wait:
     parts = []
-    if new["landed"]:
+    if due:
         parts.append("LANDED " + ", ".join(
-            f"#{x['pr']} {x['id']}{' (partial)' if x['partial'] else ''}" for x in new["landed"]))
+            f"#{x['pr']} {x['id']}{' (partial)' if x['partial'] else ''}"
+            f"{' (closed as merged: read its marker)' if x.get('closed') else ''}"
+            f"{' (reported before, and still not marked)' if x.get('told') else ''}" for x in due))
     if new["opened"]:
         parts.append("OPENED " + ", ".join(new["opened"]))
     events.append("; ".join(parts) + ": mark the items of docs/worker-targets/targets.md, and deploy "
                   "(prompts/task-start.md)")
-    new["landed"], new["opened"], new["landed_reported"] = [], [], time.time()
+    for x in due:
+        x["told"] = time.time()
+    # A landing whose item is not in the list cannot be marked, so it is reported once.
+    slugs = {slug for slug, _, _, _, _ in items}
+    new["landed"] = [x for x in new["landed"] if x["id"] in slugs]
+    new["opened"], new["landed_reported"] = [], time.time()
 
 # New tags of Tau Ceti (nightly `main-YYYY-MM-DD` and toolchain `v…`). A new tag waits until its
 # trusted cache is ready, for at most three days; then it is an event when it is ahead of our pin.
@@ -351,6 +411,8 @@ except Exception:
     pass
 
 for item in watched:
+    if item.startswith("forgejo#"):  # read with the commits of main, above
+        continue
     try:
         repo, number = item.split("#")
         p = json.loads(run(["gh", "pr", "view", number, "-R", repo, "--json", "state,title"], 60))
@@ -422,6 +484,26 @@ try:
 except Exception:
     pass
 
+# The repair rounds that each worker has started at the present head of an open pull request of ours:
+# the Worker keeps the number in a file, and closes the pull request when it has started three.
+try:
+    host_ssh = shlex.split(os.environ.get("HOST_SSH", ""))
+    if host_ssh:
+        out = run(host_ssh + ["cd ~/.local/share/tauceti/state && find . -maxdepth 2 -name 'fix-*-*' -mtime -14 "
+                              "-exec grep -H . {} +"], 60)
+        told, new["attempts"] = new["attempts"], []
+        for worker, number, head, count in re.findall(r"(?m)^\./([^/]+)/fix-(\d+)-(\w{12}):(\d+)$", out):
+            p = new["prs"].get(number, {})
+            if p.get("state") == "OPEN" and p.get("head") == head and int(count) >= 2:
+                new["attempts"].append([worker, number, head, count])
+                if [worker, number, head, count] not in told:
+                    events.append(f"ATTEMPTS #{number}: {worker} has started {count} of 3 repair rounds at {head}: "
+                                  "find the cause and save the work (fault 11 in docs/worker-targets/README.md)")
+        if not out:
+            new["attempts"] = told
+except Exception:
+    pass
+
 # The memory and the /tmp of the workers' host, and the builds in the workers' slice, when HOST_SSH
 # is set. Each event is reported once, when its value passes its limit; STALL again only after a poll
 # that shows no standstill. A poll that cannot read the slice changes nothing.
@@ -429,7 +511,8 @@ SLICE = ("s=$(find /sys/fs/cgroup/user.slice -maxdepth 5 -name tauceti-workers.s
          "[ -n \"$s\" ] && a=$(awk '$1 == \"anon\" {print $2}' \"$s/memory.stat\") && "
          "p=$(find \"$s\" -name cgroup.procs -exec cat {} + | paste -sd, -) && [ -n \"$p\" ] && "
          "ps -ww -o comm=,args= -p \"$p\" | awk -v a=\"$a\" '$1 == \"lean\" {n++} "
-         "$1 == \"lake\" && $3 == \"build\" {b++} END {print \"slice\", a, b + 0, n + 0}'")
+         "$1 == \"lake\" && $3 == \"build\" {b++} END {print \"slice\", a, b + 0, n + 0}'; "
+         "[ -n \"$s\" ] && awk '$1 == \"oom_kill\" {print \"kills\", $2}' \"$s/memory.events\"")
 try:
     host_ssh = shlex.split(os.environ.get("HOST_SSH", ""))
     if host_ssh:
@@ -447,6 +530,12 @@ try:
         if new["host_tmp_low"] and not was_tmp:
             events.append(f"HOST /tmp is {tmp_percent} % full, above {max_tmp:.0f} %, on the "
                           "workers' host")
+        m = re.search(r"(?m)^kills (\d+)$", out)
+        if m:
+            if new["kills"] is not None and int(m.group(1)) > new["kills"]:
+                events.append(f"KILL {int(m.group(1)) - new['kills']} processes of the workers were killed for lack "
+                              "of memory: fault 7 in docs/worker-targets/README.md")
+            new["kills"] = int(m.group(1))
         m = re.search(r"(?m)^slice (\d+) (\d+) (\d+)$", out)
         if m:
             used, builds, leans = int(m.group(1)) / 2**30, int(m.group(2)), int(m.group(3))
