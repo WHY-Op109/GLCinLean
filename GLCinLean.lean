@@ -157,9 +157,9 @@ instead.
 * [CompactGeneration] §§1.1.7 and 1.2.2, a false claim: a family of objects generates the category,
   as a full stable subcategory closed under small colimits, exactly when degree-zero Hom from the
   family detects zero.
-  - Problem: the degree-zero Hom does not see the shifts of the members. For a family of compact
-    objects, the detection criterion agrees with stable generation when it tests every integer shift
-    of every member.
+  - Problem: the degree-zero Hom from the family need not detect a nonzero shift of a member. For a
+    family of compact objects, the detection criterion agrees with stable generation when it tests
+    every integer shift of every member.
   - Counterexample: in the derived category of a field k, the smallest full stable subcategory
     closed under small colimits and containing k is the whole category, although Hom(k, k[1]) = 0
     and k[1] is nonzero.
