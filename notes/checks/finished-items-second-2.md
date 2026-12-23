@@ -1,0 +1,11 @@
+No agreement
+
+1. **`LoopGrassmannian.toml:6` still assigns finished work.** The sentence beginning “For (1) prove” asks for the quotient, base point, action and functoriality already supplied by [#61079](https://github.com/TauCetiProject/TauCeti/pull/61079), `Quotient/Basic.lean:123–202,264–322`. Replace it with “For (1) use the quotient, base point, action, functoriality, local surjectivity and pullback square of #61079. Prove the sheaf property of the loop group and the arc group as needed for the torsor assertion. The item `loop-grassmannian-fpqc-quotient` proves compatibility with products and extension of the field.”
+
+2. **`targets.md:149` retains obsolete file restrictions.** `Banding/Product.lean`, `Gerbe/Product.lean` and `ChangeBand/Functoriality.lean` belonged to #66710. Neither [#66788](https://github.com/TauCetiProject/TauCeti/pull/66788/files) nor [#66403](https://github.com/TauCetiProject/TauCeti/pull/66403/files) changes them. Moreover, [#67065](https://github.com/TauCetiProject/TauCeti/pull/67065/files) and #66403 both change `Torsor/Over.lean`. Replace the file instruction with “Write the comparison in new files. Avoid the files that #66788 and #66403 change. Check the overlap of #67065 and #66403 in `Torsor/Over.lean` before repair.”
+
+3. **`targets.md:142` misplaces the stack hypothesis.** `ContractedSum.lean:252,273–278` requires the restricted contracted sum to be a stack. Replace “its restriction to a slice whose restriction is a stack” with “its comparison with a slice when the restriction of the contracted sum is a stack”.
+
+4. **`blueprint-providers.md:555,577` dates the landing incorrectly by implication.** The snapshot is December 21. #66159 landed December 23 (`c5a2311896e`). Begin the new sentence “On 2026-12-23 Tau Ceti main has their colimit along closed immersions and the comparison for 𝔾ₐ from #66159.”
+
+**Agreed.** Removing the dependency is sound. The statement and universal-cocone route need no outstanding `Infinity.mappingSpaces` result. The inverse and slice comparison elaborated with the pinned `Preadditive.isIso_neg` instance. All three landing heads match, and the torus-transitivity revision is correct. FinsetModule cleanup, upstream-name checks, cached lint and cycle checks pass.
