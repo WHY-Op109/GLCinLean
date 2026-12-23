@@ -491,6 +491,7 @@ import importlib.util
 spec = importlib.util.spec_from_file_location("deploy", "tools/deploy-worker-targets.py")
 d = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(d)
+d.KEPT_OUT = {("author-smith5", "ComplexComparisonPartII")}
 rows = [("author-a", "A", True), ("author-b", "B", True), ("author-c", "C", False), ("author-smith5", "D", True)]
 # An idle author moves to the area with a job, an author in a round stays, and the rest are off.
 new, unmet = d.assign(rows, ["B", "D"], {"author-a"})
