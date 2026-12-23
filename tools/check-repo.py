@@ -257,8 +257,9 @@ PATHS_SKIPPED_FILES = {
 PATHS_SKIPPED_FOLDERS = {
     "notes/": "notes record proposals, which name files that do not exist yet",
 }
-# Paths of other repositories that a Markdown file names, with the repository.
+# Paths that a Markdown file names and a clone of this repository does not have, with the reason.
 FOREIGN_PATHS = {
+    ("prompts/task-clean.md", "notes/private/"): "git ignores it, so only the owner's machine has it",
     ("docs/blueprint-providers.md", "docs/workers.md"): "the Tau Ceti Worker's repository",
 }
 
