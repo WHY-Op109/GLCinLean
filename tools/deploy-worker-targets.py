@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Puts the target list and the author workers of `docs/worker-targets/` on the workers' host.
 
-usage: HOST_SSH='ssh <options> <account>@<host>' tools/deploy-worker-targets.py [--check]
+usage: HOST_SSH='ssh <options> <account>@<host>' tools/deploy-worker-targets.py [--check | --assign]
 
 Inputs, all under `docs/worker-targets/`:
   targets.md         the target list (the format of TauCetiWorker's `docs/target-lists.md`)
@@ -15,7 +15,8 @@ and sets the model of `repair` as described below.
 `AGENT` is the agent of every worker: `claude` (Claude `CLAUDE_MODEL` at `CLAUDE_EFFORT`) or `codex`
 (Codex `CODEX_MODEL` at `CODEX_EFFORT`).
 One build of a worker starts at most `LEAN_THREADS` Lean processes (`LEAN_NUM_THREADS` in `env`; the
-Worker's own default is 4), because all workers together must fit in the memory of the host.
+Worker's own default is 4), and one of an author in `WIDE_BUILDS` at most `WIDE_THREADS`; all workers
+together run at most `LEAN_PLACES`, because they must fit in the memory of the host.
 With `claude` every author entry and the entry of `repair` have `ignore_quota = true`: a worker starts
 its rounds without pacing, also while the usage service refuses its readings. With `codex` the Worker's default pacing holds. "Quota"
 in `docs/worker-targets/README.md` has the reason and the condition, and says when `AGENT` changes.
@@ -35,12 +36,20 @@ while it is in a round stays on; run the script again when the worker is between
 off. So set a worker to `off` first, and drop its line when it is off. With `--check` nothing on the
 host changes.
 
+With `--assign` the script works out which author workers are on and in which area, rewrites
+`workers.tsv` and prints each change; nothing on the host changes. A job is an open repair of a pull
+request of ours (`open_repairs`) or a target that can start. Each area gets as many authors as it has
+jobs, the jobs with the longest chains first (`chains`), at most `AUTHOR_LIMIT` in all. An author that is
+in a round keeps its area. Read the changes, and then run the script without an option.
+
 On the host every worker has the id `ID_PREFIX` + its name (`workers.tsv`, `repair`),
 because Tau Ceti's `COORDINATION.md` §6 asks for globally unique owner ids and the
 Worker writes the worker's id as the owner of its claims.
 
-`HOST_SSH` is the command that runs a shell command on the host. It is not stored in the repository.
+`HOST_SSH` is the command that runs a shell command on the host, and `AGENT_LOGIN_DIR` the folder below
+its home with the login of the agents. They are in `.env`, not in the repository.
 """
+import datetime
 import json
 import os
 import pathlib
@@ -61,7 +70,20 @@ CLAUDE_EFFORT = "high"
 CODEX_MODEL = "gpt-6.2-sol"
 CODEX_EFFORT = "high"
 LEAN_THREADS = "1"
+# Faster builds, in steps (the entry "Faster builds" of STATUS.md): the builds of all workers together run
+# at most LEAN_PLACES Lean processes, by the shared limit of the Worker's Lean starter (`scripts/lean`,
+# TAUCETI_LEAN_SLOTS), and one build of an author in WIDE_BUILDS starts up to WIDE_THREADS. The starter does not
+# wait at all when the files of the limit are missing, so each deploy writes them first.
+LEAN_PLACES = 10
+WIDE_BUILDS = {"author-infinity3", "author-moduli3"}
+WIDE_THREADS = "2"
 PROMPT_LIMIT = 4096
+PLACES_DIR = ".local/state/tauceti/lean-places"
+# The author workers that are on together: with `repair` 18, the number that the memory of the host allows
+# (fault 14 in docs/worker-targets/README.md).
+AUTHOR_LIMIT = 17
+# An author worker that `--assign` keeps out of an area; the entry "Workers" of STATUS.md has the reason.
+KEPT_OUT = {("author-smith5", "ComplexComparisonPartII")}
 # The areas whose workers set Tau Ceti's `self-tested` label after their local verification
 # (`self_tested`; "Workers" in docs/worker-targets/README.md); "*" is every worker that pushes.
 SELF_TESTED_AREAS = {"*"}
@@ -76,6 +98,15 @@ def host(command, data=None):
     if result.returncode != 0:
         sys.exit(f"host command failed ({command[:60]}…): {result.stdout[-400:]}{result.stderr[-400:]}")
     return result.stdout
+
+
+def worker_status():
+    """The workers as the Worker's status shows them. The command ends with an error when a worker has
+    failed, but its answer is complete."""
+    try:
+        return json.loads(host(f"{TAUCETI} workers status --json || true"))["workers"]
+    except (ValueError, KeyError):
+        sys.exit("the Worker gives no complete status, so nothing changed")
 
 
 def host_id(name):
@@ -96,7 +127,7 @@ def is_enabled(block):
     return not re.search(r"(?m)^enabled = false", block)
 
 
-def author_entry(worker, area, enabled, targets_path, agent):
+def author_entry(worker, area, enabled, targets_path, agent, home):
     lines = [
         f'id = "{host_id(worker)}"',
         f'github_account = "{GITHUB_ACCOUNT}"',
@@ -113,8 +144,19 @@ def author_entry(worker, area, enabled, targets_path, agent):
         if len(text) > PROMPT_LIMIT:
             sys.exit(f"{notes}: {len(text)} characters, the limit is {PROMPT_LIMIT}")
         lines.append("extra_roadmap_prompt = " + json.dumps(text, ensure_ascii=False))
-    lines.append(env_line())
+    lines.append(env_line(worker, home, **login(home)))
     return "\n".join(lines + model_lines(agent)) + "\n"
+
+
+def login(home):
+    """The variables that give the agents of a worker the owner's year-long login (fault 4 in
+    docs/worker-targets/README.md). The usage of the week is read with the ordinary login, because the
+    year-long one cannot do that. A worker on Codex has them too: a worker records the folder of its Claude
+    login once, and one that recorded the ordinary login fails when it goes back to Claude."""
+    folder = os.environ.get("AGENT_LOGIN_DIR")
+    if not folder:
+        sys.exit("AGENT_LOGIN_DIR is not set")
+    return {"CLAUDE_CONFIG_DIR": f"{home}/{folder}", "TAUCETI_CLAUDE_USAGE_CREDENTIALS": f"{home}/.claude"}
 
 
 def self_tested_lines(area):
@@ -122,9 +164,12 @@ def self_tested_lines(area):
     return ["self_tested = true"] if "*" in SELF_TESTED_AREAS or area in SELF_TESTED_AREAS else []
 
 
-def env_line(**variables):
-    """The `env` line of a worker's entry: `variables`, and the number of Lean processes of one build."""
-    variables["LEAN_NUM_THREADS"] = LEAN_THREADS
+def env_line(worker, home, **variables):
+    """The `env` line of a worker's entry: `variables`, the number of Lean processes of one build, one
+    thread for each of them, and the shared limit."""
+    variables["LEAN_NUM_THREADS"] = WIDE_THREADS if worker in WIDE_BUILDS else LEAN_THREADS
+    variables["TAUCETI_LEAN_PROCESS_THREADS"] = "1"
+    variables["TAUCETI_LEAN_SLOTS"] = f"{home}/{PLACES_DIR}"
     return "env = { " + ", ".join(f'{name} = "{value}"' for name, value in variables.items()) + " }"
 
 
@@ -135,7 +180,7 @@ def model_lines(agent):
     return [f'agent = "{agent}"', f'author_model = "{model}"', f'author_effort = "{effort}"'] + pacing
 
 
-def retained_entry(block):
+def retained_entry(block, home):
     """Pin a retained worker's GitHub account and set the model of `repair`."""
     worker = base_name(block_id(block))
     block = re.sub(r"(?m)^[ \t]*github_account[ \t]*=[^\n]*(?:\n|$)", "", block)
@@ -146,7 +191,7 @@ def retained_entry(block):
     lines = [l for l in block.rstrip("\n").split("\n")
              if not re.match(r"(agent|author_effort|author_model|pace(_codex|_claude)?|ignore_quota|env|self_tested) =", l)]
     lines += self_tested_lines(None)
-    lines.append(env_line())
+    lines.append(env_line(worker, home, **login(home)))
     return "\n".join(lines + model_lines(agent)) + "\n"
 
 
@@ -178,6 +223,110 @@ def chains(text):
              and all(items.get(n, {"state": "x"})["state"] == "x" for n in v["needs"])]
     return sorted(((length(k, True), length(k, False), k, items[k]["area"], items[k]["state"]) for k in ready),
                   reverse=True)
+
+
+def open_repairs():
+    """The pull requests of ours that wait for a repair by us, with their areas: a merge conflict, a
+    failed build, or a review (the newest scoreboard) that is newer than the head commit and asks for
+    changes. The labels `awaiting-…` come hours late, so they do not count. A repair that a worker passed
+    over since that review, because our answer waits for a new review, is none; the workers' logs say so."""
+    query = """{ search(first: 100, type: ISSUE, query: "repo:TauCetiProject/TauCeti is:pr is:open author:%s") {
+      issueCount nodes { ... on PullRequest { number labels(first: 20) { nodes { name } }
+        commits(last: 1) { nodes { commit { committedDate } } }
+        comments(last: 40) { nodes { updatedAt body } } } } } }"""
+    result = subprocess.run(["gh", "api", "graphql", "-f", "query=" + query % GITHUB_ACCOUNT], capture_output=True, text=True)
+    if result.returncode != 0:
+        sys.exit("GitHub gives no list of our pull requests, so nothing changed: " + result.stderr[-300:])
+    found = json.loads(result.stdout)["data"]["search"]
+    if not found["nodes"]:
+        sys.exit("GitHub names no open pull request of ours, so nothing changed")
+    if found["issueCount"] > len(found["nodes"]):
+        sys.exit("more than 100 open pull requests: open_repairs must read more pages")
+    log = host("date +%z; cd ~/.local/state/tauceti/workers/logs && find . -name 'work-*.log' -mtime -2 -exec "
+               "grep -hE 'fix #[0-9]+: (not actionable on a fresh read|author contest awaiting)' {} + || true")
+    passed = passed_over(log)
+    return {str(p["number"]): area for p in found["nodes"]
+            for area in [repair_area(p, passed.get(str(p["number"]), ""))] if area}
+
+
+def passed_over(log):
+    """The last time (UTC) that a worker passed over the repair of each pull request, from `log`: the
+    offset of the host's clock, and then lines of the workers' logs, which have the host's local time."""
+    offset, _, lines = log.partition("\n")
+    times = {}
+    for time, n in re.findall(r"(?m)^(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d) .*fix #(\d+): (?:not actionable|author contest)", lines):
+        utc = datetime.datetime.strptime(time + offset.strip(), "%Y-%m-%d %H:%M:%S%z").astimezone(datetime.timezone.utc)
+        times[n] = max(times.get(n, ""), utc.strftime("%Y-%m-%dT%H:%M:%SZ"))
+    return times
+
+
+def repair_area(p, passed):
+    """The area of the pull request `p` of `open_repairs` when it waits for a repair, else `None`;
+    `passed` is the last time that a worker passed the repair over."""
+    labels = {l["name"] for l in p["labels"]["nodes"]}
+    area = next((l.removeprefix("roadmap/") for l in sorted(labels) if l.startswith("roadmap/")), None)
+    if "bors-staging" in labels:
+        return None
+    if labels & {"merge-conflict", "ci-failed"}:
+        return area
+    boards = [(c["updatedAt"], c["body"]) for c in p["comments"]["nodes"] if "<!--tauceti-scoreboard-->" in c["body"]]
+    if not boards or "## AI review — approved" in max(boards)[1]:
+        return None
+    if max(boards)[0] < max(passed, p["commits"]["nodes"][0]["commit"]["committedDate"]):
+        return None
+    return area
+
+
+def jobs(text, repairs):
+    """The areas of the jobs, one entry per job, the longest chains of the target list `text` first."""
+    rank = {slug: total for total, _, slug, _, _ in chains(text)}
+    flying = {n: slug for slug, n in re.findall(r"(?m)^- \[~\] `([^`]+)`.*in flight: #(\d+)", text)}
+    found = [(rank.get(flying.get(n), 0), area) for n, area in repairs.items()]
+    found += [(total, area) for total, _, _, area, state in chains(text) if state == " "]
+    return [area for _, area in sorted(found, key=lambda j: -j[0])]
+
+
+def assign(rows, areas, busy):
+    """`rows` (worker, area, on) with the authors spread over the jobs `areas` (`jobs`), and the areas of
+    the jobs that get no author. The authors in `busy` are in a round and keep their area."""
+    place = {w: a for w, a, _ in rows if w in busy}
+    left = list(areas)
+    for area in place.values():
+        if area in left:
+            left.remove(area)
+    free = [(w, a, on) for w, a, on in rows if w not in busy]
+    unmet = []
+    for area in left:
+        fit = [x for x in free if (x[0], area) not in KEPT_OUT] if len(place) < AUTHOR_LIMIT else []
+        if not fit:
+            unmet.append(area)
+            continue
+        best = min(fit, key=lambda x: (x[1] != area, x[1] in left, not x[2], x[0] not in [w for w, _ in KEPT_OUT]))
+        free.remove(best)
+        place[best[0]] = area
+    return [(w, place.get(w, a), w in place) for w, a, _ in rows], unmet
+
+
+def write_assignment(rows, text):
+    """Rewrites workers.tsv by `assign`, and prints the changes."""
+    status = worker_status()
+    busy = {base_name(w["id"]) for w in status if w.get("alive") and w.get("state") == "running" and w.get("phase")}
+    known = set(re.findall(r"(?m)^## (\S+)$", text))
+    found = jobs(text, open_repairs())
+    if set(found) - known:
+        print("  jobs in areas that targets.md does not have:", ", ".join(sorted(set(found) - known)))
+        found = [a for a in found if a in known]
+    new, unmet = assign([(w, a, on) for w, a, on, _ in rows], found, busy)
+    print(f"{len(found)} jobs, {len(busy)} workers in a round, {sum(on for _, _, on in new)} authors on")
+    path = ROOT / "workers.tsv"
+    lines = path.read_text()
+    for (w, a, on, _), (_, b, now) in zip(rows, new):
+        if (a, on) != (b, now):
+            print(f"  {w}: {a} {'on' if on else 'off'} -> {b} {'on' if now else 'off'}")
+            lines = re.sub(rf"(?m)^{re.escape(w)}\s.*$", f"{w}\t{b}\t{'on' if now else 'off'}", lines)
+    if unmet:
+        print("  jobs without an author:", ", ".join(unmet))
+    path.write_text(lines)
 
 
 def by_chains(text):
@@ -239,17 +388,22 @@ def main():
         if enabled and area != "*" and area not in areas:
             sys.exit(f"{worker}: the list targets.md has no area {area}")
 
+    if set(sys.argv[1:]) - {"--check", "--assign"}:
+        sys.exit("the options are --check and --assign")
+    if "--assign" in sys.argv[1:]:
+        return write_assignment(rows, text)
+
     home = host("printf %s \"$HOME\"")
     path = f"{home}/.config/tauceti/targets.md"
     current = host(f"cat {REMOTE_DIR}/workers.toml")
     head, *blocks = re.split(r"(?m)^\[\[workers\]\]\n", current)
     by_id = {block_id(b): b.rstrip("\n") + "\n" for b in blocks}
-    states = {w["id"]: w.get("state") for w in json.loads(host(f"{TAUCETI} workers status --json"))["workers"]}
-    entries = [retained_entry(b) for i, b in by_id.items() if not base_name(i).startswith("author-")]
+    states = {w["id"]: w.get("state") for w in worker_status() if w.get("alive")}
+    entries = [retained_entry(b, home) for i, b in by_id.items() if not base_name(i).startswith("author-")]
     # An author worker switched off while it is in a round stays on until a later run.
     finishing = [w for w, _, e, _ in rows
                  if not e and states.get(host_id(w)) == "running" and is_enabled(by_id.get(host_id(w), "enabled = false"))]
-    entries += [author_entry(w, a, e or w in finishing, path, g) for w, a, e, g in rows]
+    entries += [author_entry(w, a, e or w in finishing, path, g, home) for w, a, e, g in rows]
     new = head + "".join("[[workers]]\n" + e + "\n" for e in entries)
     if reviewing := reviewing_workers(new):
         sys.exit(f"these workers could review, so nothing was deployed: {', '.join(reviewing)}. "
@@ -272,6 +426,8 @@ def main():
         host(f"rm -f {REMOTE_DIR}/*.{tmp}")
         print("checked; nothing changed on the host")
         return
+    host(f"mkdir -p {home}/{PLACES_DIR} && cd {home}/{PLACES_DIR} && for i in $(seq 0 31); do : >> slot-$i; done"
+         f" && echo {LEAN_PLACES} > limit.new && mv limit.new limit")
     host(
         f"cd {REMOTE_DIR} && cp -p workers.toml workers.toml.before-deploy"
         + f" && mv targets.md.{tmp} targets.md"

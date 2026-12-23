@@ -484,6 +484,141 @@ expect "the reader finds a declaration after a mutual block by the end of its na
 expect "the reader refuses a declaration that the file does not have" rejects "no declaration zzNone" \
   python3 "$root/tools/read-lean.py" --decl zzNone "$tmp/reader2.lean"
 
+echo "== assignment cases"
+# `assign`, `jobs` and `repair_area` of tools/deploy-worker-targets.py, without the host and GitHub.
+expect "the assignment of the author workers" accepts "" python3 - <<'EOF'
+import importlib.util
+spec = importlib.util.spec_from_file_location("deploy", "tools/deploy-worker-targets.py")
+d = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(d)
+rows = [("author-a", "A", True), ("author-b", "B", True), ("author-c", "C", False), ("author-smith5", "D", True)]
+# An idle author moves to the area with a job, an author in a round stays, and the rest are off.
+new, unmet = d.assign(rows, ["B", "D"], {"author-a"})
+assert new == [("author-a", "A", True), ("author-b", "B", True), ("author-c", "C", False), ("author-smith5", "D", True)], new
+new, unmet = d.assign(rows, ["B", "B"], {"author-b"})
+assert dict((w, (a, on)) for w, a, on in new)["author-smith5"] == ("B", True) and not unmet, new
+assert sum(on for _, _, on in new) == 2, new
+# An author in a round takes one job of its area; an area gets no more authors than jobs.
+assert d.assign(rows, ["A"], {"author-a"})[0] == [("author-a", "A", True), ("author-b", "B", False), ("author-c", "C", False), ("author-smith5", "D", False)]
+# A barred area, and the limit of the authors.
+new, unmet = d.assign([("author-smith5", "X", True)], ["ComplexComparisonPartII"], set())
+assert new == [("author-smith5", "X", False)] and unmet == ["ComplexComparisonPartII"], new
+many = [(f"author-{i}", "A", True) for i in range(20)]
+new, unmet = d.assign(many, ["A"] * 20, set())
+assert sum(on for _, _, on in new) == d.AUTHOR_LIMIT and len(unmet) == 20 - d.AUTHOR_LIMIT
+# The jobs with the longest chains come first.
+text = ("## A\n- [~] `one` — t. (needs: none; in flight: #7)\n- [ ] `two` — t. (needs: `one`)\n## B\n- [ ] `free` — t. (needs: none)\n")
+assert d.jobs(text, {"8": "C", "7": "A"}) == ["A", "B", "C"], d.jobs(text, {"8": "C", "7": "A"})
+def pr(labels, head, board, approved=False):
+    return {"labels": {"nodes": [{"name": l} for l in labels + ["roadmap/A"]]}, "commits": {"nodes": [{"commit": {"committedDate": head}}]},
+            "comments": {"nodes": [{"updatedAt": board, "body": "<!--tauceti-scoreboard-->\n## AI review — " + ("approved" if approved else "changes requested")}]}}
+old, mid, late = "2026-12-23T01:00:00Z", "2026-12-23T02:00:00Z", "2026-12-23T03:00:00Z"
+assert d.repair_area(pr(["awaiting-author"], old, mid), "") == "A"
+assert d.repair_area(pr(["awaiting-author"], late, mid), "") is None  # repaired since the review
+assert d.repair_area(pr(["awaiting-author"], old, mid), late) is None  # passed over since the review
+assert d.repair_area(pr(["awaiting-author"], mid, late), old) == "A"  # reviewed again since then
+assert d.repair_area(pr([], old, mid), "") == "A"  # the label comes hours late
+assert d.repair_area(pr(["awaiting-review"], old, mid), "") == "A"
+assert d.repair_area(pr(["awaiting-author"], old, mid, approved=True), "") is None
+two = pr([], old, late, approved=True)
+two["comments"]["nodes"] += pr([], old, mid)["comments"]["nodes"]
+assert d.repair_area(two, "") is None  # the newest review counts
+assert d.repair_area(pr(["ci-failed"], late, mid), "") == "A"
+assert d.repair_area(pr(["merge-conflict"], late, mid), "") == "A"
+assert d.repair_area(pr(["merge-conflict", "bors-staging"], late, mid), "") is None
+# The time that a worker passed a repair over, on a host whose clock is not on UTC.
+log = "+0800\n2026-12-23 09:00:00 tauceti:   fix #7: not actionable on a fresh read\n2026-12-23 08:00:00 tauceti:   fix #7: author contest awaiting re-review\n"
+assert d.passed_over(log) == {"7": "2026-12-23T01:00:00Z"}, d.passed_over(log)
+# An author whose area has a job stays there, one that is on goes before one that is off, and an
+# author that is barred from an area leaves the others to it.
+three = [("author-p", "A", True), ("author-q", "B", False), ("author-r", "C", True)]
+assert d.assign(three, ["A", "D"], set())[0] == [("author-p", "A", True), ("author-q", "B", False), ("author-r", "D", True)]
+new, unmet = d.assign([("author-z", "A", True), ("author-smith5", "C", True)], ["ComplexComparisonPartII", "B"], set())
+assert not unmet and ("author-smith5", "B", True) in new, new
+assert sum(on for _, _, on in d.assign(many, ["A"] * 20, {f"author-{i}" for i in range(5)})[0]) == d.AUTHOR_LIMIT
+# The whole step: only the lines that change are rewritten, and no worker but the ones alive is busy.
+import contextlib, io, json, pathlib, tempfile
+folder = pathlib.Path(tempfile.mkdtemp())
+(folder / "workers.tsv").write_text("# a comment\nauthor-a\tA\ton\nauthor-b\tB\toff\nauthor-c\tA\ton\n")
+d.ROOT, d.open_repairs = folder, lambda: {"7": "A", "8": "B", "9": "Elsewhere"}
+d.host = lambda command: json.dumps({"workers": [{"id": d.ID_PREFIX + "author-a", "state": "running", "phase": "fix", "alive": True},
+                                                 {"id": d.ID_PREFIX + "author-c", "state": "running", "phase": "fix", "alive": False}]})
+said = io.StringIO()
+with contextlib.redirect_stdout(said):
+    d.write_assignment([("author-a", "A", True, 1), ("author-b", "B", False, 1), ("author-c", "A", True, 1)], "## A\n## B\n")
+assert (folder / "workers.tsv").read_text() == "# a comment\nauthor-a\tA\ton\nauthor-b\tB\ton\nauthor-c\tA\toff\n", (folder / "workers.tsv").read_text()
+assert "Elsewhere" in said.getvalue()
+EOF
+expect "the login and the Lean processes of each worker" accepts "" python3 - <<'EOF'
+import importlib.util, os, tomllib
+spec = importlib.util.spec_from_file_location("deploy", "tools/deploy-worker-targets.py")
+d = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(d)
+os.environ["AGENT_LOGIN_DIR"] = "agents"
+d.WIDE_BUILDS, d.WIDE_THREADS = {"author-wide"}, "2"
+for d.AGENT in ("claude", "codex"):
+    old = f'id = "{d.host_id("repair")}"\nenabled = true\nenv = {{ OLD = "1" }}\n'
+    for entry, threads in [(d.author_entry("author-wide", "A", True, "t", d.AGENT, "/h"), "2"),
+                           (d.author_entry("author-one", "A", True, "t", d.AGENT, "/h"), "1"), (d.retained_entry(old, "/h"), "1")]:
+        env = tomllib.loads(entry)["env"]
+        assert env == {"CLAUDE_CONFIG_DIR": "/h/agents", "TAUCETI_CLAUDE_USAGE_CREDENTIALS": "/h/.claude", "LEAN_NUM_THREADS": threads,
+                       "TAUCETI_LEAN_PROCESS_THREADS": "1", "TAUCETI_LEAN_SLOTS": f"/h/{d.PLACES_DIR}"}, env
+def stops(call):
+    try:
+        call()
+    except SystemExit:
+        return True
+for answer in ("", '{"workers": [', "{}"):
+    d.host = lambda command: answer
+    assert stops(d.worker_status), answer
+del os.environ["AGENT_LOGIN_DIR"]
+assert stops(lambda: d.login("/h"))
+# A line of the log without a time is no time.
+assert d.passed_over("+0000\nsome words fix #7: not actionable\n") == {}
+EOF
+
+echo "== saving cases"
+# `save_unpublished` of tools/keep-workers-running.sh, run on a small checkout with a published commit,
+# an unpublished commit, a changed file and a new Lean file.
+saving_case() {
+  local d="$tmp/saving" g
+  rm -rf "$d"; mkdir -p "$d/co/w1/TauCeti" "$d/saved"
+  g="git -C $d/co/w1/TauCeti -c user.name=t -c user.email=t@example.org -c commit.gpgsign=false"
+  $g init -q -b main && echo one > "$d/co/w1/TauCeti/a.lean" && $g add -A && $g commit -qm one
+  $g update-ref refs/remotes/origin/main HEAD
+  [ "$1" = clean ] || {
+    echo two >> "$d/co/w1/TauCeti/a.lean"; $g commit -qam two
+    echo three >> "$d/co/w1/TauCeti/a.lean"; echo new > "$d/co/w1/TauCeti/b.lean"; echo log > "$d/co/w1/TauCeti/x.log"; }
+  ( timeout() { shift 3; "$@"; }; now() { echo now; }
+    # In the case "nobundle", git makes no bundle in the first run.
+    git() { case " $* " in *" bundle create "*) [ ! -e "$d/nobundle" ] || return 1;; esac; command git "$@"; }
+    [ "$1" != nobundle ] || touch "$d/nobundle"
+    CHECKOUTS="$d/co" SAVED="$d/saved" LOG="$d/log"
+    eval "$(sed -n '/^save_unpublished() (/,/^)/p' "$root/tools/keep-workers-running.sh")"
+    save_unpublished w1 absent
+    echo "first $(find "$d/saved" -name INFO | wc -l | tr -d ' ') $(cat "$d/log" 2>/dev/null)"; rm -f "$d/nobundle"
+    save_unpublished w1; echo "variables ${GIT_NO_LAZY_FETCH:-none}" )
+  echo "copies $(find "$d/saved" -name INFO | wc -l | tr -d ' ') left $(find "$d/saved" -name '.new.*' | wc -l | tr -d ' ')"
+  [ "$1" = clean ] && return 0
+  # The copy gives the work back in a clone that has only the published commit.
+  $g branch -q published refs/remotes/origin/main
+  git clone -q --no-local --single-branch -b published "$d/co/w1/TauCeti" "$d/back" && cd "$d/back" &&
+    git fetch -q "$d"/saved/w1/*/commits.bundle HEAD && git checkout -q FETCH_HEAD && git apply "$d"/saved/w1/*/edits.patch &&
+    echo "back $(tr '\n' ' ' < a.lean)$(cat b.lean) $(ls x.log 2>/dev/null)|"
+  echo "status $($g status --porcelain | tr '\n' ' ')"
+}
+saving_expect() {
+  local out; out=$(saving_case "$2" 2>&1)
+  if grep -qF -- "$3" <<< "$out"; then passed=$((passed + 1)); else failed+=("$1"); echo "FAILED: $1"; echo "$out"; fi
+}
+saving_expect "one copy of unchanged unpublished work" changed "copies 1 left 0"
+saving_expect "a copy gives the commit, the change and the new Lean file back" changed "back one two three new |"
+saving_expect "saving leaves the checkout and its index as they are" changed "status  M a.lean ?? b.lean ?? x.log"
+saving_expect "no copy of published work" clean "copies 0"
+saving_expect "no copy without its commits" nobundle "first 0 now could not save"
+saving_expect "a later run makes the copy that failed" nobundle "back one two three new |"
+saving_expect "the manager does not inherit the variables of git" changed "variables none"
+
 echo "== monitor cases"
 # The monitor runs once against stand-ins for GitHub, git and the workers' host. The daily event of the
 # prepared state always ends it, so a case reads which other events it prints.
@@ -496,6 +631,8 @@ cat > "$tmp/monitor/bin/gh" <<'EOF'
 case "$*" in
   *search/issues*is:open*) cat "$MONITOR_CASE/opened";;
   "pr list"*) cat "$MONITOR_CASE/prs";;
+  "pr view 79 "*) echo '{"state": "CLOSED", "title": "t"}';;
+  "pr view"*) echo '{"state": "OPEN", "title": "t"}';;
   *commits?sha=main*) cat "$MONITOR_CASE/commits";;
   *) echo "[]";;
 esac
@@ -503,9 +640,22 @@ EOF
 printf '#!/bin/bash\n' > "$tmp/monitor/bin/git"
 cat > "$tmp/monitor/bin/host" <<'EOF'
 #!/bin/bash
-case "$*" in *meminfo*) printf 'MemAvailable: 40000000 kB\nShmem: 0 kB\ntmpfs 100 1 99 1%% /tmp\n'; cat "$MONITOR_CASE/slice";; esac
+case "$*" in *fix-*) cat "$MONITOR_CASE/attempts";; *meminfo*) printf 'MemAvailable: 40000000 kB\nShmem: 0 kB\ntmpfs 100 1 99 1%% /tmp\n'; cat "$MONITOR_CASE/slice";; esac
 EOF
 chmod +x "$tmp/monitor/bin/"*
+printf './w1/fix-999999998-abcdef012345:2\n./w2/fix-999999998-000000000000:3\n./w2/fix-999999997-abcdef012345:1\n' > "$tmp/monitor/attempts"
+# A small target list, for the cases whose name begins with "list:".
+mkdir -p "$tmp/monitor/list/docs/worker-targets"
+cat > "$tmp/monitor/list/docs/worker-targets/targets.md" <<'EOF'
+## Case
+- [x] `done-one` — t. (needs: none; done: #5)
+- [~] `flying` — t. (needs: none; in flight: #999999996)
+- [ ] `waiter` — t. (needs: `releaser`, `done-one`)
+- [ ] `waiter-of-two` — t. (needs: `half`, `outside`)
+- [ ] `outside` — t. (needs: none; waits for: `flying`, GitHub #79, and Forgejo #76 and #77 of another contributor)
+- [ ] `after-flying` — t. (area: Case; waits for: `releaser-of-a-note`; serves: x)
+- [~] `releaser-of-a-note` — t. (needs: none; in flight: #6)
+EOF
 # monitor_case STATE SLICE OPENED: STATE is JSON in which "@N" stands for the time N seconds ago,
 # SLICE is the line that the host prints for the workers' slice, OPENED is yes or no. It prints the
 # events, and then the part of the new state on the standstill.
@@ -526,22 +676,30 @@ items = [{"number": 999999999, "body": body}] if opened == "yes" else []
 json.dump([{"items": items}], open(f"{folder}/opened", "w"))
 lists = open("docs/worker-targets/targets.md", encoding="utf-8").read()
 marked = re.search(r"; done: #(\d+)\)", lists).group(1)
-json.dump([{"number": int(n), "title": "t", "state": "OPEN"} for n in (999999997, 999999998, marked)],
+json.dump([{"number": int(n), "title": "t", "state": st, "headRefOid": "abcdef0123456789"}
+           for n, st in ((999999996, "MERGED"), (999999997, "OPEN"), (999999998, "OPEN"), (marked, "OPEN"))],
           open(f"{folder}/prs", "w"))
 main = [("new", "23", 0), ("landing", "20", 999999998), ("marked", "20", marked), ("known", "22", 0), ("old", "21", 999999997)]
 json.dump([{"sha": sha, "commit": {"committer": {"date": f"2026-12-22T{hour}:00:00Z"},
-            "message": f"t\n\nSource-PR: TauCetiProject/TauCeti#{n}\n{body}"}} for sha, hour, n in main],
-          open(f"{folder}/commits", "w"))
+            "message": f"t\n\nSource-PR: TauCetiProject/TauCeti#{n}\n{body}"}} for sha, hour, n in main]
+          [:1] + [{"sha": "theirs", "commit": {"message": "t\n\nSource-PR: forgejo:https://example.org/T/T@12#77\n"}}]
+          + [{"sha": sha, "commit": {"message": f"t\n\nSource-PR: TauCetiProject/TauCeti#{n}\n{body}"}}
+             for sha, _, n in main[1:]], open(f"{folder}/commits", "w"))
 EOF
   env -u CODEX_THREAD_ID -u RESET_AT -u LANDED_SECONDS -u OPENED_SECONDS -u STALL_SECONDS -u DAY_SECONDS \
     PATH="$MONITOR_CASE/bin:$PATH" HOST_SSH="$MONITOR_CASE/bin/host" MONITOR_STATE="$MONITOR_CASE/state.json" \
-    "$root/tools/monitor.sh" || return 1
-  python3 -c 'import json, sys; s = json.load(open(sys.argv[1])); print("standstill", bool(s["stall_since"]), s["stall_reported"])' "$MONITOR_CASE/state.json"
+    bash -c '[ "${MONITOR_POLLS:-1}" = 1 ] || { "$@" > /dev/null
+        python3 -c "import json, sys; s = json.load(open(sys.argv[1])); s[\"daily\"] = 0; json.dump(s, open(sys.argv[1], \"w\"))" "$MONITOR_STATE"; }
+      "$@"' - "$root/tools/monitor.sh" ${MONITOR_ARGS:-} || return 1
+  python3 -c 'import json, sys; s = json.load(open(sys.argv[1])); print("standstill", bool(s["stall_since"]), s["stall_reported"], "keeps", [x["id"] for x in s["landed"]])' "$MONITOR_CASE/state.json"
 }
 # monitor_expect NAME prints|omits PATTERN STATE SLICE OPENED
+# With MONITOR_POLLS=2 the monitor runs again on the state that its first run left, and only the second
+# run is read; MONITOR_ARGS holds the arguments of the monitor.
 monitor_expect() {
-  local out
-  out=$(monitor_case "$4" "$5" "$6" 2>&1)
+  local out folder=.
+  case "$1" in list:*) folder="$tmp/monitor/list";; esac
+  out=$(cd "$folder" && monitor_case "$4" "$5" "$6" 2>&1)
   if [ "$2" = prints ]; then
     expect "$1" accepts "" grep -F -- "$3" <<<"$out"
   else
@@ -579,6 +737,45 @@ monitor_expect "one build without Lean is no standstill" omits "STALL" \
   '{"stall_since": "@960"}' "slice 32212254720 1 0" no
 monitor_expect "a poll that cannot read the slice keeps a standstill" prints "standstill True False" \
   '{"stall_since": "@960"}' "" no
+of() { echo "\"landed\": [{\"pr\": \"1\", \"commit\": \"c\", \"id\": \"$1\", \"partial\": $2${3:-}}]"; }
+monitor_expect "list: a landing that releases an item is reported at once" prints "LANDED #1 releaser" \
+  "{$(of releaser false), \"landed_reported\": \"@60\"}" "$busy" no
+monitor_expect "list: a landing that leaves its item waiting is held back" omits "LANDED" \
+  "{$(of half false ', "commit": "", "id": "half"}, {"pr": "999999996", "id": "flying", "partial": false, "told": "@60"'), \"landed_reported\": \"@60\"}" "$busy" no
+monitor_expect "list: a partial landing is reported at once" prints "LANDED #1 half (partial)" \
+  "{$(of half true), \"landed_reported\": \"@60\"}" "$busy" no
+monitor_expect "list: a reported landing that is not marked is reported again" prints "still not marked" \
+  "{$(of waiter false ', "told": "@3700"'), \"landed_reported\": \"@3700\"}" "$busy" no
+monitor_expect "list: a reported landing waits an hour for its mark" omits "LANDED" \
+  "{$(of releaser false ', "told": "@600"}, {"pr": "999999996", "id": "flying", "partial": false, "told": "@600"'), \"landed_reported\": \"@3700\"}" "$busy" no
+MONITOR_POLLS=2 monitor_expect "list: the poll after a report is silent" omits "LANDED" \
+  "{$(of releaser-of-a-note false), \"landed_reported\": \"@60\"}" "$busy" no
+MONITOR_POLLS=2 monitor_expect "list: the poll after a report keeps the landing" prints "'releaser-of-a-note'" \
+  "{$(of releaser-of-a-note false), \"landed_reported\": \"@60\"}" "$busy" no
+monitor_expect "list: a landing that a note waits for is reported at once" prints "LANDED #1 releaser-of-a-note" \
+  "{$(of releaser-of-a-note false), \"landed_reported\": \"@60\"}" "$busy" no
+monitor_expect "list: a landing that completes an earlier one is reported at once" prints "LANDED #2 outside" \
+  '{"landed_reported": "@60", "landed": [{"pr": "1", "id": "half", "partial": false, "told": "@60"}, {"pr": "2", "id": "outside", "partial": false}]}' "$busy" no
+monitor_expect "list: a pull request that a note waits for was closed" prints "WAITED GitHub #79 CLOSED" '{}' "$busy" no
+monitor_expect "list: a closed pull request is reported once" omits "GitHub #79" '{"watched": {"GitHub #79": "CLOSED"}}' "$busy" no
+MONITOR_ARGS=forgejo#77 monitor_expect "the monitor reports a watched landing from Forgejo" prints "the watched list waits" \
+  '{"main_head": "known"}' "$busy" no
+monitor_expect "list: an item in flight whose pull request is closed as merged has landed" prints "#999999996 flying (closed as merged" \
+  '{"landed_reported": "@3700"}' "$busy" no
+monitor_expect "list: a landing of another contributor that a note waits for" prints "WAITED Forgejo #77" \
+  '{"main_head": "known"}' "$busy" no
+monitor_expect "the monitor passes over a landing of others that nothing waits for" omits "WAITED" \
+  '{"main_head": "known"}' "$busy" no
+monitor_expect "the monitor reports the second repair round at the present head" prints "ATTEMPTS #999999998: w1 has started 2" \
+  '{}' "$busy" no
+monitor_expect "the monitor passes over repair rounds at an earlier head" omits ": w2" '{}' "$busy" no
+monitor_expect "the monitor reports a repair round once" omits "ATTEMPTS" \
+  '{"attempts": [["w1", "999999998", "abcdef012345", "2"]]}' "$busy" no
+monitor_expect "the monitor reports killed processes" prints "KILL 3 processes" '{"kills": 4}' "$busy"$'\nkills 7' no
+MONITOR_POLLS=2 monitor_expect "the monitor remembers the kills" omits "KILL" '{"kills": 4}' "$busy"$'\nkills 7' no
+MONITOR_POLLS=2 monitor_expect "the monitor remembers the repair rounds" omits "ATTEMPTS" '{}' "$busy" no
+monitor_expect "the monitor reports kills of a new slice" prints "KILL 7 processes" '{"kills": 50}' "$busy"$'\nkills 7' no
+monitor_expect "the monitor passes over kills that it knows" omits "KILL" '{"kills": 7}' "$busy"$'\nkills 7' no
 
 echo "== search cases"
 search=("python3" "$root/tools/search-decls.py")
