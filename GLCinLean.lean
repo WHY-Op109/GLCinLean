@@ -130,64 +130,63 @@ instead.
   for every scheme Z of finite type.
   - Problem: the proof leaves the gluing step over a finite affine open cover to the reader.
 * [OneAffineness] Lemma 9.3.4, in its proof (§9.4.3), a missing proof: let p be the map to the point
-  from Y = pt ×_{𝔸^∞} pt, H = p_* ∘ p^* the monad on the complexes of vector spaces, and k the
-  H-module with the trivial action. The vector space that underlies the coproduct of the H-modules
+  from Y = pt ×_{𝔸^∞} pt, H = p_* ∘ p^* the monad of §9.4.1 on the complexes of vector spaces, and k
+  the H-module with the trivial action. The complex that underlies the coproduct of the H-modules
   k[−2i], for i ≥ 0, formed in the category of the H-modules, is ⊕_i k[−2i].
   - Problem: the paper says "it is easy to see" and gives no proof. The forgetful functor from the
     H-modules does not commute with direct sums, as §9.4.3 itself says, so the claim needs a proof.
-    [OneAffinenessErratum] §1.2 says that the claim is not true, and gives no reason. The claim
-    holds, by this proof. Let V be the union of the V_n = 𝔸^n and C the exterior coalgebra on V in
-    degree 1, the union of the duals C_n of the algebras Sym(V_n^*[1]); then H(M) = Hom(C, M). Let
-    δ : pt → Y be the point of Y over 0; the H-module with the trivial action on a complex M is the
-    image of δ_* M under the functor (p_*)^enh of §9.4.1. The Koszul complex C ⊗ Sym V, with Sym^j V
-    in degree 2j and the differential that lowers the degree in C by 1 and raises j by 1, is a
-    resolution of the comodule k. Let F_J be its quotient by the part with j > J. For a complex M,
-    the modules Hom(C_n ⊗ Sym^{≤J} V, M) over the algebras Sym(V_n^*[1]), with the differential of
-    F_J, are an object E_J(M) of QCoh(Y). It is a finite extension of the objects
-    p^* Hom(Sym^j V, M)[2j] with j ≤ J, so the H-module T_J(M) = (p_*)^enh E_J(M), which underlies
-    Hom(F_J, M), is a finite extension of free H-modules. There are maps
-    E_J(M) → E_{J+1}(M) → δ_* M. The fibre of T_J(M) → M underlies Hom(F_J/k, M). The cohomology of
-    F_J/k lies in the part with j = J, so F_{J+1}/k → F_J/k is zero on cohomology, and the maps
-    between the fibres are zero in the derived category of vector spaces. A sequence of H-modules
-    whose maps are zero on the underlying complexes has the colimit zero: an H-module N is the
-    colimit of a simplicial object whose terms are the free H-modules on the complexes H(…H(N)…),
-    with any number of copies of H, naturally in N (the bar construction; [LurieHA], the proof of
-    Lemma 4.7.3.13), and the free functor preserves colimits. So M with the trivial action is the
-    colimit of the T_J(M) in the H-modules. Now let M be the sum of the k[−2i]. The sum of the
-    Hom(Sym^j V, k[−2i]) is Hom(Sym^j V, M), because each of them lies in one degree and these
-    degrees differ. So E_J(M) is the sum of the E_J(k[−2i]), and T_J(M) is the coproduct of the
-    T_J(k[−2i]), because the free functor preserves coproducts. So the coproduct of the k[−2i] is M
-    with the trivial action. For infinitely many copies of k in one degree, the map from the sum of
-    the vector spaces to the vector space that underlies the coproduct is not an isomorphism:
-    Hom(V, −) does not commute with that sum, and composition with the map from the coproduct to
-    the sum with the trivial action is not injective on the maps to the trivial module k[2].
-  - Repair: this project does not use the claim. p_* is not conservative, so it is not monadic: an
-    object of QCoh(Y) that is not zero has zero global sections; planned as
-    `GLCinLean.Examples.exists_not_isZero_and_isZero_qcohGlobalSections_affineSpaceInfinity_fibre`,
-    which `GLCinLean.Examples.not_isOneAffine_affineSpaceInfinity` uses
-    (`plans/GLCinLean/GeometricLanglands/Examples/OneAffine.toml`). [OneAffinenessErratum] §1.8
-    proves the theorem in another way, through 𝔾ₘ-equivariant categories.
+  - Repair: the claim holds. Let V be the union of the 𝔸^n and C the exterior coalgebra on V in
+    degree 1; then H(M) = Hom(C, M). Let F_J be the quotient of the Koszul complex C ⊗ Sym V, with
+    Sym^j V in degree 2j, by the part with j > J. For a complex M there are objects E_J(M) of
+    QCoh(Y), finite extensions of the p^* Hom(Sym^j V, M)[2j] with j ≤ J, whose images T_J(M) under
+    (p_*)^enh are H-modules whose underlying complex is Hom(F_J, M). The fibre of the map from
+    T_J(M) to M with the trivial action is an H-module whose underlying complex is Hom(F_J/k, M),
+    and F_{J+1}/k → F_J/k is zero on cohomology. So M with the trivial action is the colimit of the
+    T_J(M), by the bar construction of an H-module. For M = ⊕_i k[−2i], Hom(Sym^j V, M) is the sum
+    of the Hom(Sym^j V, k[−2i]), because these lie in different degrees; so T_J(M) is the coproduct
+    of the T_J(k[−2i]). The plan node
+    `GLCinLean.Counterexamples.affineSpaceInfinity_fibreMonad_trivialModule_sum_isCoproduct`
+    (`plans/GLCinLean/Counterexamples/OneAffinenessErratum.toml`) has the full proof. This project
+    does not use the claim: `GLCinLean.Examples.not_isOneAffine_affineSpaceInfinity`
+    (`plans/GLCinLean/GeometricLanglands/Examples/OneAffine.toml`) proves Theorem 2.4.5 from an
+    object of QCoh(Y) that is not zero and has zero global sections.
+* [OneAffinenessErratum] §1.2, a false claim: it says that a claim of [OneAffineness] §9.4.3, the
+  one called "easy to see" there, is not true.
+  - Problem: we understand this to mean the assertion of the entry above, about the underlying
+    complex of the coproduct of the H-modules k[−2i] with the trivial action; it is the one
+    assertion of §9.4.3 with these words. For the monad of [OneAffineness] §9.4.1 this assertion
+    holds.
+  - Counterexample: k = ℂ. The H-module with the trivial action on ⊕_i ℂ[−2i], with the maps that
+    the inclusions of the summands induce, is a coproduct of the H-modules ℂ[−2i] with the trivial
+    action. The entry above gives the proof.
+  - Lean counterexample: planned as
+    `GLCinLean.Counterexamples.affineSpaceInfinity_fibreMonad_trivialModule_sum_isCoproduct`
+    (`plans/GLCinLean/Counterexamples/OneAffinenessErratum.toml`).
+  - Repair: the claim of [OneAffineness] §9.4.3 stands, for every field k of characteristic 0.
 * [OneAffinenessErratum] Theorem 2, Step 2 of its proof (§1.7), a false claim: for the polynomial
-  ring A = k[t_1, t_2, …], its ideal 𝔪 = (t_1, t_2, …) and the ideals I_n = (t_1², …, t_n², t_{n+1},
-  t_{n+2}, …), the map A/I_n → A/I_{n+1} that sends 1 to t_{n+1} induces the zero map on the derived
-  tensor products with A/𝔪 over A.
+  ring A = k[t_1, t_2, …], its ideal 𝔪 = (t_1, t_2, …) and the ideals
+  I_n = (t_1², …, t_n², t_{n+1}, t_{n+2}, …), the map A/I_n → A/I_{n+1} that sends 1 to t_{n+1}
+  induces the zero map on the derived tensor products with A/𝔪 over A.
   - Problem: the reason given is that t_{n+1} acts by zero on A/𝔪. But the map A/I_n → A/I_{n+1} is
     not the composite of an A-linear map with the multiplication by t_{n+1} on one of the two
-    modules. For an ideal I inside 𝔪, Tor_1 of A/I and A/𝔪 is I/𝔪I, and the induced map I_n/𝔪I_n →
-    I_{n+1}/𝔪I_{n+1} is the multiplication by t_{n+1}. It sends the class of t_{n+1} to the class of
-    t_{n+1}², which is not zero. The theorem itself holds: the colimit of these maps on Tor is zero,
-    although no single map is.
+    modules. For an ideal I inside 𝔪, Tor_1 of A/I and A/𝔪 is I/𝔪I, and the induced map
+    I_n/𝔪I_n → I_{n+1}/𝔪I_{n+1} is the multiplication by t_{n+1}. It sends the class of t_{n+1} to
+    the class of t_{n+1}², which is not zero. Theorem 2 itself holds: the colimit of these maps on
+    Tor is zero, although every transition is nonzero on Tor_1.
   - Counterexample: k = ℂ and n = 1. The class of t_2 in I_1/𝔪I_1 goes to the class of t_2² in
     I_2/𝔪I_2, and t_2² is not in 𝔪I_2, which is the ideal generated by the monomials t_j t_1²,
     t_j t_2² and t_j t_i with i ≥ 3.
   - Lean counterexample: planned as
     `GLCinLean.Counterexamples.mvPolynomial_tor_one_map_quotient_mul_X_ne_zero`
     (`plans/GLCinLean/Counterexamples/OneAffinenessErratum.toml`).
-  - Repair: the Koszul complex of the colimit of the A/I_n on the variables is exact. For each
-    variable, the inclusion of the subcomplex that does not involve this variable is null-homotopic,
-    and every element lies in such a subcomplex. Planned as
-    `GLCinLean.Examples.exactAt_koszulComplex_tensor_finsetModule`
-    (`plans/GLCinLean/GeometricLanglands/Examples/FinsetModule.toml`).
+  - Repair: the Koszul complex on the variables of the colimit W of the A/I_n is exact in every
+    degree; its homology is the Tor of W and A/𝔪. It has a basis indexed by the pairs of finite sets
+    of indices. For each i, the inclusion of the subcomplex spanned by the basis elements that do
+    not involve i is null-homotopic over k; the homotopy is not A-linear. Every cycle lies in one of
+    these subcomplexes. Planned as `GLCinLean.Examples.exactAt_koszulComplex_tensor_finsetModule`
+    (`plans/GLCinLean/GeometricLanglands/Examples/FinsetModule.toml`). [OneAffinenessErratum] §1.8
+    gives a deduction of [OneAffineness] Theorem 2.4.5 from its Theorem 1 by passage to
+    𝔾ₘ-equivariant categories and a change of grading; its Theorem 1 follows from its Theorem 2.
 * [OneAffineness] §D.1.3, with the footnote of §0.4.4, a false claim: a compactly generated monoidal
   DG category is rigid exactly when every compact object of it has a left and a right monoidal
   dual.
