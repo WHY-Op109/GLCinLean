@@ -1,8 +1,8 @@
 # The author workers: id, roadmap area, on or off. `tools/deploy-worker-targets.py` puts them on the workers' host.
 # The number of workers per area: "Workers" in docs/worker-targets/README.md.
 author-infinity	ComplexComparisonPartII	on
-author-stable	ReductiveGroups	on
-author-infinity2	SchemeAndStackFoundations	on
+author-stable	EnhancedDerivedSheaves	on
+author-infinity2	ReductiveGroups	on
 author-infinity3	EnhancedDerivedSheaves	on
 author-torsors	AlgebraicTopology	on
 author-moduli2	ReductiveGroups	on
