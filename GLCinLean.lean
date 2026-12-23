@@ -206,9 +206,10 @@ instead.
     `GLCinLean.Tannaka.reconstructionMap`.
 * [GLys] §7.1.3, a false claim: the prestacks 𝔏⁺(Z) and 𝔏(Z) of arcs and loops over the Ran space
   are factorization prestacks for every prestack Z.
-  - Problem: this needs that Z sends the disjoint union of two affine schemes to the product of its
-    values, because the disc of the union of two disjoint points is the disjoint union of the two
-    discs, which is one affine scheme.
+  - Problem: the disc of the union of two disjoint points is the disjoint union of the two discs,
+    and the same holds for the punctured discs. This does not imply that restriction gives a product
+    decomposition of the values of an arbitrary prestack. It is sufficient to assume that Z sends
+    the disjoint union of two affine schemes to the product of its values.
   - Counterexample: the constant functor with value a set of two elements.
   - Lean counterexample: `GLCinLean.Counterexamples.isEmpty_equiv_obj_prod_const`, for the step
     that fails; planned as `GLCinLean.Counterexamples.not_nonempty_iso_pullback_union_prod_const`,
