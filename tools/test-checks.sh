@@ -533,27 +533,35 @@ saving_case() {
   [ "$1" = clean ] || {
     echo two >> "$d/co/w1/TauCeti/a.lean"; $g commit -qam two
     echo three >> "$d/co/w1/TauCeti/a.lean"; echo new > "$d/co/w1/TauCeti/b.lean"; echo log > "$d/co/w1/TauCeti/x.log"; }
-  ( timeout() { shift; "$@"; }; now() { echo now; }
+  ( timeout() { shift 3; "$@"; }; now() { echo now; }
+    # In the case "nobundle", git makes no bundle in the first run.
+    git() { case " $* " in *" bundle create "*) [ ! -e "$d/nobundle" ] || return 1;; esac; command git "$@"; }
+    [ "$1" != nobundle ] || touch "$d/nobundle"
     CHECKOUTS="$d/co" SAVED="$d/saved" LOG="$d/log"
-    eval "$(sed -n '/^save_unpublished() {/,/^}/p' "$root/tools/keep-workers-running.sh")"
-    save_unpublished w1 absent; save_unpublished w1 )
-  echo "copies $(ls "$d/saved/w1" 2>/dev/null | wc -l | tr -d ' ')"
+    eval "$(sed -n '/^save_unpublished() (/,/^)/p' "$root/tools/keep-workers-running.sh")"
+    save_unpublished w1 absent
+    echo "first $(find "$d/saved" -name INFO | wc -l | tr -d ' ') $(cat "$d/log" 2>/dev/null)"; rm -f "$d/nobundle"
+    save_unpublished w1; echo "variables ${GIT_NO_LAZY_FETCH:-none}" )
+  echo "copies $(find "$d/saved" -name INFO | wc -l | tr -d ' ') left $(find "$d/saved" -name '.new.*' | wc -l | tr -d ' ')"
   [ "$1" = clean ] && return 0
   # The copy gives the work back in a clone that has only the published commit.
   $g branch -q published refs/remotes/origin/main
-  git clone -q --single-branch -b published "$d/co/w1/TauCeti" "$d/back" && cd "$d/back" &&
+  git clone -q --no-local --single-branch -b published "$d/co/w1/TauCeti" "$d/back" && cd "$d/back" &&
     git fetch -q "$d"/saved/w1/*/commits.bundle HEAD && git checkout -q FETCH_HEAD && git apply "$d"/saved/w1/*/edits.patch &&
-    echo "back $(tr '\n' ' ' < a.lean)$(cat b.lean) $(ls x.log 2>/dev/null)"
+    echo "back $(tr '\n' ' ' < a.lean)$(cat b.lean) $(ls x.log 2>/dev/null)|"
   echo "status $($g status --porcelain | tr '\n' ' ')"
 }
 saving_expect() {
   local out; out=$(saving_case "$2" 2>&1)
   if grep -qF -- "$3" <<< "$out"; then passed=$((passed + 1)); else failed+=("$1"); echo "FAILED: $1"; echo "$out"; fi
 }
-saving_expect "one copy of unchanged unpublished work" changed "copies 1"
-saving_expect "a copy gives the commit, the change and the new Lean file back" changed "back one two three new "
+saving_expect "one copy of unchanged unpublished work" changed "copies 1 left 0"
+saving_expect "a copy gives the commit, the change and the new Lean file back" changed "back one two three new |"
 saving_expect "saving leaves the checkout and its index as they are" changed "status  M a.lean ?? b.lean ?? x.log"
 saving_expect "no copy of published work" clean "copies 0"
+saving_expect "no copy without its commits" nobundle "first 0 now could not save"
+saving_expect "a later run makes the copy that failed" nobundle "back one two three new |"
+saving_expect "the manager does not inherit the variables of git" changed "variables none"
 
 echo "== monitor cases"
 # The monitor runs once against stand-ins for GitHub, git and the workers' host. The daily event of the
