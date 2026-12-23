@@ -14,7 +14,7 @@ No worker of ours reviews Tau Ceti pull requests. This file records the reviewer
 - **One approval was enough to merge.** Tau Ceti's merge queue needs only one approving scoreboard. Our reviewer was the only approver of the final commit of 188 merged pull requests, 26 of them ours. The re-review of those 26 found 118 problems still on Tau Ceti's `main` (`223a559:notes/reviewer-impact/report-2026-12-07.md`); 56 follow-up pull requests repaired them, and all landed by 2026-12-19 (`notes/reviewer-impact/report-2026-12-19.md`).
 - **Tau Ceti's settings do not prevent a repeat.** The Worker's default prefers Codex, gives one provider the whole review, and reviews the operator's own pull requests. No setting switches reviews off for an account.
 - **The terms of the subscription.** `REVIEWING.md` of TauCetiReview says that a reviewer that runs all day on a subscription is likely outside the subscription's terms.
-- **Tau Ceti's rule on reviewers does not replace the ban.** From 2026-12-17, 17:00 UTC, Tau Ceti's merge queue counts only the reviews of its team `reviewers` and of its two review Apps (Tau Ceti's `README.md`; Worker #1150). Treat every review by the owner's account as one that counts, and do not rely on the Worker to leave the phase `review` out.
+- **Tau Ceti's rule on reviewers does not replace the ban.** From 2026-12-17, 17:00 UTC, Tau Ceti's merge queue counts only the reviews of its team `reviewers` and of its two review Apps (Tau Ceti's `README.md`; Worker #1150). The ban holds whether or not the owner's account is in that team: no review is posted from it, and the checks below enforce this, not the Worker's leaving the phase `review` out.
 
 ## How the ban is enforced
 
