@@ -75,8 +75,8 @@ LEAN_THREADS = "1"
 # at most LEAN_PLACES Lean processes, by the shared limit of the Worker's Lean starter (`scripts/lean`,
 # TAUCETI_LEAN_SLOTS), and one build of an author in WIDE_BUILDS starts up to WIDE_THREADS. The starter does not
 # wait at all when the files of the limit are missing, so each deploy writes them first.
-LEAN_PLACES = 10
-WIDE_BUILDS = {"author-infinity3", "author-moduli3"}
+LEAN_PLACES = 11
+WIDE_BUILDS = set()
 WIDE_THREADS = "2"
 PROMPT_LIMIT = 4096
 PLACES_DIR = ".local/state/tauceti/lean-places"
