@@ -490,14 +490,13 @@ echo "== monitor cases"
 mkdir -p "$tmp/monitor/bin"
 cat > "$tmp/monitor/bin/gh" <<'EOF'
 #!/bin/bash
-# Commits of main: the landings of #999999998 and of a pull request that targets.md shows as done, both
-# made at 20:00; they are printed only when the call asks for commits since then or earlier.
+# Commits of main, newest first: a new commit, the landings of #999999998 and of a pull request that
+# targets.md shows as done, both with an older date than the commit that the state knows, that
+# commit, and the landing of #999999997 below it.
 case "$*" in
   *search/issues*is:open*) cat "$MONITOR_CASE/opened";;
   "pr list"*) cat "$MONITOR_CASE/prs";;
-  *commits?sha=main*)
-    since=$(sed -E 's/.*since=([^&]*)&.*/\1/' <<<"$*")
-    if [[ "$since" > "2026-12-22T20:00:00Z" ]]; then echo "[[]]"; else cat "$MONITOR_CASE/commits"; fi;;
+  *commits?sha=main*) cat "$MONITOR_CASE/commits";;
   *) echo "[]";;
 esac
 EOF
@@ -518,7 +517,8 @@ import json, re, sys, time
 state, opened, folder = sys.argv[1:]
 now = time.time()
 state = json.loads(re.sub(r'"@(\d+)"', lambda m: str(now - int(m.group(1))), state))
-state = {"daily": 0, "disk_checked": now, "review_checked": now, "landed_reported": now, **state}
+state = {"daily": 0, "disk_checked": now, "review_checked": now, "landed_reported": now,
+         "main_head": "new", **state}
 json.dump(state, open(f"{folder}/state.json", "w"))
 done = re.search(r"(?m)^- \[x\] `([^`]+)`", open("docs/worker-targets/targets.md", encoding="utf-8").read()).group(1)
 body = f'<!--tauceti-target:v1 {{"focus":"Case","id":"{done}"}}-->'
@@ -526,9 +526,11 @@ items = [{"number": 999999999, "body": body}] if opened == "yes" else []
 json.dump([{"items": items}], open(f"{folder}/opened", "w"))
 lists = open("docs/worker-targets/targets.md", encoding="utf-8").read()
 marked = re.search(r"; done: #(\d+)\)", lists).group(1)
-json.dump([{"number": int(n), "title": "t", "state": "OPEN"} for n in (999999998, marked)], open(f"{folder}/prs", "w"))
-json.dump([[{"sha": "c" * 40, "commit": {"committer": {"date": "2026-12-22T20:00:00Z"},
-             "message": f"t\n\nSource-PR: TauCetiProject/TauCeti#{n}\n{body}"}} for n in (999999998, marked)]],
+json.dump([{"number": int(n), "title": "t", "state": "OPEN"} for n in (999999997, 999999998, marked)],
+          open(f"{folder}/prs", "w"))
+main = [("new", "23", 0), ("landing", "20", 999999998), ("marked", "20", marked), ("known", "22", 0), ("old", "21", 999999997)]
+json.dump([{"sha": sha, "commit": {"committer": {"date": f"2026-12-22T{hour}:00:00Z"},
+            "message": f"t\n\nSource-PR: TauCetiProject/TauCeti#{n}\n{body}"}} for sha, hour, n in main],
           open(f"{folder}/commits", "w"))
 EOF
   env -u CODEX_THREAD_ID -u RESET_AT -u LANDED_SECONDS -u OPENED_SECONDS -u STALL_SECONDS -u DAY_SECONDS \
@@ -554,9 +556,9 @@ monitor_expect "the monitor reports a landing after an hour" prints "LANDED #1 c
 monitor_expect "the monitor holds a landing back within the hour" omits "LANDED" \
   "{$landing, \"landed_reported\": \"@1800\"}" "$busy" no
 monitor_expect "the monitor reports a landing whose commit is older than the last one read" prints "LANDED #999999998" \
-  '{"main_read": "2026-12-22T23:00:00Z", "landed_reported": "@3700"}' "$busy" no
-monitor_expect "the monitor passes over a landing that the list shows" omits ", #" \
-  '{"main_read": "2026-12-22T23:00:00Z", "landed_reported": "@3700"}' "$busy" no
+  '{"main_head": "known", "landed_reported": "@3700"}' "$busy" no
+monitor_expect "the monitor passes over landings that the list shows or an earlier poll read" omits ", #" \
+  '{"main_head": "known", "landed_reported": "@3700"}' "$busy" no
 monitor_expect "the monitor holds an opening alone back for four hours" omits "OPENED" \
   '{"landed_reported": "@7200"}' "$busy" yes
 monitor_expect "the monitor reports an opening alone after four hours" prints "OPENED #999999999" \

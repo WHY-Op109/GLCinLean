@@ -8,7 +8,8 @@
 #   - a pull request of ours is closed without a merge;
 #   - pull requests of ours have landed on Tau Ceti main (LANDED; the landings are read from the
 #     `Source-PR:` trailer and the target marker of the commits of main, and a marker with
-#     `"partial":true` is shown as partial; reported together, at most every LANDED_SECONDS);
+#     `"partial":true` is shown as partial; reported together, at most every LANDED_SECONDS; a landing that
+#     targets.md shows already is passed over);
 #   - open pull requests of ours whose target marker names an item that docs/worker-targets/
 #     targets.md does not show in flight (OPENED; reported with LANDED, or alone when the last
 #     report of either is OPENED_SECONDS old);
@@ -72,7 +73,7 @@ export DAY_SECONDS="${DAY_SECONDS:-86400}"
 
 while true; do
   events=$(python3 - "$STATE" "$@" <<'EOF'
-import calendar, json, os, re, shlex, shutil, subprocess, sys, time
+import json, os, re, shlex, shutil, subprocess, sys, time
 
 state_path, watched = sys.argv[1], sys.argv[2:]
 try:
@@ -82,9 +83,9 @@ except Exception:
 new = {"workers": {}, "prs": {}, "watched": {}, "manager": True, "disk_low": False,
        "disk_checked": 0, "host_mem_low": False, "host_tmp_low": False, "week_waits": [],
        "claude_week_high": False, "daily": time.time(), "reset_reported": None,
-       # Landings of our pull requests: the newest commit time of Tau Ceti main that was read, the
+       # Landings of our pull requests: the newest commit of Tau Ceti main that was read, the
        # landings not yet reported, and the time of the last report.
-       "main_read": None, "landed": [], "landed_reported": 0, "opened": [],
+       "main_head": None, "landed": [], "landed_reported": 0, "opened": [],
        # Tags of Tau Ceti: the names already handled, and the new ones whose trusted cache is
        # awaited (name: [commit, first seen]).
        "tags_seen": None, "tags_waiting": {},
@@ -240,22 +241,29 @@ except Exception:
 # Landings of our pull requests, from the evidence that Tau Ceti's merge queue writes into each
 # commit it lands on main: the trailer `Source-PR: TauCetiProject/TauCeti#N`, and the target marker,
 # whose `"partial":true` marks a landing that does not complete its item. They are reported together,
-# at most once every LANDED_SECONDS. A batch reaches main hours after its commits were made, so each
-# poll reads again the 12 hours before the newest commit it knows, and passes over the landings that
-# targets.md shows already (`done: #N` or `partial: #N`).
+# at most once every LANDED_SECONDS. Each poll reads main from its head back to the
+# newest commit that the last poll read: the dates of the commits are no bound, because main holds
+# commits that are up to a day and a half older than those below them. A poll that knows no commit
+# reads the last 800. Landings that targets.md shows already (`done: #N` or `partial: #N`) are passed
+# over.
 try:
     ours = set(new["prs"])
     marked = set()
     for refs in re.findall(r"(?:done|partial): ((?:#\d+(?:, )?)+)",
                            open("docs/worker-targets/targets.md", encoding="utf-8").read()):
         marked.update(re.findall(r"\d+", refs))
-    since = new["main_read"] or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-    if new["main_read"]:
-        read = calendar.timegm(time.strptime(since, "%Y-%m-%dT%H:%M:%SZ"))
-        since = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(read - 12 * 3600))
-    commits = json.loads(run(["gh", "api", "--paginate", "--slurp",
-                              f"repos/TauCetiProject/TauCeti/commits?sha=main&since={since}&per_page=100"], 120))
-    commits = [c for page in commits for c in page]
+    commits, known, page = [], new["main_head"], 1
+    while True:
+        got = json.loads(run(["gh", "api", "repos/TauCetiProject/TauCeti/commits?sha=main&per_page=100"
+                              f"&page={page}"], 120))
+        shas = [c["sha"] for c in got]
+        if known in shas:
+            commits += got[:shas.index(known)]
+            break
+        commits += got
+        if len(got) < 100 or page == (40 if known else 8):
+            break
+        page += 1
     for c in commits:
         message = c["commit"]["message"]
         m = re.search(r"(?m)^Source-PR: TauCetiProject/TauCeti#(\d+)\s*$", message)
@@ -266,9 +274,7 @@ try:
         new["landed"].append({"pr": m.group(1), "commit": c["sha"][:10], "id": target.get("id", "?"),
                               "partial": bool(target.get("partial"))})
     if commits:
-        new["main_read"] = max(c["commit"]["committer"]["date"] for c in commits)
-    elif not new["main_read"]:
-        new["main_read"] = since
+        new["main_head"] = commits[0]["sha"]
 except Exception:
     pass
 
@@ -291,6 +297,10 @@ except Exception:
     pass
 
 # A landing can free other items, so it is reported sooner than an opening alone.
+try:
+    new["landed"] = [x for x in new["landed"] if x["pr"] not in marked]
+except NameError:
+    pass
 wait = float(os.environ.get("LANDED_SECONDS", "3600") if new["landed"]
              else os.environ.get("OPENED_SECONDS", "14400"))
 if (new["landed"] or new["opened"]) and time.time() - new["landed_reported"] >= wait:
