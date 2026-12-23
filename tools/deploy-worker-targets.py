@@ -15,7 +15,8 @@ and sets the model of `repair` as described below.
 `AGENT` is the agent of every worker: `claude` (Claude `CLAUDE_MODEL` at `CLAUDE_EFFORT`) or `codex`
 (Codex `CODEX_MODEL` at `CODEX_EFFORT`).
 One build of a worker starts at most `LEAN_THREADS` Lean processes (`LEAN_NUM_THREADS` in `env`; the
-Worker's own default is 4), because all workers together must fit in the memory of the host.
+Worker's own default is 4), and one of an author in `WIDE_BUILDS` at most `WIDE_THREADS`; all workers
+together run at most `LEAN_PLACES`, because they must fit in the memory of the host.
 With `claude` every author entry and the entry of `repair` have `ignore_quota = true`: a worker starts
 its rounds without pacing, also while the usage service refuses its readings. With `codex` the Worker's default pacing holds. "Quota"
 in `docs/worker-targets/README.md` has the reason and the condition, and says when `AGENT` changes.
@@ -45,7 +46,8 @@ On the host every worker has the id `ID_PREFIX` + its name (`workers.tsv`, `repa
 because Tau Ceti's `COORDINATION.md` §6 asks for globally unique owner ids and the
 Worker writes the worker's id as the owner of its claims.
 
-`HOST_SSH` is the command that runs a shell command on the host. It is not stored in the repository.
+`HOST_SSH` is the command that runs a shell command on the host, and `AGENT_LOGIN_DIR` the folder below
+its home with the login of the agents. They are in `.env`, not in the repository.
 """
 import datetime
 import json
@@ -68,7 +70,15 @@ CLAUDE_EFFORT = "high"
 CODEX_MODEL = "gpt-6.2-sol"
 CODEX_EFFORT = "high"
 LEAN_THREADS = "1"
+# Faster builds, in steps (the entry "Faster builds" of STATUS.md): the builds of all workers together run
+# at most LEAN_PLACES Lean processes, by the shared limit of the Worker's Lean starter (`scripts/lean`,
+# TAUCETI_LEAN_SLOTS), and one build of an author in WIDE_BUILDS starts up to WIDE_THREADS. The starter does not
+# wait at all when the files of the limit are missing, so each deploy writes them first.
+LEAN_PLACES = 10
+WIDE_BUILDS = {"author-infinity3", "author-moduli3"}
+WIDE_THREADS = "2"
 PROMPT_LIMIT = 4096
+PLACES_DIR = ".local/state/tauceti/lean-places"
 # The author workers that are on together: with `repair` 18, the number that the memory of the host allows
 # (fault 14 in docs/worker-targets/README.md).
 AUTHOR_LIMIT = 17
@@ -90,6 +100,15 @@ def host(command, data=None):
     return result.stdout
 
 
+def worker_status():
+    """The workers as the Worker's status shows them. The command ends with an error when a worker has
+    failed, but its answer is complete."""
+    try:
+        return json.loads(host(f"{TAUCETI} workers status --json || true"))["workers"]
+    except (ValueError, KeyError):
+        sys.exit("the Worker gives no complete status, so nothing changed")
+
+
 def host_id(name):
     """The id on the host of the worker called `name` here."""
     return ID_PREFIX + name
@@ -108,7 +127,7 @@ def is_enabled(block):
     return not re.search(r"(?m)^enabled = false", block)
 
 
-def author_entry(worker, area, enabled, targets_path, agent):
+def author_entry(worker, area, enabled, targets_path, agent, home):
     lines = [
         f'id = "{host_id(worker)}"',
         f'github_account = "{GITHUB_ACCOUNT}"',
@@ -125,8 +144,19 @@ def author_entry(worker, area, enabled, targets_path, agent):
         if len(text) > PROMPT_LIMIT:
             sys.exit(f"{notes}: {len(text)} characters, the limit is {PROMPT_LIMIT}")
         lines.append("extra_roadmap_prompt = " + json.dumps(text, ensure_ascii=False))
-    lines.append(env_line())
+    lines.append(env_line(worker, home, **login(home)))
     return "\n".join(lines + model_lines(agent)) + "\n"
+
+
+def login(home):
+    """The variables that give the agents of a worker the owner's year-long login (fault 4 in
+    docs/worker-targets/README.md). The usage of the week is read with the ordinary login, because the
+    year-long one cannot do that. A worker on Codex has them too: a worker records the folder of its Claude
+    login once, and one that recorded the ordinary login fails when it goes back to Claude."""
+    folder = os.environ.get("AGENT_LOGIN_DIR")
+    if not folder:
+        sys.exit("AGENT_LOGIN_DIR is not set")
+    return {"CLAUDE_CONFIG_DIR": f"{home}/{folder}", "TAUCETI_CLAUDE_USAGE_CREDENTIALS": f"{home}/.claude"}
 
 
 def self_tested_lines(area):
@@ -134,9 +164,12 @@ def self_tested_lines(area):
     return ["self_tested = true"] if "*" in SELF_TESTED_AREAS or area in SELF_TESTED_AREAS else []
 
 
-def env_line(**variables):
-    """The `env` line of a worker's entry: `variables`, and the number of Lean processes of one build."""
-    variables["LEAN_NUM_THREADS"] = LEAN_THREADS
+def env_line(worker, home, **variables):
+    """The `env` line of a worker's entry: `variables`, the number of Lean processes of one build, one
+    thread for each of them, and the shared limit."""
+    variables["LEAN_NUM_THREADS"] = WIDE_THREADS if worker in WIDE_BUILDS else LEAN_THREADS
+    variables["TAUCETI_LEAN_PROCESS_THREADS"] = "1"
+    variables["TAUCETI_LEAN_SLOTS"] = f"{home}/{PLACES_DIR}"
     return "env = { " + ", ".join(f'{name} = "{value}"' for name, value in variables.items()) + " }"
 
 
@@ -147,7 +180,7 @@ def model_lines(agent):
     return [f'agent = "{agent}"', f'author_model = "{model}"', f'author_effort = "{effort}"'] + pacing
 
 
-def retained_entry(block):
+def retained_entry(block, home):
     """Pin a retained worker's GitHub account and set the model of `repair`."""
     worker = base_name(block_id(block))
     block = re.sub(r"(?m)^[ \t]*github_account[ \t]*=[^\n]*(?:\n|$)", "", block)
@@ -158,7 +191,7 @@ def retained_entry(block):
     lines = [l for l in block.rstrip("\n").split("\n")
              if not re.match(r"(agent|author_effort|author_model|pace(_codex|_claude)?|ignore_quota|env|self_tested) =", l)]
     lines += self_tested_lines(None)
-    lines.append(env_line())
+    lines.append(env_line(worker, home, **login(home)))
     return "\n".join(lines + model_lines(agent)) + "\n"
 
 
@@ -221,7 +254,7 @@ def passed_over(log):
     offset of the host's clock, and then lines of the workers' logs, which have the host's local time."""
     offset, _, lines = log.partition("\n")
     times = {}
-    for time, n in re.findall(r"(?m)^(\S+ \S+) .*fix #(\d+): (?:not actionable|author contest)", lines):
+    for time, n in re.findall(r"(?m)^(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d) .*fix #(\d+): (?:not actionable|author contest)", lines):
         utc = datetime.datetime.strptime(time + offset.strip(), "%Y-%m-%d %H:%M:%S%z").astimezone(datetime.timezone.utc)
         times[n] = max(times.get(n, ""), utc.strftime("%Y-%m-%dT%H:%M:%SZ"))
     return times
@@ -276,7 +309,7 @@ def assign(rows, areas, busy):
 
 def write_assignment(rows, text):
     """Rewrites workers.tsv by `assign`, and prints the changes."""
-    status = json.loads(host(f"{TAUCETI} workers status --json"))["workers"]
+    status = worker_status()
     busy = {base_name(w["id"]) for w in status if w.get("alive") and w.get("state") == "running" and w.get("phase")}
     known = set(re.findall(r"(?m)^## (\S+)$", text))
     found = jobs(text, open_repairs())
@@ -365,12 +398,12 @@ def main():
     current = host(f"cat {REMOTE_DIR}/workers.toml")
     head, *blocks = re.split(r"(?m)^\[\[workers\]\]\n", current)
     by_id = {block_id(b): b.rstrip("\n") + "\n" for b in blocks}
-    states = {w["id"]: w.get("state") for w in json.loads(host(f"{TAUCETI} workers status --json"))["workers"]}
-    entries = [retained_entry(b) for i, b in by_id.items() if not base_name(i).startswith("author-")]
+    states = {w["id"]: w.get("state") for w in worker_status() if w.get("alive")}
+    entries = [retained_entry(b, home) for i, b in by_id.items() if not base_name(i).startswith("author-")]
     # An author worker switched off while it is in a round stays on until a later run.
     finishing = [w for w, _, e, _ in rows
                  if not e and states.get(host_id(w)) == "running" and is_enabled(by_id.get(host_id(w), "enabled = false"))]
-    entries += [author_entry(w, a, e or w in finishing, path, g) for w, a, e, g in rows]
+    entries += [author_entry(w, a, e or w in finishing, path, g, home) for w, a, e, g in rows]
     new = head + "".join("[[workers]]\n" + e + "\n" for e in entries)
     if reviewing := reviewing_workers(new):
         sys.exit(f"these workers could review, so nothing was deployed: {', '.join(reviewing)}. "
@@ -393,6 +426,8 @@ def main():
         host(f"rm -f {REMOTE_DIR}/*.{tmp}")
         print("checked; nothing changed on the host")
         return
+    host(f"mkdir -p {home}/{PLACES_DIR} && cd {home}/{PLACES_DIR} && for i in $(seq 0 31); do : >> slot-$i; done"
+         f" && echo {LEAN_PLACES} > limit.new && mv limit.new limit")
     host(
         f"cd {REMOTE_DIR} && cp -p workers.toml workers.toml.before-deploy"
         + f" && mv targets.md.{tmp} targets.md"

@@ -549,6 +549,33 @@ with contextlib.redirect_stdout(said):
 assert (folder / "workers.tsv").read_text() == "# a comment\nauthor-a\tA\ton\nauthor-b\tB\ton\nauthor-c\tA\toff\n", (folder / "workers.tsv").read_text()
 assert "Elsewhere" in said.getvalue()
 EOF
+expect "the login and the Lean processes of each worker" accepts "" python3 - <<'EOF'
+import importlib.util, os, tomllib
+spec = importlib.util.spec_from_file_location("deploy", "tools/deploy-worker-targets.py")
+d = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(d)
+os.environ["AGENT_LOGIN_DIR"] = "agents"
+d.WIDE_BUILDS, d.WIDE_THREADS = {"author-wide"}, "2"
+for d.AGENT in ("claude", "codex"):
+    old = f'id = "{d.host_id("repair")}"\nenabled = true\nenv = {{ OLD = "1" }}\n'
+    for entry, threads in [(d.author_entry("author-wide", "A", True, "t", d.AGENT, "/h"), "2"),
+                           (d.author_entry("author-one", "A", True, "t", d.AGENT, "/h"), "1"), (d.retained_entry(old, "/h"), "1")]:
+        env = tomllib.loads(entry)["env"]
+        assert env == {"CLAUDE_CONFIG_DIR": "/h/agents", "TAUCETI_CLAUDE_USAGE_CREDENTIALS": "/h/.claude", "LEAN_NUM_THREADS": threads,
+                       "TAUCETI_LEAN_PROCESS_THREADS": "1", "TAUCETI_LEAN_SLOTS": f"/h/{d.PLACES_DIR}"}, env
+def stops(call):
+    try:
+        call()
+    except SystemExit:
+        return True
+for answer in ("", '{"workers": [', "{}"):
+    d.host = lambda command: answer
+    assert stops(d.worker_status), answer
+del os.environ["AGENT_LOGIN_DIR"]
+assert stops(lambda: d.login("/h"))
+# A line of the log without a time is no time.
+assert d.passed_over("+0000\nsome words fix #7: not actionable\n") == {}
+EOF
 
 echo "== saving cases"
 # `save_unpublished` of tools/keep-workers-running.sh, run on a small checkout with a published commit,
