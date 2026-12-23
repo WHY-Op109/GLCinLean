@@ -1,6 +1,6 @@
 # The author workers: id, roadmap area, on or off. `tools/deploy-worker-targets.py` puts them on the workers' host.
 # The number of workers per area: "Workers" in docs/worker-targets/README.md.
-author-infinity	FormalConnectionsOpers	on
+author-infinity	GeneralizedCohomology	on
 author-stable	EnhancedDerivedSheaves	on
 author-infinity2	SchemeAndStackFoundations	on
 author-infinity3	AlgebraicTopology	on
@@ -28,7 +28,7 @@ author-tannaka4	GeneralizedCohomology	on
 author-topology2	AlgebraicTopology	off
 author-groups2	EnhancedDerivedSheaves	on
 author-stacks5	SchemeAndStackFoundations	off
-author-moduli3	SheafTheoreticSmithTheory	on
+author-moduli3	GeneralizedCohomology	on
 author-enhanced4	EnhancedDerivedSheaves	off
 author-stacks6	ReductiveGroups	off
 author-moduli4	AlgebraicModuliForArithmeticGeometry	off
