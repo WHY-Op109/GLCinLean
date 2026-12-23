@@ -13,7 +13,7 @@
 #     targets.md shows already is passed over, and one that it still does not show is reported again
 #     after LANDED_SECONDS; an item in flight whose pull request is closed as merged counts too);
 #   - a pull request of another contributor, on GitHub or on Forgejo, that an open item or a note of
-#     targets.md waits for has landed on Tau Ceti main (WAITED);
+#     targets.md waits for has landed on Tau Ceti main, or was closed on GitHub without landing (WAITED);
 #   - a worker has started its second or third repair round at the present head of an open pull request
 #     of ours (ATTEMPTS; at the third the Worker's next selection closes it; only when HOST_SSH is set);
 #   - the kernel killed a process of the workers for lack of memory since the last poll (KILL; only
@@ -58,7 +58,7 @@
 # After its event, a worker gives a new event only after a poll that shows it without a fault.
 #
 # Usage, from the root of the repository; it ends at the first event:
-#   tools/monitor.sh [OWNER/REPO#NUMBER ...]
+#   tools/monitor.sh [OWNER/REPO#NUMBER | forgejo#NUMBER ...]
 # The arguments are the watched pull requests that STATUS.md lists under "Monitor". `forgejo#NUMBER` is
 # one of Tau Ceti's Forgejo site; its event comes when it lands on Tau Ceti main.
 # Environment: MONITOR_STATE (default .lake/monitor-state.json), POLL_SECONDS (default 900),
@@ -93,13 +93,14 @@ new = {"workers": {}, "prs": {}, "watched": {}, "manager": True, "disk_low": Fal
        "disk_checked": 0, "host_mem_low": False, "host_tmp_low": False, "week_waits": [],
        "claude_week_high": False, "daily": time.time(), "reset_reported": None,
        # Landings of our pull requests: the newest commit of Tau Ceti main that was read, the
-       # landings not yet reported, and the time of the last report.
+       # landings that targets.md does not show yet (`told` is the time of their last report), and
+       # the time of the last report.
        "main_head": None, "landed": [], "landed_reported": 0, "opened": [],
-       # Tags of Tau Ceti: the names already handled, and the new ones whose trusted cache is
-       # awaited (name: [commit, first seen]).
        # The repair rounds that were reported (worker, pull request, head, count), and the number of
        # processes that the kernel has killed in the workers' slice.
        "attempts": [], "kills": None,
+       # Tags of Tau Ceti: the names already handled, and the new ones whose trusted cache is
+       # awaited (name: [commit, first seen]).
        "tags_seen": None, "tags_waiting": {},
        # The first poll of the present row of polls in which many author workers had nothing to
        # author, and whether that row has had its event.
@@ -252,8 +253,7 @@ except Exception:
 
 # Landings of our pull requests, from the evidence that Tau Ceti's merge queue writes into each
 # commit it lands on main: the trailer `Source-PR: TauCetiProject/TauCeti#N`, and the target marker,
-# whose `"partial":true` marks a landing that does not complete its item. They are reported together,
-# at most once every LANDED_SECONDS. Each poll reads main from its head back to the
+# whose `"partial":true` marks a landing that does not complete its item. Each poll reads main from its head back to the
 # newest commit that the last poll read: the dates of the commits are no bound, because main holds
 # commits that are up to a day and a half older than those below them. A poll that knows no commit
 # reads the last 800. Landings that targets.md shows already (`done: #N` or `partial: #N`) are passed
@@ -268,12 +268,26 @@ def item_lines(text):
                    " ".join(re.findall(r"waits for:? ([^;]*)", m.group(3))), m.group(3))
 
 
-def releases(landed, items):
-    """Whether the landed items `landed` complete what an open item or a note needs or waits for."""
+def awaited(items):
+    """The pull requests of others that open items and notes wait for, with the item: `GitHub #N` or
+    `Forgejo #N`. A number without a forge belongs to the forge named last before it."""
+    found = {}
+    for slug, st, _, waits, _ in items:
+        forge = "GitHub"
+        for m in re.finditer(r"(GitHub|Forgejo)|#(\d+)", waits if st == " " else ""):
+            forge = m.group(1) or forge
+            if m.group(2):
+                found[f"{forge} #{m.group(2)}"] = slug
+    return found
+
+
+def releases(fresh, landed, items):
+    """Whether the landed items `landed` complete what an open item or a note needs or waits for, and
+    one of the items `fresh` among them has a part in it."""
     state = {slug: "x" if slug in landed else st for slug, st, _, _, _ in items}
     for slug, st, needs, waits, _ in items:
         names = needs + [n for n in re.findall(r"\x60([^\x60]+)\x60", waits) if n in state]
-        if st == " " and slug not in landed and landed & set(names) and all(state.get(n, "x") == "x" for n in names):
+        if st == " " and slug not in landed and fresh & set(names) and all(state.get(n, "x") == "x" for n in names):
             return True
     return False
 
@@ -298,12 +312,12 @@ try:
         if len(got) < 100 or page == (40 if known else 8):
             break
         page += 1
-    waited = {f"{forge} #{n}": slug for slug, st, _, waits, _ in items if st == " "
-              for forge, n in re.findall(r"(GitHub|Forgejo) #(\d+)", waits)}
-    waited.update({"Forgejo #" + w.split("#")[1]: "the watched list" for w in watched if w.startswith("forgejo#")})
+    # The state of a pull request on GitHub is read below, with the watched ones.
+    waited = {**awaited(items),
+              **{"Forgejo #" + w.split("#")[1]: "the watched list" for w in watched if w.startswith("forgejo#")}}
     for c in commits if known else []:
-        m = re.search(r"(?m)^Source-PR: (forgejo:)?\S*#(\d+)\s*$", c["commit"]["message"])
-        name = m and f"{'Forgejo' if m.group(1) else 'GitHub'} #{m.group(2)}"
+        m = re.search(r"(?m)^Source-PR: forgejo:\S*#(\d+)\s*$", c["commit"]["message"])
+        name = m and f"Forgejo #{m.group(1)}"
         if name in waited:
             events.append(f"WAITED {name} has landed on Tau Ceti main; {waited[name]} waits for it")
     for c in commits:
@@ -312,7 +326,10 @@ try:
         if not m or m.group(1) not in ours or m.group(1) in marked or any(x["pr"] == m.group(1) for x in new["landed"]):
             continue
         marker = re.search(r"tauceti-target:v1 (\{.*?\})-->", message)
-        target = json.loads(marker.group(1)) if marker else {}
+        try:
+            target = json.loads(marker.group(1)) if marker else {}
+        except ValueError:
+            target = {}
         new["landed"].append({"pr": m.group(1), "commit": c["sha"][:10], "id": target.get("id", "?"),
                               "partial": bool(target.get("partial"))})
     if commits:
@@ -352,7 +369,8 @@ except NameError:
 landed_seconds = float(os.environ.get("LANDED_SECONDS", "3600"))
 due = [x for x in new["landed"] if time.time() - x.get("told", 0) >= landed_seconds]
 fresh = {x["id"] for x in due if not x.get("told")}
-if any(x["partial"] and not x.get("told") for x in due) or releases(fresh, items):
+complete = {x["id"] for x in new["landed"] if not x["partial"]}
+if any(x["partial"] and not x.get("told") for x in due) or releases(fresh & complete, complete, items):
     wait = 0
 else:
     wait = landed_seconds if due else float(os.environ.get("OPENED_SECONDS", "14400"))
@@ -371,7 +389,7 @@ if (due or new["opened"]) and time.time() - new["landed_reported"] >= wait:
         x["told"] = time.time()
     # A landing whose item is not in the list cannot be marked, so it is reported once.
     slugs = {slug for slug, _, _, _, _ in items}
-    new["landed"] = [x for x in new["landed"] if x["id"] in slugs]
+    new["landed"] = [x for x in new["landed"] if x["id"] in slugs or not slugs]
     new["opened"], new["landed_reported"] = [], time.time()
 
 # New tags of Tau Ceti (nightly `main-YYYY-MM-DD` and toolchain `v…`). A new tag waits until its
@@ -409,6 +427,18 @@ try:
                                   "ahead of our pin: move the pin (prompts/task-start.md)")
 except Exception:
     pass
+
+for name, slug in awaited(items).items():
+    number = name.split("#")[1]
+    if name.startswith("Forgejo") or number in new["prs"]:
+        continue
+    try:
+        p = json.loads(run(["gh", "pr", "view", number, "-R", "TauCetiProject/TauCeti", "--json", "state,title"], 60))
+        if pr_state(p) != "OPEN" and (old or {}).get("watched", {}).get(name) != pr_state(p):
+            events.append(f"WAITED {name} {pr_state(p)}: {p['title']}; {slug} waits for it")
+        new["watched"][name] = pr_state(p)
+    except Exception:
+        pass
 
 for item in watched:
     if item.startswith("forgejo#"):  # read with the commits of main, above
@@ -532,10 +562,13 @@ try:
                           "workers' host")
         m = re.search(r"(?m)^kills (\d+)$", out)
         if m:
-            if new["kills"] is not None and int(m.group(1)) > new["kills"]:
-                events.append(f"KILL {int(m.group(1)) - new['kills']} processes of the workers were killed for lack "
+            count, before = int(m.group(1)), new["kills"]
+            if before is not None and count < before:
+                before = 0  # a new slice counts from zero
+            if before is not None and count > before:
+                events.append(f"KILL {count - before} processes of the workers were killed for lack "
                               "of memory: fault 7 in docs/worker-targets/README.md")
-            new["kills"] = int(m.group(1))
+            new["kills"] = count
         m = re.search(r"(?m)^slice (\d+) (\d+) (\d+)$", out)
         if m:
             used, builds, leans = int(m.group(1)) / 2**30, int(m.group(2)), int(m.group(3))

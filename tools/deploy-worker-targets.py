@@ -47,6 +47,7 @@ Worker writes the worker's id as the owner of its claims.
 
 `HOST_SSH` is the command that runs a shell command on the host. It is not stored in the repository.
 """
+import datetime
 import json
 import os
 import pathlib
@@ -192,9 +193,10 @@ def chains(text):
 
 
 def open_repairs():
-    """The pull requests of ours that wait for a repair by us, with their areas: a merge conflict, or a
-    review (the scoreboard) that is newer than the head commit. A repair that a worker passed over since
-    that review, because our answer waits for a new review, is none; the workers' logs say so."""
+    """The pull requests of ours that wait for a repair by us, with their areas: a merge conflict, a
+    failed build, or a review (the newest scoreboard) that is newer than the head commit and asks for
+    changes. The labels `awaiting-…` come hours late, so they do not count. A repair that a worker passed
+    over since that review, because our answer waits for a new review, is none; the workers' logs say so."""
     query = """{ search(first: 100, type: ISSUE, query: "repo:TauCetiProject/TauCeti is:pr is:open author:%s") {
       issueCount nodes { ... on PullRequest { number labels(first: 20) { nodes { name } }
         commits(last: 1) { nodes { commit { committedDate } } }
@@ -203,14 +205,26 @@ def open_repairs():
     if result.returncode != 0:
         sys.exit("GitHub gives no list of our pull requests, so nothing changed: " + result.stderr[-300:])
     found = json.loads(result.stdout)["data"]["search"]
+    if not found["nodes"]:
+        sys.exit("GitHub names no open pull request of ours, so nothing changed")
     if found["issueCount"] > len(found["nodes"]):
         sys.exit("more than 100 open pull requests: open_repairs must read more pages")
-    log = host("cd ~/.local/state/tauceti/workers/logs && find . -name 'work-*.log' -mtime -2 -exec "
-               "grep -hE 'fix #[0-9]+: not actionable on a fresh read' {} + || true")
-    passed = {n: day + "T" + time + "Z" for day, time, n in
-              sorted(re.findall(r"(?m)^(\S+) (\S+) .*fix #(\d+): not actionable", log))}
+    log = host("date +%z; cd ~/.local/state/tauceti/workers/logs && find . -name 'work-*.log' -mtime -2 -exec "
+               "grep -hE 'fix #[0-9]+: (not actionable on a fresh read|author contest awaiting)' {} + || true")
+    passed = passed_over(log)
     return {str(p["number"]): area for p in found["nodes"]
             for area in [repair_area(p, passed.get(str(p["number"]), ""))] if area}
+
+
+def passed_over(log):
+    """The last time (UTC) that a worker passed over the repair of each pull request, from `log`: the
+    offset of the host's clock, and then lines of the workers' logs, which have the host's local time."""
+    offset, _, lines = log.partition("\n")
+    times = {}
+    for time, n in re.findall(r"(?m)^(\S+ \S+) .*fix #(\d+): (?:not actionable|author contest)", lines):
+        utc = datetime.datetime.strptime(time + offset.strip(), "%Y-%m-%d %H:%M:%S%z").astimezone(datetime.timezone.utc)
+        times[n] = max(times.get(n, ""), utc.strftime("%Y-%m-%dT%H:%M:%SZ"))
+    return times
 
 
 def repair_area(p, passed):
@@ -220,12 +234,12 @@ def repair_area(p, passed):
     area = next((l.removeprefix("roadmap/") for l in sorted(labels) if l.startswith("roadmap/")), None)
     if "bors-staging" in labels:
         return None
-    if "merge-conflict" in labels:
+    if labels & {"merge-conflict", "ci-failed"}:
         return area
-    boards = [c["updatedAt"] for c in p["comments"]["nodes"] if "<!--tauceti-scoreboard-->" in c["body"]]
-    if "awaiting-author" not in labels or not boards:
+    boards = [(c["updatedAt"], c["body"]) for c in p["comments"]["nodes"] if "<!--tauceti-scoreboard-->" in c["body"]]
+    if not boards or "## AI review — approved" in max(boards)[1]:
         return None
-    if max(boards) < max(passed, p["commits"]["nodes"][0]["commit"]["committedDate"]):
+    if max(boards)[0] < max(passed, p["commits"]["nodes"][0]["commit"]["committedDate"]):
         return None
     return area
 
@@ -254,7 +268,7 @@ def assign(rows, areas, busy):
         if not fit:
             unmet.append(area)
             continue
-        best = min(fit, key=lambda x: (x[1] != area, x[1] in left, not x[2]))
+        best = min(fit, key=lambda x: (x[1] != area, x[1] in left, not x[2], x[0] not in [w for w, _ in KEPT_OUT]))
         free.remove(best)
         place[best[0]] = area
     return [(w, place.get(w, a), w in place) for w, a, _ in rows], unmet
@@ -263,8 +277,12 @@ def assign(rows, areas, busy):
 def write_assignment(rows, text):
     """Rewrites workers.tsv by `assign`, and prints the changes."""
     status = json.loads(host(f"{TAUCETI} workers status --json"))["workers"]
-    busy = {base_name(w["id"]) for w in status if w.get("state") == "running" and w.get("phase")}
+    busy = {base_name(w["id"]) for w in status if w.get("alive") and w.get("state") == "running" and w.get("phase")}
+    known = set(re.findall(r"(?m)^## (\S+)$", text))
     found = jobs(text, open_repairs())
+    if set(found) - known:
+        print("  jobs in areas that targets.md does not have:", ", ".join(sorted(set(found) - known)))
+        found = [a for a in found if a in known]
     new, unmet = assign([(w, a, on) for w, a, on, _ in rows], found, busy)
     print(f"{len(found)} jobs, {len(busy)} workers in a round, {sum(on for _, _, on in new)} authors on")
     path = ROOT / "workers.tsv"
@@ -272,7 +290,7 @@ def write_assignment(rows, text):
     for (w, a, on, _), (_, b, now) in zip(rows, new):
         if (a, on) != (b, now):
             print(f"  {w}: {a} {'on' if on else 'off'} -> {b} {'on' if now else 'off'}")
-            lines = re.sub(rf"(?m)^{re.escape(w)}\t.*$", f"{w}\t{b}\t{'on' if now else 'off'}", lines)
+            lines = re.sub(rf"(?m)^{re.escape(w)}\s.*$", f"{w}\t{b}\t{'on' if now else 'off'}", lines)
     if unmet:
         print("  jobs without an author:", ", ".join(unmet))
     path.write_text(lines)
@@ -337,6 +355,8 @@ def main():
         if enabled and area != "*" and area not in areas:
             sys.exit(f"{worker}: the list targets.md has no area {area}")
 
+    if set(sys.argv[1:]) - {"--check", "--assign"}:
+        sys.exit("the options are --check and --assign")
     if "--assign" in sys.argv[1:]:
         return write_assignment(rows, text)
 
