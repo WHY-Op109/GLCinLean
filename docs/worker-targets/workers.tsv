@@ -8,10 +8,12 @@ author-torsors	AlgebraicTopology	on
 author-moduli2	ReductiveGroups	on
 author-tannaka2	EtaleDualityAndPerverseSheaves	on
 author-groups	GeneralizedCohomology	on
-author-kostant	ComplexComparisonPartII	on
-author-stacks4	SheafTheoreticSmithTheory	off
+author-kostant	SchemeAndStackFoundations	on
+author-stacks4	EnhancedDerivedSheaves	on
 author-smith5	GeneralizedCohomology	on
 author-tannaka3	ReductiveGroups	on
 author-tannaka4	GeneralizedCohomology	on
 author-groups2	EnhancedDerivedSheaves	on
 author-moduli3	GeneralizedCohomology	on
+author-cohom6	GeneralizedCohomology	on
+author-cohom7	GeneralizedCohomology	on
