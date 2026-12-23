@@ -77,19 +77,21 @@ theorem is stated on the rings A, L, A × A and L × L.
 The statement is the conjunction of the standing hypotheses of the paper and the hypotheses of the
 step, each proved, and of the negation of the conclusion of the step:
 * ℂ is algebraically closed, and ℙ¹ is a smooth connected curve over ℂ, as [GLys] §0.4.1 assumes:
-  p is smooth of relative dimension one, and ℙ¹ is connected. Also p is proper, which the paper does
-  not assume;
+  p is smooth of relative dimension one, and ℙ¹ is connected. Also p is proper, so ℙ¹ is separated
+  and of finite type; the paper does not assume that the curve is complete;
 * Spec ℂ is nonempty, x₁ and x₂ are sections of p, and their images are disjoint, so ({x₁}, {x₂}) is
   a point of the disjoint locus of [GLys] §2.1.3;
-* Z is accessible (`CategoryTheory.Functor.IsAccessible`), as the prestacks of [GLys] §1.2.1 are,
-  and each of its values is nonempty;
+* Z is accessible (`CategoryTheory.Functor.IsAccessible`) as a functor with values in sets, and each
+  of its values is nonempty. The prestacks of [GLys] §1.2.1 are the accessible functors with values
+  in spaces; the accessibility of Z as a functor with values in spaces is not formalised here;
 * the rings A and L are nonzero, so the discs and the punctured discs are nonempty;
 * the canonical maps Spec A ⨿ Spec A → Spec (A × A) and Spec L ⨿ Spec L → Spec (L × L)
   (`AlgebraicGeometry.coprodSpec`) are isomorphisms: these are the general isomorphisms
   Spec (R × S) ≅ Spec R ⨿ Spec S for these rings, which give (7.1) for D_I and D̊_I
   through the identification of the rings above;
 * for B = A and for B = L there is no bijection between Z(B × B) and Z(B) × Z(B), since the first
-  set has 2 elements and the second has 4. So no factorization isomorphism exists, natural or not.
+  set has 2 elements and the second has 4. So, with the rings identified as above, there is no
+  isomorphism Z(D_I) ≅ Z(D_{x₁}) × Z(D_{x₂}), natural or not, and none for the punctured discs.
 
 The repaired statement is the factorization of the arcs and the loops into a classical prestack
 that sends the disjoint union of two affine schemes to the product of its values, the condition of
