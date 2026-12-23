@@ -502,7 +502,7 @@ The counts follow the folders `plans/Roadmap/<area>/` and `plans-proof/Roadmap/<
 | MixedHodgeModulesAndIrregularHodgeTheory | 0 | 4 | §§1.2–1.5 for constructible complexes, perverse sheaves and regular Riemann–Hilbert on smooth complex varieties. |
 | AffineLieAlgebras | 0 | 1 | A2.2 for the critical level of a simple Lie algebra. |
 | RefinedTraceMethods | 1 | 0 | §4.1 for the dual of a module category over a rigid base, from its dual over the base. Restriction of scalars, from the rigid base down, is a prerequisite of the symmetric monoidal structure of `Catdual_E` in §4.1 and of the two targets of §7.3 on smooth and proper categories. The roadmap works over spectra; the plan uses the base Vect_k. |
-| **Total** | **89** | **19** | |
+| **Total** | **85** | **19** | |
 
 ### Limits of existing providers
 
