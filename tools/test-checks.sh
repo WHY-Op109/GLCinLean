@@ -484,6 +484,43 @@ expect "the reader finds a declaration after a mutual block by the end of its na
 expect "the reader refuses a declaration that the file does not have" rejects "no declaration zzNone" \
   python3 "$root/tools/read-lean.py" --decl zzNone "$tmp/reader2.lean"
 
+echo "== assignment cases"
+# `assign`, `jobs` and `repair_area` of tools/deploy-worker-targets.py, without the host and GitHub.
+expect "the assignment of the author workers" accepts "" python3 - <<'EOF'
+import importlib.util
+spec = importlib.util.spec_from_file_location("deploy", "tools/deploy-worker-targets.py")
+d = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(d)
+rows = [("author-a", "A", True), ("author-b", "B", True), ("author-c", "C", False), ("author-smith5", "D", True)]
+# An idle author moves to the area with a job, an author in a round stays, and the rest are off.
+new, unmet = d.assign(rows, ["B", "D"], {"author-a"})
+assert new == [("author-a", "A", True), ("author-b", "B", True), ("author-c", "C", False), ("author-smith5", "D", True)], new
+new, unmet = d.assign(rows, ["B", "B"], {"author-b"})
+assert dict((w, (a, on)) for w, a, on in new)["author-a"] == ("B", True) and not unmet, new
+assert sum(on for _, _, on in new) == 2, new
+# An author in a round takes one job of its area; an area gets no more authors than jobs.
+assert d.assign(rows, ["A"], {"author-a"})[0] == [("author-a", "A", True), ("author-b", "B", False), ("author-c", "C", False), ("author-smith5", "D", False)]
+# A barred area, and the limit of the authors.
+new, unmet = d.assign([("author-smith5", "X", True)], ["ComplexComparisonPartII"], set())
+assert new == [("author-smith5", "X", False)] and unmet == ["ComplexComparisonPartII"], new
+many = [(f"author-{i}", "A", True) for i in range(20)]
+new, unmet = d.assign(many, ["A"] * 20, set())
+assert sum(on for _, _, on in new) == d.AUTHOR_LIMIT and len(unmet) == 20 - d.AUTHOR_LIMIT
+# The jobs with the longest chains come first.
+text = ("## A\n- [~] `one` — t. (needs: none; in flight: #7)\n- [ ] `two` — t. (needs: `one`)\n## B\n- [ ] `free` — t. (needs: none)\n")
+assert d.jobs(text, {"8": "C", "7": "A"}) == ["A", "B", "C"], d.jobs(text, {"8": "C", "7": "A"})
+def pr(labels, head, board):
+    return {"labels": {"nodes": [{"name": l} for l in labels + ["roadmap/A"]]}, "commits": {"nodes": [{"commit": {"committedDate": head}}]},
+            "comments": {"nodes": [{"updatedAt": board, "body": "<!--tauceti-scoreboard-->"}]}}
+old, mid, late = "2026-12-23T01:00:00Z", "2026-12-23T02:00:00Z", "2026-12-23T03:00:00Z"
+assert d.repair_area(pr(["awaiting-author"], old, mid), "") == "A"
+assert d.repair_area(pr(["awaiting-author"], late, mid), "") is None  # repaired since the review
+assert d.repair_area(pr(["awaiting-author"], old, mid), late) is None  # passed over since the review
+assert d.repair_area(pr(["awaiting-author"], mid, late), old) == "A"  # reviewed again since then
+assert d.repair_area(pr(["merge-conflict"], late, mid), "") == "A"
+assert d.repair_area(pr(["merge-conflict", "bors-staging"], late, mid), "") is None
+EOF
+
 echo "== saving cases"
 # `save_unpublished` of tools/keep-workers-running.sh, run on a small checkout with a published commit,
 # an unpublished commit, a changed file and a new Lean file.

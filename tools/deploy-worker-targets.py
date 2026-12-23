@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Puts the target list and the author workers of `docs/worker-targets/` on the workers' host.
 
-usage: HOST_SSH='ssh <options> <account>@<host>' tools/deploy-worker-targets.py [--check]
+usage: HOST_SSH='ssh <options> <account>@<host>' tools/deploy-worker-targets.py [--check | --assign]
 
 Inputs, all under `docs/worker-targets/`:
   targets.md         the target list (the format of TauCetiWorker's `docs/target-lists.md`)
@@ -35,6 +35,12 @@ while it is in a round stays on; run the script again when the worker is between
 off. So set a worker to `off` first, and drop its line when it is off. With `--check` nothing on the
 host changes.
 
+With `--assign` the script works out which author workers are on and in which area, rewrites
+`workers.tsv` and prints each change; nothing on the host changes. A job is an open repair of a pull
+request of ours (`open_repairs`) or a target that can start. Each area gets as many authors as it has
+jobs, the jobs with the longest chains first (`chains`), at most `AUTHOR_LIMIT` in all. An author that is
+in a round keeps its area. Read the changes, and then run the script without an option.
+
 On the host every worker has the id `ID_PREFIX` + its name (`workers.tsv`, `repair`),
 because Tau Ceti's `COORDINATION.md` §6 asks for globally unique owner ids and the
 Worker writes the worker's id as the owner of its claims.
@@ -62,6 +68,11 @@ CODEX_MODEL = "gpt-6.2-sol"
 CODEX_EFFORT = "high"
 LEAN_THREADS = "1"
 PROMPT_LIMIT = 4096
+# The author workers that are on together: with `repair` 18, the number that the memory of the host allows
+# (fault 14 in docs/worker-targets/README.md).
+AUTHOR_LIMIT = 17
+# An author worker that `--assign` keeps out of an area; the entry "Workers" of STATUS.md has the reason.
+KEPT_OUT = {("author-smith5", "ComplexComparisonPartII")}
 # The areas whose workers set Tau Ceti's `self-tested` label after their local verification
 # (`self_tested`; "Workers" in docs/worker-targets/README.md); "*" is every worker that pushes.
 SELF_TESTED_AREAS = {"*"}
@@ -180,6 +191,93 @@ def chains(text):
                   reverse=True)
 
 
+def open_repairs():
+    """The pull requests of ours that wait for a repair by us, with their areas: a merge conflict, or a
+    review (the scoreboard) that is newer than the head commit. A repair that a worker passed over since
+    that review, because our answer waits for a new review, is none; the workers' logs say so."""
+    query = """{ search(first: 100, type: ISSUE, query: "repo:TauCetiProject/TauCeti is:pr is:open author:%s") {
+      issueCount nodes { ... on PullRequest { number labels(first: 20) { nodes { name } }
+        commits(last: 1) { nodes { commit { committedDate } } }
+        comments(last: 40) { nodes { updatedAt body } } } } } }"""
+    result = subprocess.run(["gh", "api", "graphql", "-f", "query=" + query % GITHUB_ACCOUNT], capture_output=True, text=True)
+    if result.returncode != 0:
+        sys.exit("GitHub gives no list of our pull requests, so nothing changed: " + result.stderr[-300:])
+    found = json.loads(result.stdout)["data"]["search"]
+    if found["issueCount"] > len(found["nodes"]):
+        sys.exit("more than 100 open pull requests: open_repairs must read more pages")
+    log = host("cd ~/.local/state/tauceti/workers/logs && find . -name 'work-*.log' -mtime -2 -exec "
+               "grep -hE 'fix #[0-9]+: not actionable on a fresh read' {} + || true")
+    passed = {n: day + "T" + time + "Z" for day, time, n in
+              sorted(re.findall(r"(?m)^(\S+) (\S+) .*fix #(\d+): not actionable", log))}
+    return {str(p["number"]): area for p in found["nodes"]
+            for area in [repair_area(p, passed.get(str(p["number"]), ""))] if area}
+
+
+def repair_area(p, passed):
+    """The area of the pull request `p` of `open_repairs` when it waits for a repair, else `None`;
+    `passed` is the last time that a worker passed the repair over."""
+    labels = {l["name"] for l in p["labels"]["nodes"]}
+    area = next((l.removeprefix("roadmap/") for l in sorted(labels) if l.startswith("roadmap/")), None)
+    if "bors-staging" in labels:
+        return None
+    if "merge-conflict" in labels:
+        return area
+    boards = [c["updatedAt"] for c in p["comments"]["nodes"] if "<!--tauceti-scoreboard-->" in c["body"]]
+    if "awaiting-author" not in labels or not boards:
+        return None
+    if max(boards) < max(passed, p["commits"]["nodes"][0]["commit"]["committedDate"]):
+        return None
+    return area
+
+
+def jobs(text, repairs):
+    """The areas of the jobs, one entry per job, the longest chains of the target list `text` first."""
+    rank = {slug: total for total, _, slug, _, _ in chains(text)}
+    flying = {n: slug for slug, n in re.findall(r"(?m)^- \[~\] `([^`]+)`.*in flight: #(\d+)", text)}
+    found = [(rank.get(flying.get(n), 0), area) for n, area in repairs.items()]
+    found += [(total, area) for total, _, _, area, state in chains(text) if state == " "]
+    return [area for _, area in sorted(found, key=lambda j: -j[0])]
+
+
+def assign(rows, areas, busy):
+    """`rows` (worker, area, on) with the authors spread over the jobs `areas` (`jobs`), and the areas of
+    the jobs that get no author. The authors in `busy` are in a round and keep their area."""
+    place = {w: a for w, a, _ in rows if w in busy}
+    left = list(areas)
+    for area in place.values():
+        if area in left:
+            left.remove(area)
+    free = [(w, a, on) for w, a, on in rows if w not in busy]
+    unmet = []
+    for area in left:
+        fit = [x for x in free if (x[0], area) not in KEPT_OUT] if len(place) < AUTHOR_LIMIT else []
+        if not fit:
+            unmet.append(area)
+            continue
+        best = min(fit, key=lambda x: (x[1] != area, x[1] in left, not x[2]))
+        free.remove(best)
+        place[best[0]] = area
+    return [(w, place.get(w, a), w in place) for w, a, _ in rows], unmet
+
+
+def write_assignment(rows, text):
+    """Rewrites workers.tsv by `assign`, and prints the changes."""
+    status = json.loads(host(f"{TAUCETI} workers status --json"))["workers"]
+    busy = {base_name(w["id"]) for w in status if w.get("state") == "running" and w.get("phase")}
+    found = jobs(text, open_repairs())
+    new, unmet = assign([(w, a, on) for w, a, on, _ in rows], found, busy)
+    print(f"{len(found)} jobs, {len(busy)} workers in a round, {sum(on for _, _, on in new)} authors on")
+    path = ROOT / "workers.tsv"
+    lines = path.read_text()
+    for (w, a, on, _), (_, b, now) in zip(rows, new):
+        if (a, on) != (b, now):
+            print(f"  {w}: {a} {'on' if on else 'off'} -> {b} {'on' if now else 'off'}")
+            lines = re.sub(rf"(?m)^{re.escape(w)}\t.*$", f"{w}\t{b}\t{'on' if now else 'off'}", lines)
+    if unmet:
+        print("  jobs without an author:", ", ".join(unmet))
+    path.write_text(lines)
+
+
 def by_chains(text):
     """`text`, the target list, with the items that can start first in each area, the longest chains
     first (`chains`): the Worker takes an area's items in file order (its `docs/target-lists.md`)."""
@@ -238,6 +336,9 @@ def main():
     for worker, area, enabled, _ in rows:
         if enabled and area != "*" and area not in areas:
             sys.exit(f"{worker}: the list targets.md has no area {area}")
+
+    if "--assign" in sys.argv[1:]:
+        return write_assignment(rows, text)
 
     home = host("printf %s \"$HOME\"")
     path = f"{home}/.config/tauceti/targets.md"
