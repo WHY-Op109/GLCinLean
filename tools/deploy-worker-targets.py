@@ -6,7 +6,7 @@ usage: HOST_SSH='ssh <options> <account>@<host>' tools/deploy-worker-targets.py 
 Inputs, all under `docs/worker-targets/`:
   targets.md         the target list (the format of TauCetiWorker's `docs/target-lists.md`)
   workers.tsv        one author worker per line: id, roadmap area, `on` or `off`
-  notes/<Area>.txt   what Tau Ceti main has for the area; it becomes the worker's `extra_roadmap_prompt`
+  notes/<Area>.md    what Tau Ceti main has for the area; it becomes the worker's `extra_roadmap_prompt`
 
 The script reads the host's `workers.toml`, writes one entry per line of `workers.tsv`, drops
 unlisted `author-` entries and keeps the other workers. It sets `github_account` for every worker
@@ -139,9 +139,9 @@ def author_entry(worker, area, enabled, targets_path, agent, home):
         f"roadmap_targets = {json.dumps(targets_path)}",
         "full_quality = true",
     ] + self_tested_lines(area)
-    notes = ROOT / "notes" / f"{area}.txt"
+    notes = ROOT / "notes" / f"{area}.md"
     if notes.exists():
-        text = " ".join(notes.read_text().split())
+        text = notes.read_text().strip()
         if len(text) > PROMPT_LIMIT:
             sys.exit(f"{notes}: {len(text)} characters, the limit is {PROMPT_LIMIT}")
         lines.append("extra_roadmap_prompt = " + json.dumps(text, ensure_ascii=False))

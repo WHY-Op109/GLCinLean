@@ -27,6 +27,7 @@ Read in full the files that your task needs before you start. Your role's defini
 ## Writing
 
 - Use plain, understandable, structured words in all text. Use one term for each concept.
+- Write notes, reports and guidance in Markdown, not in `.txt` files.
 - In text that agents read (`AGENTS.md`, `prompts/`, `.claude/agents/`, `STATUS.md`, the plan, `docs/`, and the briefs given to subagents), state the current facts, the actions to take, and the reasons needed to act. Leave out who the text is for or not for, what it replaces, how it came about, and what changed since an earlier version.
 
 ## Sources of code
