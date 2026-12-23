@@ -1,6 +1,6 @@
 # Draft issue for TauCetiProject/TauCetiWorker
 
-Not posted. An independent check comes first ("Waiting for the owner" in `STATUS.md`); then the owner decides.
+Not posted, and not pursued (the owner, 2026-12-23): it concerns only pull requests named in `--pr`, which our deployed workers do not use, and #55231 landed. The closing code on the Worker's `main` of 2026-12-23 still skips the queue check for such a pull request. The other claims are not checked again.
 
 **Title:** Pull request named in `--pr` is closed after three no-push repair rounds while it is in merge-queue staging
 

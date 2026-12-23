@@ -14,7 +14,7 @@ No worker of ours reviews Tau Ceti pull requests. This file records the reviewer
 - **One approval was enough to merge.** Tau Ceti's merge queue needs only one approving scoreboard. Our reviewer was the only approver of the final commit of 188 merged pull requests, 26 of them ours. The re-review of those 26 found 118 problems still on Tau Ceti's `main` (`223a559:notes/reviewer-impact/report-2026-12-07.md`); 56 follow-up pull requests repaired them, and all landed by 2026-12-19 (`notes/reviewer-impact/report-2026-12-19.md`).
 - **Tau Ceti's settings do not prevent a repeat.** The Worker's default prefers Codex, gives one provider the whole review, and reviews the operator's own pull requests. No setting switches reviews off for an account.
 - **The terms of the subscription.** `REVIEWING.md` of TauCetiReview says that a reviewer that runs all day on a subscription is likely outside the subscription's terms.
-- **Tau Ceti now limits reviews to its team.** From 2026-12-15, 17:00 UTC, Tau Ceti counts only the reviews of its team `reviewers` (Worker #1150), and a newer Worker leaves the phase `review` out for an account outside that team.
+- **Tau Ceti's rule on reviewers does not replace the ban.** From 2026-12-17, 17:00 UTC, Tau Ceti's merge queue counts only the reviews of its team `reviewers` and of its two review Apps (Tau Ceti's `README.md`; Worker #1150). Treat every review by the owner's account as one that counts, and do not rely on the Worker to leave the phase `review` out.
 
 ## How the ban is enforced
 
@@ -25,7 +25,7 @@ No worker of ours reviews Tau Ceti pull requests. This file records the reviewer
 ## What restoring it would need
 
 1. The owner's decision, recorded in "Decisions taken" of `STATUS.md` in place of "No worker reviews".
-2. Membership of the owner's account in Tau Ceti's team `reviewers`; without it Tau Ceti does not count the reviews, and a newer Worker does not run the phase.
+2. Membership of the owner's account in Tau Ceti's team `reviewers`: without it Tau Ceti does not count the reviews, and the Worker does not run the phase. Check it at that time, and do not write the answer into this public repository.
 3. A check of the terms of the subscription that would pay for the reviews (`REVIEWING.md` of TauCetiReview).
 4. Settings that answer the reasons above: more than one model or provider for the rubrics at a higher effort than the default, and no review of the account's own pull requests. Check first which of these Tau Ceti's current Worker allows.
 5. Then: remove the refusal from `tools/deploy-worker-targets.py` (`reviewing_workers` and its cases in `tools/test-checks.sh`), add the entry `reviewer` with `only = ["review"]`, and change "No reviews" in `docs/worker-targets/README.md` and this file.

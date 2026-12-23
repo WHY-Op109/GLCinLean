@@ -28,3 +28,6 @@ references/papers
 
 # Python caches
 __pycache__/
+
+# Texts that stay on the owner's machine: this repository is public.
+/notes/private/
