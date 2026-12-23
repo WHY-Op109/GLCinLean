@@ -484,6 +484,40 @@ expect "the reader finds a declaration after a mutual block by the end of its na
 expect "the reader refuses a declaration that the file does not have" rejects "no declaration zzNone" \
   python3 "$root/tools/read-lean.py" --decl zzNone "$tmp/reader2.lean"
 
+echo "== saving cases"
+# `save_unpublished` of tools/keep-workers-running.sh, run on a small checkout with a published commit,
+# an unpublished commit, a changed file and a new Lean file.
+saving_case() {
+  local d="$tmp/saving" g
+  rm -rf "$d"; mkdir -p "$d/co/w1/TauCeti" "$d/saved"
+  g="git -C $d/co/w1/TauCeti -c user.name=t -c user.email=t@example.org -c commit.gpgsign=false"
+  $g init -q -b main && echo one > "$d/co/w1/TauCeti/a.lean" && $g add -A && $g commit -qm one
+  $g update-ref refs/remotes/origin/main HEAD
+  [ "$1" = clean ] || {
+    echo two >> "$d/co/w1/TauCeti/a.lean"; $g commit -qam two
+    echo three >> "$d/co/w1/TauCeti/a.lean"; echo new > "$d/co/w1/TauCeti/b.lean"; echo log > "$d/co/w1/TauCeti/x.log"; }
+  ( timeout() { shift; "$@"; }; now() { echo now; }
+    CHECKOUTS="$d/co" SAVED="$d/saved" LOG="$d/log"
+    eval "$(sed -n '/^save_unpublished() {/,/^}/p' "$root/tools/keep-workers-running.sh")"
+    save_unpublished w1 absent; save_unpublished w1 )
+  echo "copies $(ls "$d/saved/w1" 2>/dev/null | wc -l | tr -d ' ')"
+  [ "$1" = clean ] && return 0
+  # The copy gives the work back in a clone that has only the published commit.
+  $g branch -q published refs/remotes/origin/main
+  git clone -q --single-branch -b published "$d/co/w1/TauCeti" "$d/back" && cd "$d/back" &&
+    git fetch -q "$d"/saved/w1/*/commits.bundle HEAD && git checkout -q FETCH_HEAD && git apply "$d"/saved/w1/*/edits.patch &&
+    echo "back $(tr '\n' ' ' < a.lean)$(cat b.lean) $(ls x.log 2>/dev/null)"
+  echo "status $($g status --porcelain | tr '\n' ' ')"
+}
+saving_expect() {
+  local out; out=$(saving_case "$2" 2>&1)
+  if grep -qF -- "$3" <<< "$out"; then passed=$((passed + 1)); else failed+=("$1"); echo "FAILED: $1"; echo "$out"; fi
+}
+saving_expect "one copy of unchanged unpublished work" changed "copies 1"
+saving_expect "a copy gives the commit, the change and the new Lean file back" changed "back one two three new "
+saving_expect "saving leaves the checkout and its index as they are" changed "status  M a.lean ?? b.lean ?? x.log"
+saving_expect "no copy of published work" clean "copies 0"
+
 echo "== monitor cases"
 # The monitor runs once against stand-ins for GitHub, git and the workers' host. The daily event of the
 # prepared state always ends it, so a case reads which other events it prints.
