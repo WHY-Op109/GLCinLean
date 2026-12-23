@@ -575,6 +575,25 @@ del os.environ["AGENT_LOGIN_DIR"]
 assert stops(lambda: d.login("/h"))
 # A line of the log without a time is no time.
 assert d.passed_over("+0000\nsome words fix #7: not actionable\n") == {}
+# A deploy that the Worker refuses gives the Worker's message and leaves no file of its own on the host.
+import pathlib, sys, tempfile
+os.environ["AGENT_LOGIN_DIR"] = "agents"
+d.ROOT = pathlib.Path(tempfile.mkdtemp())
+(d.ROOT / "workers.tsv").write_text("author-a\tA\ton\n")
+(d.ROOT / "targets.md").write_text("## A\n- [ ] `one` — t. (needs: none)\n")
+ran = []
+def refuses(command, data=None):
+    ran.append(command)
+    if "_targets-inspect" in command:
+        sys.exit("refused")
+    return '{"workers": []}' if "status" in command else ""
+d.host, sys.argv = refuses, ["deploy"]
+try:
+    d.main()
+    raise AssertionError("the deploy went on")
+except SystemExit as stop:
+    assert stop.code == "refused", stop.code
+assert ran[-1] == f"rm -f {d.REMOTE_DIR}/*.new-{os.getpid()}" and not any("apply" in c or " mv " in c for c in ran), ran
 EOF
 
 echo "== saving cases"
