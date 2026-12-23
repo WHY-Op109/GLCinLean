@@ -5,12 +5,10 @@ Authors: The GLCinLean contributors, Claude Opus 5.6
 -/
 module
 
-public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
-public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Basic.Complex.Basic
 public import TauCeti.RingTheory.KoszulComplex.Basic
-import Mathlib.LinearAlgebra.ExteriorPower.Basis
-import Mathlib.LinearAlgebra.TensorProduct.Basis
+import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 import TauCeti.Algebra.MvPolynomial.AevalOfCommute
 
 /-!
@@ -69,16 +67,19 @@ section Homotopy
 variable {R M W ι : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup W] [Module R W]
   [LinearOrder ι] (b : Module.Basis ι R M) (φ : Module.Dual R M)
 
-/-- The additive map ⋀ⁿ M ⊗ W → ⋀ⁿ⁺¹ M ⊗ W that sends b_T ⊗ w to (b_i ∧ b_T) ⊗ s(w), where b_T is
-the element of the basis of ⋀ⁿ M at the set T of n indices. The map s is only additive, so this map
-is not `R`-linear in general. -/
+/-- Let M and W be modules over a commutative ring R, (b_i) a basis of M indexed by a linearly
+ordered type, and s an additive endomorphism of W. This is the additive map ⋀ⁿ M ⊗ W → ⋀ⁿ⁺¹ M ⊗ W
+that sends b_T ⊗ w to (b_i ∧ b_T) ⊗ s(w), where b_T is the exterior product, in increasing order, of
+the b_j with j in the set T of n indices. The map s is only additive, so this map is not `R`-linear
+in general. -/
 private def wedgeTensor (i : ι) (s : W →+ W) (n : ℕ) :
     (⋀[R]^n M) ⊗[R] W →+ (⋀[R]^(n + 1) M) ⊗[R] W :=
   (Finsupp.liftAddHom fun T ↦ (TensorProduct.mk R (⋀[R]^(n + 1) M) W
     (wedgeLeft (b i) n (b.exteriorPower n T))).toAddMonoidHom.comp s).comp
     (TensorProduct.equivFinsuppOfBasisLeft (b.exteriorPower n)).toLinearMap.toAddMonoidHom
 
-/-- The value of `wedgeTensor` on the exterior product of an increasing family of basis vectors. -/
+/-- The value of `wedgeTensor` on b_T ⊗ w, where T is given as the range of a strictly increasing
+family g of n indices: it is (b_i ∧ b_T) ⊗ s(w). -/
 private theorem wedgeTensor_ιMulti_tmul (i : ι) (s : W →+ W) {n : ℕ} (g : Fin n ↪o ι) (w : W) :
     wedgeTensor b i s n (exteriorPower.ιMulti R n (b ∘ g) ⊗ₜ w) =
       wedgeLeft (b i) n (exteriorPower.ιMulti R n (b ∘ g)) ⊗ₜ s w := by
@@ -89,8 +90,9 @@ private theorem wedgeTensor_ιMulti_tmul (i : ι) (s : W →+ W) {n : ℕ} (g : 
   simp [wedgeTensor, -exteriorPower.coe_basis]
 
 variable {b φ} in
-/-- When s commutes with φ(b_j) for every j ≠ i, `wedgeTensor` sends d(b_T) ⊗ w to
-(b_i ∧ d(b_T)) ⊗ s(w) for every T with i ∉ T. -/
+/-- Let φ be a linear form on M, and d the Koszul differential of φ. When the additive endomorphism
+s of W commutes with φ(b_j) for every j ≠ i, `wedgeTensor` sends d(b_T) ⊗ w to (b_i ∧ d(b_T)) ⊗ s(w)
+for every set T of n + 1 indices with i ∉ T. -/
 private theorem wedgeTensor_koszulDifferential_ιMulti_tmul {i : ι} {s : W →+ W}
     (hs : ∀ j ≠ i, ∀ w, s (φ (b j) • w) = φ (b j) • s w) {n : ℕ} (g : Fin (n + 1) ↪o ι)
     (hg : i ∉ Set.range g) (w : W) :
@@ -108,9 +110,10 @@ private theorem wedgeTensor_koszulDifferential_ιMulti_tmul {i : ι} {s : W →+
     TensorProduct.smul_tmul]
 
 variable {b} in
-/-- Let p be a property of pairs of an index i and an element of ⋀ⁿ M ⊗ W that, for each i, holds
-for 0 and is closed under addition. If for each element b_T ⊗ w it holds for all but finitely many
-i, then this is so for each element of ⋀ⁿ M ⊗ W. -/
+/-- Let M and W be modules over a commutative ring, and (b_i) a basis of M indexed by a linearly
+ordered type. Let p be a property of pairs of an index i and an element of ⋀ⁿ M ⊗ W that, for each
+i, holds for 0 and is closed under addition. If for each element b_T ⊗ w it holds for all but
+finitely many i, then this is so for each element of ⋀ⁿ M ⊗ W. -/
 private theorem eventually_of_ιMulti_tmul {n : ℕ} {p : ι → (⋀[R]^n M) ⊗[R] W → Prop}
     (h0 : ∀ i, p i 0) (hadd : ∀ i x y, p i x → p i y → p i (x + y))
     (h : ∀ (g : Fin n ↪o ι) (w : W),
@@ -127,7 +130,9 @@ private theorem eventually_of_ιMulti_tmul {n : ℕ} {p : ι → (⋀[R]^n M) �
       exteriorPower.basis_apply]
     exact h _ w
 
-/-- The differentials of the complex that the functor − ⊗ W makes from the Koszul complex. -/
+/-- For a linear form φ on a module M over a commutative ring R, and an R-module W, the differential
+from degree n + 1 to degree n of the complex that the functor − ⊗ W makes from the Koszul complex of
+φ is the Koszul differential tensored with the identity of W. -/
 private theorem hom_tensorRight_map_koszulComplex_d {R M W : Type u} [CommRing R] [AddCommGroup M]
     [Module R M] [AddCommGroup W] [Module R W] (φ : Module.Dual R M) (n : ℕ) :
     ((MonoidalCategory.tensorRight (ModuleCat.of R W)).map ((koszulComplex φ).d (n + 1) n)).hom =
@@ -136,10 +141,10 @@ private theorem hom_tensorRight_map_koszulComplex_d {R M W : Type u} [CommRing R
   rfl
 
 /-- **A criterion for the exactness of a Koszul complex with coefficients.** Let M be a free module
-with a basis (b_i) indexed by an infinite linearly ordered type, φ a linear form on M, and W a
-module with additive endomorphisms s_i such that s_i commutes with φ(b_j) for j ≠ i and such that,
-for each w in W, φ(b_i) s_i(w) = w for all but finitely many i. Then the complex that − ⊗ W makes
-from the Koszul complex of φ is exact in every degree. -/
+over a commutative ring R with a basis (b_i) indexed by an infinite linearly ordered type, φ a
+linear form on M, and W an R-module with additive endomorphisms s_i such that s_i commutes with
+φ(b_j) for j ≠ i and such that, for each w in W, φ(b_i) s_i(w) = w for all but finitely many i. Then
+the complex that − ⊗ W makes from the Koszul complex of φ is exact in every degree. -/
 private theorem exactAt_mapHomologicalComplex_tensorRight_koszulComplex {R M W : Type u}
     [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup W] [Module R W] [Infinite ι]
     (b : Module.Basis ι R M) (φ : Module.Dual R M) (s : ι → W →+ W)
@@ -317,13 +322,15 @@ standard basis vector e_i to t_i. The complex is the one that the functor − �
 degree, from `TauCeti.koszulComplex φ`: in degree n it is ⋀ⁿ(A^(ℕ)) ⊗_A W, and its differential is
 the contraction by φ on the first factor.
 
-This is the exactness behind [OneAffinenessErratum] (`arXiv:1512.03809v1`) Theorem 2, which says
-that Tor_j^A(W, k) = 0 for all j, where the variables act by zero on the ground field k. Differences
-from the source: the theorem states the exactness of the Koszul complex, and it does not identify
-the homology of this complex with Tor (reformulation, because the exactness is what is used); the
-ground field is ℂ (restriction, as for `finsetModule`). The proof differs from the one of §1.7
-there, whose Step 2 is false as printed: for each i it uses a null-homotopy, additive but not
-A-linear, of the inclusion of the part of the complex that does not involve the index i. -/
+This is the exactness behind the last property in [OneAffinenessErratum] (`arXiv:1512.03809v1`)
+Theorem 2, for the module W of §1.6: Tor_j^A(W, k) = 0 for all j, where the variables act by zero on
+the ground field k. The other two properties there are `finsetModule.X_smul_X_smul` and that W is
+not zero. Differences from the source: the theorem states the exactness of the Koszul complex, and
+it does not identify the homology of this complex with Tor (reformulation, because the exactness is
+what is used); the ground field is ℂ (restriction, as for `finsetModule`). The proof differs from
+the one of §1.7 there, whose Step 2 is false as printed: for each i it uses a null-homotopy,
+additive but not A-linear, of the inclusion of the part of the complex that does not involve the
+index i. -/
 theorem exactAt_koszulComplex_tensor_finsetModule (n : ℕ) :
     (((MonoidalCategory.tensorRight finsetModule).mapHomologicalComplex
       (ComplexShape.down ℕ)).obj (koszulComplex
