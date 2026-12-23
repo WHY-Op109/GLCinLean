@@ -22,7 +22,7 @@ The project’s [first goal](prompts/goal-statement.md) is to formalise the stat
 
 - The [checker](prompts/task-check.md) compares new and revised definitions with the source papers.
 - The [blind reader](.claude/agents/blind-reader.md) describes the Lean code in mathematical terms without consulting the papers. The checker compares this interpretation with the source text.
-- The [second checker](prompts/task-change.md) independently reviews changes to the statement and major changes to the plan using a model from a different provider.
+- The [second checker](prompts/task-change.md) independently drafts plans, and reviews combined plans and changes, using a model from a different provider.
 - The [done check](tools/check.sh) builds the library and runs the repository and declaration checks before each push to `main`.
 - The [declaration check](tools/check-declarations.lean) verifies which axioms and placeholders the declarations use and checks the examples that rule out a trivial interpretation of the statement.
 
