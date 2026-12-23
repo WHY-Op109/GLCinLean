@@ -72,7 +72,7 @@ export DAY_SECONDS="${DAY_SECONDS:-86400}"
 
 while true; do
   events=$(python3 - "$STATE" "$@" <<'EOF'
-import json, os, re, shlex, shutil, subprocess, sys, time
+import calendar, json, os, re, shlex, shutil, subprocess, sys, time
 
 state_path, watched = sys.argv[1], sys.argv[2:]
 try:
@@ -240,17 +240,26 @@ except Exception:
 # Landings of our pull requests, from the evidence that Tau Ceti's merge queue writes into each
 # commit it lands on main: the trailer `Source-PR: TauCetiProject/TauCeti#N`, and the target marker,
 # whose `"partial":true` marks a landing that does not complete its item. They are reported together,
-# at most once every LANDED_SECONDS.
+# at most once every LANDED_SECONDS. A batch reaches main hours after its commits were made, so each
+# poll reads again the 12 hours before the newest commit it knows, and passes over the landings that
+# targets.md shows already (`done: #N` or `partial: #N`).
 try:
     ours = set(new["prs"])
+    marked = set()
+    for refs in re.findall(r"(?:done|partial): ((?:#\d+(?:, )?)+)",
+                           open("docs/worker-targets/targets.md", encoding="utf-8").read()):
+        marked.update(re.findall(r"\d+", refs))
     since = new["main_read"] or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    if new["main_read"]:
+        read = calendar.timegm(time.strptime(since, "%Y-%m-%dT%H:%M:%SZ"))
+        since = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(read - 12 * 3600))
     commits = json.loads(run(["gh", "api", "--paginate", "--slurp",
                               f"repos/TauCetiProject/TauCeti/commits?sha=main&since={since}&per_page=100"], 120))
     commits = [c for page in commits for c in page]
     for c in commits:
         message = c["commit"]["message"]
         m = re.search(r"(?m)^Source-PR: TauCetiProject/TauCeti#(\d+)\s*$", message)
-        if not m or m.group(1) not in ours or any(x["pr"] == m.group(1) for x in new["landed"]):
+        if not m or m.group(1) not in ours or m.group(1) in marked or any(x["pr"] == m.group(1) for x in new["landed"]):
             continue
         marker = re.search(r"tauceti-target:v1 (\{.*?\})-->", message)
         target = json.loads(marker.group(1)) if marker else {}

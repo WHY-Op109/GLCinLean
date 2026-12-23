@@ -490,7 +490,16 @@ echo "== monitor cases"
 mkdir -p "$tmp/monitor/bin"
 cat > "$tmp/monitor/bin/gh" <<'EOF'
 #!/bin/bash
-case "$*" in *search/issues*is:open*) cat "$MONITOR_CASE/opened";; *) echo "[]";; esac
+# Commits of main: the landings of #999999998 and of a pull request that targets.md shows as done, both
+# made at 20:00; they are printed only when the call asks for commits since then or earlier.
+case "$*" in
+  *search/issues*is:open*) cat "$MONITOR_CASE/opened";;
+  "pr list"*) cat "$MONITOR_CASE/prs";;
+  *commits?sha=main*)
+    since=$(sed -E 's/.*since=([^&]*)&.*/\1/' <<<"$*")
+    if [[ "$since" > "2026-12-22T20:00:00Z" ]]; then echo "[[]]"; else cat "$MONITOR_CASE/commits"; fi;;
+  *) echo "[]";;
+esac
 EOF
 printf '#!/bin/bash\n' > "$tmp/monitor/bin/git"
 cat > "$tmp/monitor/bin/host" <<'EOF'
@@ -515,6 +524,12 @@ done = re.search(r"(?m)^- \[x\] `([^`]+)`", open("docs/worker-targets/targets.md
 body = f'<!--tauceti-target:v1 {{"focus":"Case","id":"{done}"}}-->'
 items = [{"number": 999999999, "body": body}] if opened == "yes" else []
 json.dump([{"items": items}], open(f"{folder}/opened", "w"))
+lists = open("docs/worker-targets/targets.md", encoding="utf-8").read()
+marked = re.search(r"; done: #(\d+)\)", lists).group(1)
+json.dump([{"number": int(n), "title": "t", "state": "OPEN"} for n in (999999998, marked)], open(f"{folder}/prs", "w"))
+json.dump([[{"sha": "c" * 40, "commit": {"committer": {"date": "2026-12-22T20:00:00Z"},
+             "message": f"t\n\nSource-PR: TauCetiProject/TauCeti#{n}\n{body}"}} for n in (999999998, marked)]],
+          open(f"{folder}/commits", "w"))
 EOF
   env -u CODEX_THREAD_ID -u RESET_AT -u LANDED_SECONDS -u OPENED_SECONDS -u STALL_SECONDS -u DAY_SECONDS \
     PATH="$MONITOR_CASE/bin:$PATH" HOST_SSH="$MONITOR_CASE/bin/host" MONITOR_STATE="$MONITOR_CASE/state.json" \
@@ -538,6 +553,10 @@ monitor_expect "the monitor reports a landing after an hour" prints "LANDED #1 c
   "{$landing, \"landed_reported\": \"@3700\"}" "$busy" no
 monitor_expect "the monitor holds a landing back within the hour" omits "LANDED" \
   "{$landing, \"landed_reported\": \"@1800\"}" "$busy" no
+monitor_expect "the monitor reports a landing whose commit is older than the last one read" prints "LANDED #999999998" \
+  '{"main_read": "2026-12-22T23:00:00Z", "landed_reported": "@3700"}' "$busy" no
+monitor_expect "the monitor passes over a landing that the list shows" omits ", #" \
+  '{"main_read": "2026-12-22T23:00:00Z", "landed_reported": "@3700"}' "$busy" no
 monitor_expect "the monitor holds an opening alone back for four hours" omits "OPENED" \
   '{"landed_reported": "@7200"}' "$busy" yes
 monitor_expect "the monitor reports an opening alone after four hours" prints "OPENED #999999999" \
