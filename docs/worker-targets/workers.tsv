@@ -13,7 +13,7 @@ author-cohom3	GeneralizedCohomology	off
 author-stacks4	SheafTheoreticSmithTheory	on
 author-topology	ReductiveGroups	off
 author-smith5	GeneralizedCohomology	on
-author-tannaka3	MotivesAndAlgebraicCycles	off
+author-tannaka3	GeneralizedCohomology	on
 author-tannaka4	GeneralizedCohomology	on
 author-groups2	EnhancedDerivedSheaves	on
 author-moduli3	GeneralizedCohomology	on
