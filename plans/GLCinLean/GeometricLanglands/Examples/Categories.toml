@@ -39,7 +39,7 @@ source = '[Efimov] Proposition 3.8; [RamziLocallyRigid] Theorem 2.10; [DG2] §4.
 id = 'GLCinLean.Examples.isRigid_modPolynomial'
 kind = 'theorem'
 desc = 'Let A = Mod_{ℂ[x]}, the enhanced derived category of the modules over the polynomial ring ℂ[x] (Infinity.derivedModules), which is QCoh(𝔸¹) over ℂ, with the derived tensor product over ℂ[x] as a symmetric monoidal structure and with the structure of a Vect_ℂ-module that comes from ℂ → ℂ[x]. Then A is rigid over Vect_ℂ (Infinity.rigidMonoidalCategory), by the criterion of that node: A is compactly generated (Infinity.compactGeneration) by its unit ℂ[x], which is compact and dualizable for the tensor product. A is not Vect_ℂ, so the example is not the case of the base. With Examples.not_isRigid_vectPowNat it shows that the predicate is neither always true nor always false. Provider: here. Upstream declarations used: `Polynomial` (`Mathlib.Algebra.Polynomial.Basic`).'
-deps = ['GLCinLean.Infinity.rigidMonoidalCategory', 'GLCinLean.Infinity.derivedModules', 'GLCinLean.Infinity.derivedVect', 'GLCinLean.Infinity.compactGeneration']
+deps = ['GLCinLean.Infinity.rigidMonoidalCategory', 'GLCinLean.Infinity.derivedModules', 'GLCinLean.Infinity.derivedVect', 'GLCinLean.Infinity.derivedVect_isCompactlyGenerated', 'GLCinLean.Infinity.compactGeneration']
 source = '[GLC1] §1.2.2'
 
 [[node]]
