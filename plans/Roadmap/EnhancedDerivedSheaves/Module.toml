@@ -3,6 +3,6 @@ desc = 'The Vect_k-valued internal Hom of a k-linear category. Owner: the Tau Ce
 [[node]]
 id = 'GLCinLean.Infinity.internalHom'
 kind = 'definition'
-desc = 'The Vect_k-valued mapping object characterized by tensor-Hom adjunction. Provider: roadmap EnhancedDerivedSheaves, `adjointFunctorTheorem` applied to the tensor action, with `derivedInternalHom` for the comparison with the coefficient model. Upstream declarations used: `TauCeti.dgHomComplex` (`TauCeti.CategoryTheory.DG.Basic`).'
-deps = ['GLCinLean.Infinity.linearCategory', 'GLCinLean.Infinity.derivedVect', 'GLCinLean.Infinity.mappingSpaces', 'GLCinLean.Infinity.rightAdjoint']
+desc = 'The Vect_k-valued mapping object characterized by tensor-Hom adjunction. Provider: roadmap EnhancedDerivedSheaves, `adjointFunctorTheorem` applied to the tensor action, with `derivedInternalHom` for the comparison with the coefficient model. The adjoint functor theorem is for a functor between two presentable categories ([LurieHTT] Corollary 5.5.2.9). Here it is applied to the functor from Vect_k that tensors with an object, so the construction uses that Vect_k is presentable (Infinity.derivedVect_isCompactlyGenerated). Upstream declarations used: `TauCeti.dgHomComplex` (`TauCeti.CategoryTheory.DG.Basic`).'
+deps = ['GLCinLean.Infinity.linearCategory', 'GLCinLean.Infinity.derivedVect', 'GLCinLean.Infinity.mappingSpaces', 'GLCinLean.Infinity.rightAdjoint', 'GLCinLean.Infinity.derivedVect_isCompactlyGenerated']
 source = '[AGKRRV] §0.9.4'
