@@ -483,7 +483,7 @@ The counts follow the folders `plans/Roadmap/<area>/` and `plans-proof/Roadmap/<
 
 | Area | Statement | Proof only | Sections and scope |
 |---|---:|---:|---|
-| GeneralizedCohomology | 6 | 0 | G2.11 covers mapping spaces, presheaves, Kan extensions, monoidal localization and the foundations for linear functors. See the division with E5 below. |
+| GeneralizedCohomology | 7 | 0 | G2.11 covers mapping spaces, presheaves, the Ind-completion, Kan extensions, monoidal localization and the foundations for linear functors. See the division with E5 below. |
 | EnhancedDerivedSheaves | 35 | 0 | E0.4–E0.7 for stability and the dg nerve, E1.4 and E1.8 for derived operations and scheme QCoh, E2.8 for Zariski descent as a prerequisite, E3.2 for adjoints, E5 for operads, presentability, descent and animation. |
 | HermitianKTheoryOfPoincareCategories | 1 | 0 | §6.0 uses a t-structure on the triangulated homotopy category. |
 | AnalyticStacks | 3 | 0 | §0.6 for sheafification, §§1.1–1.2 for QCoh as a prerequisite over ℤ, §1.5 for the t-structure on the classifying stack of a flat affine group. The plan needs QCoh over a commutative base ring. |
@@ -502,7 +502,7 @@ The counts follow the folders `plans/Roadmap/<area>/` and `plans-proof/Roadmap/<
 | MixedHodgeModulesAndIrregularHodgeTheory | 0 | 4 | §§1.2–1.5 for constructible complexes, perverse sheaves and regular Riemann–Hilbert on smooth complex varieties. |
 | AffineLieAlgebras | 0 | 1 | A2.2 for the critical level of a simple Lie algebra. |
 | RefinedTraceMethods | 1 | 0 | §4.1 for the dual of a module category over a rigid base, from its dual over the base. Restriction of scalars, from the rigid base down, is a prerequisite of the symmetric monoidal structure of `Catdual_E` in §4.1 and of the two targets of §7.3 on smooth and proper categories. The roadmap works over spectra; the plan uses the base Vect_k. |
-| **Total** | **85** | **19** | |
+| **Total** | **86** | **19** | |
 
 ### Limits of existing providers
 
