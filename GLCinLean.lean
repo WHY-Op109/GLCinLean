@@ -117,6 +117,20 @@ instead.
   D-modules on X^I.
   - Problem: there is no proof. Dualizability follows from Lemma 6.18.1; the pairing and its
     perfectness do not.
+* [RaskinCPSI] §6.33 with Remark 6.33.2, a missing proof: the chiral Hecke algebra of
+  [GaitsgoryDeJong] Appendix B defines objects of the categories Rep(Ǧ)_{X^I} ⊗ Sph_{G,X^I}, the
+  tensor products over the D-modules on X^I, and this construction uses only data of abelian
+  categories.
+  - Problem: [GaitsgoryDeJong] Appendix B gives perverse sheaves on the Grassmannians over the
+    powers and the symmetric powers of the curve, with actions of products of copies of the dual
+    group over the loci where the points are disjoint (§7.9). The target here is a tensor product
+    of DG categories. The source does not say how these data give an object of it, with the
+    coherences that such an object needs.
+  - Repair: planned in `GLCinLean.Satake.chiralHeckeAlgebra`
+    (`plans/GLCinLean/GeometricLanglands/Satake/ChiralHecke.toml`). By Lemmas 6.18.1 and 6.23.2
+    the target is a limit of categories whose transition functors are t-exact, and an object of the
+    heart of such a limit is given by objects and isomorphisms of abelian categories with a cocycle
+    condition.
 * [RaskinCPSII] Lemma 9.8.1 and Appendix A.5, Step 2, a missing proof: Lemma 9.8.1 for a general
   curve reduces to the case of the affine line.
   - Problem: the reduction is one sentence, which invokes étale descent for sheaves of categories.
@@ -297,6 +311,24 @@ instead.
     for the full claim (`plans/GLCinLean/Counterexamples/GLys.toml`).
   - Repair: the condition that [GLC2] §§B.3.2 and B.4.1 state; planned as (3) of
     `GLCinLean.LoopGroups.RanLoopGroup` (`plans/GLCinLean/AlgebraicGeometry/LoopGroups/Ran.toml`).
+* [GLC2] Remark 1.1.4 with its footnote, a missing proof: the square root of the determinant line
+  bundle on the affine Grassmannian over the Ran space that a square root of ω_X gives is a
+  ℤ/2-graded factorization line bundle, with the grading ⟨λ, 2ρ̌⟩ mod 2 on the component of λ.
+  [GLys] Remark 5.2.3 states the same.
+  - Problem: both remarks refer to [BDHitchin] §4 and give no proof. For a semisimple group and the
+    complex numbers, [BDHitchin] §§4.2.1, 4.2.10, 4.3.1 and 4.4.1 give the graded line bundle on
+    Bun_G with an isomorphism (209) of its square with the normalized determinant; its pullback is
+    the square root on the Grassmannian over every power of the curve. For a finite set of fixed
+    points, §§4.3.2, 4.3.6, 4.4.7 and 4.6.10–4.6.12 give its equivariance for the arcs, its
+    multiplicative structure and the sign rule for two different points, and §4.3.15 with formula
+    (202) gives its fibre by a module over a Clifford algebra. The remainder has no proof in these
+    sections: the comparison of the square with the determinant line bundle as an equivariant and as
+    a multiplicative line bundle, also at a fixed point; the equivariance, the multiplicative
+    structure and the factorization isomorphisms with their associativity as the points move; and a
+    connected reductive group over a general algebraically closed field of characteristic 0.
+  - Repair: this project constructs the square root with these structures; planned in
+    `GLCinLean.Satake.criticalDeterminantGerbe`
+    (`plans/GLCinLean/GeometricLanglands/Satake/Twisting.toml`).
 * [GLC1] §1.2.2, a misprint: the display (1.2) prints the spectral localization functor as
   Loc_Ǧ^spec : Rep(Ǧ) → QCoh(LS_Ǧ).
   - Problem: the next paragraph says that its source Rep(Ǧ)_Ran is compactly generated, Theorem
@@ -402,6 +434,11 @@ instead.
   localization and the FLE*, `arXiv:2405.03648v3`.
 * [GLC1] D. Gaitsgory and S. Raskin, *Proof of the geometric Langlands conjecture I: construction
   of the functor*, `arXiv:2405.03599v3`.
+* [GaitsgoryDeJong] D. Gaitsgory, *On de Jong's conjecture*, `arXiv:math/0402184v4`.
+* [BDHitchin] A. Beilinson and V. Drinfeld, *Quantization of Hitchin's integrable system and Hecke
+  eigensheaves*, authors' preprint,
+  https://www.math.uchicago.edu/~drinfeld/langlands/QuantizationHitchin.pdf, retrieved on
+  9 November 2026.
 * [GaitsgoryOutline] D. Gaitsgory, *Outline of the proof of the geometric Langlands conjecture
   for GL(2)*, `arXiv:1302.2506v3`.
 * [GRQCoh] D. Gaitsgory and N. Rozenblyum, *A Study in Derived Algebraic Geometry, Chapter I.3:
