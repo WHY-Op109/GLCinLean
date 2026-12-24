@@ -1,4 +1,4 @@
-desc = 'D-modules over ℂ: coherent, holonomic, regular holonomic, monodromic and ULA objects and ULA module categories on the affine line, and a category of D-modules that is not compactly generated, on the affine line with infinitely many origins.'
+desc = 'D-modules over ℂ: coherent, holonomic, monodromic and ULA objects and ULA module categories on the affine line, and a category of D-modules that is not compactly generated, on the affine line with infinitely many origins.'
 
 [[node]]
 id = 'GLCinLean.Examples.isHolonomic_structureSheaf_affineLine'
@@ -13,20 +13,6 @@ kind = 'theorem'
 desc = 'On the affine line 𝔸¹ over ℂ, the object of the heart of the right crystals that DModules.rightCrystals_equiv_dModules attaches to the left D-module D_{𝔸¹} (the Weyl algebra ℂ⟨x, ∂⟩ as a module over itself, DModules.differentialOperators) is not holonomic (¬ DModules.IsHolonomic): its characteristic variety is all of T*𝔸¹, of dimension 2 > 1. It is coherent (Examples.mem_coherent_differentialOperators_affineLine), which is not part of this theorem; together they show that holonomic is not read as coherent. Provider: here.'
 deps = ['GLCinLean.DModules.IsHolonomic', 'GLCinLean.DModules.rightCrystals_equiv_dModules', 'GLCinLean.DModules.holonomicDModule', 'GLCinLean.DModules.differentialOperators']
 source = '[GLC1] §1.3.7; [CompactGeneration] §3.3'
-
-[[node]]
-id = 'GLCinLean.Examples.isRegularHolonomic_structureSheaf_affineLine'
-kind = 'theorem'
-desc = 'On the affine line 𝔸¹ over ℂ, the holonomic object of Examples.isHolonomic_structureSheaf_affineLine, attached to the left D-module O_{𝔸¹}, is regular holonomic (DModules.IsRegularHolonomic): O_{𝔸¹} with the trivial connection is regular at infinity (DModules.regularHolonomicDModule). The curve is not proper, so regularity at infinity is a real condition. Provider: here.'
-deps = ['GLCinLean.DModules.IsRegularHolonomic', 'GLCinLean.DModules.regularHolonomicDModule', 'GLCinLean.Examples.isHolonomic_structureSheaf_affineLine']
-source = '[HottaTakeuchiTanisaki] Definition 6.1.1'
-
-[[node]]
-id = 'GLCinLean.Examples.not_isRegularHolonomic_exponential'
-kind = 'theorem'
-desc = 'The exponential D-module exp on 𝔾ₐ = 𝔸¹ over ℂ (DModules.exponential, normalized in (Dmod(𝔾ₐ)^♥)[−1]) is holonomic and not regular holonomic (¬ DModules.IsRegularHolonomic). Its only nonzero cohomology object corresponds to the left module D/D(∂ − 1), the connection on O with the solution eˣ, which has an irregular singularity at infinity (DModules.regularHolonomicDModule). It is the object of the vacuum Poincaré object, so the statement uses an irregular object and does not depend on regularity. Provider: here.'
-deps = ['GLCinLean.DModules.IsRegularHolonomic', 'GLCinLean.DModules.exponential', 'GLCinLean.DModules.regularHolonomicDModule']
-source = '[HottaTakeuchiTanisaki] Definition 6.1.1; [GLC1] §1.3.7'
 
 [[node]]
 id = 'GLCinLean.Examples.isULA_dualizing_affineLine'

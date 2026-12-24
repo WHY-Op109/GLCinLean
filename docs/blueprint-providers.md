@@ -491,6 +491,7 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 
 ### TauCeti.RingTheory
 
+- `IsRegular.glueingPair_adicCompletion` (`TauCeti.RingTheory.AdicCompletion.Fracture`)
 - `TauCeti.LaurentSeries.boundedLatticeQuotient`, `TauCeti.ProjectiveLattice.IsBounded`, `TauCeti.ProjectiveLattice.boundedEquiv`, `TauCeti.ProjectiveLattice.exists_isBounded` (`TauCeti.RingTheory.AffineGrassmannian.Lattice.Bounded`)
 - `TauCeti.ProjectiveLattice.jetAction` (`TauCeti.RingTheory.AffineGrassmannian.Lattice.JetAction`)
 - `TauCeti.mul_le_ringChooseFilteredSpan`, `TauCeti.ringChoose_sum_zsmul_add_intCast_mem_ringChooseFilteredSpan` (`TauCeti.RingTheory.Binomial.FilteredSpan`)
@@ -500,6 +501,9 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `TauCeti.HahnModule.latticeQuotientInclusion`, `TauCeti.HahnModule.latticeQuotientProjection` (`TauCeti.RingTheory.LaurentSeries.Module.CoefficientWindow`)
 - `TauCeti.LaurentSeries.rescale` (`TauCeti.RingTheory.LaurentSeries.Rescale`)
 - `TauCeti.LaurentSeries.substAlgEquiv` (`TauCeti.RingTheory.LaurentSeries.Substitution.Coordinate`)
+- `TauCeti.GlueingPair.finite_sections`, `TauCeti.GlueingPair.isIso_compareHom`, `TauCeti.GlueingPair.projective_sections` (`TauCeti.RingTheory.Patching.BeauvilleLaszlo`)
+- `TauCeti.ExactSquare.canHomEquiv` (`TauCeti.RingTheory.Patching.Data`)
+- `TauCeti.ExactSquare.isGlueable_iff_bijective_canUnit` (`TauCeti.RingTheory.Patching.Glueable`)
 - `TauCeti.FormalCoordinate` (`TauCeti.RingTheory.PowerSeries.Coordinate.Basic`)
 - `FormalCoordinate.Jet`, `FormalCoordinate.jetLimitEquiv` (`TauCeti.RingTheory.PowerSeries.Coordinate.Jet`)
 - `TauCeti.Algebra.WeilRestriction` (`TauCeti.RingTheory.WeilRestriction.Basic`)
@@ -529,14 +533,14 @@ The counts follow the folders `plans/Roadmap/<area>/` and `plans-proof/Roadmap/<
 | ReductiveGroupsPartII | 5 | 2 | RG2.5.1 for the dual based root datum, the dual group, the changes of pinning and the torsor of the pinnings with a fixed torus and Borel subgroup, on which the points of the torus act; the plan uses no adjoint torus. For coweight parity use the lattice results in RG2.1.5 and RG2.5.1 and compare GeometricSatakeAndFusion §3.3. The identification in the dual centre still needs checking. The proof uses z-extensions. |
 | MotivesAndAlgebraicCycles | 1 | 0 | §6.3 for the maps of the neutral Tannakian reconstruction over a field. The reconstruction of §§6.1–6.2 is at the pin, in the modules `TauCeti.CategoryTheory.Tannaka.Reconstruction.Coalgebra`, `TauCeti.CategoryTheory.Tannaka.Reconstruction.Equivalence`, `TauCeti.CategoryTheory.Tannaka.Reconstruction.Bialgebra`, `TauCeti.CategoryTheory.Tannaka.Reconstruction.HopfAlgebra` and `TauCeti.CategoryTheory.Tannaka.Reconstruction.Points`, and is no node. The finite type and connectedness criteria of §6.3 are at the pin, in the modules `TauCeti.CategoryTheory.Tannaka.Reconstruction.FiniteType` and `TauCeti.CategoryTheory.Tannaka.Reconstruction.Connected`, and are no nodes. |
 | FormalConnectionsOpers | 1 | 0 | F3.1–F3.2 for formal loops, arcs, congruence subgroups, presentations and descent. |
-| SheafTheoreticSmithTheory | 5 | 3 | §§3.0 and 6.2 for the local loop Grassmannian, Schubert strata, convolution and semi-infinite orbits. The proof uses affine flags, Demazure resolutions and Iwahori–Weyl length. |
+| SheafTheoreticSmithTheory | 6 | 3 | §§3.0 and 6.2 for the local loop Grassmannian, Schubert strata, convolution, the Beilinson–Drinfeld Grassmannians over the powers of the affine line and semi-infinite orbits. The proof uses affine flags, Demazure resolutions and Iwahori–Weyl length. |
 | ComplexComparisonPartII | 1 | 0 | C5.1 owns ordinary algebraic differential operators, principal parts and localization. |
-| SpringerResolutionAndCharacteristicCycles | 7 | 0 | Layers 8–9 cover ordinary left D-modules and bounded derived operations on smooth separated finite type schemes of pure dimension over a field of characteristic zero. |
+| SpringerResolutionAndCharacteristicCycles | 4 | 3 | Layers 8–9 cover ordinary left D-modules and bounded derived operations on smooth separated finite type schemes of pure dimension over a field of characteristic zero. The proof uses §9.7 on regular holonomic modules, with their stability. |
 | EtaleDualityAndPerverseSheaves | 1 | 1 | §5.5 for semisimple objects in an abelian category. The proof uses §5.10 on the complex decomposition theorem. |
 | MixedHodgeModulesAndIrregularHodgeTheory | 0 | 4 | §§1.2–1.5 for constructible complexes, perverse sheaves and regular Riemann–Hilbert on smooth complex varieties. |
 | AffineLieAlgebras | 0 | 1 | A2.2 for the critical level of a simple Lie algebra. |
 | RefinedTraceMethods | 1 | 0 | §4.1 for the dual of a module category over a rigid base, from its dual over the base. Restriction of scalars, from the rigid base down, is a prerequisite of the symmetric monoidal structure of `Catdual_E` in §4.1 and of the two targets of §7.3 on smooth and proper categories. The roadmap works over spectra; the plan uses the base Vect_k. |
-| **Total** | **86** | **19** | |
+| **Total** | **84** | **22** | |
 
 ### Limits of existing providers
 
@@ -566,7 +570,8 @@ The counts follow the folders `plans/Roadmap/<area>/` and `plans-proof/Roadmap/<
 
 - PadicMeasuresIwasawaAlgebras §5.1 and AlgebraicVectorBundles Layer 3 supply determinant lines and exterior powers. DerivedModuleAlgebra supplies algebraic inputs to the derived nodes.
 - SchubertGeometry and FlagVarieties supply root coordinates and homogeneous spaces. ReductiveGroups Layer 3A.5f supplies the complex orbit maps with local sections used in the constructible comparison.
-- AInfCohomology §AI.2.1 and RelativeFarguesFontaine §6.5 give the linear patching input to `Hecke.loopGroupAction`. The passage to G-bundles and gluing over the opens of the curve stay here.
+- EtaleDualityAndPerverseSheaves §§2.2–2.3 state the gluing of t-structures along a recollement (`gluingTStructures`) and the intermediate extension in a recollement, for pretriangulated categories. `DModules.holonomic_isLE_iff_forall_starPullback_isLE` and `DModules.intermediateExtension` take them when they are at the pin, and do not wait for them; the recollement of the holonomic complexes is written here.
+- The linear patching input to `Hecke.loopGroupAction` is in Tau Ceti at the pin (`TauCeti.RingTheory.Patching.BeauvilleLaszlo`). The passage to G-bundles and gluing over the opens of the curve stay here.
 
 ## Open roadmap pull requests that would own plan nodes
 
