@@ -509,7 +509,12 @@ new, unmet = d.assign(many, ["A"] * 20, set())
 assert sum(on for _, _, on in new) == d.AUTHOR_LIMIT and len(unmet) == 20 - d.AUTHOR_LIMIT
 # The jobs with the longest chains come first.
 text = ("## A\n- [~] `one` — t. (needs: none; in flight: #7)\n- [ ] `two` — t. (needs: `one`)\n## B\n- [ ] `free` — t. (needs: none)\n")
+d.NEW_TARGETS = True
 assert d.jobs(text, {"8": "C", "7": "A"}) == ["A", "B", "C"], d.jobs(text, {"8": "C", "7": "A"})
+# Without new targets only repairs count.
+d.NEW_TARGETS = False
+assert d.jobs(text, {"8": "C", "7": "A"}) == ["A", "C"], d.jobs(text, {"8": "C", "7": "A"})
+d.NEW_TARGETS = True
 def pr(labels, head, board, approved=False):
     return {"labels": {"nodes": [{"name": l} for l in labels + ["roadmap/A"]]}, "commits": {"nodes": [{"commit": {"committedDate": head}}]},
             "comments": {"nodes": [{"updatedAt": board, "body": "<!--tauceti-scoreboard-->\n## AI review — " + ("approved" if approved else "changes requested")}]}}
@@ -556,6 +561,10 @@ spec = importlib.util.spec_from_file_location("deploy", "tools/deploy-worker-tar
 d = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(d)
 os.environ["AGENT_LOGIN_DIR"] = "agents"
+d.NEW_TARGETS = False
+for on in (True, False):
+    e = d.author_entry("author-a", "A", on, "t", d.AGENT, "/h")
+    assert tomllib.loads(e)["only"] == ["rebase", "fix-ci", "fix"]
 d.WIDE_BUILDS, d.WIDE_THREADS = {"author-wide"}, "2"
 for d.AGENT in ("claude", "codex"):
     old = f'id = "{d.host_id("repair")}"\nenabled = true\nenv = {{ OLD = "1" }}\n'

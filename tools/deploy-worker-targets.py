@@ -38,7 +38,7 @@ host changes.
 
 With `--assign` the script works out which author workers are on and in which area, rewrites
 `workers.tsv` and prints each change; nothing on the host changes. A job is an open repair of a pull
-request of ours (`open_repairs`) or a target that can start. Each area gets as many authors as it has
+request of ours (`open_repairs`) or, with `NEW_TARGETS`, a target that can start. Each area gets as many authors as it has
 jobs, the jobs with the longest chains first (`chains`), at most `AUTHOR_LIMIT` in all. An author that is
 in a round keeps its area. Read the changes, and then run the script without an option.
 
@@ -65,6 +65,9 @@ REMOTE_DIR = "$HOME/.config/tauceti"
 TAUCETI = "$HOME/.local/bin/tauceti"
 GITHUB_ACCOUNT = "WHY-Op109"
 ID_PREFIX = "why-op109-"
+# Whether the authors start new targets. With `False` they only finish our open pull requests
+# ("Workers" in STATUS.md), and `--assign` counts only repairs.
+NEW_TARGETS = False
 AGENT = "claude"
 CLAUDE_MODEL = "claude-opus-5-6"
 CLAUDE_EFFORT = "high"
@@ -136,7 +139,7 @@ def author_entry(worker, area, enabled, targets_path, agent, home):
         f'id = "{host_id(worker)}"',
         f'github_account = "{GITHUB_ACCOUNT}"',
         f"enabled = {'true' if enabled else 'false'}",
-        'only = ["rebase", "fix-ci", "fix", "roadmap"]',
+        "only = " + json.dumps(["rebase", "fix-ci", "fix"] + ["roadmap"] * NEW_TARGETS),
         "auto_refresh = true",
         f'roadmap_only = "{"" if area == "*" else area}"',
         f"roadmap_targets = {json.dumps(targets_path)}",
@@ -287,7 +290,7 @@ def jobs(text, repairs):
     rank = {slug: total for total, _, slug, _, _ in chains(text)}
     flying = {n: slug for slug, n in re.findall(r"(?m)^- \[~\] `([^`]+)`.*in flight: #(\d+)", text)}
     found = [(rank.get(flying.get(n), 0), area) for n, area in repairs.items()]
-    found += [(total, area) for total, _, _, area, state in chains(text) if state == " "]
+    found += [(total, area) for total, _, _, area, state in chains(text) if state == " " and NEW_TARGETS]
     return [area for _, area in sorted(found, key=lambda j: -j[0])]
 
 
