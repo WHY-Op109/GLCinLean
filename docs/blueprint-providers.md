@@ -530,14 +530,14 @@ The counts follow the folders `plans/Roadmap/<area>/` and `plans-proof/Roadmap/<
 | ReductiveGroupsPartII | 5 | 2 | RG2.5.1 for the dual based root datum, the dual group, the changes of pinning and the torsor of the pinnings with a fixed torus and Borel subgroup, on which the points of the torus act; the plan uses no adjoint torus. For coweight parity use the lattice results in RG2.1.5 and RG2.5.1 and compare GeometricSatakeAndFusion §3.3. The identification in the dual centre still needs checking. The proof uses z-extensions. |
 | MotivesAndAlgebraicCycles | 1 | 0 | §6.3 for the maps of the neutral Tannakian reconstruction over a field. The reconstruction of §§6.1–6.2 is at the pin, in the modules `TauCeti.CategoryTheory.Tannaka.Reconstruction.Coalgebra`, `TauCeti.CategoryTheory.Tannaka.Reconstruction.Equivalence`, `TauCeti.CategoryTheory.Tannaka.Reconstruction.Bialgebra`, `TauCeti.CategoryTheory.Tannaka.Reconstruction.HopfAlgebra` and `TauCeti.CategoryTheory.Tannaka.Reconstruction.Points`, and is no node. The finite type and connectedness criteria of §6.3 are at the pin, in the modules `TauCeti.CategoryTheory.Tannaka.Reconstruction.FiniteType` and `TauCeti.CategoryTheory.Tannaka.Reconstruction.Connected`, and are no nodes. |
 | FormalConnectionsOpers | 1 | 0 | F3.1–F3.2 for formal loops, arcs, congruence subgroups, presentations and descent. |
-| SheafTheoreticSmithTheory | 5 | 3 | §§3.0 and 6.2 for the local loop Grassmannian, Schubert strata, convolution and semi-infinite orbits. The proof uses affine flags, Demazure resolutions and Iwahori–Weyl length. |
+| SheafTheoreticSmithTheory | 6 | 3 | §§3.0 and 6.2 for the local loop Grassmannian, Schubert strata, convolution, the Beilinson–Drinfeld Grassmannians over the powers of the affine line and semi-infinite orbits. The proof uses affine flags, Demazure resolutions and Iwahori–Weyl length. |
 | ComplexComparisonPartII | 1 | 0 | C5.1 owns ordinary algebraic differential operators, principal parts and localization. |
 | SpringerResolutionAndCharacteristicCycles | 4 | 3 | Layers 8–9 cover ordinary left D-modules and bounded derived operations on smooth separated finite type schemes of pure dimension over a field of characteristic zero. The proof uses §9.7 on regular holonomic modules, with their stability. |
 | EtaleDualityAndPerverseSheaves | 1 | 1 | §5.5 for semisimple objects in an abelian category. The proof uses §5.10 on the complex decomposition theorem. |
 | MixedHodgeModulesAndIrregularHodgeTheory | 0 | 4 | §§1.2–1.5 for constructible complexes, perverse sheaves and regular Riemann–Hilbert on smooth complex varieties. |
 | AffineLieAlgebras | 0 | 1 | A2.2 for the critical level of a simple Lie algebra. |
 | RefinedTraceMethods | 1 | 0 | §4.1 for the dual of a module category over a rigid base, from its dual over the base. Restriction of scalars, from the rigid base down, is a prerequisite of the symmetric monoidal structure of `Catdual_E` in §4.1 and of the two targets of §7.3 on smooth and proper categories. The roadmap works over spectra; the plan uses the base Vect_k. |
-| **Total** | **83** | **22** | |
+| **Total** | **84** | **22** | |
 
 ### Limits of existing providers
 
