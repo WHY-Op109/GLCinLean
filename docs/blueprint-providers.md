@@ -514,12 +514,12 @@ The counts follow the folders `plans/Roadmap/<area>/` and `plans-proof/Roadmap/<
 | FormalConnectionsOpers | 1 | 0 | F3.1–F3.2 for formal loops, arcs, congruence subgroups, presentations and descent. |
 | SheafTheoreticSmithTheory | 5 | 3 | §§3.0 and 6.2 for the local loop Grassmannian, Schubert strata, convolution and semi-infinite orbits. The proof uses affine flags, Demazure resolutions and Iwahori–Weyl length. |
 | ComplexComparisonPartII | 1 | 0 | C5.1 owns ordinary algebraic differential operators, principal parts and localization. |
-| SpringerResolutionAndCharacteristicCycles | 7 | 0 | Layers 8–9 cover ordinary left D-modules and bounded derived operations on smooth separated finite type schemes of pure dimension over a field of characteristic zero. |
+| SpringerResolutionAndCharacteristicCycles | 4 | 3 | Layers 8–9 cover ordinary left D-modules and bounded derived operations on smooth separated finite type schemes of pure dimension over a field of characteristic zero. The proof uses §9.7 on regular holonomic modules, with their stability. |
 | EtaleDualityAndPerverseSheaves | 1 | 1 | §5.5 for semisimple objects in an abelian category. The proof uses §5.10 on the complex decomposition theorem. |
 | MixedHodgeModulesAndIrregularHodgeTheory | 0 | 4 | §§1.2–1.5 for constructible complexes, perverse sheaves and regular Riemann–Hilbert on smooth complex varieties. |
 | AffineLieAlgebras | 0 | 1 | A2.2 for the critical level of a simple Lie algebra. |
 | RefinedTraceMethods | 1 | 0 | §4.1 for the dual of a module category over a rigid base, from its dual over the base. Restriction of scalars, from the rigid base down, is a prerequisite of the symmetric monoidal structure of `Catdual_E` in §4.1 and of the two targets of §7.3 on smooth and proper categories. The roadmap works over spectra; the plan uses the base Vect_k. |
-| **Total** | **86** | **19** | |
+| **Total** | **83** | **22** | |
 
 ### Limits of existing providers
 
@@ -549,6 +549,7 @@ The counts follow the folders `plans/Roadmap/<area>/` and `plans-proof/Roadmap/<
 
 - PadicMeasuresIwasawaAlgebras §5.1 and AlgebraicVectorBundles Layer 3 supply determinant lines and exterior powers. DerivedModuleAlgebra supplies algebraic inputs to the derived nodes.
 - SchubertGeometry and FlagVarieties supply root coordinates and homogeneous spaces. ReductiveGroups Layer 3A.5f supplies the complex orbit maps with local sections used in the constructible comparison.
+- EtaleDualityAndPerverseSheaves §§2.2–2.3 state the gluing of t-structures along a recollement (`gluingTStructures`) and the intermediate extension in a recollement, for pretriangulated categories. `DModules.holonomic_isLE_iff_forall_starPullback_isLE` and `DModules.intermediateExtension` take them when they are at the pin, and do not wait for them; the recollement of the holonomic complexes is written here.
 - AInfCohomology §AI.2.1 and RelativeFarguesFontaine §6.5 give the linear patching input to `Hecke.loopGroupAction`. The passage to G-bundles and gluing over the opens of the curve stay here.
 
 ## Open roadmap pull requests that would own plan nodes
