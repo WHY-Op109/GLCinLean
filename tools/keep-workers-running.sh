@@ -160,7 +160,7 @@ except Exception:
 
 # A process of the Worker waits for its children or for the network and uses little CPU time. One
 # that has used CPU time for nearly all of its life is in a loop without a pause and holds its
-# round until the round limit of six hours. End each process of the Worker that has used at least
+# round until the time limit of a round. End each process of the Worker that has used at least
 # 15 minutes of CPU time and at least 90 % of its age; the worker then starts its next round.
 end_spinning_worker_process() {
   local pid age cpu args
