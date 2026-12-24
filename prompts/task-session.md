@@ -65,7 +65,6 @@ Record in "Handoff" of `STATUS.md` which week is used up, when it resets, what w
 
 ## On Codex
 
-The workflow is the same as on Claude Code. These points of the tools differ:
 - **When to wait.** Work is ready when "Handoff" in `STATUS.md` names it, when an event names it, when an audit or a change of the plan is due ("The cycle"), or when the tracker has a module to write in this repository. Do all ready work first, with the searches and checks that it needs. Then wait: for a running subagent, or otherwise for the monitor's next event. Do not search for new work. An entry under "Open items" is not ready work by itself.
 - The subagents are those of `.codex/agents/`. Start each with `fork_turns = "none"`: otherwise it gets the session's history, and a checker or a blind reader that has it is not independent. For the next round with the planner, send the second checker's report to the same planner with `followup_task`.
 - Before a writer or the planner starts, the session creates its worktree (`git worktree add .claude/worktrees/<name> -b <branch> main`) and names the path in the brief.
