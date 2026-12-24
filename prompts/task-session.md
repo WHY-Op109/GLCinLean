@@ -45,7 +45,7 @@ This table is the one place that says which model and effort each role has. The 
 | Checker | `opus`, xhigh | `gpt-6.3-astra`, xhigh | Checks one commit, branch or error report with `prompts/task-check.md`. |
 | Blind reader | `opus`, high | `gpt-6.2-sol`, high | Gives the blind reading that the session passes to the checker (`prompts/task-check.md`). |
 | Searcher | `opus`, max | `gpt-6.2-sol`, max | Searches Mathlib and Tau Ceti deeply, so that nothing they have is written again, and does other tasks with a clear scope. |
-| Second checker | `gpt-6.3-astra`, max | `claude-opus-5-6`, max | Reviews the changes that `prompts/task-check.md` names. For a plan, it writes its own draft, and reviews the combined plan. It runs on the provider that the session does not run on; it changes no file (`prompts/task-check.md`, `prompts/task-change.md`). |
+| Second checker | `gpt-6.3-astra`, xhigh | `claude-opus-5-6`, xhigh | Reviews the changes that `prompts/task-check.md` names. For a plan, it writes its own draft, and reviews the combined plan. It runs on the provider that the session does not run on; it changes no file (`prompts/task-check.md`, `prompts/task-change.md`). |
 | Author workers | `claude-opus-5-6`, high | `gpt-6.2-sol`, high | The author workers and `repair` of `docs/worker-targets/README.md`. They write the roadmap targets as Tau Ceti pull requests and repair them. "Quota" there says whether they run Claude or Codex; it does not depend on the session. |
 | Monitor | no model | no model | `tools/monitor.sh`. It wakes the session, which starts it again before it waits. |
 
