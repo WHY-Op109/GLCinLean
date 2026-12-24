@@ -1,0 +1,15 @@
+desc = 'D-modules over ℂ: a regular holonomic object and a holonomic object that is not regular, on the affine line.'
+
+[[node]]
+id = 'GLCinLean.Examples.isRegularHolonomic_structureSheaf_affineLine'
+kind = 'theorem'
+desc = 'On the affine line 𝔸¹ over ℂ, the holonomic object of Examples.isHolonomic_structureSheaf_affineLine, attached to the left D-module O_{𝔸¹}, is regular holonomic (DModules.IsRegularHolonomic): O_{𝔸¹} with the trivial connection is regular at infinity (DModules.regularHolonomicDModule). The curve is not proper, so regularity at infinity is a real condition. Provider: here.'
+deps = ['GLCinLean.DModules.IsRegularHolonomic', 'GLCinLean.DModules.regularHolonomicDModule', 'GLCinLean.Examples.isHolonomic_structureSheaf_affineLine']
+source = '[HottaTakeuchiTanisaki] Definition 6.1.1'
+
+[[node]]
+id = 'GLCinLean.Examples.not_isRegularHolonomic_exponential'
+kind = 'theorem'
+desc = 'The exponential D-module exp on 𝔾ₐ = 𝔸¹ over ℂ (DModules.exponential, normalized in (Dmod(𝔾ₐ)^♥)[−1]) is holonomic and not regular holonomic (¬ DModules.IsRegularHolonomic). Its only nonzero cohomology object corresponds to the left module D/D(∂ − 1), the connection on O with the solution eˣ, which has an irregular singularity at infinity (DModules.regularHolonomicDModule). It is the object of the vacuum Poincaré object, so the statement uses an irregular object and does not depend on regularity. Provider: here.'
+deps = ['GLCinLean.DModules.IsRegularHolonomic', 'GLCinLean.DModules.exponential', 'GLCinLean.DModules.regularHolonomicDModule']
+source = '[HottaTakeuchiTanisaki] Definition 6.1.1; [GLC1] §1.3.7'
