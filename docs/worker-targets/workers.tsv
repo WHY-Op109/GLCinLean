@@ -6,10 +6,10 @@ author-infinity3	SchemeAndStackFoundations	on
 author-torsors	GeneralizedCohomology	on
 author-moduli2	ReductiveGroups	off
 author-tannaka2	GeneralizedCohomology	on
-author-groups	ComplexComparisonPartII	on
-author-kostant	ReductiveGroups	on
-author-smith5	GeneralizedCohomology	on
+author-groups	AlgebraicModuliForArithmeticGeometry	on
+author-kostant	ReductiveGroups	off
+author-smith5	MotivesAndAlgebraicCycles	on
 author-tannaka3	EnhancedDerivedSheaves	on
-author-tannaka4	GeneralizedCohomology	off
+author-tannaka4	SchemeAndStackFoundations	on
 author-groups2	EnhancedDerivedSheaves	on
 author-cohom8	EnhancedDerivedSheaves	off
