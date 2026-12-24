@@ -265,7 +265,7 @@ instead.
     family of linear maps on all the stages.
   - **Repair.** Take λ in Hom_k(B, R). The tensor endomorphisms correspond to the k-algebra
     maps B → R, as in the next display. Rigidity makes them automorphisms, as required by
-    clause (4) of `GLCinLean.Tannaka.neutralReconstruction`.
+    `CategoryTheory.Functor.reconstructionPointsFunctorIso`.
 * [DeligneMilne] Proposition 2.21(b), proof on page 26, has a misprint in the restriction map.
   For X′ in Rep_k(G′), the source is printed as End(ω|⟨ω^f(X)⟩).
   - **Problem.** X is unbound. The functor ω^f sends the subquotients of finite direct sums of

@@ -7,7 +7,7 @@ Read on 2026-12-21. The last full comparison with the plan covers the audited re
 | Source | Revision |
 |---|---|
 | Mathlib, Lean `v4.38.0-rc2` | `3b556f815b813d7d43e156c4ffc2c07abb413ce0` |
-| Tau Ceti, pinned | `a89e8dee919c3d813e559c1cd243b57ec80cfd5d` |
+| Tau Ceti, pinned | `ab545a05a8f149e6a5c012f878b38163c490dc31` |
 | Tau Ceti, last full audit | `234714a1a489a8e5fb9e014c0882eb7973da31ee` |
 | Tau Ceti main, declaration scan | `0325f1d96e0a2e63a9b1b5d55c3a775363d3398a` |
 | TauCetiRoadmap main, last compared | `8c9484b1fba15fad1f1d86c9c107200621e78e59` |
@@ -99,7 +99,7 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `TauCeti.DynkinType.ChevalleyDatum.simpleRootCoordinate` (`TauCeti.Algebra.AlgebraicGroup.Chevalley.Positive.SimpleCoordinates`)
 - `TauCeti.DynkinType.ChevalleyDatum.isClosedImmersion_rootProduct_of_degree` (`TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.Product.ClosedImmersion`)
 - `TauCeti.GrpObj.Action.coordinateHopfAlgebra` (`TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.SemidirectProduct`)
-- `TauCeti.HopfAlgebra.congruenceSubgroup` (`TauCeti.Algebra.AlgebraicGroup.CongruenceSubgroup.Basic`)
+- `TauCeti.HopfAlgebra.congruenceSubgroup`, `TauCeti.HopfAlgebra.congruenceSubgroup_le_comap_mapDomain` (`TauCeti.Algebra.AlgebraicGroup.CongruenceSubgroup.Basic`)
 - `TauCeti.HopfAlgebra.congruenceQuotientEquiv` (`TauCeti.Algebra.AlgebraicGroup.CongruenceSubgroup.Quotient`)
 - `TauCeti.geometricallyConnectedCommHopfAlgProperty.of_connectedSpace` (`TauCeti.Algebra.AlgebraicGroup.Connected.BaseChange`)
 - `TauCeti.geometricallyConnectedCommHopfAlgProperty` (`TauCeti.Algebra.AlgebraicGroup.Connected.CommHopfAlgCat`)
@@ -112,6 +112,8 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `TauCeti.GeneralLinear.standardPinning` (`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Pinning.Basic`)
 - `TauCeti.HopfAlgebra.loopGroup` (`TauCeti.Algebra.AlgebraicGroup.LoopGroup.Basic`)
 - `TauCeti.HopfAlgebra.loopSemidirectProduct`, `TauCeti.HopfAlgebra.positiveLoopSemidirectProduct` (`TauCeti.Algebra.AlgebraicGroup.LoopGroup.CoordinateAction.SemidirectProduct`)
+- `TauCeti.AdditiveGroup.mem_poleBoundedLoops_ι_sq_iff`, `TauCeti.AdditiveGroup.not_isReduced_poleBoundedAlgebra_ι_sq`, `TauCeti.AdditiveGroup.poleBoundedLoopsEquivLattice` (`TauCeti.Algebra.AlgebraicGroup.LoopGroup.PoleBounded.AdditiveGroup`)
+- `TauCeti.HopfAlgebra.exists_isClosedImmersion_comp_poleBoundedSchemeToLoop`, `TauCeti.HopfAlgebra.isClosedImmersion_poleBoundedScheme_map_left`, `TauCeti.HopfAlgebra.poleBoundedCoconeIsColimit` (`TauCeti.Algebra.AlgebraicGroup.LoopGroup.PoleBounded.IndAffine`)
 - `TauCeti.HopfAlgebra.positiveLoopPreimage` (`TauCeti.Algebra.AlgebraicGroup.LoopGroup.Preimage`)
 - `TauCeti.Pinning`, `TauCeti.Pinning.rootVector`, `TauCeti.SplitMaximalTorus.IsPositiveRoot`, `TauCeti.SplitMaximalTorus.IsSimpleRoot` (`TauCeti.Algebra.AlgebraicGroup.Pinning.Basic`)
 - `TauCeti.Pinning.comapOfIso` (`TauCeti.Algebra.AlgebraicGroup.Pinning.Isomorphism`)
@@ -164,7 +166,7 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `TauCeti.derivedModuleCatPreadditiveCoyonedaRingIso` (`TauCeti.Algebra.Homology.ModuleCat.DerivedCategory.Generator`)
 - `TauCeti.DerivedDeRham.IsPerfect` (`TauCeti.Algebra.Homology.ModuleCat.Perfect.Basic`)
 - `HomologicalComplex.isIso_homologyKunneth_of_isSplitMono_of_isSplitEpi` (`TauCeti.Algebra.Homology.Monoidal.Homology.Kunneth.Basic`)
-- `TauCeti.derivedTensor` (`TauCeti.Algebra.Homology.Monoidal.KFlat.LeftDerivedTensor`)
+- `TauCeti.derivedTensor` (`TauCeti.Algebra.Homology.Monoidal.KFlat.LeftDerivedTensor.Basic`)
 - `CategoryTheory.Functor.isIso_mapDerivedTensorComparison_of_exists_quasiIso_isKFlat_map`, `CategoryTheory.Functor.mapDerivedTensorComparison` (`TauCeti.Algebra.Homology.Monoidal.KFlat.MapDerivedTensor.Basic`)
 - `CategoryTheory.Functor.mapDerivedTensorIso`, `CategoryTheory.Functor.mapDerivedTensorIso_unique` (`TauCeti.Algebra.Homology.Monoidal.KFlat.MapDerivedTensor.Resolutions`)
 - `CategoryTheory.Functor.isKFlat_mapHomologicalComplex_obj_of_projectionFormula` (`TauCeti.Algebra.Homology.Monoidal.KFlat.ProjectionFormula`)
@@ -182,6 +184,7 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `TauCeti.CurrentAlgebra.IsSmooth` (`TauCeti.Algebra.Lie.Current.SmoothAction`)
 - `LieSubalgebra.lieChevalleyRestrictionIso` (`TauCeti.Algebra.Lie.HighestWeight.ChevalleyRestriction`)
 - `TauCeti.lieCartanRestriction` (`TauCeti.Algebra.Lie.Killing.CartanRestriction`)
+- `RootPairing.ChevalleyLieAlgebra.antipode_kostantFormBasis`, `RootPairing.ChevalleyLieAlgebra.comul_kostantFormBasis`, `RootPairing.ChevalleyLieAlgebra.counit_kostantFormBasis`, `RootPairing.ChevalleyLieAlgebra.exists_kostantFormBialgEquiv_realization`, `RootPairing.ChevalleyLieAlgebra.kostantFormSignEquiv` (`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Chevalley.Hopf`)
 - `RootPairing.ChevalleyLieAlgebra.dividedPower_root_mul_dividedPower_root_reflectionPerm` (`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Chevalley.OppositeRoot`)
 - `RootPairing.ChevalleyLieAlgebra.rankOneKostantBasis` (`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Chevalley.RankOne`)
 - `Module.Basis.pbwKostantLatticeCoalgebra` (`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.MixedBasis.Coalgebra`)
@@ -192,6 +195,8 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 ### TauCeti.AlgebraicGeometry
 
 - `TauCeti.AffineGrassmannian.iwahoriCosetFiberEquiv`, `TauCeti.AffineGrassmannian.iwahoriCosetPresheaf`, `TauCeti.AffineGrassmannian.positiveIwahoriCosetsIso` (`TauCeti.AlgebraicGeometry.AffineGrassmannian.IwahoriCoset`)
+- `CommHopfAlgCat.Hom.loopGrassmannianMap`, `TauCeti.HopfAlgebra.instMulActionLoopGrassmannian`, `TauCeti.HopfAlgebra.isPullback_loopGrassmannianProjection`, `TauCeti.HopfAlgebra.isTerminalLoopGrassmannianSelf`, `TauCeti.HopfAlgebra.loopGrassmannian`, `TauCeti.HopfAlgebra.loopGrassmannianBasePoint`, `TauCeti.HopfAlgebra.loopGrassmannianProjection`, `TauCeti.HopfAlgebra.loopGrassmannianProjection_app_eq_iff` (`TauCeti.AlgebraicGeometry.AffineGrassmannian.Quotient.Basic`)
+- `TauCeti.MultiplicativeGroup.loopGrassmannianProjection_app_ne_basePoint_of_one_add_single_neg_one`, `TauCeti.MultiplicativeGroup.loopGrassmannian_map_projection_app_eq_basePoint_of_map_eq_zero` (`TauCeti.AlgebraicGeometry.AffineGrassmannian.Quotient.MultiplicativeGroup`)
 - `TauCeti.AffineGrassmannian.grassmannianWindowTransition` (`TauCeti.AlgebraicGeometry.AffineGrassmannian.WindowTransition`)
 - `TauCeti.finiteTypeCommHopfAlgCatOpEquivFiniteTypeAffineGroupSchemeCat` (`TauCeti.AlgebraicGeometry.AffineGroupScheme.FiniteType`)
 - `TauCeti.ReductiveAffineGroupSchemeCat` (`TauCeti.AlgebraicGeometry.AffineGroupScheme.Reductive.Basic`)
@@ -217,11 +222,14 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `TauCeti.AlgebraicGeometry.InvertibleSheaf` (`TauCeti.AlgebraicGeometry.LineBundle.Basic`)
 - `TauCeti.AlgebraicGeometry.InvertibleSheaf.dual` (`TauCeti.AlgebraicGeometry.LineBundle.Dual`)
 - `AlgebraicGeometry.Scheme.Modules.frameSheafObjEquiv_smul` (`TauCeti.AlgebraicGeometry.LineBundle.FrameTorsor`)
+- `AlgebraicGeometry.Scheme.Modules.frameTorsorEquivalence` (`TauCeti.AlgebraicGeometry.LineBundle.FrameTorsor.Equivalence`)
+- `AlgebraicGeometry.Scheme.Modules.frameTorsorCompPowIso`, `AlgebraicGeometry.Scheme.Modules.frameTorsorPowIso` (`TauCeti.AlgebraicGeometry.LineBundle.FrameTorsor.Power`)
 - `TauCeti.AlgebraicGeometry.InvertibleSheaf.pullbackBraided`, `TauCeti.AlgebraicGeometry.InvertibleSheaf.pullbackTensorProductIso` (`TauCeti.AlgebraicGeometry.LineBundle.Functoriality`)
 - `TauCeti.AlgebraicGeometry.SheafOfModules.isMonoidal_isInvertible`, `tensorProductIsoTensor`, `trivialIsoTensorUnit` (`TauCeti.AlgebraicGeometry.LineBundle.Monoidal`)
 - `TauCeti.AlgebraicGeometry.picardGroupoid` (`TauCeti.AlgebraicGeometry.LineBundle.PicardGroupoid.Basic`)
 - `TauCeti.AlgebraicGeometry.projectiveLine.eulerDegree_twistingSheaf`, `TauCeti.AlgebraicGeometry.projectiveLine.nonempty_iso_twistingSheaf_iff` (`TauCeti.AlgebraicGeometry.LineBundle.ProjectiveLine.Basic`)
 - `InvertibleSheaf.pullbackDualIso` (`TauCeti.AlgebraicGeometry.LineBundle.Pullback.Dual`)
+- `TauCeti.AlgebraicGeometry.LineBundle.Root.abelianBanding` (`TauCeti.AlgebraicGeometry.LineBundle.Root.Banding`)
 - `TauCeti.AlgebraicGeometry.LineBundle.Root` (`TauCeti.AlgebraicGeometry.LineBundle.Root.Basic`)
 - `TauCeti.AlgebraicGeometry.LineBundle.Root.pullback` (`TauCeti.AlgebraicGeometry.LineBundle.Root.Pullback`)
 - `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProduct` (`TauCeti.AlgebraicGeometry.LineBundle.TensorProduct`)
@@ -260,10 +268,11 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `AlgebraicGeometry.Proj.twistingSheaf.tensorObjIso` (`TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.TensorProduct`)
 - `TauCeti.ComoduleAlgebra.AffineQuotient.projection` (`TauCeti.AlgebraicGeometry.Quotient.ComoduleAlgebra`)
 - `AlgebraicGeometry.Scheme.kummerSequence_shortExact` (`TauCeti.AlgebraicGeometry.Sites.Big.Kummer`)
-- `AlgebraicGeometry.Scheme.hasCofinalSmallCovers_etaleTopology`, `AlgebraicGeometry.Scheme.hasCofinalSmallCovers_fppfTopology` (`TauCeti.AlgebraicGeometry.Sites.Big.Sheafify`)
+- `AlgebraicGeometry.Scheme.hasCofinalSmallCovers_etaleTopology`, `AlgebraicGeometry.Scheme.hasCofinalSmallCovers_fppfTopology`, `AlgebraicGeometry.Scheme.hasCofinalSmallCovers_zariskiTopology` (`TauCeti.AlgebraicGeometry.Sites.Big.Sheafify`)
 - `CategoryTheory.Sheaf.IsFiniteLisse` (`TauCeti.AlgebraicGeometry.Sites.Etale.ModuleSheaf`)
 - `TauCeti.AlgebraicGeometry.SchPseudofunctor` (`TauCeti.AlgebraicGeometry.Stack.Basic`)
 - `TauCeti.AlgebraicGeometry.StackInGroupoids.limit` (`TauCeti.AlgebraicGeometry.Stack.Limit`)
+- `TauCeti.AlgebraicGeometry.IsRepresentableBySpaces.comp` (`TauCeti.AlgebraicGeometry.Stack.Representable.Comp`)
 - `TauCeti.AlgebraicGeometry.StackInGroupoids` (`TauCeti.AlgebraicGeometry.Stack.StackInGroupoids`)
 - `FiniteLocallyFreeSheaf.pullbackDualIso` (`TauCeti.AlgebraicGeometry.VectorBundle.Dual.Pullback`)
 
@@ -306,11 +315,14 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `SSet.LeftTensoredQuasicategory`, `SSet.leftTensoredQuasicategory_iff`, `SSet.LeftTensoredQuasicategory.monoidalQuasicategory_of_isPullback`, `SSet.LeftTensoredQuasicategory.algebraFiber`, `SSet.LeftTensoredQuasicategory.moduleFiber`, `SSet.LeftTensoredQuasicategory.algebraFiberIsoOfIsPullback` (`TauCeti.AlgebraicTopology.Quasicategory.LeftTensored`)
 - `SSet.slice.IsLimit` (`TauCeti.AlgebraicTopology.Quasicategory.Limit.Basic`)
 - `SSet.slice.isLimit_iff_forall_isWeakHomotopyEquivalence_postcomp` (`TauCeti.AlgebraicTopology.Quasicategory.Limit.MappingSpace`)
+- `SSet.slice.isLimit_of_forall_evalAt` (`TauCeti.AlgebraicTopology.Quasicategory.Limit.Objectwise`)
+- `SSet.rectangle.isPullbackSquare_paste_horiz_iff`, `SSet.rectangle.isPushoutSquare_paste_horiz_iff` (`TauCeti.AlgebraicTopology.Quasicategory.Limit.Pasting`)
 - `SSet.linearFunctors`, `SSet.colimitPreservingLinearFunctors`, `SSet.mem_colimitPreservingLinearFunctors_obj_zero_iff`, `SSet.colimitPreservingLinearFunctors.id`, `SSet.colimitPreservingLinearFunctors.comp` (`TauCeti.AlgebraicTopology.Quasicategory.LinearFunctors`)
 - `SSet.IsLocalization` (`TauCeti.AlgebraicTopology.Quasicategory.Localization`)
 - `SSet.equivalenceAttachment` (`TauCeti.AlgebraicTopology.Quasicategory.Localization.Attachment`)
 - `SSet.exists_isLocalization` (`TauCeti.AlgebraicTopology.Quasicategory.Localization.Existence`)
-- `SSet.IsLocalization.exists_isCategoricalEquivalence_of_resolution` (`TauCeti.AlgebraicTopology.Quasicategory.Localization.Resolution`)
+- `CategoryTheory.Functor.localizationDiagram`, `CategoryTheory.Functor.localizationDiagramι`, `SSet.localization`, `SSet.localization.map`, `SSet.localization.ι` (`TauCeti.AlgebraicTopology.Quasicategory.Localization.Functorial`)
+- `SSet.IsLocalization.exists_isCategoricalEquivalence_of_resolution`, `SSet.IsLocalization.isCategoricalEquivalence_of_coresolution` (`TauCeti.AlgebraicTopology.Quasicategory.Localization.Resolution`)
 - `SSet.IsLocalization.exists_isCategoricalEquivalence` (`TauCeti.AlgebraicTopology.Quasicategory.Localization.Uniqueness`)
 - `SSet.mappingSpace.kanComplex` (`TauCeti.AlgebraicTopology.Quasicategory.MappingSpace.Basic`)
 - `SSet.coslice.precomp`, `SSet.slice.exists_homotopy_postcomp`, `SSet.slice.postcomp` (`TauCeti.AlgebraicTopology.Quasicategory.MappingSpace.ConeComposition`)
@@ -329,6 +341,7 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `SSet.spacesToCatInfty` (`TauCeti.AlgebraicTopology.Quasicategory.Spaces.CatInfty`)
 - `SSet.IsPullbackSquare`, `SSet.IsPushoutSquare`, `SSet.IsStable` (`TauCeti.AlgebraicTopology.Quasicategory.Stable`)
 - `SSet.HomotopyCategory.hasZeroObject`, `SSet.HomotopyCategory.shiftFunctorNegOneIso`, `SSet.HomotopyCategory.shiftFunctorOneIso` (`TauCeti.AlgebraicTopology.Quasicategory.Stable.HomotopyCategory`)
+- `SSet.Edge.suspensionIsoCofiberToCofiber` (`TauCeti.AlgebraicTopology.Quasicategory.Stable.Pasting`)
 - `SSet.SymmetricMonoidal`, `SSet.isSegal_iff_isCategoricalEquivalence_piFunctor` (`TauCeti.AlgebraicTopology.Quasicategory.SymmetricMonoidal`)
 - `SSet.SymmetricMonoidal.fullSubcategory`, `SSet.SymmetricMonoidal.IsTensorClosed`, `SSet.SymmetricMonoidal.isTensorClosed_of_unit_of_tensor`, `SSet.SymmetricMonoidal.fiberFullSubcategoryIso`, `SSet.SymmetricMonoidal.IsTensorClosed.coCartesianFibration`, `SSet.SymmetricMonoidal.IsTensorClosed.isCoCartesian_iff`, `SSet.SymmetricMonoidal.IsTensorClosed.inclusion`, `SSet.SymmetricMonoidal.range_le_fullSubcategory_iff` (`TauCeti.AlgebraicTopology.Quasicategory.SymmetricMonoidal.FullSubcategory`)
 - `SSet.IsTerminalVertex` (`TauCeti.AlgebraicTopology.Quasicategory.TerminalVertex`)
@@ -344,6 +357,7 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `SSet.join.isPullback_map` (`TauCeti.AlgebraicTopology.SimplicialSet.Join.Pullback`)
 - `SSet.square.coconeIso`, `SSet.square.coneIso` (`TauCeti.AlgebraicTopology.SimplicialSet.Join.Square`)
 - `SSet.rlp_monomorphisms_of_bijective_mapπ₀_of_bijective_π_map` (`TauCeti.AlgebraicTopology.SimplicialSet.KanComplex.TrivialFibration`)
+- `CategoryTheory.Functor.weightedNerve`, `SSet.toWeightedNerve` (`TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Weighted`)
 - `TauCeti.SSet.stdSimplex.sdRealizationHomeomorph` (`TauCeti.AlgebraicTopology.SimplicialSet.Realization.Subdivision.Basic`)
 - `SSet.PtSimplex.toTopHomotopyRelLastVertex`, `TauCeti.SSet.stdSimplex.sdRealizationHomotopy` (`TauCeti.AlgebraicTopology.SimplicialSet.Realization.Subdivision.Homotopy`)
 - `SSet.slice.map` (`TauCeti.AlgebraicTopology.SimplicialSet.Slice.Basic`)
@@ -365,6 +379,7 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `TauCeti.KInjectiveDGCategory.dgNerveHomotopyCategoryEquivShiftIso` (`TauCeti.CategoryTheory.DG.CochainComplex.Shift.Basic`)
 - `TauCeti.KInjectiveDGCategory.commShiftToDerivedCategory`, `TauCeti.KInjectiveDGCategory.hasShiftHomotopyCategory`, `TauCeti.KInjectiveDGCategory.shiftAddIso`, `TauCeti.KInjectiveDGCategory.shiftZeroIso` (`TauCeti.CategoryTheory.DG.CochainComplex.Shift.HomotopyCategory`)
 - `TauCeti.VecTwisted` (`TauCeti.CategoryTheory.GradedObject.VecTwisted`)
+- `TauCeti.VecTwisted.braidedCategory` (`TauCeti.CategoryTheory.GradedObject.VecTwisted.Braided`)
 - `CategoryTheory.MonoidalCategory.MonoidalLeftAction.actionLeftEquivOfIso` (`TauCeti.CategoryTheory.Monoidal.Action.Basic`)
 - `TauCeti.tensorPowTensorIso` (`TauCeti.CategoryTheory.Monoidal.Braided.TensorPow`)
 - `TauCeti.PicardGroupoid` (`TauCeti.CategoryTheory.Monoidal.PicardGroupoid`)
@@ -430,6 +445,8 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `CategoryTheory.Functor.reconstructionEquivalence` (`TauCeti.CategoryTheory.Tannaka.Reconstruction.Equivalence`)
 - `CategoryTheory.Functor.finiteType_reconstructionCoalgebra_iff_exists_isTensorGenerator` (`TauCeti.CategoryTheory.Tannaka.Reconstruction.FiniteType`)
 - `CategoryTheory.Functor.reconstructionCoalgebra_toBialgebra`, `TauCeti.FGModuleCat.forget₂ReconstructionBialgEquiv`, `TauCeti.FGModuleCat.antipode_forget₂_reconstructionCoalgebra` (`TauCeti.CategoryTheory.Tannaka.Reconstruction.HopfAlgebra`)
+- `CategoryTheory.Functor.reconstructionBialgEquiv`, `CategoryTheory.Functor.reconstructionCorestrictIso`, `CategoryTheory.Functor.reconstructionPointsFunctorIso`, `TauCeti.FGComoduleCat.moduleFiberFunctorReconstructionBialgEquiv` (`TauCeti.CategoryTheory.Tannaka.Reconstruction.Points`)
+- `CategoryTheory.Functor.tensorAutEquivOfIso`, `CategoryTheory.Functor.tensorAutEquivOfIso_tensorAutMapValue`, `CategoryTheory.Functor.tensorAutFunctor`, `CategoryTheory.Functor.tensorAutFunctorIsoOfIso` (`TauCeti.CategoryTheory.Tannaka.TensorAutFunctor`)
 - `CategoryTheory.ObjectProperty.localizingClosure` (`TauCeti.CategoryTheory.Triangulated.LocalizingClosure`)
 
 ### TauCeti.LinearAlgebra
@@ -493,7 +510,7 @@ The counts follow the folders `plans/Roadmap/<area>/` and `plans-proof/Roadmap/<
 | AlgebraicModuliForArithmeticGeometry | 4 | 0 | §§4.1–4.3 and 4.20–4.24 cover abelian gerbes, neutralization, contracted sums and the root gerbe on a scheme. The change of band of §§4.3 and 4.20 is at the pin, in the modules `TauCeti.CategoryTheory.Sites.Descent.ChangeBand.Stackification`, `TauCeti.CategoryTheory.Sites.Descent.ChangeBand.Functoriality` and `TauCeti.CategoryTheory.Sites.Descent.ChangeBand.Coherence`, and is no node. |
 | ReductiveGroups | 8 | 4 | §§7.1–7.2, 7C, 8.2 and 9D.3–9D.5 for reductive groups, their root data and pinnings. §7.6(1,3) for root spaces and the Lie algebra of the unipotent radical. Layer 10 for highest weights. The proof uses complex points, parabolics, isogenies and covers. |
 | ReductiveGroupsPartII | 5 | 2 | RG2.5.1 for the dual based root datum, the dual group, the changes of pinning and the torsor of the pinnings with a fixed torus and Borel subgroup, on which the points of the torus act; the plan uses no adjoint torus. For coweight parity use the lattice results in RG2.1.5 and RG2.5.1 and compare GeometricSatakeAndFusion §3.3. The identification in the dual centre still needs checking. The proof uses z-extensions. |
-| MotivesAndAlgebraicCycles | 2 | 0 | §§6.1–6.3 for neutral Tannakian reconstruction over a field and its maps. The finite type and connectedness criteria of §6.3 are at the pin, in the modules `TauCeti.CategoryTheory.Tannaka.Reconstruction.FiniteType` and `TauCeti.CategoryTheory.Tannaka.Reconstruction.Connected`, and are no nodes. |
+| MotivesAndAlgebraicCycles | 1 | 0 | §6.3 for the maps of the neutral Tannakian reconstruction over a field. The reconstruction of §§6.1–6.2 is at the pin, in the modules `TauCeti.CategoryTheory.Tannaka.Reconstruction.Coalgebra`, `TauCeti.CategoryTheory.Tannaka.Reconstruction.Equivalence`, `TauCeti.CategoryTheory.Tannaka.Reconstruction.Bialgebra`, `TauCeti.CategoryTheory.Tannaka.Reconstruction.HopfAlgebra` and `TauCeti.CategoryTheory.Tannaka.Reconstruction.Points`, and is no node. The finite type and connectedness criteria of §6.3 are at the pin, in the modules `TauCeti.CategoryTheory.Tannaka.Reconstruction.FiniteType` and `TauCeti.CategoryTheory.Tannaka.Reconstruction.Connected`, and are no nodes. |
 | FormalConnectionsOpers | 1 | 0 | F3.1–F3.2 for formal loops, arcs, congruence subgroups, presentations and descent. |
 | SheafTheoreticSmithTheory | 5 | 3 | §§3.0 and 6.2 for the local loop Grassmannian, Schubert strata, convolution and semi-infinite orbits. The proof uses affine flags, Demazure resolutions and Iwahori–Weyl length. |
 | ComplexComparisonPartII | 1 | 0 | C5.1 owns ordinary algebraic differential operators, principal parts and localization. |
@@ -502,7 +519,7 @@ The counts follow the folders `plans/Roadmap/<area>/` and `plans-proof/Roadmap/<
 | MixedHodgeModulesAndIrregularHodgeTheory | 0 | 4 | §§1.2–1.5 for constructible complexes, perverse sheaves and regular Riemann–Hilbert on smooth complex varieties. |
 | AffineLieAlgebras | 0 | 1 | A2.2 for the critical level of a simple Lie algebra. |
 | RefinedTraceMethods | 1 | 0 | §4.1 for the dual of a module category over a rigid base, from its dual over the base. Restriction of scalars, from the rigid base down, is a prerequisite of the symmetric monoidal structure of `Catdual_E` in §4.1 and of the two targets of §7.3 on smooth and proper categories. The roadmap works over spectra; the plan uses the base Vect_k. |
-| **Total** | **87** | **19** | |
+| **Total** | **86** | **19** | |
 
 ### Limits of existing providers
 
@@ -552,33 +569,33 @@ Related proposals have narrower scope. #3787 (`465abc42bdbb`) §§6.5–6.6 deal
 
 ## Tau Ceti pull requests toward plan nodes
 
-Snapshot of 2026-12-21, 12:54–12:58 UTC. The checks of #64556, #64709, #64711 and #64718 include the submissions and their diffs through 13:34 UTC. The scan of direct imports ran at 13:45–13:52 UTC. The checks of #64725 and #64726 use their diffs at 13:55 UTC. The checks of #64735, #64739, #64741 and #64748 use their diffs at 14:23–14:32 UTC. [GitHub](https://github.com/TauCetiProject/TauCeti/pulls) numbers use # and [Forgejo](https://git.taucetiproject.org/TauCetiProject/TauCeti/pulls) numbers use !. Check the head before starting a dependent target. `STATUS.md` tracks the workers' own pull requests.
+Snapshot of 2026-12-21, 12:54–12:58 UTC. The checks of #64556, #64709, #64711 and #64718 include the submissions and their diffs through 13:34 UTC. The scan of direct imports ran at 13:45–13:52 UTC. The checks of #64725 and #64726 use their diffs at 13:55 UTC. The checks of #64735, #64739, #64741 and #64748 use their diffs at 14:23–14:32 UTC. [GitHub](https://github.com/TauCetiProject/TauCeti/pulls) numbers use # and [Forgejo](https://git.taucetiproject.org/TauCetiProject/TauCeti/pulls) numbers use !. Check the head before starting a dependent target. `STATUS.md` tracks the workers' own pull requests. These pull requests of the table are at the pin: #59287, #59537, #60436, #61708, #62502, #63019, #63093, #63661, #63697, #63960, #64027, #64499, #64739 and #64748. Closed on GitHub without a merge (read on 2026-12-24): #59493, #61620, #62486, #64711, #64718 and #64741.
 
 | Node or input | Open work, retained branches and limits |
 |---|---|
 | `Infinity.mappingSpaces`, `Infinity.linearEquivalence` | #59138 proves the trivial fibration criterion with **intrinsic** weak equivalences of right mapping spaces. #59154 factors an arbitrary map through a categorical fibration. In #64741 precomposition by a map of simplicial pairs gives a bijection on relative homotopy classes into a Kan complex with prescribed boundary values, provided the ambient map and the map on subcomplexes are intrinsic weak homotopy equivalences. At the pin every intrinsic weak homotopy equivalence is a Kan–Quillen weak equivalence. The converse for Kan fibrations with Kan target remains open. |
 | `Infinity.linearEquivalence` | #64739 fixes a common algebra restriction by two pullback squares over the nerve of `Assoc.toLM`. A linear functor induces categorical equivalences on all LM fibres if and only if it does on the module fibre. A coherent linear inverse still needs a proof. |
-| `Infinity.presheafCategory`, `Infinity.rightKanExtension` | The retained branch of #62470 addresses detection of limit cones by evaluation. #59088 strengthens the pinned Yoneda results for right fibrations to a trivial Kan fibration of evaluation. #59113 lifts colimits to slices and limits to coslices. |
-| `Infinity.symmetricMonoidalLocalization` | The route of the node uses the weighted nerve of a diagram of quasicategories and no straightening. #59094 computes the coCartesian edges, the fibres and the base change of the nerve of the Grothendieck construction of a diagram of categories; no open pull request has the weighted nerve of a diagram of quasicategories. #59095 constructs the category of coCartesian fibrations, and #59039, #59089, #59096, #59100, #59112, #59120, #59123 and #59140 cover lifts, markings, enrichment and straightening inputs; the node does not wait for them. |
+| `Infinity.presheafCategory`, `Infinity.rightKanExtension` | Detection of limit cones in a functor quasicategory by evaluation is at the pin (#64773); the retained branch of #62470 addresses the same. #59088 strengthens the pinned Yoneda results for right fibrations to a trivial Kan fibration of evaluation. #59113 lifts colimits to slices and limits to coslices. |
+| `Infinity.symmetricMonoidalLocalization` | The route of the node uses the weighted nerve of a diagram of quasicategories and no straightening. #59094 computes the coCartesian edges, the fibres and the base change of the nerve of the Grothendieck construction of a diagram of categories; the weighted nerve of a diagram of simplicial sets is at the pin (#66590), with the localization of simplicial sets as a functor (#66534) and the comparison of the localizations of the nerves of an ordinary category and of a full subcategory that has a marked coresolution (#66560). #59095 constructs the category of coCartesian fibrations, and #59039, #59089, #59096, #59100, #59112, #59120, #59123 and #59140 cover lifts, markings, enrichment and straightening inputs; the node does not wait for them. |
 | `Infinity.rightAdjoint` | #64711 gives preservation of existing colimits by a left adjoint and of existing limits by a right adjoint for diagrams of size `w` in `SSet.QCat.{max w u}`. The converse to the mapping-space criterion of #62110 and the existence theorem for presentable quasicategories remain open. |
 | `Infinity.monoidalCategory` | The retained branch of #60672 addresses the implication from `SSet.SymmetricMonoidal` to `SSet.InfinityOperad`. |
 | `Infinity.barrBeckLurie` | #59493 constructs cocones with identity leg at a terminal vertex, one input to E5:abstract.5. |
-| `Infinity.homotopyCategoryPretriangulated` | #61110 characterizes exact functors of stable quasicategories. #64735 proves pushout and pullback pasting and cancellation. For `f : x → y` in a stable quasicategory it identifies the cofibre of `y → cofib(f)` with the suspension of `x` in the homotopy category. Additivity, the rotation sign, the triangulated axioms and compatibility with shifts remain open. |
+| `Infinity.homotopyCategoryPretriangulated` | #61110 characterizes exact functors of stable quasicategories. At the pin from #64735: pushout and pullback pasting and cancellation, and for `f : x → y` in a stable quasicategory the identification of the cofibre of `y → cofib(f)` with the suspension of `x` in the homotopy category. Additivity, the rotation sign, the triangulated axioms and compatibility with shifts remain open. |
 | `CategoryTheory.IsSemisimpleObject` | The retained branch of #61205 addresses the finite-biproduct definition and abelian closure results. Check all clauses before removing the node. |
-| `Tannaka.neutralReconstruction`, `Tannaka.reconstructionMap` | The pin supplies the commutative Hopf algebra, the braided equivalence and the monoidal fibre comparison (#61686). #64725 compares points with tensor automorphisms and treats uniqueness of the Hopf algebra, with a comparison by corestriction. Check the object universes and compatibility with the equivalences. Corestriction along a bialgebra map is strong monoidal. The map and the closed immersion criterion for two neutral categories need transport. |
-| `Groups.rootDatum`, `Groups.pinning_exists`, `Groups.splitReductiveGroup` | #64504 treats the Weyl action of the centralizer of a character kernel. #64726 gives the lower bound on the number of fixed points of a split torus on a closed invariant subset of projective space. #64680 addresses conjugacy of maximal tori and normalizer transitivity over algebraically closed fields of characteristic zero. #62289 treats extension of the field. #61633 covers the Kostant basis and Hopf operations. #61279 and #63768 treat generation on points and big cell monicity for Chevalley groups. #61741 treats unipotent groups in characteristic zero. |
+| `Tannaka.reconstructionMap` | The reconstruction is at the pin and is no node: the commutative Hopf algebra, the braided equivalence and the monoidal fibre comparison (#61686), and the points as tensor automorphisms and the uniqueness of the Hopf algebra, with a comparison by corestriction (#64725). Corestriction along a bialgebra map is strong monoidal. The map and the closed immersion criterion for two neutral categories are not at the pin; they need transport along the equivalences. |
+| `Groups.rootDatum`, `Groups.pinning_exists`, `Groups.splitReductiveGroup` | At the pin: the Weyl action of the centralizer of a character kernel (#64504), the lower bound on the number of fixed points of a split torus on a closed invariant subset of projective space (#64726), conjugacy of maximal tori and normalizer transitivity over algebraically closed fields of characteristic zero (#64680), extension of the field for maximal tori (#62289), the Kostant basis over the full cocharacter lattice with its Hopf operations (#61633), and big cell monicity for Chevalley groups (#63768). Open: #61279 treats generation on points for Chevalley groups, and #61741 treats unipotent groups in characteristic zero. |
 | `Groups.simpleModule_highestWeight` | #61857 gives Weyl modules with simple heads for GLₙ. #61629, #61554 and #61519 concern distributions. #61708 treats coefficient spaces for SL₂. #63661 and #63697 concern induction of comodules. The general existence theorem for dominant characters remains. |
-| `Stacks.algebraicStack` | #64314 constructs the associated fppf stack, #62345 compares diagonal and point representability, #64379 treats equivalences of the source and #62485 treats composition. The étale-local properties of morphisms of algebraic spaces, `TauCeti.AlgebraicGeometry.Spaces.EtaleLocal` (`TauCeti.AlgebraicGeometry.AlgebraicSpace.EtaleLocal`), are at the pin. !17952 addresses scheme descent in a special case. |
+| `Stacks.algebraicStack` | At the pin: the associated fppf stack (#64314), the comparison of diagonal and point representability (#62345), equivalences of the source (#64379), and the composition of morphisms that are representable by algebraic spaces (#62485). The étale-local properties of morphisms of algebraic spaces, `TauCeti.AlgebraicGeometry.Spaces.EtaleLocal` (`TauCeti.AlgebraicGeometry.AlgebraicSpace.EtaleLocal`), are at the pin. !17952 addresses scheme descent in a special case. |
 | `Stacks.quotientStack`, `Stacks.classifyingAbelianGerbe` | #61620 identifies objects of the quotient by a group action with torsors carrying an equivariant map. |
-| `Stacks.neutralGerbeEquiv`, `Stacks.schemeRootGerbe` | #64556 constructs the equivalence to the pseudofunctor of torsors by sending an object to its Isom torsor. The comparison with the quotient stack remains open. #62486 compares restriction and contracted products. At the pin from #62460: the pseudofunctor of lifts as a fibre product. |
+| `Stacks.neutralGerbeEquiv`, `Stacks.schemeRootGerbe` | At the pin from #64556: the equivalence to the pseudofunctor of torsors that sends an object to its Isom torsor. The comparison with the quotient stack remains open. #62486, closed on GitHub without a merge, compares restriction and contracted products. At the pin from #62460: the pseudofunctor of lifts as a fibre product. At the pin from #64862 and #64882: the band of the pseudofunctor of roots by μ_n, and the equivalence of the invertible sheaves with the torsors under 𝔾_m by frames with its compatibility with tensor powers; the compatibility asks for a weak sheafification of the topology and that its local isomorphisms are the locally bijective maps, which the pin has for the Zariski, the étale and the fppf topology. |
 | `Sheaves.derivedQCoh_perfectGenerator` | #64027 generalizes ordinary extension by zero. #64499 addresses the Koszul criterion for the unit of restriction. #64718 addresses compactness of perfect objects in DQCoh on quasi-compact quasi-separated schemes. In #64748 a map in `D(A)` from a compact object to a complex with power torsion cohomology for each member of a finite family in the commutative ring `A` factors through a compact object with the same support condition. Extension from a quasi-compact open of an affine scheme and construction of one perfect generator remain open. #62502 is a finite free model over a Noetherian base. |
 | `Sheaves.determinant` and curve inputs | !3826 gives determinant additivity for constant-rank finite projectives. #59287 treats norms of lines along finite locally free maps. #57395, #60436 and #62458 concern direct images and base change. #59537 compares traces on ℙ¹, #62144 treats finite trace duality and #62503 constructs Ω¹ for a morphism of schemes. |
 | `Sheaves.QCoh`, `Infinity.rightAdjoint_linear` | #63093 and #63019 address ordinary module categories and linear functors. #62479 concerns the ordinary projection formula. #64598, on exactness and monoidal laws for derived tensor products, is closed without a merge; its author continues with #67411, #67412, #67413, #67426 and #67433. Enhanced comparisons remain. |
-| `LoopGroups.FormalLoopGroup` | The pole-bounded affine stages and the uniform comparison of bounds are at the pin. On 2026-12-23, `main` has their colimit along closed immersions and the comparison for 𝔾ₐ from #66159; the pin does not. |
-| `AffineGrassmannian.LoopGrassmannian` | #64567 constructs the GLₙ lattice functor. #61079 constructs the fpqc quotient of loops by positive loops. #64709 addresses part (1) of `ind-projective-ind-scheme`, finite 1-hypercovers and filtered colimits of fpqc sheaves, including functors of points of schemes. The ind-scheme presentation remains open. |
+| `LoopGroups.FormalLoopGroup` | At the pin: the pole-bounded affine stages, the uniform comparison of bounds, and from #66159 their colimit along closed immersions and the comparison for 𝔾ₐ. Two clauses are not at the pin: the nonlift for μ_p, and the sheaf property of the loop group as a statement for the fpqc topology on commutative algebras (item `loop-group-sheaf-on-the-fpqc-site`), which the pin has in its affine form. |
+| `AffineGrassmannian.LoopGrassmannian` | At the pin: the GLₙ lattice functor (#64567), and the fpqc quotient of loops by positive loops with its projection, base point, action, functoriality, local surjectivity and pullback square, with the check over the dual numbers for 𝔾ₘ (#61079). The compatibility of the quotient with products of groups and with extension of the field remains open. At the pin from #64709: part (1) of `ind-projective-ind-scheme`, finite 1-hypercovers and filtered colimits of fpqc sheaves, including functors of points of schemes. The ind-scheme presentation remains open. |
 | `Constructible.ComplexPoints` | #46346 gives the analytic Lie group of points of a smooth affine group. The general variety case has wider scope. |
 
-The five open changes to direct imports are #54126 on rigid functors, #59287 on duals of lines, #59537 and #62503 on differentials and #63960 on projective-line bundles. None supplies a local declaration.
+Of the changes to direct imports, #62503 on differentials is open. #59287, #59537 and #63960 are at the pin, and #54126 is closed without a merge. #59287 supplies the four declarations on the dual of a line bundle that `STATUS.md` names under "Duplicates to replace".
 
 ### What is already available
 
