@@ -176,6 +176,7 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `CategoryTheory.Functor.mapCochainTensorNatIso` (`TauCeti.Algebra.Homology.Monoidal.Tensor.Map`)
 - `CategoryTheory.Functor.projectionFormulaHomologicalComplexIso` (`TauCeti.Algebra.Homology.Monoidal.Tensor.ProjectionFormula`)
 - `TauCeti.ConvolutionDual` (`TauCeti.Algebra.HopfAlgebra.FiniteDual.Basic`)
+- `TauCeti.Coalgebra.IsLinearlyReductive.existsUnique_isLeftInvariantIntegral_and_isRightInvariantIntegral_and_map_one` (`TauCeti.Algebra.HopfAlgebra.Integral.Sweedler`)
 - `TauCeti.Algebra.WeilRestriction.instHopfAlgebra` (`TauCeti.Algebra.HopfAlgebra.WeilRestriction`)
 - `RootPairing.ChevalleyConstants.ofComponents` (`TauCeti.Algebra.Lie.Chevalley.Components`)
 - `RootPairing.ChevalleyLieAlgebra.centerDerivedEquiv`, `RootPairing.ChevalleyLieAlgebra.derivedSeries_one_eq_span`, `RootPairing.ChevalleyLieAlgebra.mem_center_baseChange_iff` (`TauCeti.Algebra.Lie.Chevalley.Reductive`)
