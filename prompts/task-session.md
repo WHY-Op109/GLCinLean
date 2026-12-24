@@ -8,7 +8,7 @@
 
 Each cycle covers the handoff, the monitor event and the modules ready in the tracker. Group related administrative changes into one commit and one check where the workflow allows.
 
-In every step, a checker and then the second checker check each change before it is merged, pushed or deployed. `prompts/task-check.md` says how, and gives the exceptions.
+In every step, a checker checks each change before it is merged, pushed or deployed, and then the second checker checks the changes that `prompts/task-check.md` names. That file says how, and gives the exceptions.
 
 The session does these steps in order:
 1. `prompts/task-audit.md`: when an audit is due: before the first placeholder is replaced, when a Tau Ceti roadmap that owns plan nodes is merged, changed or replaced, and otherwise after about ten cycles.
@@ -45,7 +45,7 @@ This table is the one place that says which model and effort each role has. The 
 | Checker | `opus`, xhigh | `gpt-6.3-astra`, xhigh | Checks one commit, branch or error report with `prompts/task-check.md`. |
 | Blind reader | `opus`, high | `gpt-6.2-sol`, high | Gives the blind reading that the session passes to the checker (`prompts/task-check.md`). |
 | Searcher | `opus`, max | `gpt-6.2-sol`, max | Searches Mathlib and Tau Ceti deeply, so that nothing they have is written again, and does other tasks with a clear scope. |
-| Second checker | `gpt-6.3-astra`, max | `claude-opus-5-6`, max | Reviews each change. For a plan, it writes its own draft, and reviews the combined plan. It runs on the provider that the session does not run on; it changes no file (`prompts/task-check.md`, `prompts/task-change.md`). |
+| Second checker | `gpt-6.3-astra`, max | `claude-opus-5-6`, max | Reviews the changes that `prompts/task-check.md` names. For a plan, it writes its own draft, and reviews the combined plan. It runs on the provider that the session does not run on; it changes no file (`prompts/task-check.md`, `prompts/task-change.md`). |
 | Author workers | `claude-opus-5-6`, high | `gpt-6.2-sol`, high | The author workers and `repair` of `docs/worker-targets/README.md`. They write the roadmap targets as Tau Ceti pull requests and repair them. "Quota" there says whether they run Claude or Codex; it does not depend on the session. |
 | Monitor | no model | no model | `tools/monitor.sh`. It wakes the session, which starts it again before it waits. |
 
