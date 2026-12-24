@@ -563,7 +563,8 @@ for d.AGENT in ("claude", "codex"):
                            (d.author_entry("author-one", "A", True, "t", d.AGENT, "/h"), "1"), (d.retained_entry(old, "/h"), "1")]:
         env = tomllib.loads(entry)["env"]
         assert env == {"CLAUDE_CONFIG_DIR": "/h/agents", "TAUCETI_CLAUDE_USAGE_CREDENTIALS": "/h/.claude", "LEAN_NUM_THREADS": threads,
-                       "TAUCETI_LEAN_PROCESS_THREADS": "1", "TAUCETI_LEAN_SLOTS": f"/h/{d.PLACES_DIR}"}, env
+                       "TAUCETI_LEAN_PROCESS_THREADS": "1", "TAUCETI_LEAN_SLOTS": f"/h/{d.PLACES_DIR}",
+                       "TAUCETI_ROUND_TIMEOUT": "28800"}, env
 def stops(call):
     try:
         call()
