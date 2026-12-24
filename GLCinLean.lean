@@ -320,12 +320,12 @@ instead.
     Bun_G with an isomorphism (209) of its square with the normalized determinant; its pullback is
     the square root on the Grassmannian over every power of the curve. For a finite set of fixed
     points, §§4.3.2, 4.3.6, 4.4.7 and 4.6.10–4.6.12 give its equivariance for the arcs, its
-    multiplicative structure and the sign rule for two different points. The remainder has no proof
-    in these sections: the comparison of the square with the determinant line bundle as an
-    equivariant and as a multiplicative line bundle, also at a fixed point; the equivariance, the
-    multiplicative structure and the factorization isomorphisms with their associativity as the
-    points move; and a connected reductive group over a general algebraically closed field of
-    characteristic 0.
+    multiplicative structure and the sign rule for two different points, and §4.3.15 with formula
+    (202) gives its fibre by a module over a Clifford algebra. The remainder has no proof in these
+    sections: the comparison of the square with the determinant line bundle as an equivariant and as
+    a multiplicative line bundle, also at a fixed point; the equivariance, the multiplicative
+    structure and the factorization isomorphisms with their associativity as the points move; and a
+    connected reductive group over a general algebraically closed field of characteristic 0.
   - Repair: this project constructs the square root with these structures; planned in
     `GLCinLean.Satake.criticalDeterminantGerbe`
     (`plans/GLCinLean/GeometricLanglands/Satake/Twisting.toml`).
