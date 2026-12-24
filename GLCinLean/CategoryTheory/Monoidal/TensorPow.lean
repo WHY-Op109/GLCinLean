@@ -45,9 +45,11 @@ of `CategoryTheory.Functor.mapTensorPowIso` are the components of a natural isom
 monoidal when `C`, `D` and `G` are braided. When `C` is braided, the functor sends an object with a
 tensor inverse to an object with a tensor inverse.
 
-[GLys] §1.4.2 uses the `n`-th tensor power of line bundles to define the gerbe of `n`-th roots of a
-line bundle L, whose values are the pairs of a line bundle L′ and an isomorphism L′^{⊗n} ≅ L. The
-monoidal structure of this file is what the tensor product and the dual of such pairs need.
+For n > 0 prime to the characteristic of the base field, [GLys] §1.4.2 uses the `n`-th tensor power
+of line bundles to define the gerbe of `n`-th roots of a line bundle L, whose value on an affine
+test scheme S is the groupoid of the pairs of a line bundle L′ on S and an isomorphism
+L′^{⊗n} ≅ L|_S. The monoidal structure of this file is what the tensor product and the dual of such
+pairs need, for every `n`.
 
 ## Main definitions
 

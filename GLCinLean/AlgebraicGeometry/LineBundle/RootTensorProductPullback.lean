@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 The GLCinLean contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: The GLCinLean contributors, Claude Opus 5.5
+Authors: The GLCinLean contributors, Claude Opus 5.5, Claude Opus 5.6
 -/
 module
 
@@ -22,15 +22,16 @@ product, the dual and the twist of roots of
 `GLCinLean.AlgebraicGeometry.LineBundle.RootTensorProduct`,
 `GLCinLean.AlgebraicGeometry.LineBundle.RootDual` and
 `GLCinLean.AlgebraicGeometry.LineBundle.RootTwist` commute with this pullback.
-Generalization: [GLys] §1.4 assumes, for A = μ_n, that n is prime to the characteristic of the base
-field, which L^{1/n} needs to be an étale gerbe; these compatibilities need no hypothesis on `n`, on
-the schemes or on `f`.
+Generalization: [GLys] §1.4 assumes, for A = μ_n, that n is positive and prime to the characteristic
+of the base field, which L^{1/n} needs to be an étale gerbe; these compatibilities need no
+hypothesis on `n`, on the schemes or on `f`.
 
-In [GLys] §1.4.2 the n-th roots of `L` over the affine test schemes form the gerbe L^{1/n}.
+In [GLys] §1.4.2, for n > 0 invertible in the base field, the n-th roots of `L` over the affine test
+schemes form the gerbe L^{1/n}.
 [GLys] states no comparison of the gerbes of `L` and L′ with the gerbe of L ⊗ L′, and [GLys]
-§1.4.4 uses none: it multiplies gerbes by the group law of A-gerbes. A comparison built from the
-tensor product or the dual of roots is a map of gerbes only if these operations commute with the
-pullback along every map of test schemes; this file proves that.
+§1.4.4 uses none: it multiplies gerbes by the group law of A-gerbes. The tensor product and the dual
+of roots define maps between the stacks of roots only if they commute with the pullback along every
+map of test schemes; this file gives these isomorphisms.
 
 The pullback of invertible sheaves is the braided monoidal functor `InvertibleSheaf.pullback f`
 (`InvertibleSheaf.pullbackBraided`). Its isomorphisms f^\*(M^{⊗n}) ≅ (f^\*M)^{⊗n} are the components
@@ -46,8 +47,7 @@ The dual root (M⁻¹, ψ) is defined by a characterizing property (`eq_dualPowe
 isomorphism f^\*(M⁻¹) ≅ (f^\*M)⁻¹ is Tau Ceti's
 `TauCeti.AlgebraicGeometry.InvertibleSheaf.pullbackDualIso`. The pullback carries the evaluation
 M ⊗ M⁻¹ ≅ 𝟙 to the evaluation of f^\*M preceded by this isomorphism
-(`GLCinLean.InvertibleSheaf.whiskerLeftIso_pullbackDualIso_trans_tensorDualIsoTensorUnit`, from
-`TauCeti.AlgebraicGeometry.InvertibleSheaf.evaluationDualIso_pullback`); with the
+(`TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorDualUnitIso_pullback`); with the
 monoidal square, this gives the defining property of the dual root for the pulled-back isomorphism,
 and no formula through the braiding is used.
 
@@ -116,10 +116,9 @@ roots. Its underlying isomorphism is the inverse tensor comparison
 f^\*(M ⊗ M′) ≅ f^\*M ⊗ f^\*M′ (`pullbackTensorProductIso_hom_app_left_iso`). The pullback is the
 braided monoidal functor `InvertibleSheaf.pullback f` (`InvertibleSheaf.pullbackBraided`), whose
 inverse tensor comparison is Tau Ceti's `InvertibleSheaf.pullbackTensorProductIso`, read through
-`InvertibleSheaf.tensorProductIsoTensor` (`InvertibleSheaf.pullback_μIso`). The roots are those
-of the gerbe L^{1/n} of [GLys] §1.4.2; the paper does not state this compatibility, which says that
-the comparison of the tensor product of the gerbes of `L` and `L'` with the gerbe of `L ⊗ L'`
-(`GLCinLean.LineBundle.Root.tensorProduct`) is a map of gerbes. -/
+`InvertibleSheaf.tensorProductIsoTensor` (`InvertibleSheaf.pullback_μIso`). For n > 0 invertible on
+the base, the roots are those of the gerbe L^{1/n} of [GLys] §1.4.2; the paper does not state this
+compatibility of the functor `GLCinLean.LineBundle.Root.tensorProduct` on pairs of roots. -/
 def pullbackTensorProductIso (f : X' ⟶ X) (L L' : InvertibleSheaf X) (n : ℕ) :
     tensorProduct L L' n ⋙ Root.pullback f (L ⊗ L') n ⋙
         (Root.mapIso (Functor.Monoidal.μIso (InvertibleSheaf.pullback f) L L').symm n).functor ≅
@@ -314,7 +313,7 @@ theorem mapIso_pullbackTensorProductIso_hom_app_left_iso_trans {X'' : Scheme.{u}
 /-- The candidate isomorphism of the dual of the pullback of a root (M, φ) of `L`, carried from
 the pullback of the dual root along f^\*(M⁻¹) ≅ (f^\*M)⁻¹ and f^\*(L⁻¹) ≅ (f^\*L)⁻¹, has the
 property that defines the dual root (`eq_dualPowerIso`). -/
-private lemma tensorIso_trans_tensorDualIsoTensorUnit_pullback (f : X' ⟶ X) (R : Root L n) :
+private lemma tensorIso_trans_tensorDualUnitIso_pullback (f : X' ⟶ X) (R : Root L n) :
     ((((InvertibleSheaf.pullback f).mapTensorPowIso R.lineBundle n).symm ≪≫
         (InvertibleSheaf.pullback f).mapIso R.powerIso) ⊗ᵢ
       ((TauCeti.tensorPowMapIso
@@ -322,30 +321,36 @@ private lemma tensorIso_trans_tensorDualIsoTensorUnit_pullback (f : X' ⟶ X) (R
         ((InvertibleSheaf.pullback f).mapTensorPowIso (InvertibleSheaf.dual R.lineBundle) n).symm ≪≫
         (InvertibleSheaf.pullback f).mapIso (dualPowerIso R) ≪≫
         InvertibleSheaf.pullbackDualIso f L)) ≪≫
-      GLCinLean.InvertibleSheaf.tensorDualIsoTensorUnit ((InvertibleSheaf.pullback f).obj L) =
+      InvertibleSheaf.tensorDualUnitIso ((InvertibleSheaf.pullback f).obj L) =
     GLCinLean.CategoryTheory.tensorPowTensorIsoUnit
-      (GLCinLean.InvertibleSheaf.tensorDualIsoTensorUnit
-        ((InvertibleSheaf.pullback f).obj R.lineBundle)) n := by
-  have hM := GLCinLean.InvertibleSheaf.whiskerLeftIso_pullbackDualIso_trans_tensorDualIsoTensorUnit
-    f R.lineBundle
-  have hL :=
-    GLCinLean.InvertibleSheaf.whiskerLeftIso_pullbackDualIso_trans_tensorDualIsoTensorUnit f L
-  have hR : (R.powerIso ⊗ᵢ dualPowerIso R) ≪≫ GLCinLean.InvertibleSheaf.tensorDualIsoTensorUnit L =
+      (InvertibleSheaf.tensorDualUnitIso ((InvertibleSheaf.pullback f).obj R.lineBundle)) n := by
+  have hev (M : InvertibleSheaf X) :
+      Functor.Monoidal.mapTensorIsoUnit (InvertibleSheaf.pullback f)
+          (InvertibleSheaf.tensorDualUnitIso M) =
+        whiskerLeftIso _ (InvertibleSheaf.pullbackDualIso f M) ≪≫
+          InvertibleSheaf.tensorDualUnitIso ((InvertibleSheaf.pullback f).obj M) := by
+    ext1
+    simp [← InvertibleSheaf.tensorDualUnitIso_pullback,
+      -InvertibleSheaf.pullbackDualIso_hom_hom]
+  have hR : (R.powerIso ⊗ᵢ dualPowerIso R) ≪≫ InvertibleSheaf.tensorDualUnitIso L =
       Functor.Monoidal.mapTensorIsoUnit (tensorPowFunctor (InvertibleSheaf X) n)
-        (GLCinLean.InvertibleSheaf.tensorDualIsoTensorUnit R.lineBundle) :=
+        (InvertibleSheaf.tensorDualUnitIso R.lineBundle) :=
     Iso.ext (tensorHom_dualPowerIso_hom_comp R)
-  have hτ := Functor.Monoidal.tensorIso_app_trans_mapTensorIsoUnit
-    (tensorPowFunctorCompIso (InvertibleSheaf.pullback f) n)
-    (GLCinLean.InvertibleSheaf.tensorDualIsoTensorUnit R.lineBundle)
+  let τ := tensorPowFunctorCompIso (InvertibleSheaf.pullback f) n
+  have hτ : (τ.app R.lineBundle ⊗ᵢ τ.app (InvertibleSheaf.dual R.lineBundle)) ≪≫
+        Functor.Monoidal.mapTensorIsoUnit _ (InvertibleSheaf.tensorDualUnitIso R.lineBundle) =
+      Functor.Monoidal.mapTensorIsoUnit _ (InvertibleSheaf.tensorDualUnitIso R.lineBundle) := by
+    ext1
+    exact NatTrans.tensorHom_app_comp_μ_map_comp_η τ.hom
+      (InvertibleSheaf.tensorDualUnitIso R.lineBundle).hom
   rw [Functor.Monoidal.mapTensorIsoUnit_comp, Functor.Monoidal.mapTensorIsoUnit_comp,
     tensorPowFunctorCompIso_app, tensorPowFunctorCompIso_app, ← hR,
-    Functor.Monoidal.mapTensorIsoUnit_tensorIso_trans, ← hL] at hτ
-  have hM' : GLCinLean.InvertibleSheaf.tensorDualIsoTensorUnit
-      ((InvertibleSheaf.pullback f).obj R.lineBundle) =
+    Functor.Monoidal.mapTensorIsoUnit_tensorIso_trans, hev L] at hτ
+  have hM' : InvertibleSheaf.tensorDualUnitIso ((InvertibleSheaf.pullback f).obj R.lineBundle) =
       (Iso.refl _ ⊗ᵢ (InvertibleSheaf.pullbackDualIso f R.lineBundle).symm) ≪≫
         Functor.Monoidal.mapTensorIsoUnit (InvertibleSheaf.pullback f)
-          (GLCinLean.InvertibleSheaf.tensorDualIsoTensorUnit R.lineBundle) := by
-    rw [← hM]
+          (InvertibleSheaf.tensorDualUnitIso R.lineBundle) := by
+    rw [hev]
     ext
     simp [← id_tensorHom, tensorHom_comp_tensorHom_assoc,
       -InvertibleSheaf.pullbackDualIso_hom_hom, -InvertibleSheaf.pullbackDualIso_inv_hom]
@@ -371,7 +376,7 @@ of the pullback of (M, φ); its underlying isomorphism is
 `InvertibleSheaf.pullbackDualIso f M` : f^\*(M⁻¹) ≅ (f^\*M)⁻¹. The dual root is defined by
 a characterizing property (`eq_dualPowerIso`), and the isomorphism is an arrow of roots because the
 pullback carries the evaluation of `M` to the evaluation of f^\*M
-(`GLCinLean.InvertibleSheaf.whiskerLeftIso_pullbackDualIso_trans_tensorDualIsoTensorUnit`). -/
+(`TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorDualUnitIso_pullback`). -/
 def pullbackDualIso (f : X' ⟶ X) (L : InvertibleSheaf X) (n : ℕ) :
     dual L n ⋙ Root.pullback f (InvertibleSheaf.dual L) n ⋙
         (Root.mapIso (InvertibleSheaf.pullbackDualIso f L) n).functor ≅
@@ -386,7 +391,7 @@ def pullbackDualIso (f : X' ⟶ X) (L : InvertibleSheaf X) (n : ℕ) :
           (InvertibleSheaf.pullback f).mapIso (dualPowerIso R) ≪≫
           InvertibleSheaf.pullbackDualIso f L) (by
         rw [Root.pullback_obj_powerIso]
-        exact congrArg Iso.hom (tensorIso_trans_tensorDualIsoTensorUnit_pullback f R))
+        exact congrArg Iso.hom (tensorIso_trans_tensorDualUnitIso_pullback f R))
       simp only [Functor.comp_obj, Root.mapIso_powerIso, dual_obj_powerIso,
         Root.pullback_obj_powerIso]
       rw [← h]

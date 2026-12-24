@@ -597,7 +597,7 @@ Snapshot of 2026-12-21, 12:54–12:58 UTC. The checks of #64556, #64709, #64711 
 | `AffineGrassmannian.LoopGrassmannian` | At the pin: the GLₙ lattice functor (#64567), and the fpqc quotient of loops by positive loops with its projection, base point, action, functoriality, local surjectivity and pullback square, with the check over the dual numbers for 𝔾ₘ (#61079). The compatibility of the quotient with products of groups and with extension of the field remains open. At the pin from #64709: part (1) of `ind-projective-ind-scheme`, finite 1-hypercovers and filtered colimits of fpqc sheaves, including functors of points of schemes. The ind-scheme presentation remains open. |
 | `Constructible.ComplexPoints` | #46346 gives the analytic Lie group of points of a smooth affine group. The general variety case has wider scope. |
 
-Of the changes to direct imports, #62503 on differentials is open. #59287, #59537 and #63960 are at the pin, and #54126 is closed without a merge. #59287 supplies the four declarations on the dual of a line bundle that `STATUS.md` names under "Duplicates to replace".
+Of the changes to direct imports, #62503 on differentials is open. #59287, #59537 and #63960 are at the pin, and #54126 is closed without a merge. #59287 supplies the evaluation `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorDualUnitIso` of a line bundle on its dual, with its lemmas (`TauCeti.AlgebraicGeometry.LineBundle.Monoidal`), which `GLCinLean/AlgebraicGeometry/LineBundle/` uses.
 
 ### What is already available
 
