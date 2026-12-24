@@ -12,10 +12,11 @@ public import GLCinLean.AlgebraicGeometry.LineBundle.RootTensorProduct
 # The twist of a root of an invertible sheaf by a root of 𝒪
 
 Let `X` be a scheme and `n` a natural number. The n-th roots (M, φ : M^{⊗n} ≅ L) of an invertible
-sheaf `L` on `X` form the groupoid `TauCeti.AlgebraicGeometry.LineBundle.Root L n`, the values of
-the gerbe L^{1/n} of [GLys] §1.4.2. This file gives the action of the n-th roots of the trivial
-sheaf 𝒪 on the n-th roots of `L`, by which a root of `L` trivializes L^{1/n} ([GLys] §1.4.2 and
-Remark 1.4.3):
+sheaf `L` on `X` form the groupoid `TauCeti.AlgebraicGeometry.LineBundle.Root L n`. For n > 0
+invertible on the base, these groupoids are the values of the étale gerbe L^{1/n} of [GLys] §1.4.2.
+This file gives, for every n, the action of the n-th roots of the trivial sheaf 𝒪 on the n-th roots
+of `L`. For n > 0 invertible on the base, a root of `L` trivializes L^{1/n} by this action ([GLys]
+§1.4.2 and Remark 1.4.3). In detail:
 
 * the twist of a root (M, φ) of `L` by a root (N, χ) of 𝒪, their tensor product of
   `GLCinLean.AlgebraicGeometry.LineBundle.RootTensorProduct` carried to a root of `L` along
@@ -61,7 +62,8 @@ namespace GLCinLean.LineBundle.Root
 
 open TauCeti.AlgebraicGeometry.LineBundle (Root)
 open GLCinLean.CategoryTheory (tensorPowFunctor)
-open GLCinLean.InvertibleSheaf (tensorDualIsoTensorUnit fullyFaithfulTensorLeft)
+open TauCeti.AlgebraicGeometry.InvertibleSheaf (tensorDualUnitIso)
+open GLCinLean.InvertibleSheaf (fullyFaithfulTensorLeft)
 
 variable {X : Scheme.{u}} {n : ℕ} {L L' L'' : InvertibleSheaf X}
 
@@ -72,11 +74,11 @@ an n-th root (M, φ) of `L` by an n-th root (N, χ) of the trivial sheaf 𝒪
 (`InvertibleSheaf.trivial X`): their tensor product, a root of L ⊗ 𝒪, carried to a root of `L`
 along L ⊗ 𝒪 ≅ L ⊗ 𝟙 ≅ L, made of `InvertibleSheaf.trivialIsoTensorUnit X` and the right unitor.
 The twist by the trivial root is the identity up to isomorphism (`twistTrivialIso`), and any two
-roots of `L` differ by a twist (`twistDifferenceIso`). This is the action of the n-th roots of
-𝒪 on the gerbe L^{1/n} of [GLys] §1.4.2, by which a root of `L` trivializes L^{1/n}
-([GLys] §1.4.2 and Remark 1.4.3). Generalization: [GLys] §1.4 assumes, for A = μ_n, that n is prime
-to the characteristic of the base field, which L^{1/n} needs to be an étale gerbe; this functor
-needs no hypothesis on n. -/
+roots of `L` differ by a twist (`twistDifferenceIso`). For n > 0 invertible on the base, this is the
+action of the n-th roots of 𝒪 on the gerbe L^{1/n} of [GLys] §1.4.2, by which a root of `L`
+trivializes L^{1/n} ([GLys] §1.4.2 and Remark 1.4.3). Generalization: [GLys] §1.4 assumes, for
+A = μ_n, that n is positive and prime to the characteristic of the base field, which L^{1/n} needs
+to be an étale gerbe; this functor needs no hypothesis on n. -/
 def twist (L : InvertibleSheaf X) (n : ℕ) :
     Root L n × Root (InvertibleSheaf.trivial X) n ⥤ Root L n :=
   tensorProduct L (InvertibleSheaf.trivial X) n ⋙
@@ -183,7 +185,7 @@ def differencePowerIso (R R' : Root L n) :
     (whiskerLeftIso L (InvertibleSheaf.trivialIsoTensorUnit X) ≪≫ ρ_ L)
     (Functor.Monoidal.μIso (tensorPowFunctor (InvertibleSheaf X) n) _ _ ≪≫
       TauCeti.tensorPowMapIso
-        (tensorTensorIsoOfIso (tensorDualIsoTensorUnit R.lineBundle) R'.lineBundle) n ≪≫
+        (tensorTensorIsoOfIso (tensorDualUnitIso R.lineBundle) R'.lineBundle) n ≪≫
       R'.powerIso)
 
 /-- The property that defines `differencePowerIso R R'`. -/
@@ -194,13 +196,13 @@ lemma tensorHom_differencePowerIso_hom_comp (R R' : Root L n) :
       μ (tensorPowFunctor (InvertibleSheaf X) n) R.lineBundle
           (R'.lineBundle ⊗ InvertibleSheaf.dual R.lineBundle) ≫
         TauCeti.tensorPowMap
-          (tensorTensorIsoOfIso (tensorDualIsoTensorUnit R.lineBundle) R'.lineBundle).hom n ≫
+          (tensorTensorIsoOfIso (tensorDualUnitIso R.lineBundle) R'.lineBundle).hom n ≫
           R'.powerIso.hom := by
   have h := (fullyFaithfulTensorLeft L).tensorHom_isoOfTensorIso_hom_comp R.powerIso
     (whiskerLeftIso L (InvertibleSheaf.trivialIsoTensorUnit X) ≪≫ ρ_ L)
     (Functor.Monoidal.μIso (tensorPowFunctor (InvertibleSheaf X) n) _ _ ≪≫
       TauCeti.tensorPowMapIso
-        (tensorTensorIsoOfIso (tensorDualIsoTensorUnit R.lineBundle) R'.lineBundle) n ≪≫
+        (tensorTensorIsoOfIso (tensorDualUnitIso R.lineBundle) R'.lineBundle) n ≪≫
       R'.powerIso)
   simp only [Iso.trans_hom, whiskerLeftIso_hom, Functor.Monoidal.μIso_hom,
     TauCeti.tensorPowMapIso_hom] at h
@@ -215,7 +217,7 @@ lemma eq_differencePowerIso (R R' : Root L n)
       μ (tensorPowFunctor (InvertibleSheaf X) n) R.lineBundle
           (R'.lineBundle ⊗ InvertibleSheaf.dual R.lineBundle) ≫
         TauCeti.tensorPowMap
-          (tensorTensorIsoOfIso (tensorDualIsoTensorUnit R.lineBundle) R'.lineBundle).hom n ≫
+          (tensorTensorIsoOfIso (tensorDualUnitIso R.lineBundle) R'.lineBundle).hom n ≫
           R'.powerIso.hom) :
     χ = differencePowerIso R R' :=
   Iso.ext ((fullyFaithfulTensorLeft L).eq_isoOfTensorIso_hom _ _ _ χ.hom (by
@@ -226,7 +228,8 @@ lemma eq_differencePowerIso (R R' : Root L n)
 /-- **The difference of two roots.** For two n-th roots (M, φ) and (M', φ') of the same
 invertible sheaf `L`, the n-th root (M' ⊗ M⁻¹, `differencePowerIso` of (M, φ) and (M', φ')) of the
 trivial sheaf 𝒪. The twist of (M, φ) by it is isomorphic to (M', φ') (`twistDifferenceIso`), as
-the trivialization of the gerbe L^{1/n} by a root of `L` in [GLys] §1.4.2 needs. -/
+the trivialization of the gerbe L^{1/n} by a root of `L` in [GLys] §1.4.2, for n > 0 invertible on
+the base, needs. -/
 def difference (R R' : Root L n) : Root (InvertibleSheaf.trivial X) n :=
   Root.mk (R'.lineBundle ⊗ InvertibleSheaf.dual R.lineBundle) (differencePowerIso R R')
 
@@ -245,13 +248,13 @@ and (M', φ') of `L`, the isomorphism from the twist of (M, φ) by the `differen
 M ⊗ (M' ⊗ M⁻¹) ≅ M', which `CategoryTheory.MonoidalCategory.tensorTensorIsoOfIso` makes of the
 evaluation M ⊗ M⁻¹ ≅ 𝟙. -/
 def twistDifferenceIso (R R' : Root L n) : (twist L n).obj (R, difference R R') ≅ R' :=
-  Root.isoMk (tensorTensorIsoOfIso (tensorDualIsoTensorUnit R.lineBundle) R'.lineBundle) (by
+  Root.isoMk (tensorTensorIsoOfIso (tensorDualUnitIso R.lineBundle) R'.lineBundle) (by
     rw [twist_obj_powerIso]
     dsimp only
     rw [difference_powerIso]
     apply Iso.ext
     change (TauCeti.tensorPowMapIso
-          (tensorTensorIsoOfIso (tensorDualIsoTensorUnit R.lineBundle) R'.lineBundle) n).hom ≫
+          (tensorTensorIsoOfIso (tensorDualUnitIso R.lineBundle) R'.lineBundle) n).hom ≫
         R'.powerIso.hom =
       (δ (tensorPowFunctor (InvertibleSheaf X) n) R.lineBundle
           (R'.lineBundle ⊗ InvertibleSheaf.dual R.lineBundle) ≫
@@ -271,7 +274,7 @@ lemma twistTrivialIso_hom_left_iso (R : Root L n) :
 @[simp]
 lemma twistDifferenceIso_hom_left_iso (R R' : Root L n) :
     (twistDifferenceIso R R').hom.left.iso =
-      tensorTensorIsoOfIso (tensorDualIsoTensorUnit R.lineBundle) R'.lineBundle :=
+      tensorTensorIsoOfIso (tensorDualUnitIso R.lineBundle) R'.lineBundle :=
   Root.isoMk_hom_left_iso _ _
 
 /-! ### Examples -/

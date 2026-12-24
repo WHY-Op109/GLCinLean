@@ -8,7 +8,6 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
 public import TauCeti.CategoryTheory.Monoidal.NaturalTransformation
-public import TauCeti.CategoryTheory.Monoidal.Rigid.Functor
 
 /-!
 # Monoidal functors on isomorphisms to fixed objects
@@ -54,10 +53,6 @@ the unit object is monoidal.
   `CategoryTheory.Functor.Monoidal.mapTensorIsoUnit_comp`: `mapTensorIsoUnit` is compatible with
   tensor products of isomorphisms, with the identity functor and with composites of monoidal
   functors.
-* `CategoryTheory.Functor.Monoidal.tensorIso_app_trans_mapTensorIsoUnit`: `mapTensorIsoUnit` is
-  compatible with a monoidal isomorphism of monoidal functors. This is Tau Ceti's
-  `CategoryTheory.NatTrans.tensorHom_app_comp_μ_map_comp_η`, an equation of morphisms, for the
-  isomorphisms of this file.
 -/
 
 @[expose] public section
@@ -201,13 +196,5 @@ lemma mapTensorIsoUnit_comp {E : Type*} [Category E] [MonoidalCategory E] (F : C
 lemma mapTensorIsoUnit_id {X M : C} (e : X ⊗ M ≅ 𝟙_ C) : mapTensorIsoUnit (𝟭 C) e = e := by
   ext
   simp
-
-/-- A monoidal isomorphism τ : F ≅ G of monoidal functors carries the image of `e : X ⊗ M ≅ 𝟙_ C`
-under `F` to its image under `G`: τ ⊗ τ followed by the image under `G` is the image under `F`. -/
-lemma tensorIso_app_trans_mapTensorIsoUnit {F G : C ⥤ D} [F.Monoidal] [G.Monoidal] (τ : F ≅ G)
-    [NatTrans.IsMonoidal τ.hom] {X M : C} (e : X ⊗ M ≅ 𝟙_ C) :
-    (τ.app X ⊗ᵢ τ.app M) ≪≫ mapTensorIsoUnit G e = mapTensorIsoUnit F e := by
-  ext
-  simpa using NatTrans.tensorHom_app_comp_μ_map_comp_η τ.hom e.hom
 
 end CategoryTheory.Functor.Monoidal

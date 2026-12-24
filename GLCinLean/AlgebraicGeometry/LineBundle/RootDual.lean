@@ -12,18 +12,19 @@ public import GLCinLean.AlgebraicGeometry.LineBundle.RootTensorProduct
 # The dual of a root of an invertible sheaf
 
 Let `X` be a scheme and `n` a natural number. The n-th roots (M, φ : M^{⊗n} ≅ L) of an invertible
-sheaf `L` on `X` form the groupoid `TauCeti.AlgebraicGeometry.LineBundle.Root L n`, the values of
-the gerbe L^{1/n} of [GLys] §1.4.2. This file gives the dual (M, φ)⁻¹ = (M⁻¹, ψ) of roots, a
-functor Root L n ⥤ Root L⁻¹ n, which compares the roots of `L` with those of L⁻¹; [GLys] does not
-state it. It also gives a natural isomorphism from (M, φ) ⊗ (M, φ)⁻¹, the tensor product of
+sheaf `L` on `X` form the groupoid `TauCeti.AlgebraicGeometry.LineBundle.Root L n`. For n > 0
+invertible on the base, these groupoids are the values of the étale gerbe L^{1/n} of [GLys] §1.4.2.
+This file gives, for every n, the dual (M, φ)⁻¹ = (M⁻¹, ψ) of roots, a functor
+Root L n ⥤ Root L⁻¹ n, which compares the roots of `L` with those of L⁻¹; [GLys] does not state it.
+It also gives a natural isomorphism from (M, φ) ⊗ (M, φ)⁻¹, the tensor product of
 `GLCinLean.AlgebraicGeometry.LineBundle.RootTensorProduct`, to the unit root over L ⊗ L⁻¹ ≅ 𝟙,
 and the compatibility of the dual with the equivalence
 `TauCeti.AlgebraicGeometry.LineBundle.Root.mapIso` of roots for an isomorphism `L ≅ K`.
 
 The inverse of an invertible sheaf `L` is Tau Ceti's dual `InvertibleSheaf.dual L`, with the
 isomorphism L ⊗ L⁻¹ ≅ 𝟙 given by evaluation
-(`GLCinLean.InvertibleSheaf.tensorDualIsoTensorUnit`). The isomorphism ψ of the dual root is
-defined by a property, not by a formula: it is the unique isomorphism for which φ ⊗ ψ followed
+(`TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorDualUnitIso`). The isomorphism ψ of the dual root
+is defined by a property, not by a formula: it is the unique isomorphism for which φ ⊗ ψ followed
 by L ⊗ L⁻¹ ≅ 𝟙 is the isomorphism M^{⊗n} ⊗ (M⁻¹)^{⊗n} ≅ 𝟙 that the tensor power
 functor makes of M ⊗ M⁻¹ ≅ 𝟙 (`GLCinLean.CategoryTheory.tensorPowTensorIsoUnit`). It exists
 and is unique because `L ⊗ -` is fully faithful
@@ -63,7 +64,8 @@ namespace GLCinLean.LineBundle.Root
 
 open TauCeti.AlgebraicGeometry.LineBundle (Root)
 open GLCinLean.CategoryTheory (tensorPowFunctor tensorPowTensorIsoUnit)
-open GLCinLean.InvertibleSheaf (tensorDualIsoTensorUnit fullyFaithfulTensorLeft)
+open TauCeti.AlgebraicGeometry.InvertibleSheaf (tensorDualUnitIso tensorDualUnitIso_naturality)
+open GLCinLean.InvertibleSheaf (fullyFaithfulTensorLeft)
 
 variable {X : Scheme.{u}} {n : ℕ} {L L' L'' : InvertibleSheaf X}
 
@@ -81,21 +83,21 @@ property only once one proves that the symmetry of M^{⊗n} ⊗ M^{⊗n} is the 
 definition by the property needs no such fact. -/
 def dualPowerIso (R : Root L n) :
     TauCeti.tensorPow (InvertibleSheaf.dual R.lineBundle) n ≅ InvertibleSheaf.dual L :=
-  (fullyFaithfulTensorLeft L).isoOfTensorIso R.powerIso (tensorDualIsoTensorUnit L)
-    (tensorPowTensorIsoUnit (tensorDualIsoTensorUnit R.lineBundle) n)
+  (fullyFaithfulTensorLeft L).isoOfTensorIso R.powerIso (tensorDualUnitIso L)
+    (tensorPowTensorIsoUnit (tensorDualUnitIso R.lineBundle) n)
 
 /-- The property that defines `dualPowerIso R`. -/
 @[reassoc]
 lemma tensorHom_dualPowerIso_hom_comp (R : Root L n) :
-    (R.powerIso.hom ⊗ₘ (dualPowerIso R).hom) ≫ (tensorDualIsoTensorUnit L).hom =
-      (tensorPowTensorIsoUnit (tensorDualIsoTensorUnit R.lineBundle) n).hom :=
+    (R.powerIso.hom ⊗ₘ (dualPowerIso R).hom) ≫ (tensorDualUnitIso L).hom =
+      (tensorPowTensorIsoUnit (tensorDualUnitIso R.lineBundle) n).hom :=
   (fullyFaithfulTensorLeft L).tensorHom_isoOfTensorIso_hom_comp _ _ _
 
 /-- `dualPowerIso R` is the only isomorphism with its defining property. -/
 lemma eq_dualPowerIso (R : Root L n)
     (ψ : TauCeti.tensorPow (InvertibleSheaf.dual R.lineBundle) n ≅ InvertibleSheaf.dual L)
-    (h : (R.powerIso.hom ⊗ₘ ψ.hom) ≫ (tensorDualIsoTensorUnit L).hom =
-      (tensorPowTensorIsoUnit (tensorDualIsoTensorUnit R.lineBundle) n).hom) :
+    (h : (R.powerIso.hom ⊗ₘ ψ.hom) ≫ (tensorDualUnitIso L).hom =
+      (tensorPowTensorIsoUnit (tensorDualUnitIso R.lineBundle) n).hom) :
     ψ = dualPowerIso R :=
   Iso.ext ((fullyFaithfulTensorLeft L).eq_isoOfTensorIso_hom _ _ _ ψ.hom h)
 
@@ -104,11 +106,11 @@ the n-th roots of `L` to the n-th roots of the dual L⁻¹ (`InvertibleSheaf.dua
 sends a root (M, φ) to (M⁻¹, `dualPowerIso` of (M, φ)) and an arrow of roots ρ : M ≅ M₁ to
 its dual `InvertibleSheaf.dualCongr ρ`. The evaluation M ⊗ M⁻¹ ≅ 𝟙 is an isomorphism of roots
 from the tensor product of (M, φ) and its dual to the unit root over L ⊗ L⁻¹ ≅ 𝟙
-(`tensorDualIso`). The functor compares the roots of `L` with the roots of L⁻¹; this is what an
-equivalence of the inverse of the gerbe L^{1/n} of [GLys] §1.4.2 with the gerbe (L⁻¹)^{1/n}
-needs. [GLys] does not state it. Generalization: [GLys] §1.4 assumes, for A = μ_n, that n is prime
-to the characteristic of the base field, which L^{1/n} needs to be an étale gerbe; this functor
-needs no hypothesis on n. -/
+(`tensorDualIso`). The functor compares the roots of `L` with the roots of L⁻¹; for n > 0 invertible
+on the base, this is what an equivalence of the inverse of the gerbe L^{1/n} of [GLys] §1.4.2 with
+the gerbe (L⁻¹)^{1/n} needs. [GLys] does not state it. Generalization: [GLys] §1.4 assumes, for
+A = μ_n, that n is positive and prime to the characteristic of the base field, which L^{1/n} needs
+to be an étale gerbe; this functor needs no hypothesis on n. -/
 def dual (L : InvertibleSheaf X) (n : ℕ) : Root L n ⥤ Root (InvertibleSheaf.dual L) n where
   obj R := Root.mk (InvertibleSheaf.dual R.lineBundle) (dualPowerIso R)
   map {R S} f := Root.homMk (InvertibleSheaf.dualCongr f.left.iso) (by
@@ -121,7 +123,7 @@ def dual (L : InvertibleSheaf X) (n : ℕ) : Root L n ⥤ Root (InvertibleSheaf.
       (InvertibleSheaf.dualCongr f.left.iso).hom
     simp only [GLCinLean.CategoryTheory.tensorPowTensorIsoUnit_hom]
     rw [reassoc_of% this, ← TauCeti.tensorPowMap_comp_assoc,
-      GLCinLean.InvertibleSheaf.tensorHom_dualCongr_hom_comp_tensorDualIsoTensorUnit_hom])
+      tensorDualUnitIso_naturality])
   map_id R := Root.hom_ext (by simp)
   map_comp f g := Root.hom_ext (by simp)
 
@@ -144,19 +146,19 @@ along the evaluation L ⊗ L⁻¹ ≅ 𝟙, to the unit root; its underlying iso
 M ⊗ M⁻¹ ≅ 𝟙. -/
 def tensorDualIso (L : InvertibleSheaf X) (n : ℕ) :
     (𝟭 (Root L n)).prod' (dual L n) ⋙ tensorProduct L (InvertibleSheaf.dual L) n ⋙
-        (Root.mapIso (tensorDualIsoTensorUnit L) n).functor ≅
+        (Root.mapIso (tensorDualUnitIso L) n).functor ≅
       (Functor.const (Root L n)).obj (unit X n) :=
-  Root.natIsoMk (fun R ↦ tensorDualIsoTensorUnit R.lineBundle)
+  Root.natIsoMk (fun R ↦ tensorDualUnitIso R.lineBundle)
     (fun R ↦ by
       dsimp only [Functor.comp_obj, Functor.prod'_obj, Functor.id_obj, Functor.const_obj_obj,
         tensorProduct_obj_lineBundle, Root.mapIso_lineBundle, dual_obj_lineBundle]
       rw [Root.mapIso_powerIso, tensorProduct_obj_powerIso, dual_obj_powerIso, Root.powerIso_mk]
       apply Iso.ext
-      change (TauCeti.tensorPowMapIso (tensorDualIsoTensorUnit R.lineBundle) n).hom ≫
+      change (TauCeti.tensorPowMapIso (tensorDualUnitIso R.lineBundle) n).hom ≫
           (TauCeti.tensorPowUnitIso n).hom =
         (δ (tensorPowFunctor (InvertibleSheaf X) n) R.lineBundle
             (InvertibleSheaf.dual R.lineBundle) ≫ (R.powerIso.hom ⊗ₘ (dualPowerIso R).hom)) ≫
-          (tensorDualIsoTensorUnit L).hom
+          (tensorDualUnitIso L).hom
       rw [Category.assoc, tensorHom_dualPowerIso_hom_comp]
       simp [GLCinLean.CategoryTheory.tensorPowFunctor_η])
     (fun R S f ↦ by
@@ -166,9 +168,8 @@ def tensorDualIso (L : InvertibleSheaf X) (n : ℕ) :
         dual_map_left_iso]
       apply Iso.ext
       change (f.left.iso.hom ⊗ₘ (InvertibleSheaf.dualCongr f.left.iso).hom) ≫
-          (tensorDualIsoTensorUnit _).hom = (tensorDualIsoTensorUnit _).hom ≫ 𝟙 _
-      rw [Category.comp_id,
-        GLCinLean.InvertibleSheaf.tensorHom_dualCongr_hom_comp_tensorDualIsoTensorUnit_hom])
+          (tensorDualUnitIso _).hom = (tensorDualUnitIso _).hom ≫ 𝟙 _
+      rw [Category.comp_id, tensorDualUnitIso_naturality])
 
 /-- The dual of a root (M, φ), carried along an isomorphism `e : L ≅ K`, has the isomorphism
 `dualPowerIso` of (M, φ) followed by the dual of `e`. -/
@@ -178,10 +179,9 @@ lemma dualPowerIso_mapIso_functor_obj {K : InvertibleSheaf X} (e : L ≅ K) (R :
   refine (eq_dualPowerIso ((Root.mapIso e n).functor.obj R)
     (dualPowerIso R ≪≫ InvertibleSheaf.dualCongr e) ?_).symm
   change ((R.powerIso.hom ≫ e.hom) ⊗ₘ ((dualPowerIso R).hom ≫ (InvertibleSheaf.dualCongr e).hom)) ≫
-      (tensorDualIsoTensorUnit K).hom = _
+      (tensorDualUnitIso K).hom = _
   rw [← tensorHom_comp_tensorHom, Category.assoc,
-    GLCinLean.InvertibleSheaf.tensorHom_dualCongr_hom_comp_tensorDualIsoTensorUnit_hom,
-    tensorHom_dualPowerIso_hom_comp]
+    tensorDualUnitIso_naturality, tensorHom_dualPowerIso_hom_comp]
   rfl
 
 /-- **The dual commutes with the change of the invertible sheaf.** For an isomorphism `e : L ≅ K`
@@ -210,7 +210,7 @@ def mapIsoCompDualIso {K : InvertibleSheaf X} (e : L ≅ K) (n : ℕ) :
 
 @[simp]
 lemma tensorDualIso_hom_app_left_iso (R : Root L n) :
-    ((tensorDualIso L n).hom.app R).left.iso = tensorDualIsoTensorUnit R.lineBundle :=
+    ((tensorDualIso L n).hom.app R).left.iso = tensorDualUnitIso R.lineBundle :=
   Root.natIsoMk_hom_app_left_iso _ _ _ _
 
 @[simp]
@@ -224,7 +224,7 @@ lemma mapIsoCompDualIso_hom_app_left_iso {K : InvertibleSheaf X} (e : L ≅ K) (
 φ ⊗ ψ : 𝟙 ⊗ 𝟙 ≅ L ⊗ L⁻¹, followed by the evaluation L ⊗ L⁻¹ ≅ 𝟙, is the left unitor
 of 𝟙. -/
 example (R : Root L 0) :
-    (R.powerIso.hom ⊗ₘ ((dual L 0).obj R).powerIso.hom) ≫ (tensorDualIsoTensorUnit L).hom =
+    (R.powerIso.hom ⊗ₘ ((dual L 0).obj R).powerIso.hom) ≫ (tensorDualUnitIso L).hom =
       (λ_ (𝟙_ (InvertibleSheaf X))).hom := by
   rw [dual_obj_powerIso, tensorHom_dualPowerIso_hom_comp]
   simp
@@ -240,7 +240,7 @@ example (R : Root L 1) :
     rw [Iso.trans_hom, Iso.symm_hom, Iso.hom_inv_id_assoc]
   rw [GLCinLean.CategoryTheory.tensorPowTensorIsoUnit_one, Iso.trans_hom, h,
     ← tensorHom_comp_tensorHom, Category.assoc,
-    GLCinLean.InvertibleSheaf.tensorHom_dualCongr_hom_comp_tensorDualIsoTensorUnit_hom]
+    tensorDualUnitIso_naturality]
   rfl
 
 end GLCinLean.LineBundle.Root
