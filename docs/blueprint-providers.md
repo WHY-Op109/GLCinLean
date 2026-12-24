@@ -7,7 +7,7 @@ Read on 2026-12-21. The last full comparison with the plan covers the audited re
 | Source | Revision |
 |---|---|
 | Mathlib, Lean `v4.38.0-rc2` | `3b556f815b813d7d43e156c4ffc2c07abb413ce0` |
-| Tau Ceti, pinned | `a89e8dee919c3d813e559c1cd243b57ec80cfd5d` |
+| Tau Ceti, pinned | `ab545a05a8f149e6a5c012f878b38163c490dc31` |
 | Tau Ceti, last full audit | `234714a1a489a8e5fb9e014c0882eb7973da31ee` |
 | Tau Ceti main, declaration scan | `0325f1d96e0a2e63a9b1b5d55c3a775363d3398a` |
 | TauCetiRoadmap main, last compared | `8c9484b1fba15fad1f1d86c9c107200621e78e59` |
@@ -164,7 +164,7 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `TauCeti.derivedModuleCatPreadditiveCoyonedaRingIso` (`TauCeti.Algebra.Homology.ModuleCat.DerivedCategory.Generator`)
 - `TauCeti.DerivedDeRham.IsPerfect` (`TauCeti.Algebra.Homology.ModuleCat.Perfect.Basic`)
 - `HomologicalComplex.isIso_homologyKunneth_of_isSplitMono_of_isSplitEpi` (`TauCeti.Algebra.Homology.Monoidal.Homology.Kunneth.Basic`)
-- `TauCeti.derivedTensor` (`TauCeti.Algebra.Homology.Monoidal.KFlat.LeftDerivedTensor`)
+- `TauCeti.derivedTensor` (`TauCeti.Algebra.Homology.Monoidal.KFlat.LeftDerivedTensor.Basic`)
 - `CategoryTheory.Functor.isIso_mapDerivedTensorComparison_of_exists_quasiIso_isKFlat_map`, `CategoryTheory.Functor.mapDerivedTensorComparison` (`TauCeti.Algebra.Homology.Monoidal.KFlat.MapDerivedTensor.Basic`)
 - `CategoryTheory.Functor.mapDerivedTensorIso`, `CategoryTheory.Functor.mapDerivedTensorIso_unique` (`TauCeti.Algebra.Homology.Monoidal.KFlat.MapDerivedTensor.Resolutions`)
 - `CategoryTheory.Functor.isKFlat_mapHomologicalComplex_obj_of_projectionFormula` (`TauCeti.Algebra.Homology.Monoidal.KFlat.ProjectionFormula`)
