@@ -3,11 +3,11 @@
 author-infinity	ReductiveGroups	on
 author-stable	EnhancedDerivedSheaves	on
 author-infinity2	AlgebraicTopology	on
-author-infinity3	EtaleDualityAndPerverseSheaves	on
+author-infinity3	SchemeAndStackFoundations	on
 author-torsors	ReductiveGroups	on
 author-moduli2	ReductiveGroups	on
 author-tannaka2	GeneralizedCohomology	on
-author-groups	FormalConnectionsOpers	on
+author-groups	FormalConnectionsOpers	off
 author-kostant	ReductiveGroups	on
 author-stacks4	ReductiveGroups	on
 author-smith5	ReductiveGroups	on
