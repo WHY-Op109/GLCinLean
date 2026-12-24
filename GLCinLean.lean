@@ -119,10 +119,10 @@ instead.
   tensor products over the D-modules on X^I, and this construction uses only data of abelian
   categories.
   - Problem: [GaitsgoryDeJong] Appendix B gives perverse sheaves on the Grassmannians over the
-    powers of the curve, with actions of products of copies of the dual group over the loci where
-    the points are disjoint (§7.9). The target here is a tensor product of DG categories. The
-    source does not say how these data give an object of it, with the coherences that such an
-    object needs.
+    powers and the symmetric powers of the curve, with actions of products of copies of the dual
+    group over the loci where the points are disjoint (§7.9). The target here is a tensor product
+    of DG categories. The source does not say how these data give an object of it, with the
+    coherences that such an object needs.
   - Repair: planned in `GLCinLean.Satake.chiralHeckeAlgebra`
     (`plans/GLCinLean/GeometricLanglands/Satake/ChiralHecke.toml`). By Lemmas 6.18.1 and 6.23.2
     the target is a limit of categories whose transition functors are t-exact, and an object of the
@@ -311,11 +311,15 @@ instead.
 * [GLC2] Remark 1.1.4 with its footnote, a missing proof: the square root of the determinant line
   bundle on the affine Grassmannian over the Ran space that a square root of ω_X gives is a
   ℤ/2-graded factorization line bundle, with the grading ⟨λ, 2ρ̌⟩ mod 2 on the component of λ.
-  - Problem: the remark refers to [BDHitchin] §4 for the square root as a line bundle. The footnote
-    states the graded factorization structure with no proof and no reference. The half-twisted
-    Satake category needs more than the footnote states: the equivariance for the arc group, the
-    restrictions to the diagonals, the factorization isomorphisms for parts in a given order with
-    their signs and their associativity, and the multiplicative structure.
+  [GLys] Remark 5.2.3 states the same.
+  - Problem: both remarks refer to [BDHitchin] §4 and give no proof. For a finite set of points of
+    the curve, a semisimple group and the complex numbers, [BDHitchin] §§4.3.2, 4.3.6, 4.4.7 and
+    4.6.10–4.6.12 give the graded line bundle on the Grassmannian, its equivariance for the arcs,
+    its multiplicative structure and the sign rule for two different points. The remainder has no
+    proof in these sources: the line bundle in the families over the powers of the curve with the
+    restrictions to the diagonals, the factorization isomorphisms and their associativity as the
+    points move, the independence of infinitesimal lifts, and a connected reductive group over a
+    general algebraically closed field of characteristic 0.
   - Repair: this project constructs the square root with these structures; planned in
     `GLCinLean.Satake.criticalDeterminantGerbe`
     (`plans/GLCinLean/GeometricLanglands/Satake/Twisting.toml`).
