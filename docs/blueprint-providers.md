@@ -85,8 +85,6 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 
 ### Mathlib.RingTheory
 
-- `GradedAlgHom` (`Mathlib.RingTheory.GradedAlgebra.AlgHom`)
-- `GradedAlgebra` (`Mathlib.RingTheory.GradedAlgebra.Basic`)
 - `IsSemisimpleModule` (`Mathlib.RingTheory.SimpleModule.Basic`)
 - `Algebra.FormallySmooth.exists_mkₐ_comp_eq_of_isAdicComplete` (`Mathlib.RingTheory.Smooth.AdicCompletion`)
 
@@ -107,7 +105,6 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `TauCeti.geometricallyConnectedCommHopfAlgProperty` (`TauCeti.Algebra.AlgebraicGroup.Connected.CommHopfAlgCat`)
 - `IsIdempotentElem.exists_isHopfSubalgebra_finiteDimensional_mem` (`TauCeti.Algebra.AlgebraicGroup.Connected.HopfSubalgebra`)
 - `TauCeti.CommHopfAlgCat.derivedGroupScheme` (`TauCeti.Algebra.AlgebraicGroup.Derived.Basic`)
-- `TauCeti.Cocharacter.parabolicDefiningHopfIdeal` (`TauCeti.Algebra.AlgebraicGroup.Dynamic.Representability`)
 - `BialgHom.lieSubalgebra_parabolicDefiningHopfIdeal_toSubmodule`, `BialgHom.lieSubalgebra_unipotentDefiningHopfIdeal_toSubmodule`, `BialgHom.lieSubalgebra_leviDefiningHopfIdeal_toSubmodule` (`TauCeti.Algebra.AlgebraicGroup.Dynamic.Tangent.Weights`)
 - `TauCeti.FiniteTypeCommHopfAlgCat` (`TauCeti.Algebra.AlgebraicGroup.FiniteType.CommHopfAlgCat`)
 - `CommHopfAlgCat.fppfHomogeneousQuotient` (`TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Homogeneous.Basic`)
@@ -141,8 +138,7 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `TauCeti.FiniteTypeCommHopfAlgCat.exists_eq_conjugate_of_reducedConnectedCenter_sup_eq` (`TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Torus.Conjugacy`)
 - `TauCeti.CommHopfAlgCat.IsShortExact.regularVectorSection` (`TauCeti.Algebra.AlgebraicGroup.VectorExtension.Section`)
 - `TauCeti.ComoduleAlgebra.coinvariants` (`TauCeti.Algebra.Bialgebra.ComoduleAlgebra.Basic`)
-- `TauCeti.Comodule.fixedPointIdeal`, `TauCeti.Comodule.fixedPointIdeal_le_ker_iff` (`TauCeti.Algebra.Bialgebra.ComoduleAlgebra.FixedPointIdeal`)
-- `TauCeti.ComoduleAlgebra.gradedAlgebra`, `TauCeti.GradedAlgebra.comoduleAlgebra` (`TauCeti.Algebra.Bialgebra.ComoduleAlgebra.Grading`)
+- `TauCeti.ComoduleAlgebra.gradedAlgebra` (`TauCeti.Algebra.Bialgebra.ComoduleAlgebra.Grading`)
 - `AlgHom.pointAct`, `TauCeti.ComoduleAlgebra.equivNaturalAction` (`TauCeti.Algebra.Bialgebra.ComoduleAlgebra.NaturalAction`)
 - `TauCeti.ComoduleAlgebra.symmetricAlgebra` (`TauCeti.Algebra.Bialgebra.ComoduleAlgebra.SymmetricAlgebra`)
 - `SheafOfModules.isRightAdjoint_pushforward_over` (`TauCeti.Algebra.Category.ModuleCat.Sheaf.ExtensionByZero`)
@@ -163,10 +159,8 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `TauCeti.TensorCoaction.coalgHom` (`TauCeti.Algebra.Coalgebra.Comodule.Finite.RecoverTensorCoaction`)
 - `CategoryTheory.Equivalence.transportedTensorCoaction` (`TauCeti.Algebra.Coalgebra.Comodule.Finite.Transported.Tensor`)
 - `TauCeti.Comodule.leftRegularCoact` (`TauCeti.Algebra.Coalgebra.Comodule.LeftRegular`)
-- `TauCeti.Comodule.weightSpace_corestrict_coalgEquivMonoidAlgebra` (`TauCeti.Algebra.Coalgebra.Comodule.MonoidAlgebra.Additive`)
 - `DirectSum.IsInternal.monoidAlgebraComodule` (`TauCeti.Algebra.Coalgebra.Comodule.MonoidAlgebra.Internal`)
 - `TauCeti.Subcomodule.exists_finite_subcomodule_mem`, `TauCeti.Subcomodule.iUnion_finiteSubcomodules_eq_univ` (`TauCeti.Algebra.Coalgebra.Subcomodule.Finite`)
-- `TauCeti.decomposeLaurentRingHom`, `TauCeti.coeff_decomposeLaurent` (`TauCeti.Algebra.DirectSum.Laurent`)
 - `CategoryTheory.IsGrothendieckAbelian.hasDerivedCategory` (`TauCeti.Algebra.Homology.DerivedCategory.Grothendieck`)
 - `TauCeti.linearHomComplexMappingConeIso` (`TauCeti.Algebra.Homology.LinearHomComplex.MappingCone`)
 - `TauCeti.linearHomComplexMappingConePrecompIso` (`TauCeti.Algebra.Homology.LinearHomComplex.MappingConePrecomp`)
@@ -198,7 +192,6 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `Module.Basis.pbwKostantLatticeCoalgebra` (`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.MixedBasis.Coalgebra`)
 - `Module.Basis.pbwKostantLattice_eq_kostantForm` (`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.MixedBasis.Straightening`)
 - `RootPairing.ChevalleyLieAlgebra.dividedPower_root_mul_dividedPower_root_of_g2_short_pair`, `RootPairing.ChevalleyLieAlgebra.dividedPower_root_mul_dividedPower_root_of_triple_chain` (`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootCollection.G2`)
-- `TauCeti.coarsenGrading` (`TauCeti.Algebra.Module.GradedModule.Coarsen`)
 - `TauCeti.weightedWordSpan_eq_orderedFactorSpan` (`TauCeti.Algebra.WordFiltration.Ordered`)
 
 ### TauCeti.AlgebraicGeometry
@@ -494,13 +487,9 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `TauCeti.differentialOperators` (`TauCeti.RingTheory.Derivation.DifferentialOperator`)
 - `TauCeti.differentialOperators.extendOfIsLocalizationEquiv` (`TauCeti.RingTheory.Derivation.DifferentialOperator.Localization`)
 - `TauCeti.Amitsur.exact_d₀_d₁` (`TauCeti.RingTheory.Flat.Amitsur.Basic`)
-- `TauCeti.GradedAlgebra.coe_decompose_mul_zero_of_nonneg` (`TauCeti.RingTheory.GradedAlgebra.Basic`)
-- `HomogeneousIdeal.quotientGrading` (`TauCeti.RingTheory.GradedAlgebra.Homogeneous.Quotient`)
 - `TauCeti.HahnModule.latticeQuotientInclusion`, `TauCeti.HahnModule.latticeQuotientProjection` (`TauCeti.RingTheory.LaurentSeries.Module.CoefficientWindow`)
 - `TauCeti.LaurentSeries.rescale` (`TauCeti.RingTheory.LaurentSeries.Rescale`)
 - `TauCeti.LaurentSeries.substAlgEquiv` (`TauCeti.RingTheory.LaurentSeries.Substitution.Coordinate`)
-- `TauCeti.NodeAlgebra`, `TauCeti.NodeAlgebra.coord`, `TauCeti.NodeAlgebra.lift` (`TauCeti.RingTheory.Node.Basic`)
-- `TauCeti.NodeAlgebra.Z`, `TauCeti.NodeAlgebra.Z_mul`, `TauCeti.NodeAlgebra.slabBasis`, `TauCeti.NodeAlgebra.weightSubmodule`, `TauCeti.NodeAlgebra.instGradedAlgebraWeightSubmodule` (`TauCeti.RingTheory.Node.NormalForm`)
 - `TauCeti.FormalCoordinate` (`TauCeti.RingTheory.PowerSeries.Coordinate.Basic`)
 - `FormalCoordinate.Jet`, `FormalCoordinate.jetLimitEquiv` (`TauCeti.RingTheory.PowerSeries.Coordinate.Jet`)
 - `TauCeti.Algebra.WeilRestriction` (`TauCeti.RingTheory.WeilRestriction.Basic`)

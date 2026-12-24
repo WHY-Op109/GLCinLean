@@ -7,6 +7,9 @@ module
 
 public import GLCinLean.AlgebraicGeometry.Curves.ProjectiveLine
 public import GLCinLean.AlgebraicGeometry.Curves.Theta
+public import GLCinLean.AlgebraicGeometry.GroupActions.GradedAttractor
+public import GLCinLean.AlgebraicGeometry.GroupActions.GradedInterpolation
+public import GLCinLean.AlgebraicGeometry.GroupActions.GradedPolynomial
 public import GLCinLean.AlgebraicGeometry.LineBundle.Dual
 public import GLCinLean.AlgebraicGeometry.LineBundle.DualPullback
 public import GLCinLean.AlgebraicGeometry.LineBundle.RootDual
@@ -347,6 +350,12 @@ instead.
   - Repair: existence for the characters λ in C, the dominant ones, and uniqueness up to
     isomorphism; planned as (5) and (3) of `GLCinLean.Groups.simpleModule_highestWeight`
     (`plans/Roadmap/ReductiveGroups/HighestWeight.toml`).
+* [BradenDG] §§0.6.1 and 1.8.1, a misprint: the affine line 𝔸¹₋, whose 𝔾ₘ-equivariant maps to Z are
+  the points of the repeller Z⁻, is printed as ℙ¹ − {∞}. Version 4, the newest on arXiv, has it.
+  - Problem: §1.8.1 gives the isomorphism 𝔸¹ ≅ 𝔸¹₋, t ↦ t⁻¹. It takes 𝔸¹ = ℙ¹ − {∞} onto ℙ¹ − {0}.
+    With ℙ¹ − {∞} itself the repeller would be the attractor.
+  - Repair: 𝔸¹₋ = ℙ¹ − {0}, whose functions over R are the polynomials in T⁻¹, as
+    `GLCinLean.Actions.repellerPointsEquiv` has it.
 
 ## Not formalized
 
@@ -401,6 +410,7 @@ instead.
 * [AGKRRV] D. Arinkin, D. Gaitsgory, D. Kazhdan, S. Raskin, N. Rozenblyum and Y. Varshavsky,
   *The stack of local systems with restricted variation and geometric Langlands theory with
   nilpotent singular support*, `arXiv:2010.01906v2`.
+* [BradenDG] V. Drinfeld and D. Gaitsgory, *On a theorem of Braden*, `arXiv:1308.3786v4`.
 * [ConradRGS] B. Conrad, *Reductive group schemes*, author's version,
   https://math.stanford.edu/~conrad/papers/luminysga3.pdf, retrieved on 9 November 2026.
 * [LurieHA] J. Lurie, *Higher Algebra*, author's version of 18 September 2017,

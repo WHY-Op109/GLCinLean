@@ -1,0 +1,816 @@
+/-
+Copyright (c) 2026 The GLCinLean contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The GLCinLean contributors, Claude Opus 5.6
+-/
+module
+
+public import GLCinLean.AlgebraicGeometry.GroupActions.GradedAttractor
+public import TauCeti.RingTheory.Node.NormalForm
+
+/-!
+# The interpolation algebra of a graded algebra
+
+Let k be a commutative ring and A a commutative k-algebra with a ℤ-grading 𝒜, seen as an action of
+𝔾ₘ on Z = Spec A with f(λ·z) = λⁿ·f(z) for f of degree n
+(`GLCinLean.AlgebraicGeometry.GroupActions.GradedAttractor`). [BradenDG] §2.2.1 defines the
+interpolation Z̃ of Z: over a k-algebra R, a point of Z̃ is an element t of R with a 𝔾ₘ-equivariant
+map from the hyperbola τ₁τ₂ = t over R to Z, where λ·(τ₁, τ₂) = (λτ₁, λ⁻¹τ₂). In coordinates, it is
+an element t with a graded k-algebra map A → R[τ₁, τ₂]/(τ₁τ₂ − t), for τ₁ of degree 1, τ₂ of
+degree −1 and R of degree 0. The algebra R[τ₁, τ₂]/(τ₁τ₂ − t) is `TauCeti.NodeAlgebra R t`, with
+τ₁ = `coord t 1` and τ₂ = `coord t 0`.
+
+This file defines a quotient Ã of k[t] ⊗ A ⊗ A by explicit equations and proves that its points are
+these pairs, naturally in R. So Spec Ã is the interpolation on affine test schemes, and it is closed
+in 𝔸¹ × Z × Z. The equations for a general graded algebra are derived in this file. [BradenDG]
+Proposition 2.3.7 proves that Z̃ is closed in 𝔸¹ × Z × Z for an affine Z of finite type, by
+reduction to Z = 𝔸¹, where its proof gives the equation. This is a generalization: here A is any
+graded algebra over any commutative ring.
+
+## Main definitions
+
+* `GLCinLean.Actions.IsInterpolationPair 𝒜 t z₁ z₂`: the equations of the interpolation for an
+  element t and two points z₁, z₂.
+* `GLCinLean.Actions.InterpolationAlgebra 𝒜`: the algebra Ã, with its universal property
+  `GLCinLean.Actions.InterpolationAlgebra.homEquiv`.
+* `GLCinLean.Actions.interpolationPointsEquiv`: the points of Ã are the pairs of an element t and a
+  graded map A → R[τ₁, τ₂]/(τ₁τ₂ − t).
+* `GLCinLean.Actions.interpolationUnitEquiv`: the points of Ã over a unit t are the points of A.
+* `GLCinLean.Actions.interpolationZeroFibreEquiv`: Ã/(t) ≅ A⁺ ⊗_{A⁰} A⁻.
+
+## Main results
+
+* `GLCinLean.Actions.comp_interpolationPointsEquiv`: `interpolationPointsEquiv` is natural in R.
+* `GLCinLean.Actions.isInterpolationPair_unit_iff`: over a unit u the equations say z₂ = u·z₁.
+* `GLCinLean.Actions.isInterpolationPair_zero_iff`: over 0 they say that z₁ is in the attractor, z₂
+  is in the repeller, and both have the same limit.
+
+## References
+
+* [BradenDG] Vladimir Drinfeld and Dennis Gaitsgory, *On a theorem of Braden*,
+  `arXiv:1308.3786v4`.
+-/
+
+public section
+
+open TauCeti Polynomial
+open scoped LaurentPolynomial TensorProduct
+
+namespace GLCinLean.Actions
+
+variable {k A : Type*} [CommRing k] [CommRing A] [Algebra k A] (𝒜 : ℤ → Submodule k A)
+variable {R : Type*} [CommRing R] [Algebra k R]
+
+/-! ### The interpolation algebra -/
+
+/-- The equations of the interpolation for an element t of R and two k-algebra maps z₁, z₂ : A → R:
+z₂(a) = tⁿ·z₁(a) for a in 𝒜 n with n ≥ 0, and z₁(a) = t⁻ⁿ·z₂(a) for a in 𝒜 n with n ≤ 0. The second
+equation is stated for 𝒜 (−n) with a natural number n. For A = k[x] with x of degree n these are the
+equations in the proof of [BradenDG] Proposition 2.3.7. -/
+structure IsInterpolationPair (t : R) (z₁ z₂ : A →ₐ[k] R) : Prop where
+  /-- z₂(a) = tⁿ·z₁(a) for a of degree n ≥ 0. -/
+  right_eq : ∀ n : ℕ, ∀ a ∈ 𝒜 n, z₂ a = t ^ n * z₁ a
+  /-- z₁(a) = tⁿ·z₂(a) for a of degree −n ≤ 0. -/
+  left_eq : ∀ n : ℕ, ∀ a ∈ 𝒜 (-n), z₁ a = t ^ n * z₂ a
+
+variable {𝒜} in
+/-- The equations of the interpolation are preserved by a k-algebra map R → S. -/
+theorem IsInterpolationPair.map {S : Type*} [CommRing S] [Algebra k S] {t : R}
+    {z₁ z₂ : A →ₐ[k] R} (h : IsInterpolationPair 𝒜 t z₁ z₂) (f : R →ₐ[k] S) :
+    IsInterpolationPair 𝒜 (f t) (f.comp z₁) (f.comp z₂) where
+  right_eq n a ha := by simp [h.right_eq n a ha]
+  left_eq n a ha := by simp [h.left_eq n a ha]
+
+variable {𝒜} in
+/-- The first equation, for an integer n ≥ 0. -/
+theorem IsInterpolationPair.right_eq_of_nonneg {t : R} {z₁ z₂ : A →ₐ[k] R}
+    (h : IsInterpolationPair 𝒜 t z₁ z₂) {n : ℤ} (hn : 0 ≤ n) {a : A} (ha : a ∈ 𝒜 n) :
+    z₂ a = t ^ n.natAbs * z₁ a :=
+  h.right_eq _ a (by rwa [Int.natAbs_of_nonneg hn])
+
+variable {𝒜} in
+/-- The second equation, for an integer n ≤ 0. -/
+theorem IsInterpolationPair.left_eq_of_nonpos {t : R} {z₁ z₂ : A →ₐ[k] R}
+    (h : IsInterpolationPair 𝒜 t z₁ z₂) {n : ℤ} (hn : n ≤ 0) {a : A} (ha : a ∈ 𝒜 n) :
+    z₁ a = t ^ n.natAbs * z₂ a :=
+  h.left_eq _ a (by rwa [Int.ofNat_natAbs_of_nonpos hn, neg_neg])
+
+variable {𝒜} in
+/-- The two maps of an interpolation pair agree in degree 0. -/
+theorem IsInterpolationPair.eq_of_mem_zero {t : R} {z₁ z₂ : A →ₐ[k] R}
+    (h : IsInterpolationPair 𝒜 t z₁ z₂) {a : A} (ha : a ∈ 𝒜 0) : z₂ a = z₁ a := by
+  simpa using h.right_eq 0 a (by simpa using ha)
+
+/-- The ideal of k[t] ⊗ A ⊗ A generated by the elements 1 ⊗ 1 ⊗ a − tⁿ ⊗ a ⊗ 1 for a in 𝒜 n and 1 ⊗
+a ⊗ 1 − tⁿ ⊗ 1 ⊗ a for a in 𝒜 (−n), for all natural numbers n. -/
+noncomputable def interpolationIdeal : Ideal (k[X] ⊗[k] (A ⊗[k] A)) :=
+  Ideal.span ({x | ∃ n : ℕ, ∃ a ∈ 𝒜 n, 1 ⊗ₜ (1 ⊗ₜ a) - (X ^ n) ⊗ₜ (a ⊗ₜ 1) = x} ∪
+    {x | ∃ n : ℕ, ∃ a ∈ 𝒜 (-n), 1 ⊗ₜ (a ⊗ₜ 1) - (X ^ n) ⊗ₜ (1 ⊗ₜ a) = x})
+
+/-- `interpolationIdeal 𝒜` is the ideal generated by the elements that its description names. -/
+theorem interpolationIdeal_eq_span : interpolationIdeal 𝒜 =
+    Ideal.span ({x | ∃ n : ℕ, ∃ a ∈ 𝒜 n, 1 ⊗ₜ (1 ⊗ₜ a) - (X ^ n) ⊗ₜ (a ⊗ₜ 1) = x} ∪
+      {x | ∃ n : ℕ, ∃ a ∈ 𝒜 (-n), 1 ⊗ₜ (a ⊗ₜ 1) - (X ^ n) ⊗ₜ (1 ⊗ₜ a) = x}) :=
+  (rfl)
+
+/-- The interpolation algebra Ã of 𝒜: the quotient of k[t] ⊗ A ⊗ A by `interpolationIdeal 𝒜`. When 𝒜
+is a grading, `interpolationPointsEquiv` identifies its points with those of the interpolation of
+[BradenDG] §2.2.1, so the quotient map `InterpolationAlgebra.mk` is the closed embedding of
+[BradenDG] Proposition 2.3.7 on coordinates. The proposition is for A of finite type over a field;
+this is a generalization, and the equations for a general A are derived here. -/
+def InterpolationAlgebra : Type _ := (k[X] ⊗[k] (A ⊗[k] A)) ⧸ interpolationIdeal 𝒜
+
+namespace InterpolationAlgebra
+
+noncomputable instance : CommRing (InterpolationAlgebra 𝒜) :=
+  inferInstanceAs (CommRing ((k[X] ⊗[k] (A ⊗[k] A)) ⧸ interpolationIdeal 𝒜))
+
+noncomputable instance : Algebra k (InterpolationAlgebra 𝒜) :=
+  inferInstanceAs (Algebra k ((k[X] ⊗[k] (A ⊗[k] A)) ⧸ interpolationIdeal 𝒜))
+
+/-- The quotient map from k[t] ⊗ A ⊗ A to Ã. -/
+noncomputable def mk : k[X] ⊗[k] (A ⊗[k] A) →ₐ[k] InterpolationAlgebra 𝒜 :=
+  Ideal.Quotient.mkₐ k (interpolationIdeal 𝒜)
+
+/-- The quotient map from k[t] ⊗ A ⊗ A to Ã is surjective. -/
+theorem mk_surjective : Function.Surjective (mk 𝒜) :=
+  Ideal.Quotient.mk_surjective
+
+/-- The kernel of the quotient map from k[t] ⊗ A ⊗ A to Ã is `interpolationIdeal 𝒜`. -/
+@[simp]
+theorem ker_mk : RingHom.ker (mk 𝒜 : _ →+* InterpolationAlgebra 𝒜) = interpolationIdeal 𝒜 :=
+  Ideal.mk_ker
+
+/-- If A is a k-algebra of finite type, then so is Ã. -/
+instance [Algebra.FiniteType k A] : Algebra.FiniteType k (InterpolationAlgebra 𝒜) :=
+  have : Algebra.FiniteType k (A ⊗[k] A) := .trans (S := A) inferInstance inferInstance
+  have : Algebra.FiniteType k (k[X] ⊗[k] (A ⊗[k] A)) :=
+    .trans (S := k[X]) inferInstance inferInstance
+  .of_surjective (mk 𝒜) (mk_surjective 𝒜)
+
+/-- The class of t in Ã, the coordinate of the projection of the interpolation to 𝔸¹. -/
+noncomputable def param : InterpolationAlgebra 𝒜 := mk 𝒜 (X ⊗ₜ 1)
+
+/-- The map A → Ã of the first factor A. On spectra it is the map π₁ of [BradenDG] §2.2.2, given by
+the section σ₁(t) = (1, t). -/
+noncomputable def left : A →ₐ[k] InterpolationAlgebra 𝒜 :=
+  (mk 𝒜).comp (Algebra.TensorProduct.includeRight.comp Algebra.TensorProduct.includeLeft)
+
+/-- The map A → Ã of the second factor A. On spectra it is the map π₂ of [BradenDG] §2.2.2, given by
+the section σ₂(t) = (t, 1). -/
+noncomputable def right : A →ₐ[k] InterpolationAlgebra 𝒜 :=
+  (mk 𝒜).comp (Algebra.TensorProduct.includeRight.comp Algebra.TensorProduct.includeRight)
+
+/-- The class of t ⊗ 1 is `param 𝒜`. -/
+theorem mk_X_tmul_one : mk 𝒜 (X ⊗ₜ 1) = param 𝒜 := (rfl)
+
+/-- The class of 1 ⊗ a ⊗ 1 is `left 𝒜 a`. -/
+theorem mk_one_tmul_tmul_one (a : A) : mk 𝒜 (1 ⊗ₜ (a ⊗ₜ 1)) = left 𝒜 a := (rfl)
+
+/-- The class of 1 ⊗ 1 ⊗ a is `right 𝒜 a`. -/
+theorem mk_one_tmul_one_tmul (a : A) : mk 𝒜 (1 ⊗ₜ (1 ⊗ₜ a)) = right 𝒜 a := (rfl)
+
+private theorem mk_eq_mk_iff {x y : k[X] ⊗[k] (A ⊗[k] A)} :
+    mk 𝒜 x = mk 𝒜 y ↔ x - y ∈ interpolationIdeal 𝒜 :=
+  Ideal.Quotient.eq
+
+/-- The universal interpolation pair, over Ã. -/
+theorem isInterpolationPair : IsInterpolationPair 𝒜 (param 𝒜) (left 𝒜) (right 𝒜) where
+  right_eq n a ha := by
+    rw [← mk_one_tmul_tmul_one, ← mk_one_tmul_one_tmul, ← mk_X_tmul_one, ← map_pow, ← map_mul,
+      mk_eq_mk_iff]
+    exact Ideal.subset_span (.inl ⟨n, a, ha, by simp⟩)
+  left_eq n a ha := by
+    rw [← mk_one_tmul_tmul_one, ← mk_one_tmul_one_tmul, ← mk_X_tmul_one, ← map_pow, ← map_mul,
+      mk_eq_mk_iff]
+    exact Ideal.subset_span (.inr ⟨n, a, ha, by simp⟩)
+
+variable {𝒜} in
+/-- The k-algebra map Ã → R of an interpolation pair (t, z₁, z₂). -/
+noncomputable def lift {t : R} {z₁ z₂ : A →ₐ[k] R} (h : IsInterpolationPair 𝒜 t z₁ z₂) :
+    InterpolationAlgebra 𝒜 →ₐ[k] R :=
+  Ideal.Quotient.liftₐEquiv k _ ⟨Algebra.TensorProduct.productMap (aeval t)
+    (Algebra.TensorProduct.productMap z₁ z₂), by
+      refine Ideal.span_le.mpr ?_
+      rintro _ (⟨n, a, ha, rfl⟩ | ⟨n, a, ha, rfl⟩)
+      · simp [RingHom.mem_ker, h.right_eq n a ha]
+      · simp [RingHom.mem_ker, h.left_eq n a ha]⟩
+
+section lift
+
+variable {𝒜} {t : R} {z₁ z₂ : A →ₐ[k] R} (h : IsInterpolationPair 𝒜 t z₁ z₂)
+
+/-- The map of (t, z₁, z₂) sends the class of p ⊗ a ⊗ b to p(t)·z₁(a)·z₂(b). -/
+theorem lift_mk_tmul_tmul (p : k[X]) (a b : A) :
+    lift h (mk 𝒜 (p ⊗ₜ (a ⊗ₜ b))) = aeval t p * (z₁ a * z₂ b) :=
+  (Ideal.Quotient.liftₐEquiv_apply_mk k _ _ _).trans (by simp)
+
+/-- The map of (t, z₁, z₂) sends the class of t to t. -/
+@[simp]
+theorem lift_param : lift h (param 𝒜) = t := by
+  rw [← mk_X_tmul_one, Algebra.TensorProduct.one_def, lift_mk_tmul_tmul]
+  simp
+
+/-- The map of (t, z₁, z₂) restricts to z₁ on the first factor. -/
+@[simp]
+theorem lift_left (a : A) : lift h (left 𝒜 a) = z₁ a := by
+  rw [← mk_one_tmul_tmul_one, lift_mk_tmul_tmul]
+  simp
+
+/-- The map of (t, z₁, z₂) restricts to z₂ on the second factor. -/
+@[simp]
+theorem lift_right (a : A) : lift h (right 𝒜 a) = z₂ a := by
+  rw [← mk_one_tmul_one_tmul, lift_mk_tmul_tmul]
+  simp
+
+end lift
+
+variable {𝒜} in
+/-- Two k-algebra maps from Ã are equal when they agree on t and on the two factors A. -/
+@[ext]
+theorem algHom_ext {f g : InterpolationAlgebra 𝒜 →ₐ[k] R} (ht : f (param 𝒜) = g (param 𝒜))
+    (h₁ : f.comp (left 𝒜) = g.comp (left 𝒜)) (h₂ : f.comp (right 𝒜) = g.comp (right 𝒜)) :
+    f = g := by
+  refine Ideal.Quotient.algHom_ext k (Algebra.TensorProduct.ext (Polynomial.algHom_ext ht)
+    (Algebra.TensorProduct.ext ?_ ?_))
+  · exact h₁
+  · exact h₂
+
+variable (R) in
+/-- The universal property of Ã: the k-algebra maps Ã → R are the triples (t, z₁, z₂) of an element
+t of R and two k-algebra maps z₁, z₂ : A → R that satisfy the equations of the interpolation. -/
+noncomputable def homEquiv :
+    (InterpolationAlgebra 𝒜 →ₐ[k] R) ≃
+      {p : R × (A →ₐ[k] R) × (A →ₐ[k] R) // IsInterpolationPair 𝒜 p.1 p.2.1 p.2.2} where
+  toFun g := ⟨(g (param 𝒜), g.comp (left 𝒜), g.comp (right 𝒜)), (isInterpolationPair 𝒜).map g⟩
+  invFun p := lift p.property
+  left_inv g := algHom_ext (by simp) (by ext; simp) (by ext; simp)
+  right_inv p := Subtype.ext (Prod.ext (by simp) (Prod.ext (by ext; simp) (by ext; simp)))
+
+/-- `homEquiv` sends a map to its values on t and its restrictions to the two factors A. -/
+@[simp]
+theorem coe_homEquiv_apply (g : InterpolationAlgebra 𝒜 →ₐ[k] R) :
+    (homEquiv 𝒜 R g).val = (g (param 𝒜), g.comp (left 𝒜), g.comp (right 𝒜)) :=
+  (rfl)
+
+/-- The inverse of `homEquiv` is `lift`. -/
+@[simp]
+theorem homEquiv_symm_apply (p : {p : R × (A →ₐ[k] R) × (A →ₐ[k] R) //
+      IsInterpolationPair 𝒜 p.1 p.2.1 p.2.2}) :
+    (homEquiv 𝒜 R).symm p = lift p.property :=
+  (rfl)
+
+end InterpolationAlgebra
+
+/-! ### Graded maps to the algebra of the family of hyperbolas -/
+
+/-- The map σ₁ : R[τ₁, τ₂]/(τ₁τ₂ − t) → R of R-algebras with τ₁ ↦ 1 and τ₂ ↦ t, the section σ₁(t) =
+(1, t) of [BradenDG] §2.1.3. -/
+noncomputable def firstSection (t : R) : NodeAlgebra R t →ₐ[R] R :=
+  NodeAlgebra.lift t t 1 (mul_one t)
+
+/-- The map σ₂ : R[τ₁, τ₂]/(τ₁τ₂ − t) → R of R-algebras with τ₁ ↦ t and τ₂ ↦ 1, the section σ₂(t) =
+(t, 1) of [BradenDG] §2.1.3. -/
+noncomputable def secondSection (t : R) : NodeAlgebra R t →ₐ[R] R :=
+  NodeAlgebra.lift t 1 t (one_mul t)
+
+/-- σ₁(τ₁) = 1. -/
+@[simp]
+theorem firstSection_coord_one (t : R) : firstSection t (NodeAlgebra.coord t 1) = 1 :=
+  NodeAlgebra.lift_coord_one t t 1 _
+
+/-- σ₁(τ₂) = t. -/
+@[simp]
+theorem firstSection_coord_zero (t : R) : firstSection t (NodeAlgebra.coord t 0) = t :=
+  NodeAlgebra.lift_coord_zero t t 1 _
+
+/-- σ₂(τ₁) = t. -/
+@[simp]
+theorem secondSection_coord_one (t : R) : secondSection t (NodeAlgebra.coord t 1) = t :=
+  NodeAlgebra.lift_coord_one t 1 t _
+
+/-- σ₂(τ₂) = 1. -/
+@[simp]
+theorem secondSection_coord_zero (t : R) : secondSection t (NodeAlgebra.coord t 0) = 1 :=
+  NodeAlgebra.lift_coord_zero t 1 t _
+
+section Graded
+
+variable [GradedAlgebra 𝒜]
+
+variable {𝒜} in
+/-- For a graded k-algebra map φ : A → R[τ₁, τ₂]/(τ₁τ₂ − t), the maps σ₁ ∘ φ and σ₂ ∘ φ satisfy the
+equations of the interpolation. -/
+theorem isInterpolationPair_comp_gradedAlgHom {t : R}
+    (φ : 𝒜 →ₐᵍ[k] (NodeAlgebra.weightSubmodule t · |>.restrictScalars k)) :
+    IsInterpolationPair 𝒜 t (((firstSection t).restrictScalars k).comp φ.toAlgHom)
+      (((secondSection t).restrictScalars k).comp φ.toAlgHom) where
+  right_eq n a ha := by
+    obtain ⟨b, hb⟩ := (NodeAlgebra.mem_weightSubmodule_iff t n _).mp (φ.map_mem ha)
+    replace hb : b • NodeAlgebra.Z t n = φ a := hb
+    simp [← hb, mul_comm]
+  left_eq n a ha := by
+    obtain ⟨b, hb⟩ := (NodeAlgebra.mem_weightSubmodule_iff t (-n) _).mp (φ.map_mem ha)
+    replace hb : b • NodeAlgebra.Z t (-n) = φ a := hb
+    simp [← hb, mul_comm]
+
+namespace IsInterpolationPair
+
+variable {𝒜} {t : R} {z₁ z₂ : A →ₐ[k] R} (h : IsInterpolationPair 𝒜 t z₁ z₂)
+
+/-- The map z₁ for n ≥ 0 and the map z₂ for n < 0: the coefficient of the graded map in degree n. -/
+private noncomputable def component (z₁ z₂ : A →ₐ[k] R) (n : ℤ) : A →ₐ[k] R :=
+  if 0 ≤ n then z₁ else z₂
+
+omit [GradedAlgebra 𝒜] in
+include h in
+/-- The coefficients of the graded map satisfy the rule of the products of the basis of R[τ₁,
+τ₂]/(τ₁τ₂ − t). -/
+private theorem component_mul {n m : ℤ} {a b : A} (ha : a ∈ 𝒜 n) (hb : b ∈ 𝒜 m) :
+    component z₁ z₂ (n + m) (a * b) =
+      t ^ ((n.natAbs + m.natAbs - (n + m).natAbs) / 2) *
+        (component z₁ z₂ n a * component z₁ z₂ m b) := by
+  -- The products of an element of degree i ≥ 0 and an element of degree j < 0.
+  have key {i j : ℤ} (hi : 0 ≤ i) (hj : j < 0) {c d : A} (hc : c ∈ 𝒜 i) (hd : d ∈ 𝒜 j) :
+      component z₁ z₂ (i + j) (c * d) =
+        t ^ ((i.natAbs + j.natAbs - (i + j).natAbs) / 2) * (z₁ c * z₂ d) := by
+    rw [component]
+    split_ifs with hij
+    · rw [map_mul, h.left_eq_of_nonpos hj.le hd,
+        show (i.natAbs + j.natAbs - (i + j).natAbs) / 2 = j.natAbs by omega]
+      ring
+    · rw [map_mul, h.right_eq_of_nonneg hi hc,
+        show (i.natAbs + j.natAbs - (i + j).natAbs) / 2 = i.natAbs by omega]
+      ring
+  rcases lt_or_ge n 0 with hn | hn <;> rcases lt_or_ge m 0 with hm | hm
+  · rw [show (n.natAbs + m.natAbs - (n + m).natAbs) / 2 = 0 by omega]
+    simp [component, hn.not_ge, hm.not_ge, (add_neg hn hm).not_ge]
+  · rw [mul_comm a, add_comm n, key hm hn hb ha, add_comm m.natAbs]
+    simp [component, hn.not_ge, hm, mul_comm]
+  · rw [key hn hm ha hb]
+    simp [component, hm.not_ge, hn]
+  · rw [show (n.natAbs + m.natAbs - (n + m).natAbs) / 2 = 0 by omega]
+    simp [component, hn, hm, add_nonneg hn hm]
+
+/-- The map `toNodeAlgebra` as a map of k-algebras. -/
+private noncomputable def toNodeAlgebraAlgHom : A →ₐ[k] NodeAlgebra R t :=
+  (DirectSum.toAlgebra k (𝒜 ·) (fun n ↦
+    ((LinearMap.toSpanSingleton R _ (NodeAlgebra.Z t n)).restrictScalars k).comp
+      ((component z₁ z₂ n).toLinearMap.comp (𝒜 n).subtype))
+    (by simp [component])
+    (fun {n m} a b ↦ by
+      have := h.component_mul a.property b.property
+      simp only [LinearMap.comp_apply, Submodule.subtype_apply, SetLike.coe_gMul,
+        AlgHom.toLinearMap_apply, LinearMap.restrictScalars_apply,
+        LinearMap.toSpanSingleton_apply, this, smul_mul_smul_comm, NodeAlgebra.Z_mul]
+      rw [← Algebra.smul_def, smul_smul, mul_comm])).comp
+    (DirectSum.decomposeAlgEquiv 𝒜).toAlgHom
+
+private theorem toNodeAlgebraAlgHom_of_mem {n : ℤ} {a : A} (ha : a ∈ 𝒜 n) :
+    h.toNodeAlgebraAlgHom a = component z₁ z₂ n a • NodeAlgebra.Z t n := by
+  simp only [toNodeAlgebraAlgHom, AlgHom.comp_apply, AlgEquiv.coe_toAlgHom,
+    DirectSum.decomposeAlgEquiv_apply, DirectSum.decompose_of_mem 𝒜 ha,
+    DirectSum.toAlgebra_apply]
+  exact DirectSum.toSemiring_of _ _ _ _ _
+
+/-- The graded k-algebra map A → R[τ₁, τ₂]/(τ₁τ₂ − t) of an interpolation pair (t, z₁, z₂): it sends
+a of degree n to z₁(a)·τ₁ⁿ for n ≥ 0 and to z₂(a)·τ₂⁻ⁿ for n ≤ 0. -/
+noncomputable def toNodeAlgebra : 𝒜 →ₐᵍ[k] (NodeAlgebra.weightSubmodule t · |>.restrictScalars k) :=
+  { h.toNodeAlgebraAlgHom with
+    map_mem := fun ha ↦ (NodeAlgebra.mem_weightSubmodule_iff t _ _).mpr
+      ⟨_, (h.toNodeAlgebraAlgHom_of_mem ha).symm⟩ }
+
+private theorem toNodeAlgebra_of_mem {n : ℤ} {a : A} (ha : a ∈ 𝒜 n) :
+    h.toNodeAlgebra a = component z₁ z₂ n a • NodeAlgebra.Z t n :=
+  h.toNodeAlgebraAlgHom_of_mem ha
+
+/-- In degree n ≥ 0 the graded map of an interpolation pair is a ↦ z₁(a)·τ₁ⁿ. -/
+theorem toNodeAlgebra_of_nonneg {n : ℤ} (hn : 0 ≤ n) {a : A} (ha : a ∈ 𝒜 n) :
+    h.toNodeAlgebra a = z₁ a • NodeAlgebra.Z t n := by
+  rw [h.toNodeAlgebra_of_mem ha, component, ite_eq_left hn]
+
+/-- In degree n ≤ 0 the graded map of an interpolation pair is a ↦ z₂(a)·τ₂⁻ⁿ. -/
+theorem toNodeAlgebra_of_nonpos {n : ℤ} (hn : n ≤ 0) {a : A} (ha : a ∈ 𝒜 n) :
+    h.toNodeAlgebra a = z₂ a • NodeAlgebra.Z t n := by
+  rcases hn.eq_or_lt with rfl | hn
+  · rw [h.toNodeAlgebra_of_nonneg le_rfl ha, h.eq_of_mem_zero ha]
+  · rw [h.toNodeAlgebra_of_mem ha, component, ite_eq_right hn.not_ge]
+
+/-- σ₁ composed with the graded map of (t, z₁, z₂) is z₁. -/
+@[simp]
+theorem firstSection_toNodeAlgebra (a : A) : firstSection t (h.toNodeAlgebra a) = z₁ a := by
+  induction a using DirectSum.Decomposition.inductionOn 𝒜 with
+  | zero => simp
+  | add a b ha hb => simp only [map_add, ha, hb]
+  | @homogeneous n a =>
+    rcases le_total 0 n with hn | hn
+    · simp [h.toNodeAlgebra_of_nonneg hn a.property, NodeAlgebra.Z_of_nonneg t hn]
+    · obtain ⟨m, rfl⟩ := Int.exists_eq_neg_ofNat hn
+      simp [h.toNodeAlgebra_of_nonpos hn a.property, h.left_eq m a a.property, mul_comm]
+
+/-- σ₂ composed with the graded map of (t, z₁, z₂) is z₂. -/
+@[simp]
+theorem secondSection_toNodeAlgebra (a : A) : secondSection t (h.toNodeAlgebra a) = z₂ a := by
+  induction a using DirectSum.Decomposition.inductionOn 𝒜 with
+  | zero => simp
+  | add a b ha hb => simp only [map_add, ha, hb]
+  | @homogeneous n a =>
+    rcases le_total 0 n with hn | hn
+    · lift n to ℕ using hn
+      simp [h.toNodeAlgebra_of_nonneg (Int.natCast_nonneg n) a.property,
+        h.right_eq n a a.property, mul_comm]
+    · obtain ⟨m, rfl⟩ := Int.exists_eq_neg_ofNat hn
+      simp [h.toNodeAlgebra_of_nonpos hn a.property]
+
+end IsInterpolationPair
+
+/-- Two graded k-algebra maps A → R[τ₁, τ₂]/(τ₁τ₂ − t) are equal when their composites with σ₁ and
+with σ₂ are equal. -/
+theorem gradedAlgHom_nodeAlgebra_ext {t : R}
+    {φ ψ : 𝒜 →ₐᵍ[k] (NodeAlgebra.weightSubmodule t · |>.restrictScalars k)}
+    (h₁ : ∀ a, firstSection t (φ a) = firstSection t (ψ a))
+    (h₂ : ∀ a, secondSection t (φ a) = secondSection t (ψ a)) : φ = ψ := by
+  ext a
+  induction a using DirectSum.Decomposition.inductionOn 𝒜 with
+  | zero => simp
+  | add a b ha hb => rw [map_add, ha, hb, map_add]
+  | @homogeneous n a =>
+    obtain ⟨b, hb⟩ := (NodeAlgebra.mem_weightSubmodule_iff t n _).mp (φ.map_mem a.property)
+    obtain ⟨c, hc⟩ := (NodeAlgebra.mem_weightSubmodule_iff t n _).mp (ψ.map_mem a.property)
+    replace hb : b • NodeAlgebra.Z t n = φ a := hb
+    replace hc : c • NodeAlgebra.Z t n = ψ a := hc
+    have h₁ := h₁ a
+    have h₂ := h₂ a
+    rw [← hb, ← hc] at h₁ h₂ ⊢
+    congr 1
+    rcases le_total 0 n with hn | hn
+    · simpa [NodeAlgebra.Z_of_nonneg t hn] using h₁
+    · obtain ⟨m, rfl⟩ := Int.exists_eq_neg_ofNat hn
+      simpa using h₂
+
+/-- For a fixed t in R, the graded k-algebra maps φ : A → R[τ₁, τ₂]/(τ₁τ₂ − t) are the pairs
+(z₁, z₂) = (σ₁ ∘ φ, σ₂ ∘ φ) that satisfy the equations of the interpolation. -/
+noncomputable def gradedHomEquiv (t : R) :
+    (𝒜 →ₐᵍ[k] (NodeAlgebra.weightSubmodule t · |>.restrictScalars k)) ≃
+      {z : (A →ₐ[k] R) × (A →ₐ[k] R) // IsInterpolationPair 𝒜 t z.1 z.2} where
+  toFun φ := ⟨(((firstSection t).restrictScalars k).comp φ.toAlgHom,
+    ((secondSection t).restrictScalars k).comp φ.toAlgHom),
+    isInterpolationPair_comp_gradedAlgHom φ⟩
+  invFun z := z.property.toNodeAlgebra
+  left_inv φ := gradedAlgHom_nodeAlgebra_ext 𝒜 (by simp) (by simp)
+  right_inv z := Subtype.ext (Prod.ext (by ext; simp) (by ext; simp))
+
+/-- `gradedHomEquiv` sends φ to (σ₁ ∘ φ, σ₂ ∘ φ). -/
+@[simp]
+theorem coe_gradedHomEquiv_apply (t : R)
+    (φ : 𝒜 →ₐᵍ[k] (NodeAlgebra.weightSubmodule t · |>.restrictScalars k)) :
+    (gradedHomEquiv 𝒜 t φ).val = (((firstSection t).restrictScalars k).comp φ.toAlgHom,
+      ((secondSection t).restrictScalars k).comp φ.toAlgHom) :=
+  (rfl)
+
+/-- The inverse of `gradedHomEquiv` is `IsInterpolationPair.toNodeAlgebra`. -/
+@[simp]
+theorem gradedHomEquiv_symm_apply (t : R)
+    (z : {z : (A →ₐ[k] R) × (A →ₐ[k] R) // IsInterpolationPair 𝒜 t z.1 z.2}) :
+    (gradedHomEquiv 𝒜 t).symm z = z.property.toNodeAlgebra :=
+  (rfl)
+
+variable (R) in
+/-- The points of the interpolation: the pairs of an element t of R and a graded k-algebra map
+φ : A → R[τ₁, τ₂]/(τ₁τ₂ − t) correspond to the k-algebra maps Ã → R. A pair (t, φ) goes to the map
+with t ↦ t that is σ₁ ∘ φ on the first factor A and σ₂ ∘ φ on the second. These pairs are the
+R-points of the interpolation of [BradenDG] §2.2.1. `comp_interpolationPointsEquiv` is the
+naturality in R. -/
+noncomputable def interpolationPointsEquiv :
+    (Σ t : R, 𝒜 →ₐᵍ[k] (NodeAlgebra.weightSubmodule t · |>.restrictScalars k)) ≃
+      (InterpolationAlgebra 𝒜 →ₐ[k] R) :=
+  (Equiv.sigmaCongrRight fun t ↦ gradedHomEquiv 𝒜 t).trans <|
+    (Equiv.mk (fun p ↦ ⟨(p.1, p.2.val), p.2.property⟩) (fun p ↦ ⟨p.val.1, p.val.2, p.property⟩)
+      (fun _ ↦ rfl) (fun _ ↦ rfl)).trans
+    (InterpolationAlgebra.homEquiv 𝒜 R).symm
+
+section
+
+variable (t : R) (φ : 𝒜 →ₐᵍ[k] (NodeAlgebra.weightSubmodule t · |>.restrictScalars k))
+
+/-- The map of (t, φ) sends the class of p ⊗ a ⊗ b to p(t)·σ₁(φ(a))·σ₂(φ(b)). -/
+theorem interpolationPointsEquiv_apply_mk (p : k[X]) (a b : A) :
+    interpolationPointsEquiv 𝒜 R ⟨t, φ⟩ (InterpolationAlgebra.mk 𝒜 (p ⊗ₜ (a ⊗ₜ b))) =
+      aeval t p * (firstSection t (φ a) * secondSection t (φ b)) :=
+  InterpolationAlgebra.lift_mk_tmul_tmul (isInterpolationPair_comp_gradedAlgHom φ) p a b
+
+/-- The map of (t, φ) sends the class of t to t. -/
+@[simp]
+theorem interpolationPointsEquiv_apply_param :
+    interpolationPointsEquiv 𝒜 R ⟨t, φ⟩ (InterpolationAlgebra.param 𝒜) = t :=
+  InterpolationAlgebra.lift_param (isInterpolationPair_comp_gradedAlgHom φ)
+
+/-- The map of (t, φ) is σ₁ ∘ φ on the first factor. -/
+@[simp]
+theorem interpolationPointsEquiv_apply_left (a : A) :
+    interpolationPointsEquiv 𝒜 R ⟨t, φ⟩ (InterpolationAlgebra.left 𝒜 a) =
+      firstSection t (φ a) :=
+  InterpolationAlgebra.lift_left (isInterpolationPair_comp_gradedAlgHom φ) a
+
+/-- The map of (t, φ) is σ₂ ∘ φ on the second factor. -/
+@[simp]
+theorem interpolationPointsEquiv_apply_right (a : A) :
+    interpolationPointsEquiv 𝒜 R ⟨t, φ⟩ (InterpolationAlgebra.right 𝒜 a) =
+      secondSection t (φ a) :=
+  InterpolationAlgebra.lift_right (isInterpolationPair_comp_gradedAlgHom φ) a
+
+end
+
+/-- For a k-algebra map f : R → S, the graded k-algebra map
+R[τ₁, τ₂]/(τ₁τ₂ − t) → S[τ₁, τ₂]/(τ₁τ₂ − f(t)) that is f on R and keeps τ₁ and τ₂. -/
+noncomputable def nodeAlgebraMap {S : Type*} [CommRing S] [Algebra k S] (f : R →ₐ[k] S) (t : R) :
+    (NodeAlgebra.weightSubmodule t · |>.restrictScalars k) →ₐᵍ[k]
+      (NodeAlgebra.weightSubmodule (f t) · |>.restrictScalars k) :=
+  { NodeAlgebra.mapAlgHom f (rfl : f t = f t) with
+    map_mem := fun {n x} hx ↦ by
+      obtain ⟨b, rfl⟩ := (NodeAlgebra.mem_weightSubmodule_iff t n _).mp hx
+      refine (NodeAlgebra.mem_weightSubmodule_iff (f t) n _).mpr ⟨f b, ?_⟩
+      change _ = NodeAlgebra.mapAlgHom f rfl _
+      rw [Algebra.smul_def, Algebra.smul_def, map_mul, NodeAlgebra.mapAlgHom_algebraMap,
+        NodeAlgebra.mapAlgHom_Z] }
+
+/-- `nodeAlgebraMap` is Tau Ceti's `TauCeti.NodeAlgebra.mapAlgHom`. -/
+@[simp]
+theorem nodeAlgebraMap_apply {S : Type*} [CommRing S] [Algebra k S] (f : R →ₐ[k] S) (t : R)
+    (x : NodeAlgebra R t) : nodeAlgebraMap f t x = NodeAlgebra.mapAlgHom f rfl x :=
+  (rfl)
+
+/-- `interpolationPointsEquiv` is natural in R. -/
+theorem comp_interpolationPointsEquiv {S : Type*} [CommRing S] [Algebra k S] (f : R →ₐ[k] S)
+    (t : R) (φ : 𝒜 →ₐᵍ[k] (NodeAlgebra.weightSubmodule t · |>.restrictScalars k)) :
+    f.comp (interpolationPointsEquiv 𝒜 R ⟨t, φ⟩) =
+      interpolationPointsEquiv 𝒜 S ⟨f t, (nodeAlgebraMap f t).comp φ⟩ := by
+  have h₁ (x : NodeAlgebra R t) : f (firstSection t x) =
+      firstSection (f t) (NodeAlgebra.mapAlgHom f rfl x) := by
+    refine AlgHom.congr_fun (NodeAlgebra.algHom_ext_of_algebra
+      (f := f.comp ((firstSection t).restrictScalars k))
+      (g := ((firstSection (f t)).restrictScalars k).comp (NodeAlgebra.mapAlgHom f rfl))
+      (fun b ↦ ?_) ?_ ?_) x <;> simp
+  have h₂ (x : NodeAlgebra R t) : f (secondSection t x) =
+      secondSection (f t) (NodeAlgebra.mapAlgHom f rfl x) := by
+    refine AlgHom.congr_fun (NodeAlgebra.algHom_ext_of_algebra
+      (f := f.comp ((secondSection t).restrictScalars k))
+      (g := ((secondSection (f t)).restrictScalars k).comp (NodeAlgebra.mapAlgHom f rfl))
+      (fun b ↦ ?_) ?_ ?_) x <;> simp
+  exact InterpolationAlgebra.algHom_ext (by simp) (by ext; simp [h₁]) (by ext; simp [h₂])
+
+/-! ### The fibres -/
+
+/-- The orbit map of z at T = u is uⁿ·z(a) on an element a of degree n. -/
+theorem laurentEval_orbitMap_of_mem (u : Rˣ) (z : A →ₐ[k] R) {n : ℤ} {a : A} (ha : a ∈ 𝒜 n) :
+    laurentEval (R := R) u (orbitMap 𝒜 z a) = ((u ^ n : Rˣ) : R) * z a := by
+  rw [orbitMap_of_mem 𝒜 z ha, map_mul, AlgHom.apply_laurentPolynomial_C, laurentEval_T,
+    Algebra.algebraMap_self_apply, mul_comm]
+
+/-- Over a unit u of R, the equations of the interpolation say z₂(a) = ∑ₙ uⁿ·z₁(aₙ) for every a,
+that is z₂ = u·z₁: the pairs form the graph of the action of u ([BradenDG] Proposition 2.2.6). The
+sum is the value at T = u of the orbit map of z₁. -/
+theorem isInterpolationPair_unit_iff (u : Rˣ) {z₁ z₂ : A →ₐ[k] R} :
+    IsInterpolationPair 𝒜 (u : R) z₁ z₂ ↔ ∀ a, z₂ a = laurentEval u (orbitMap 𝒜 z₁ a) := by
+  refine ⟨fun h a ↦ ?_, fun h ↦ ⟨fun n a ha ↦ ?_, fun n a ha ↦ ?_⟩⟩
+  · induction a using DirectSum.Decomposition.inductionOn 𝒜 with
+    | zero => simp
+    | add a b ha hb => simp only [map_add, ha, hb]
+    | @homogeneous n a =>
+      rw [laurentEval_orbitMap_of_mem 𝒜 u z₁ a.property]
+      rcases le_total 0 n with hn | hn
+      · lift n to ℕ using hn
+        rw [h.right_eq n a a.property, zpow_natCast, Units.val_pow_eq_pow_val]
+      · obtain ⟨m, rfl⟩ := Int.exists_eq_neg_ofNat hn
+        rw [h.left_eq m a a.property, zpow_neg, zpow_natCast, ← Units.val_pow_eq_pow_val,
+          Units.inv_mul_cancel_left]
+  · rw [h a, laurentEval_orbitMap_of_mem 𝒜 u z₁ ha, zpow_natCast, Units.val_pow_eq_pow_val]
+  · rw [h a, laurentEval_orbitMap_of_mem 𝒜 u z₁ ha, zpow_neg, zpow_natCast,
+      ← Units.val_pow_eq_pow_val, Units.mul_inv_cancel_left]
+
+/-- For a unit u of R, the k-algebra maps Ã → R with t ↦ u are the k-algebra maps z : A → R, by
+restriction to the first factor. The map of z is u·z on the second factor
+(`isInterpolationPair_unit_iff`), so the fibre is the graph of the action of u ([BradenDG]
+Proposition 2.2.6). -/
+noncomputable def interpolationUnitEquiv (u : Rˣ) :
+    {g : InterpolationAlgebra 𝒜 →ₐ[k] R // g (InterpolationAlgebra.param 𝒜) = u} ≃
+      (A →ₐ[k] R) where
+  toFun g := g.val.comp (InterpolationAlgebra.left 𝒜)
+  invFun z := ⟨InterpolationAlgebra.lift ((isInterpolationPair_unit_iff 𝒜 u
+    (z₂ := ((laurentEval u).restrictScalars k).comp (orbitMap 𝒜 z))).mpr fun _ ↦ rfl),
+    InterpolationAlgebra.lift_param _⟩
+  left_inv g := Subtype.ext <| InterpolationAlgebra.algHom_ext (by simp [g.property])
+    (by ext; simp) (by
+      ext a
+      have h := (InterpolationAlgebra.isInterpolationPair 𝒜).map g.val
+      rw [g.property] at h
+      simpa using ((isInterpolationPair_unit_iff 𝒜 u).mp h a).symm)
+  right_inv z := by ext; simp
+
+/-- `interpolationUnitEquiv` is the restriction to the first factor A. -/
+@[simp]
+theorem interpolationUnitEquiv_apply (u : Rˣ)
+    (g : {g : InterpolationAlgebra 𝒜 →ₐ[k] R // g (InterpolationAlgebra.param 𝒜) = u}) :
+    interpolationUnitEquiv 𝒜 u g = g.val.comp (InterpolationAlgebra.left 𝒜) :=
+  (rfl)
+
+/-- The inverse of `interpolationUnitEquiv` sends z to the map that is z on the first factor A. -/
+@[simp]
+theorem coe_interpolationUnitEquiv_symm_apply_left (u : Rˣ) (z : A →ₐ[k] R) (a : A) :
+    ((interpolationUnitEquiv 𝒜 u).symm z).val (InterpolationAlgebra.left 𝒜 a) = z a :=
+  InterpolationAlgebra.lift_left ((isInterpolationPair_unit_iff 𝒜 u).mpr fun _ ↦ rfl) a
+
+/-- The inverse of `interpolationUnitEquiv` sends z to the map that is u·z on the second factor A,
+the value at T = u of the orbit map of z. -/
+@[simp]
+theorem coe_interpolationUnitEquiv_symm_apply_right (u : Rˣ) (z : A →ₐ[k] R) (a : A) :
+    ((interpolationUnitEquiv 𝒜 u).symm z).val (InterpolationAlgebra.right 𝒜 a) =
+      laurentEval u (orbitMap 𝒜 z a) :=
+  InterpolationAlgebra.lift_right ((isInterpolationPair_unit_iff 𝒜 u).mpr fun _ ↦ rfl) a
+
+omit [GradedAlgebra 𝒜] in
+/-- Over t = 0, the equations of the interpolation say that z₁ kills I⁺, that z₂ kills I⁻, and that
+z₁ and z₂ agree on 𝒜 0. -/
+theorem isInterpolationPair_zero_iff {z₁ z₂ : A →ₐ[k] R} :
+    IsInterpolationPair 𝒜 (0 : R) z₁ z₂ ↔
+      attractorIdeal 𝒜 ≤ RingHom.ker (z₁ : A →+* R) ∧
+        repellerIdeal 𝒜 ≤ RingHom.ker (z₂ : A →+* R) ∧ ∀ a ∈ 𝒜 0, z₁ a = z₂ a := by
+  simp only [attractorIdeal_le_iff, repellerIdeal_le_iff, RingHom.mem_ker, RingHom.coe_coe]
+  refine ⟨fun h ↦ ⟨fun n hn a ha ↦ ?_, fun n hn a ha ↦ ?_, fun a ha ↦ (h.eq_of_mem_zero ha).symm⟩,
+    fun ⟨h₁, h₂, h₀⟩ ↦ ⟨fun n a ha ↦ ?_, fun n a ha ↦ ?_⟩⟩
+  · rw [h.left_eq_of_nonpos hn.le ha, zero_pow (by omega), zero_mul]
+  · rw [h.right_eq_of_nonneg hn.le ha, zero_pow (by omega), zero_mul]
+  · rcases n.eq_zero_or_pos with rfl | hn
+    · simpa using (h₀ a (by simpa using ha)).symm
+    · rw [h₂ n (by exact_mod_cast hn) a ha, zero_pow hn.ne', zero_mul]
+  · rcases n.eq_zero_or_pos with rfl | hn
+    · simpa using h₀ a (by simpa using ha)
+    · rw [h₁ (-n) (by omega) a ha, zero_pow hn.ne', zero_mul]
+
+/-- The A⁰-algebra structure of A⁺, by the map A⁰ → A⁺, a mod I⁰ ↦ a₀ mod I⁺. It is not a global
+instance. -/
+@[instance_reducible]
+noncomputable def algebraAttractor : Algebra (A ⧸ fixedPointIdeal[𝒜]) (A ⧸ attractorIdeal 𝒜) :=
+  (fixedPointToAttractor 𝒜).toAlgebra
+
+/-- The A⁰-algebra structure of A⁻, by the map A⁰ → A⁻, a mod I⁰ ↦ a₀ mod I⁻. It is not a global
+instance. -/
+@[instance_reducible]
+noncomputable def algebraRepeller : Algebra (A ⧸ fixedPointIdeal[𝒜]) (A ⧸ repellerIdeal 𝒜) :=
+  (fixedPointToRepeller 𝒜).toAlgebra
+
+attribute [local instance] algebraAttractor algebraRepeller
+
+/-- The structure map of A⁺ over A⁰ is `fixedPointToAttractor 𝒜`. -/
+theorem algebraAttractor_algebraMap (x : A ⧸ fixedPointIdeal[𝒜]) :
+    algebraMap _ (A ⧸ attractorIdeal 𝒜) x = fixedPointToAttractor 𝒜 x :=
+  (rfl)
+
+/-- The structure map of A⁻ over A⁰ is `fixedPointToRepeller 𝒜`. -/
+theorem algebraRepeller_algebraMap (x : A ⧸ fixedPointIdeal[𝒜]) :
+    algebraMap _ (A ⧸ repellerIdeal 𝒜) x = fixedPointToRepeller 𝒜 x :=
+  (rfl)
+
+/-- The k-algebra structure of A⁺ is the one through A⁰. -/
+theorem isScalarTower_attractor :
+    IsScalarTower k (A ⧸ fixedPointIdeal[𝒜]) (A ⧸ attractorIdeal 𝒜) :=
+  .of_algHom (fixedPointToAttractor 𝒜)
+
+/-- The k-algebra structure of A⁻ is the one through A⁰. -/
+theorem isScalarTower_repeller :
+    IsScalarTower k (A ⧸ fixedPointIdeal[𝒜]) (A ⧸ repellerIdeal 𝒜) :=
+  .of_algHom (fixedPointToRepeller 𝒜)
+
+attribute [local instance] isScalarTower_attractor isScalarTower_repeller
+
+/-- The interpolation pair over t = 0 of the two maps from A to A⁺ ⊗_{A⁰} A⁻. -/
+private theorem isInterpolationPair_tensor :
+    IsInterpolationPair 𝒜
+      (0 : (A ⧸ attractorIdeal 𝒜) ⊗[A ⧸ fixedPointIdeal[𝒜]] (A ⧸ repellerIdeal 𝒜))
+      (Algebra.TensorProduct.includeLeft.comp (Ideal.Quotient.mkₐ k _))
+      ((Algebra.TensorProduct.includeRight.restrictScalars k).comp (Ideal.Quotient.mkₐ k _)) := by
+  refine (isInterpolationPair_zero_iff 𝒜).mpr ⟨fun a ha ↦ ?_, fun a ha ↦ ?_, fun a ha ↦ ?_⟩
+  · simp [RingHom.mem_ker, Ideal.Quotient.eq_zero_iff_mem.mpr ha]
+  · simp [RingHom.mem_ker, Ideal.Quotient.eq_zero_iff_mem.mpr ha]
+  · have h₁ : Ideal.Quotient.mk (attractorIdeal 𝒜) a =
+        algebraMap (A ⧸ fixedPointIdeal[𝒜]) _ (Ideal.Quotient.mk _ a) := by
+      rw [algebraAttractor_algebraMap, fixedPointToAttractor_mk,
+        DirectSum.decompose_of_mem_same 𝒜 ha]
+    have h₂ : Ideal.Quotient.mk (repellerIdeal 𝒜) a =
+        algebraMap (A ⧸ fixedPointIdeal[𝒜]) _ (Ideal.Quotient.mk _ a) := by
+      rw [algebraRepeller_algebraMap, fixedPointToRepeller_mk,
+        DirectSum.decompose_of_mem_same 𝒜 ha]
+    simp only [AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk, AlgHom.restrictScalars_apply,
+      Algebra.TensorProduct.includeLeft_apply, Algebra.TensorProduct.includeRight_apply, h₁, h₂]
+    exact Algebra.TensorProduct.tmul_one_eq_one_tmul _
+
+variable {𝒜} in
+/-- The map A⁺ ⊗_{A⁰} A⁻ → R of an interpolation pair (0, z₁, z₂). -/
+private noncomputable def tensorLift {z₁ z₂ : A →ₐ[k] R} (h : IsInterpolationPair 𝒜 0 z₁ z₂) :
+    (A ⧸ attractorIdeal 𝒜) ⊗[A ⧸ fixedPointIdeal[𝒜]] (A ⧸ repellerIdeal 𝒜) →ₐ[k] R :=
+  have h' := (isInterpolationPair_zero_iff 𝒜).mp h
+  let g₁ : A ⧸ attractorIdeal 𝒜 →ₐ[k] R := Ideal.Quotient.liftₐEquiv k _ ⟨z₁, h'.1⟩
+  let g₂ : A ⧸ repellerIdeal 𝒜 →ₐ[k] R := Ideal.Quotient.liftₐEquiv k _ ⟨z₂, h'.2.1⟩
+  letI : Algebra (A ⧸ fixedPointIdeal[𝒜]) R := (g₁.comp (fixedPointToAttractor 𝒜)).toAlgebra
+  haveI : IsScalarTower k (A ⧸ fixedPointIdeal[𝒜]) R :=
+    .of_algHom (g₁.comp (fixedPointToAttractor 𝒜))
+  have h₂ (x : A ⧸ fixedPointIdeal[𝒜]) :
+      g₂ (fixedPointToRepeller 𝒜 x) = g₁ (fixedPointToAttractor 𝒜 x) := by
+    obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x
+    rw [fixedPointToRepeller_mk, fixedPointToAttractor_mk, Ideal.Quotient.liftₐEquiv_apply_mk,
+      Ideal.Quotient.liftₐEquiv_apply_mk]
+    exact (h'.2.2 _ (SetLike.coe_mem _)).symm
+  (Algebra.TensorProduct.productMap (R := A ⧸ fixedPointIdeal[𝒜])
+    ({ g₁.toRingHom with commutes' := fun _ ↦ rfl } :
+      A ⧸ attractorIdeal 𝒜 →ₐ[A ⧸ fixedPointIdeal[𝒜]] R)
+    ({ g₂.toRingHom with commutes' := h₂ } :
+      A ⧸ repellerIdeal 𝒜 →ₐ[A ⧸ fixedPointIdeal[𝒜]] R)).restrictScalars k
+
+private theorem tensorLift_tmul {z₁ z₂ : A →ₐ[k] R} (h : IsInterpolationPair 𝒜 0 z₁ z₂)
+    (a b : A) :
+    tensorLift h (Ideal.Quotient.mk _ a ⊗ₜ Ideal.Quotient.mk _ b) = z₁ a * z₂ b := by
+  have h' := (isInterpolationPair_zero_iff 𝒜).mp h
+  exact congrArg₂ (· * ·) (Ideal.Quotient.liftₐEquiv_apply_mk k _ ⟨z₁, h'.1⟩ a)
+    (Ideal.Quotient.liftₐEquiv_apply_mk k _ ⟨z₂, h'.2.1⟩ b)
+
+private theorem tensorLift_mk_one {z₁ z₂ : A →ₐ[k] R} (h : IsInterpolationPair 𝒜 0 z₁ z₂)
+    (a : A) :
+    tensorLift h (Ideal.Quotient.mk _ a ⊗ₜ 1) = z₁ a := by
+  simpa using tensorLift_tmul 𝒜 h a 1
+
+private theorem tensorLift_one_mk {z₁ z₂ : A →ₐ[k] R} (h : IsInterpolationPair 𝒜 0 z₁ z₂)
+    (a : A) :
+    tensorLift h (1 ⊗ₜ Ideal.Quotient.mk _ a) = z₂ a := by
+  simpa using tensorLift_tmul 𝒜 h 1 a
+
+omit [GradedAlgebra 𝒜] in
+/-- The interpolation pair over t = 0 of the two maps from A to Ã/(t). -/
+private theorem isInterpolationPair_mk_span_param :
+    IsInterpolationPair 𝒜
+      (0 : InterpolationAlgebra 𝒜 ⧸ Ideal.span {InterpolationAlgebra.param 𝒜})
+      ((Ideal.Quotient.mkₐ k _).comp (InterpolationAlgebra.left 𝒜))
+      ((Ideal.Quotient.mkₐ k _).comp (InterpolationAlgebra.right 𝒜)) := by
+  have h := (InterpolationAlgebra.isInterpolationPair 𝒜).map
+    (S := InterpolationAlgebra 𝒜 ⧸ Ideal.span {InterpolationAlgebra.param 𝒜})
+    (Ideal.Quotient.mkₐ k (Ideal.span {InterpolationAlgebra.param 𝒜}))
+  rwa [Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq_zero_iff_mem.mpr
+    (Ideal.mem_span_singleton_self _)] at h
+
+/-- The map Ã/(t) → A⁺ ⊗_{A⁰} A⁻. -/
+private noncomputable def zeroFibreToTensor :
+    (InterpolationAlgebra 𝒜 ⧸ Ideal.span {InterpolationAlgebra.param 𝒜}) →ₐ[k]
+      (A ⧸ attractorIdeal 𝒜) ⊗[A ⧸ fixedPointIdeal[𝒜]] (A ⧸ repellerIdeal 𝒜) :=
+  Ideal.Quotient.liftₐEquiv k _ ⟨InterpolationAlgebra.lift (isInterpolationPair_tensor 𝒜),
+    (Ideal.span_singleton_le_iff_mem _).mpr (InterpolationAlgebra.lift_param _)⟩
+
+private theorem zeroFibreToTensor_mk (x : InterpolationAlgebra 𝒜) :
+    zeroFibreToTensor 𝒜 (Ideal.Quotient.mk _ x) =
+      InterpolationAlgebra.lift (isInterpolationPair_tensor 𝒜) x :=
+  Ideal.Quotient.liftₐEquiv_apply_mk k _ _ x
+
+/-- The fibre of the interpolation over t = 0 ([BradenDG] Proposition 2.2.9): the isomorphism Ã/(t)
+≅ A⁺ ⊗_{A⁰} A⁻ of k-algebras, where A⁰ acts on A⁺ and A⁻ by `algebraAttractor` and
+`algebraRepeller`. On spectra the fibre is the fibre product of the attractor and the repeller over
+the fixed points. -/
+noncomputable def interpolationZeroFibreEquiv :
+    (InterpolationAlgebra 𝒜 ⧸ Ideal.span {InterpolationAlgebra.param 𝒜}) ≃ₐ[k]
+      (A ⧸ attractorIdeal 𝒜) ⊗[A ⧸ fixedPointIdeal[𝒜]] (A ⧸ repellerIdeal 𝒜) :=
+  AlgEquiv.ofAlgHom (zeroFibreToTensor 𝒜) (tensorLift (isInterpolationPair_mk_span_param 𝒜))
+    (by
+      ext x
+      induction x using TensorProduct.inductionOn with
+      | add x y hx hy => rw [map_add, hx, hy, map_add]
+      | tmul x y =>
+        obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x
+        obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective y
+        rw [AlgHom.comp_apply, tensorLift_tmul]
+        simp [zeroFibreToTensor_mk])
+    (by
+      refine Ideal.Quotient.algHom_ext k <| InterpolationAlgebra.algHom_ext
+        (R := InterpolationAlgebra 𝒜 ⧸ Ideal.span {InterpolationAlgebra.param 𝒜}) ?_ ?_ ?_
+      · simp [Ideal.Quotient.eq_zero_iff_mem.mpr
+          (Ideal.mem_span_singleton_self (InterpolationAlgebra.param 𝒜))]
+      · ext a
+        simpa [zeroFibreToTensor_mk] using
+          tensorLift_mk_one 𝒜 (isInterpolationPair_mk_span_param 𝒜) a
+      · ext a
+        simpa [zeroFibreToTensor_mk] using
+          tensorLift_one_mk 𝒜 (isInterpolationPair_mk_span_param 𝒜) a)
+
+/-- The isomorphism Ã/(t) ≅ A⁺ ⊗_{A⁰} A⁻ sends the class of a in the first factor to a ⊗ 1. -/
+@[simp]
+theorem interpolationZeroFibreEquiv_mk_left (a : A) :
+    interpolationZeroFibreEquiv 𝒜 (Ideal.Quotient.mk _ (InterpolationAlgebra.left 𝒜 a)) =
+      Ideal.Quotient.mk _ a ⊗ₜ 1 := by
+  simp [interpolationZeroFibreEquiv, zeroFibreToTensor_mk]
+
+/-- The isomorphism Ã/(t) ≅ A⁺ ⊗_{A⁰} A⁻ sends the class of a in the second factor to 1 ⊗ a. -/
+@[simp]
+theorem interpolationZeroFibreEquiv_mk_right (a : A) :
+    interpolationZeroFibreEquiv 𝒜 (Ideal.Quotient.mk _ (InterpolationAlgebra.right 𝒜 a)) =
+      1 ⊗ₜ Ideal.Quotient.mk _ a := by
+  simp [interpolationZeroFibreEquiv, zeroFibreToTensor_mk]
+
+end Graded
+
+end GLCinLean.Actions
