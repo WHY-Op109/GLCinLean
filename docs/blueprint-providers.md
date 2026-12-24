@@ -481,6 +481,7 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 
 ### TauCeti.RingTheory
 
+- `IsRegular.glueingPair_adicCompletion` (`TauCeti.RingTheory.AdicCompletion.Fracture`)
 - `TauCeti.LaurentSeries.boundedLatticeQuotient`, `TauCeti.ProjectiveLattice.IsBounded`, `TauCeti.ProjectiveLattice.boundedEquiv`, `TauCeti.ProjectiveLattice.exists_isBounded` (`TauCeti.RingTheory.AffineGrassmannian.Lattice.Bounded`)
 - `TauCeti.ProjectiveLattice.jetAction` (`TauCeti.RingTheory.AffineGrassmannian.Lattice.JetAction`)
 - `TauCeti.mul_le_ringChooseFilteredSpan`, `TauCeti.ringChoose_sum_zsmul_add_intCast_mem_ringChooseFilteredSpan` (`TauCeti.RingTheory.Binomial.FilteredSpan`)
@@ -490,6 +491,9 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `TauCeti.HahnModule.latticeQuotientInclusion`, `TauCeti.HahnModule.latticeQuotientProjection` (`TauCeti.RingTheory.LaurentSeries.Module.CoefficientWindow`)
 - `TauCeti.LaurentSeries.rescale` (`TauCeti.RingTheory.LaurentSeries.Rescale`)
 - `TauCeti.LaurentSeries.substAlgEquiv` (`TauCeti.RingTheory.LaurentSeries.Substitution.Coordinate`)
+- `TauCeti.GlueingPair.finite_sections`, `TauCeti.GlueingPair.isIso_compareHom`, `TauCeti.GlueingPair.projective_sections` (`TauCeti.RingTheory.Patching.BeauvilleLaszlo`)
+- `TauCeti.ExactSquare.canHomEquiv` (`TauCeti.RingTheory.Patching.Data`)
+- `TauCeti.ExactSquare.isGlueable_iff_bijective_canUnit` (`TauCeti.RingTheory.Patching.Glueable`)
 - `TauCeti.FormalCoordinate` (`TauCeti.RingTheory.PowerSeries.Coordinate.Basic`)
 - `FormalCoordinate.Jet`, `FormalCoordinate.jetLimitEquiv` (`TauCeti.RingTheory.PowerSeries.Coordinate.Jet`)
 - `TauCeti.Algebra.WeilRestriction` (`TauCeti.RingTheory.WeilRestriction.Basic`)
@@ -557,7 +561,7 @@ The counts follow the folders `plans/Roadmap/<area>/` and `plans-proof/Roadmap/<
 - PadicMeasuresIwasawaAlgebras §5.1 and AlgebraicVectorBundles Layer 3 supply determinant lines and exterior powers. DerivedModuleAlgebra supplies algebraic inputs to the derived nodes.
 - SchubertGeometry and FlagVarieties supply root coordinates and homogeneous spaces. ReductiveGroups Layer 3A.5f supplies the complex orbit maps with local sections used in the constructible comparison.
 - EtaleDualityAndPerverseSheaves §§2.2–2.3 state the gluing of t-structures along a recollement (`gluingTStructures`) and the intermediate extension in a recollement, for pretriangulated categories. `DModules.holonomic_isLE_iff_forall_starPullback_isLE` and `DModules.intermediateExtension` take them when they are at the pin, and do not wait for them; the recollement of the holonomic complexes is written here.
-- AInfCohomology §AI.2.1 and RelativeFarguesFontaine §6.5 give the linear patching input to `Hecke.loopGroupAction`. The passage to G-bundles and gluing over the opens of the curve stay here.
+- The linear patching input to `Hecke.loopGroupAction` is in Tau Ceti at the pin (`TauCeti.RingTheory.Patching.BeauvilleLaszlo`). The passage to G-bundles and gluing over the opens of the curve stay here.
 
 ## Open roadmap pull requests that would own plan nodes
 
