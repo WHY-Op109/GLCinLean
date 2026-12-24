@@ -318,8 +318,9 @@ instead.
     its multiplicative structure and the sign rule for two different points. The remainder has no
     proof in these sources: the line bundle in the families over the powers of the curve with the
     restrictions to the diagonals, the factorization isomorphisms and their associativity as the
-    points move, the independence of infinitesimal lifts, and a connected reductive group over a
-    general algebraically closed field of characteristic 0.
+    points move, the insertion of a point with the trivial modification across the collisions of
+    points, and a connected reductive group over a general algebraically closed field of
+    characteristic 0.
   - Repair: this project constructs the square root with these structures; planned in
     `GLCinLean.Satake.criticalDeterminantGerbe`
     (`plans/GLCinLean/GeometricLanglands/Satake/Twisting.toml`).

@@ -163,6 +163,7 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `CategoryTheory.Functor.markedMonoidal` (`TauCeti.Algebra.Coalgebra.Comodule.Finite.MarkedMonoidalEquivalence`)
 - `TauCeti.TensorCoaction.coalgHom` (`TauCeti.Algebra.Coalgebra.Comodule.Finite.RecoverTensorCoaction`)
 - `CategoryTheory.Equivalence.transportedTensorCoaction` (`TauCeti.Algebra.Coalgebra.Comodule.Finite.Transported.Tensor`)
+- `TauCeti.Comodule.hochschildCoface` (`TauCeti.Algebra.Coalgebra.Comodule.Hochschild.Basic`)
 - `TauCeti.Comodule.leftRegularCoact` (`TauCeti.Algebra.Coalgebra.Comodule.LeftRegular`)
 - `TauCeti.Coalgebra.IsLinearlyReductive`, `TauCeti.Coalgebra.IsLinearlyReductive.isCompletelyReducible` (`TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive`)
 - `TauCeti.Coalgebra.IsLinearlyReductive.reynolds` (`TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive.Reynolds`)
@@ -294,6 +295,7 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 
 ### TauCeti.AlgebraicTopology
 
+- `CategoryTheory.CosimplicialObject.Augmented.opFunctor` (`TauCeti.AlgebraicTopology.CosimplicialObject.Op`)
 - `TauCeti.dgNerve` (`TauCeti.AlgebraicTopology.DGNerve.Basic`)
 - `TauCeti.dgNerve.mappingCoconeSquare`, `TauCeti.dgNerve.mappingConeSquare` (`TauCeti.AlgebraicTopology.DGNerve.ConeSquare.Basic`)
 - `TauCeti.KInjectiveDGCategory.mappingCoconeSquare`, `TauCeti.KInjectiveDGCategory.mappingConeSquare` (`TauCeti.AlgebraicTopology.DGNerve.ConeSquare.KInjective`)
@@ -302,7 +304,7 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `TauCeti.dgNerve.leftMappingSpaceIso` (`TauCeti.AlgebraicTopology.DGNerve.LeftMappingSpace.Basic`)
 - `TauCeti.dgNerve.opIso` (`TauCeti.AlgebraicTopology.DGNerve.Opposite`)
 - `CochainComplex.SimplexChainMap.reverse`, `CochainComplex.simplexChainMapsOpIso`, `CochainComplex.simplexChainMapsOpNatIso` (`TauCeti.AlgebraicTopology.DoldKan.SimplexChainMap.Opposite`)
-- `CategoryTheory.CosimplicialObject.Augmented.ExtraCodegeneracy` (`TauCeti.AlgebraicTopology.ExtraCodegeneracy`)
+- `CategoryTheory.CosimplicialObject.Augmented.ExtraCodegeneracy`, `CategoryTheory.CosimplicialObject.Augmented.ExtraCodegeneracy.homotopyEquivOfOpFunctor` (`TauCeti.AlgebraicTopology.ExtraCodegeneracy`)
 - `CategoryTheory.Bicategory.Adjunction.isWeakHomotopyEquivalence_map_comp_precomp` (`TauCeti.AlgebraicTopology.Quasicategory.Adjunction.MappingSpace`)
 - `SSet.HasCardinalFilteredColimits`, `SSet.PreservesCardinalFilteredColimits` (`TauCeti.AlgebraicTopology.Quasicategory.CardinalFilteredColimit`)
 - `SSet.CartesianFibration` (`TauCeti.AlgebraicTopology.Quasicategory.Cartesian.Basic`)
