@@ -315,16 +315,17 @@ instead.
   bundle on the affine Grassmannian over the Ran space that a square root of ω_X gives is a
   ℤ/2-graded factorization line bundle, with the grading ⟨λ, 2ρ̌⟩ mod 2 on the component of λ.
   [GLys] Remark 5.2.3 states the same.
-  - Problem: both remarks refer to [BDHitchin] §4 and give no proof. For a finite set of points of
-    the curve, a semisimple group and the complex numbers, [BDHitchin] §§4.3.2, 4.3.6, 4.4.7 and
-    4.6.10–4.6.12 give the graded line bundle on the Grassmannian, its equivariance for the arcs,
-    its multiplicative structure and the sign rule for two different points. The remainder has no
-    proof in these sections: the comparison of the square of the line bundle with the determinant
-    line bundle as an equivariant and as a multiplicative line bundle, also at a fixed point; the
-    line bundle in the families over the powers of the curve with the restrictions to the diagonals,
-    the factorization isomorphisms and their associativity as the points move, the insertion of a
-    point with the trivial modification across the collisions of points, and a connected reductive
-    group over a general algebraically closed field of characteristic 0.
+  - Problem: both remarks refer to [BDHitchin] §4 and give no proof. For a semisimple group and the
+    complex numbers, [BDHitchin] §§4.2.1, 4.2.10, 4.3.1 and 4.4.1 give the graded line bundle on
+    Bun_G with an isomorphism (209) of its square with the normalized determinant; its pullback is
+    the square root on the Grassmannian over every power of the curve. For a finite set of fixed
+    points, §§4.3.2, 4.3.6, 4.4.7 and 4.6.10–4.6.12 give its equivariance for the arcs, its
+    multiplicative structure and the sign rule for two different points. The remainder has no proof
+    in these sections: the comparison of the square with the determinant line bundle as an
+    equivariant and as a multiplicative line bundle, also at a fixed point; the equivariance, the
+    multiplicative structure and the factorization isomorphisms with their associativity as the
+    points move; and a connected reductive group over a general algebraically closed field of
+    characteristic 0.
   - Repair: this project constructs the square root with these structures; planned in
     `GLCinLean.Satake.criticalDeterminantGerbe`
     (`plans/GLCinLean/GeometricLanglands/Satake/Twisting.toml`).
