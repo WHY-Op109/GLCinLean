@@ -85,6 +85,8 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 
 ### Mathlib.RingTheory
 
+- `GradedAlgHom` (`Mathlib.RingTheory.GradedAlgebra.AlgHom`)
+- `GradedAlgebra` (`Mathlib.RingTheory.GradedAlgebra.Basic`)
 - `IsSemisimpleModule` (`Mathlib.RingTheory.SimpleModule.Basic`)
 - `Algebra.FormallySmooth.exists_mkₐ_comp_eq_of_isAdicComplete` (`Mathlib.RingTheory.Smooth.AdicCompletion`)
 
@@ -105,6 +107,7 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `TauCeti.geometricallyConnectedCommHopfAlgProperty` (`TauCeti.Algebra.AlgebraicGroup.Connected.CommHopfAlgCat`)
 - `IsIdempotentElem.exists_isHopfSubalgebra_finiteDimensional_mem` (`TauCeti.Algebra.AlgebraicGroup.Connected.HopfSubalgebra`)
 - `TauCeti.CommHopfAlgCat.derivedGroupScheme` (`TauCeti.Algebra.AlgebraicGroup.Derived.Basic`)
+- `TauCeti.Cocharacter.parabolicDefiningHopfIdeal` (`TauCeti.Algebra.AlgebraicGroup.Dynamic.Representability`)
 - `BialgHom.lieSubalgebra_parabolicDefiningHopfIdeal_toSubmodule`, `BialgHom.lieSubalgebra_unipotentDefiningHopfIdeal_toSubmodule`, `BialgHom.lieSubalgebra_leviDefiningHopfIdeal_toSubmodule` (`TauCeti.Algebra.AlgebraicGroup.Dynamic.Tangent.Weights`)
 - `TauCeti.FiniteTypeCommHopfAlgCat` (`TauCeti.Algebra.AlgebraicGroup.FiniteType.CommHopfAlgCat`)
 - `CommHopfAlgCat.fppfHomogeneousQuotient` (`TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Homogeneous.Basic`)
@@ -138,6 +141,9 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `TauCeti.FiniteTypeCommHopfAlgCat.exists_eq_conjugate_of_reducedConnectedCenter_sup_eq` (`TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Torus.Conjugacy`)
 - `TauCeti.CommHopfAlgCat.IsShortExact.regularVectorSection` (`TauCeti.Algebra.AlgebraicGroup.VectorExtension.Section`)
 - `TauCeti.ComoduleAlgebra.coinvariants` (`TauCeti.Algebra.Bialgebra.ComoduleAlgebra.Basic`)
+- `TauCeti.Comodule.fixedPointIdeal`, `TauCeti.Comodule.fixedPointIdeal_le_ker_iff` (`TauCeti.Algebra.Bialgebra.ComoduleAlgebra.FixedPointIdeal`)
+- `TauCeti.ComoduleAlgebra.gradedAlgebra`, `TauCeti.GradedAlgebra.comoduleAlgebra` (`TauCeti.Algebra.Bialgebra.ComoduleAlgebra.Grading`)
+- `AlgHom.pointAct`, `TauCeti.ComoduleAlgebra.equivNaturalAction` (`TauCeti.Algebra.Bialgebra.ComoduleAlgebra.NaturalAction`)
 - `TauCeti.ComoduleAlgebra.symmetricAlgebra` (`TauCeti.Algebra.Bialgebra.ComoduleAlgebra.SymmetricAlgebra`)
 - `SheafOfModules.isRightAdjoint_pushforward_over` (`TauCeti.Algebra.Category.ModuleCat.Sheaf.ExtensionByZero`)
 - `TauCeti.smoothModules` (`TauCeti.Algebra.Category.ModuleCat.Smooth.Basic`)
@@ -157,8 +163,10 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `TauCeti.TensorCoaction.coalgHom` (`TauCeti.Algebra.Coalgebra.Comodule.Finite.RecoverTensorCoaction`)
 - `CategoryTheory.Equivalence.transportedTensorCoaction` (`TauCeti.Algebra.Coalgebra.Comodule.Finite.Transported.Tensor`)
 - `TauCeti.Comodule.leftRegularCoact` (`TauCeti.Algebra.Coalgebra.Comodule.LeftRegular`)
+- `TauCeti.Comodule.weightSpace_corestrict_coalgEquivMonoidAlgebra` (`TauCeti.Algebra.Coalgebra.Comodule.MonoidAlgebra.Additive`)
 - `DirectSum.IsInternal.monoidAlgebraComodule` (`TauCeti.Algebra.Coalgebra.Comodule.MonoidAlgebra.Internal`)
 - `TauCeti.Subcomodule.exists_finite_subcomodule_mem`, `TauCeti.Subcomodule.iUnion_finiteSubcomodules_eq_univ` (`TauCeti.Algebra.Coalgebra.Subcomodule.Finite`)
+- `TauCeti.decomposeLaurentRingHom`, `TauCeti.coeff_decomposeLaurent` (`TauCeti.Algebra.DirectSum.Laurent`)
 - `CategoryTheory.IsGrothendieckAbelian.hasDerivedCategory` (`TauCeti.Algebra.Homology.DerivedCategory.Grothendieck`)
 - `TauCeti.linearHomComplexMappingConeIso` (`TauCeti.Algebra.Homology.LinearHomComplex.MappingCone`)
 - `TauCeti.linearHomComplexMappingConePrecompIso` (`TauCeti.Algebra.Homology.LinearHomComplex.MappingConePrecomp`)
@@ -190,6 +198,7 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `Module.Basis.pbwKostantLatticeCoalgebra` (`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.MixedBasis.Coalgebra`)
 - `Module.Basis.pbwKostantLattice_eq_kostantForm` (`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.MixedBasis.Straightening`)
 - `RootPairing.ChevalleyLieAlgebra.dividedPower_root_mul_dividedPower_root_of_g2_short_pair`, `RootPairing.ChevalleyLieAlgebra.dividedPower_root_mul_dividedPower_root_of_triple_chain` (`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootCollection.G2`)
+- `TauCeti.coarsenGrading` (`TauCeti.Algebra.Module.GradedModule.Coarsen`)
 - `TauCeti.weightedWordSpan_eq_orderedFactorSpan` (`TauCeti.Algebra.WordFiltration.Ordered`)
 
 ### TauCeti.AlgebraicGeometry
@@ -198,6 +207,7 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `CommHopfAlgCat.Hom.loopGrassmannianMap`, `TauCeti.HopfAlgebra.instMulActionLoopGrassmannian`, `TauCeti.HopfAlgebra.isPullback_loopGrassmannianProjection`, `TauCeti.HopfAlgebra.isTerminalLoopGrassmannianSelf`, `TauCeti.HopfAlgebra.loopGrassmannian`, `TauCeti.HopfAlgebra.loopGrassmannianBasePoint`, `TauCeti.HopfAlgebra.loopGrassmannianProjection`, `TauCeti.HopfAlgebra.loopGrassmannianProjection_app_eq_iff` (`TauCeti.AlgebraicGeometry.AffineGrassmannian.Quotient.Basic`)
 - `TauCeti.MultiplicativeGroup.loopGrassmannianProjection_app_ne_basePoint_of_one_add_single_neg_one`, `TauCeti.MultiplicativeGroup.loopGrassmannian_map_projection_app_eq_basePoint_of_map_eq_zero` (`TauCeti.AlgebraicGeometry.AffineGrassmannian.Quotient.MultiplicativeGroup`)
 - `TauCeti.AffineGrassmannian.grassmannianWindowTransition` (`TauCeti.AlgebraicGeometry.AffineGrassmannian.WindowTransition`)
+- `TauCeti.ComoduleAlgebra.specModObj`, `TauCeti.ComoduleAlgebra.specModObj_smul_map` (`TauCeti.AlgebraicGeometry.AffineGroupScheme.ComoduleAction`)
 - `TauCeti.finiteTypeCommHopfAlgCatOpEquivFiniteTypeAffineGroupSchemeCat` (`TauCeti.AlgebraicGeometry.AffineGroupScheme.FiniteType`)
 - `TauCeti.ReductiveAffineGroupSchemeCat` (`TauCeti.AlgebraicGeometry.AffineGroupScheme.Reductive.Basic`)
 - `TauCeti.AlgebraicGeometry.exists_projectiveModification` (`TauCeti.AlgebraicGeometry.Chow`)
@@ -220,10 +230,12 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `CategoryTheory.Sheaf.Torsor.contractedProductScheme`, `CategoryTheory.Sheaf.Torsor.pullbackContractedProductSchemeIsoOfSection`, `TauCeti.GroupScheme.pullbackContractedProductSchemeIso`, `TauCeti.GroupScheme.pushforwardTorsor` (`TauCeti.AlgebraicGeometry.GroupScheme.ContractedProduct`)
 - `TauCeti.GroupScheme.exists_isTorsor_nonempty_toTorsor_iso`, `TauCeti.GroupScheme.isEquivalence_toTorsorFunctor`, `TauCeti.GroupScheme.isTorsor_pullback_obj` (`TauCeti.AlgebraicGeometry.GroupScheme.Torsor`)
 - `TauCeti.AlgebraicGeometry.InvertibleSheaf` (`TauCeti.AlgebraicGeometry.LineBundle.Basic`)
+- `TauCeti.AlgebraicGeometry.LineBundleClass.inv_mk` (`TauCeti.AlgebraicGeometry.LineBundle.Class`)
 - `TauCeti.AlgebraicGeometry.InvertibleSheaf.dual` (`TauCeti.AlgebraicGeometry.LineBundle.Dual`)
 - `AlgebraicGeometry.Scheme.Modules.frameSheafObjEquiv_smul` (`TauCeti.AlgebraicGeometry.LineBundle.FrameTorsor`)
 - `AlgebraicGeometry.Scheme.Modules.frameTorsorEquivalence` (`TauCeti.AlgebraicGeometry.LineBundle.FrameTorsor.Equivalence`)
 - `AlgebraicGeometry.Scheme.Modules.frameTorsorCompPowIso`, `AlgebraicGeometry.Scheme.Modules.frameTorsorPowIso` (`TauCeti.AlgebraicGeometry.LineBundle.FrameTorsor.Power`)
+- `TauCeti.AlgebraicGeometry.LineBundleClass.frameTorsorClassMulEquiv` (`TauCeti.AlgebraicGeometry.LineBundle.FrameTorsor.Tensor`)
 - `TauCeti.AlgebraicGeometry.InvertibleSheaf.pullbackBraided`, `TauCeti.AlgebraicGeometry.InvertibleSheaf.pullbackTensorProductIso` (`TauCeti.AlgebraicGeometry.LineBundle.Functoriality`)
 - `TauCeti.AlgebraicGeometry.SheafOfModules.isMonoidal_isInvertible`, `tensorProductIsoTensor`, `trivialIsoTensorUnit` (`TauCeti.AlgebraicGeometry.LineBundle.Monoidal`)
 - `TauCeti.AlgebraicGeometry.picardGroupoid` (`TauCeti.AlgebraicGeometry.LineBundle.PicardGroupoid.Basic`)
@@ -383,6 +395,8 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `CategoryTheory.MonoidalCategory.MonoidalLeftAction.actionLeftEquivOfIso` (`TauCeti.CategoryTheory.Monoidal.Action.Basic`)
 - `TauCeti.tensorPowTensorIso` (`TauCeti.CategoryTheory.Monoidal.Braided.TensorPow`)
 - `TauCeti.PicardGroupoid` (`TauCeti.CategoryTheory.Monoidal.PicardGroupoid`)
+- `TauCeti.commRingEndTensorUnit` (`TauCeti.CategoryTheory.Monoidal.Scalar`)
+- `TauCeti.scalarLeftRingHom` (`TauCeti.CategoryTheory.Monoidal.Scalar.Center`)
 - `TauCeti.GrpObj.Action.semidirectProduct` (`TauCeti.CategoryTheory.Monoidal.SemidirectProduct.Basic`)
 - `TauCeti.SemigroupalStructure` (`TauCeti.CategoryTheory.Monoidal.Semigroupal`)
 - `TauCeti.tensorPow` (`TauCeti.CategoryTheory.Monoidal.TensorPow.Basic`)
@@ -480,9 +494,13 @@ Run `python3 tools/check-upstream-names.py` from the repository root. It reads t
 - `TauCeti.differentialOperators` (`TauCeti.RingTheory.Derivation.DifferentialOperator`)
 - `TauCeti.differentialOperators.extendOfIsLocalizationEquiv` (`TauCeti.RingTheory.Derivation.DifferentialOperator.Localization`)
 - `TauCeti.Amitsur.exact_d₀_d₁` (`TauCeti.RingTheory.Flat.Amitsur.Basic`)
+- `TauCeti.GradedAlgebra.coe_decompose_mul_zero_of_nonneg` (`TauCeti.RingTheory.GradedAlgebra.Basic`)
+- `HomogeneousIdeal.quotientGrading` (`TauCeti.RingTheory.GradedAlgebra.Homogeneous.Quotient`)
 - `TauCeti.HahnModule.latticeQuotientInclusion`, `TauCeti.HahnModule.latticeQuotientProjection` (`TauCeti.RingTheory.LaurentSeries.Module.CoefficientWindow`)
 - `TauCeti.LaurentSeries.rescale` (`TauCeti.RingTheory.LaurentSeries.Rescale`)
 - `TauCeti.LaurentSeries.substAlgEquiv` (`TauCeti.RingTheory.LaurentSeries.Substitution.Coordinate`)
+- `TauCeti.NodeAlgebra`, `TauCeti.NodeAlgebra.coord`, `TauCeti.NodeAlgebra.lift` (`TauCeti.RingTheory.Node.Basic`)
+- `TauCeti.NodeAlgebra.Z`, `TauCeti.NodeAlgebra.Z_mul`, `TauCeti.NodeAlgebra.slabBasis`, `TauCeti.NodeAlgebra.weightSubmodule`, `TauCeti.NodeAlgebra.instGradedAlgebraWeightSubmodule` (`TauCeti.RingTheory.Node.NormalForm`)
 - `TauCeti.FormalCoordinate` (`TauCeti.RingTheory.PowerSeries.Coordinate.Basic`)
 - `FormalCoordinate.Jet`, `FormalCoordinate.jetLimitEquiv` (`TauCeti.RingTheory.PowerSeries.Coordinate.Jet`)
 - `TauCeti.Algebra.WeilRestriction` (`TauCeti.RingTheory.WeilRestriction.Basic`)
@@ -596,7 +614,7 @@ Snapshot of 2026-12-21, 12:54–12:58 UTC. The checks of #64556, #64709, #64711 
 | `AffineGrassmannian.LoopGrassmannian` | At the pin: the GLₙ lattice functor (#64567), and the fpqc quotient of loops by positive loops with its projection, base point, action, functoriality, local surjectivity and pullback square, with the check over the dual numbers for 𝔾ₘ (#61079). The compatibility of the quotient with products of groups and with extension of the field remains open. At the pin from #64709: part (1) of `ind-projective-ind-scheme`, finite 1-hypercovers and filtered colimits of fpqc sheaves, including functors of points of schemes. The ind-scheme presentation remains open. |
 | `Constructible.ComplexPoints` | #46346 gives the analytic Lie group of points of a smooth affine group. The general variety case has wider scope. |
 
-Of the changes to direct imports, #62503 on differentials is open. #59287, #59537 and #63960 are at the pin, and #54126 is closed without a merge. #59287 supplies the four declarations on the dual of a line bundle that `STATUS.md` names under "Duplicates to replace".
+Of the changes to direct imports, #62503 on differentials is open. #59287, #59537 and #63960 are at the pin, and #54126 is closed without a merge. #59287 supplies the evaluation `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorDualUnitIso` of a line bundle on its dual, with its lemmas (`TauCeti.AlgebraicGeometry.LineBundle.Monoidal`), which `GLCinLean/AlgebraicGeometry/LineBundle/` uses.
 
 ### What is already available
 

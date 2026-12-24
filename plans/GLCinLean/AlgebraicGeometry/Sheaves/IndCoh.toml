@@ -3,22 +3,22 @@ desc = 'IndCoh on prestacks, its t-structure, the QCoh action and the functor Ψ
 [[node]]
 id = 'GLCinLean.Sheaves.IndCohAffine'
 kind = 'definition'
-desc = 'Ind-completion of coherent complexes on noetherian derived affines, with the fully faithful coherent embedding. This affine construction precedes the prestack extension. Provider: here.'
-deps = ['GLCinLean.Sheaves.Coherent', 'GLCinLean.Infinity.indCompletion']
+desc = 'Ind-completion (Infinity.indCompletion) of the coherent modules Coh(A) of Sheaves.CoherentAffine over a noetherian animated algebra A, with the fully faithful coherent embedding. The ind-completion is formed for an essentially small category; so the node proves that Coh(A) is essentially small. It also proves that Coh(A) is closed under shifts and cofibres in Mod_A, which is stable by Sheaves.QCoh (1); so Coh(A) is stable. This affine construction precedes the prestack extension. Provider: here.'
+deps = ['GLCinLean.Sheaves.CoherentAffine', 'GLCinLean.Infinity.indCompletion', 'GLCinLean.Sheaves.QCoh']
 source = '[IndCoh] Definition 1.1.3'
 
 [[node]]
 id = 'GLCinLean.Sheaves.indcohShriekOnSchemes'
 kind = 'definition'
-desc = 'Construct the coherent contravariant !-pullback functor on almost finite type derived schemes, with composition, proper/smooth comparisons and descent. Supply the diagram on eventually coconnective finite-type affines used for right Kan extension. Provider: here.'
-deps = ['GLCinLean.Sheaves.IndCohAffine', 'GLCinLean.Derived.LocallyAlmostFiniteType', 'GLCinLean.Infinity.continuousLinearFunctor', 'GLCinLean.Infinity.rightAdjoint']
+desc = 'Construct the coherent contravariant !-pullback functor on almost finite type derived schemes, with composition, proper/smooth comparisons and descent. Supply the diagram on eventually coconnective finite-type affines used for right Kan extension. The derived schemes are those of Derived.IsArtinStack. For a noetherian derived scheme S, IndCoh(S) is the ind-completion of Coh(S) of Sheaves.Coherent ([IndCoh] Definition 1.1.3), with the coherent embedding; for an affine S it is Sheaves.IndCohAffine. Provider: here.'
+deps = ['GLCinLean.Sheaves.IndCohAffine', 'GLCinLean.Derived.LocallyAlmostFiniteType', 'GLCinLean.Infinity.continuousLinearFunctor', 'GLCinLean.Infinity.rightAdjoint', 'GLCinLean.Sheaves.Coherent', 'GLCinLean.Derived.IsArtinStack']
 source = '[IndCoh] Theorem 5.2.2; §§6, 8'
 
 [[node]]
 id = 'GLCinLean.Sheaves.IndCoh'
 kind = 'definition'
 desc = 'IndCoh on locally almost finite type PRESTACKS, defined as right Kan extension of the affine !-pullback diagram: its value is the limit of IndCoh(S) over eventually coconnective almost finite type affines S mapping to Y. Include evaluation, functorial !-pullback, and agreement with the scheme and smooth-descent Artin-stack constructions. No Artin atlas is assumed for a general de Rham prestack. Provider: here. Open point: state that the prestack is accessible; see Derived.IsAccessible.'
-deps = ['GLCinLean.Sheaves.indcohShriekOnSchemes', 'GLCinLean.Derived.Prestack', 'GLCinLean.Derived.LocallyAlmostFiniteType', 'GLCinLean.Infinity.rightKanExtension']
+deps = ['GLCinLean.Sheaves.indcohShriekOnSchemes', 'GLCinLean.Derived.Prestack', 'GLCinLean.Derived.LocallyAlmostFiniteType', 'GLCinLean.Infinity.rightKanExtension', 'GLCinLean.Derived.IsArtinStack']
 source = '[IndCoh] §§10.1.2–10.1.4, 10.5, 11.2'
 
 [[node]]
@@ -42,5 +42,5 @@ source = '[IndCoh] §1.4 and §10.3'
 id = 'GLCinLean.Sheaves.psi'
 kind = 'definition'
 desc = 'Continuous QCoh-linear coarsening IndCoh → QCoh on locally almost finite type Artin stacks, extending the coherent embedding on schemes and compatible with *-pullback along smooth maps. Construct it through the Artin smooth-descent comparison; do not assert this coarsening on arbitrary prestacks, where §10.3 instead supplies Upsilon in the opposite direction. Provider: here.'
-deps = ['GLCinLean.Sheaves.indcohQCohAction', 'GLCinLean.Derived.IsArtinStack', 'GLCinLean.Infinity.continuousLinearFunctor', 'GLCinLean.Infinity.rightKanExtension']
+deps = ['GLCinLean.Sheaves.indcohQCohAction', 'GLCinLean.Derived.IsArtinStack', 'GLCinLean.Infinity.continuousLinearFunctor', 'GLCinLean.Infinity.rightKanExtension', 'GLCinLean.Sheaves.Coherent']
 source = '[IndCoh] §1.1.5, Lemma 1.4.2 and §§11.7.1–11.7.2'

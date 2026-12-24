@@ -1,18 +1,4 @@
-desc = 'Presentable stable ℂ-linear categories built from complex vector spaces: presentability, compact generation, dualizability and rigidity, the properties of categories that the roadmap EnhancedDerivedSheaves defines and the statement uses.'
-
-[[node]]
-id = 'GLCinLean.Examples.isPresentable_vectPowNat'
-kind = 'theorem'
-desc = 'Let Vect_ℂ be Infinity.derivedVect for the field ℂ, and ∏_ℕ Vect_ℂ the product of countably many copies of it, whose objects are the sequences (x_n) of complexes of complex vector spaces; it is a definition of this module, used by its other nodes. For m ∈ ℕ, e_m is the sequence with ℂ at the index m and 0 elsewhere. Then ∏_ℕ Vect_ℂ is presentable (Infinity.presentableCategory): it has all small colimits, computed at each index, and it is generated under filtered colimits by the small set of the finite sums of the objects e_m ⊗ V, for V a perfect complex, which are compact (Infinity.compactObject), so it is accessible. The objects e_m ⊗ V are compact because Hom(e_m ⊗ V, −) in the homotopy category is Hom(V, −) at the index m, which commutes with coproducts since V is perfect (Infinity.compactObject_iff_homotopyCategory (ii)). It is not Vect_ℂ itself, whose presentability is Infinity.derivedVect_isCompactlyGenerated; every object of Vect_ℂ is a filtered colimit of perfect complexes by the proof of that node. With Examples.not_isPresentable_vectCompact it shows that the predicate is neither always true nor always false on stable ℂ-linear categories. Provider: here.'
-deps = ['GLCinLean.Infinity.presentableCategory', 'GLCinLean.Infinity.derivedVect', 'GLCinLean.Infinity.compactObject', 'GLCinLean.Infinity.compactObject_iff_homotopyCategory', 'GLCinLean.Infinity.derivedVect_isCompactlyGenerated']
-source = '[AGKRRV] §0.9.4'
-
-[[node]]
-id = 'GLCinLean.Examples.not_isPresentable_vectCompact'
-kind = 'theorem'
-desc = 'Let Vect_ℂ^c be the full subcategory of Vect_ℂ (Infinity.derivedVect for the field ℂ) on the compact objects (Infinity.compactObject), the perfect complexes, whose total cohomology is finite-dimensional: by Infinity.compactObject_iff_homotopyCategory (ii), an object is compact when Hom from it in the homotopy category commutes with coproducts, and this holds exactly when its total cohomology is finite-dimensional. It is stable, ℂ-linear and not zero, and it is not presentable (¬ Infinity.presentableCategory), because the countable family of copies of ℂ has no coproduct in it. Proof: a coproduct P in Vect_ℂ^c of copies of ℂ indexed by ℕ would give, since ℂ is an object of Vect_ℂ^c, a bijection between π₀ Maps(P, ℂ) and ∏_ℕ ℂ, which has uncountable dimension; but P is perfect, so π₀ Maps(P, ℂ), the H⁰ of its dual complex, is finite-dimensional. The failure is the existence of small colimits, not accessibility. Provider: here.'
-deps = ['GLCinLean.Infinity.presentableCategory', 'GLCinLean.Infinity.derivedVect', 'GLCinLean.Infinity.compactObject', 'GLCinLean.Infinity.compactObject_iff_homotopyCategory']
-source = '[AGKRRV] §0.9.4'
+desc = 'Presentable stable ℂ-linear categories built from complex vector spaces: compact generation, dualizability and rigidity, the properties of categories that the roadmap EnhancedDerivedSheaves defines and the statement uses. The examples of presentability are in the modules Examples.Presentable and Examples.NotPresentable.'
 
 [[node]]
 id = 'GLCinLean.Examples.isCompactlyGenerated_vectPowNat'

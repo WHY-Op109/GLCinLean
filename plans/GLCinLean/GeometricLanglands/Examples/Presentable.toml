@@ -1,0 +1,8 @@
+desc = 'The product of countably many copies of Vect_ℂ, a presentable quasicategory.'
+
+[[node]]
+id = 'GLCinLean.Examples.isPresentable_vectPowNat'
+kind = 'theorem'
+desc = 'Let Vect_ℂ be Infinity.derivedVect for the field ℂ, and ∏_ℕ Vect_ℂ the product of countably many copies of it, whose objects are the sequences (x_n) of complexes of complex vector spaces; it is a definition of this module, which the nodes of the module Examples.Categories on ∏_ℕ Vect_ℂ use too. For m ∈ ℕ, e_m is the sequence with ℂ at the index m and 0 elsewhere. Then ∏_ℕ Vect_ℂ is presentable (Infinity.presentableCategory): it has all small colimits, computed at each index, and it is generated under filtered colimits by the small set of the finite sums of the objects e_m ⊗ V, for V a perfect complex, which are compact (Infinity.compactObject), so it is accessible. The objects e_m ⊗ V are compact because Hom(e_m ⊗ V, −) in the homotopy category is Hom(V, −) at the index m, which commutes with coproducts since V is perfect (Infinity.compactObject_iff_homotopyCategory (ii)). It is not Vect_ℂ itself, whose presentability is Infinity.derivedVect_isCompactlyGenerated; every object of Vect_ℂ is a filtered colimit of perfect complexes by the proof of that node. With Examples.not_isPresentable_vectCompact it shows that the predicate is neither always true nor always false on stable ℂ-linear categories. Provider: here.'
+deps = ['GLCinLean.Infinity.presentableCategory', 'GLCinLean.Infinity.derivedVect', 'GLCinLean.Infinity.compactObject', 'GLCinLean.Infinity.compactObject_iff_homotopyCategory', 'GLCinLean.Infinity.derivedVect_isCompactlyGenerated']
+source = '[AGKRRV] §0.9.4'

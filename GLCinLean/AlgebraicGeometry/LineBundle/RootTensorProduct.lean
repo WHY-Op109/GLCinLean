@@ -14,17 +14,22 @@ public import TauCeti.AlgebraicGeometry.LineBundle.Root.Basic
 # The tensor product of roots of invertible sheaves
 
 Let `X` be a scheme and `n` a natural number. An n-th root of an invertible sheaf `L` on `X` is a
-pair (M, φ) of an invertible sheaf M and an isomorphism φ : M^{⊗n} ≅ L; with the
-isomorphisms of M that respect φ, the roots form the groupoid
-`TauCeti.AlgebraicGeometry.LineBundle.Root L n`. These groupoids are the values of the gerbe
-L^{1/n} of [GLys] §1.4.2, from which [GLys] §1.4.2 builds the A-gerbes Lᵃ. [GLys] §1.4.4 forms
-the product ⨂ᵢ 𝒪(Zᵢ)^{aᵢ} of such gerbes Lᵃ by the group law of A-gerbes, not by a tensor
-product of roots, and [GLys] §1.4.2 and Remark 1.4.3 say that a root of `L` trivializes L^{1/n}.
-The paper does not state the following operations on roots, which relate these gerbes for
-different `L`: the map of groupoids that compares the tensor
-product of the gerbes of `L` and `L'` with the gerbe of `L ⊗ L'`, the comparison of the roots of
-`L` with those of L⁻¹, and the action of the roots of 𝒪 by which any two roots of `L` differ.
-This file gives the first; `GLCinLean.AlgebraicGeometry.LineBundle.RootDual` gives the second and
+pair (M, φ) of an invertible sheaf M and an isomorphism φ : M^{⊗n} ≅ L; with the isomorphisms of M
+that respect φ, the roots form the groupoid `TauCeti.AlgebraicGeometry.LineBundle.Root L n`. For n >
+0 invertible on the base, these groupoids are the values of the étale gerbe L^{1/n} of [GLys]
+§1.4.2, from which [GLys] §1.4.2 builds the A-gerbes Lᵃ. For n = 0 they are in general not those of
+a gerbe: a 0-th root is an invertible sheaf with an isomorphism 𝟙 ≅ L, and 0-th roots with different
+isomorphisms are not isomorphic, even locally
+(`TauCeti.AlgebraicGeometry.LineBundle.Root.zero_powerIso_eq`). [GLys] §1.4.4 forms the product ⨂ᵢ
+𝒪(Zᵢ)^{aᵢ} of such gerbes Lᵃ by the group law of A-gerbes, not by a tensor product of roots, and
+[GLys] §1.4.2 and Remark 1.4.3 say that a root of `L` trivializes L^{1/n}. The paper does not state
+the following operations on roots, which relate these gerbes for different `L`: the tensor product
+of a root of `L` and a root of `L'`, which is a root of `L ⊗ L'`, the comparison of the roots of `L`
+with those of L⁻¹, and the action of the roots of 𝒪 by which any two roots of `L` differ. The first
+is a functor on pairs of roots. A map to the gerbe of `L ⊗ L'` from the contracted sum of the gerbes
+of `L` and `L'` needs more: that this functor is compatible with the multiplication μₙ × μₙ → μₙ of
+the bands, and the universal property of the contracted sum. This file gives the first;
+`GLCinLean.AlgebraicGeometry.LineBundle.RootDual` gives the second and
 `GLCinLean.AlgebraicGeometry.LineBundle.RootTwist` the third. This file gives:
 
 * the tensor product (M, φ) ⊗ (M', φ') = (M ⊗ M', (M ⊗ M')^{⊗n} ≅ M^{⊗n} ⊗ M'^{⊗n} ≅ L ⊗ L'),
@@ -52,9 +57,9 @@ isomorphisms of these natural isomorphisms are the associator, the unitors and t
 equation between them reduces to the same equation in `InvertibleSheaf X`; this file does not
 state the pentagon and hexagon equations.
 
-Generalization: [GLys] §1.4 assumes, for A = μ_n, that n is prime to the characteristic of the base
-field, which L^{1/n} needs to be an étale gerbe. The operations on the groupoids of roots in this
-file, in `GLCinLean.AlgebraicGeometry.LineBundle.RootDual` and in
+Generalization: [GLys] §1.4 assumes, for A = μ_n, that n is positive and prime to the characteristic
+of the base field, which L^{1/n} needs to be an étale gerbe. The operations on the groupoids of
+roots in this file, in `GLCinLean.AlgebraicGeometry.LineBundle.RootDual` and in
 `GLCinLean.AlgebraicGeometry.LineBundle.RootTwist` need no hypothesis on n, so none is made.
 
 ## Main definitions
@@ -99,14 +104,14 @@ The inverse tensor comparison is `TauCeti.tensorPowTensorIso M M' n`
 (`tensorProduct_obj_powerIso_eq_tensorPowTensorIso`). The tensor product `L ⊗ L'` is that of the
 monoidal category `InvertibleSheaf X`; Tau Ceti's `InvertibleSheaf.tensorProduct L L'` is
 isomorphic to it by `InvertibleSheaf.tensorProductIsoTensor`, and the roots of the two are
-equivalent by `TauCeti.AlgebraicGeometry.LineBundle.Root.mapIso`. The roots are those of the
-gerbe L^{1/n} of [GLys] §1.4.2, from which [GLys] §1.4.2 builds the A-gerbes Lᵃ. [GLys] §1.4.4
-forms the product ⨂ᵢ 𝒪(Zᵢ)^{aᵢ} of such gerbes Lᵃ by the group law of A-gerbes; it uses no
-tensor product of roots. This functor is the map of groupoids that compares the
-tensor product of the gerbes of `L` and `L'` with the gerbe of roots of `L ⊗ L'`, a comparison that
-the paper does not state. Generalization: [GLys] §1.4 assumes, for A = μ_n, that n is prime to the
-characteristic of the base field, which L^{1/n} needs to be an étale gerbe; this functor needs no
-hypothesis on n. -/
+equivalent by `TauCeti.AlgebraicGeometry.LineBundle.Root.mapIso`. For n > 0 invertible on the base,
+the roots are those of the gerbe L^{1/n} of [GLys] §1.4.2, from which [GLys] §1.4.2 builds the
+A-gerbes Lᵃ. [GLys] §1.4.4 forms the product ⨂ᵢ 𝒪(Zᵢ)^{aᵢ} of such gerbes Lᵃ by the group law of
+A-gerbes; it uses no tensor product of roots, and the paper does not state this functor. Its source
+is the product of the two groupoids, not a value of the contracted sum of the two gerbes.
+Generalization: [GLys] §1.4 assumes, for A = μ_n, that n
+is positive and prime to the characteristic of the base field, which L^{1/n} needs to be an étale
+gerbe; this functor needs no hypothesis on n. -/
 def tensorProduct (L L' : InvertibleSheaf X) (n : ℕ) :
     Root L n × Root L' n ⥤ Root (L ⊗ L') n where
   obj R := Root.mk (R.1.lineBundle ⊗ R.2.lineBundle)
