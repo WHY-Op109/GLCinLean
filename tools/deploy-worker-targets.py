@@ -79,6 +79,9 @@ LEAN_PLACES = 11
 WIDE_BUILDS = set()
 WIDE_THREADS = "2"
 PROMPT_LIMIT = 4096
+# The Worker ends a round after this time and discards what the round has not pushed; its own default is
+# six hours. The full build of a repair to widely imported files needs longer than that on the host.
+ROUND_SECONDS = "28800"
 PLACES_DIR = ".local/state/tauceti/lean-places"
 # The author workers that are on together: with `repair` 18, the number that the memory of the host allows
 # (fault 14 in docs/worker-targets/README.md).
@@ -167,10 +170,11 @@ def self_tested_lines(area):
 
 def env_line(worker, home, **variables):
     """The `env` line of a worker's entry: `variables`, the number of Lean processes of one build, one
-    thread for each of them, and the shared limit."""
+    thread for each of them, the shared limit, and the time limit of a round."""
     variables["LEAN_NUM_THREADS"] = WIDE_THREADS if worker in WIDE_BUILDS else LEAN_THREADS
     variables["TAUCETI_LEAN_PROCESS_THREADS"] = "1"
     variables["TAUCETI_LEAN_SLOTS"] = f"{home}/{PLACES_DIR}"
+    variables["TAUCETI_ROUND_TIMEOUT"] = ROUND_SECONDS
     return "env = { " + ", ".join(f'{name} = "{value}"' for name, value in variables.items()) + " }"
 
 
