@@ -2,12 +2,12 @@
 # The number of workers per area: "Workers" in docs/worker-targets/README.md.
 author-infinity	GeneralizedCohomology	on
 author-stable	EnhancedDerivedSheaves	on
-author-infinity2	SchemeAndStackFoundations	on
+author-infinity2	AlgebraicTopology	on
 author-infinity3	EtaleDualityAndPerverseSheaves	on
 author-torsors	ReductiveGroups	on
 author-moduli2	ReductiveGroups	on
 author-tannaka2	ComplexComparisonPartII	on
-author-groups	ReductiveGroups	on
+author-groups	FormalConnectionsOpers	on
 author-kostant	ReductiveGroups	on
 author-stacks4	ReductiveGroups	on
 author-smith5	EnhancedDerivedSheaves	on
