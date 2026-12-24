@@ -2,18 +2,18 @@
 # The number of workers per area: "Workers" in docs/worker-targets/README.md.
 author-infinity	ReductiveGroups	on
 author-stable	AlgebraicModuliForArithmeticGeometry	on
-author-infinity2	AlgebraicTopology	on
+author-infinity2	EnhancedDerivedSheaves	on
 author-infinity3	SchemeAndStackFoundations	on
 author-torsors	GeneralizedCohomology	on
 author-moduli2	ReductiveGroups	on
 author-tannaka2	GeneralizedCohomology	on
-author-groups	SheafTheoreticSmithTheory	on
-author-kostant	MotivesAndAlgebraicCycles	on
+author-groups	ComplexComparisonPartII	on
+author-kostant	ReductiveGroups	on
 author-stacks4	ReductiveGroups	on
 author-smith5	GeneralizedCohomology	on
 author-tannaka3	EnhancedDerivedSheaves	on
-author-tannaka4	GeneralizedCohomology	on
+author-tannaka4	GeneralizedCohomology	off
 author-groups2	EnhancedDerivedSheaves	on
-author-moduli3	GeneralizedCohomology	on
-author-cohom8	SheafTheoreticSmithTheory	on
-author-cohom9	GeneralizedCohomology	on
+author-moduli3	GeneralizedCohomology	off
+author-cohom8	FormalConnectionsOpers	on
+author-cohom9	GeneralizedCohomology	off
