@@ -1,12 +1,20 @@
 # GLCinLean
 
-> **Status:** In progress. The code is agent-generated and has not yet undergone expert review.
+> **Status:** This project is being closed, and its goal is not reached: the main theorem uses 28 placeholders, so it says nothing yet. The code is agent-generated and has not undergone expert review.
 
-A Lean 4 formalisation of a faithful statement of the global unramified de Rham geometric Langlands conjecture, with the supporting definitions it needs: GLC I (Gaitsgory–Raskin, [arXiv 2405.03599v3](https://arxiv.org/abs/2405.03599v3)), Conjecture 1.6.7. The proof comes after the statement.
+An unfinished Lean 4 formalisation of a faithful statement of the global unramified de Rham geometric Langlands conjecture, with the supporting definitions it needs: GLC I (Gaitsgory–Raskin, [arXiv 2405.03599v3](https://arxiv.org/abs/2405.03599v3)), Conjecture 1.6.7. The proof was the second goal.
 
 ## Where it stands
 
 The statement is in `GLCinLean/Statement/`. Its main theorem says that a functor with the two properties of [GLC1] Cor. 1.6.5 exists, and that every such functor is an equivalence. Objects that no library has yet (DG categories, D-modules on `Bun_G`, `IndCoh_Nilp(LS_Ǧ)`, …) are placeholders. The plan in `plans/` lists every object the statement uses, down to Mathlib and Tau Ceti. [`STATUS.md`](STATUS.md) has the details.
+
+**Why it ends.** The Lean library [quantum-topology](https://github.com/formal-math-library/quantum-topology) states the same conjecture and gives a proof. By our reading its statement is faithful to the paper; we did not check its proof with Lean. [`STATUS.md`](STATUS.md#why-the-project-ends) compares the two statements.
+
+## What can be reused
+
+- **Errors and gaps in the papers.** The module documentation of [`GLCinLean.lean`](GLCinLean.lean) lists false claims, missing proofs and misprints in the papers on geometric Langlands, with repairs. [`GLCinLean/Counterexamples/`](GLCinLean/Counterexamples/) proves four counterexamples in Lean.
+- **Results in Tau Ceti.** 379 pull requests of this project have landed in Tau Ceti (24 December 2026), where they are maintained.
+- **The plan.** [`plans/`](plans/) lists the definitions and theorems that the statement needs, with their sources and dependencies.
 
 ## Mathlib and Tau Ceti
 
@@ -24,7 +32,7 @@ Tau Ceti fixes the Mathlib commit and the Lean toolchain, so the three move toge
 
 **Reuse.** GLCinLean reuses definitions and results from Mathlib and Tau Ceti wherever possible. Each time the pinned versions change, the project checks for upstream additions that can replace local declarations.
 
-**Contributions to Tau Ceti.** General results that a Tau Ceti roadmap covers are written in Tau Ceti, under its own guidance, as pull requests from the fork [`WHY-Op109/TauCeti`](https://github.com/WHY-Op109/TauCeti). Our Tau Ceti workers write them from the target list in [`docs/worker-targets/`](docs/worker-targets/). The plan keeps these parts under `plans/Roadmap/`.
+**Contributions to Tau Ceti.** General results that a Tau Ceti roadmap covers are written in Tau Ceti, under its own guidance, as pull requests from the fork [`WHY-Op109/TauCeti`](https://github.com/WHY-Op109/TauCeti). Our Tau Ceti workers wrote them from the target list in [`docs/worker-targets/`](docs/worker-targets/). The plan keeps these parts under `plans/Roadmap/`.
 
 ## Build
 
@@ -44,7 +52,7 @@ The module documentation in [`GLCinLean.lean`](GLCinLean.lean) records known dis
 
 ## Contributing
 
-The project owner coordinates development through agent sessions. We welcome [reports of mathematical errors and discrepancies](CONTRIBUTING.md#reporting-errors).
+The project takes no new work. We welcome [reports of mathematical errors and discrepancies](CONTRIBUTING.md#reporting-errors).
 
 See the [contribution guidelines](CONTRIBUTING.md) for the development workflow, review procedures and repository layout.
 

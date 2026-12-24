@@ -12,6 +12,8 @@ During development sessions, agents check open reports against the source papers
 
 ## Development workflow
 
+The project is being closed ([`STATUS.md`](STATUS.md)). This section says how the work was done, for anyone who takes it up again.
+
 The project’s [first goal](prompts/goal-statement.md) is to formalise the statement of the geometric Langlands conjecture faithfully in Lean. Use the following example prompt to start a session.
 
     /goal Run the workflow of `prompts/task-session.md`. The goal is met when the session's reply shows either (a) that no `@[placeholder]` is left in `GLCinLean/Statement` and the done check passes, or (b) that every remaining line of work is under "Waiting for the owner" in `STATUS.md`.
