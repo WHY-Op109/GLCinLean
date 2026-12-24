@@ -44,7 +44,7 @@ classification:
 
 status:
   scope: >-
-    The project is being closed before its first goal is reached. The first goal: the statement. Every definition that the statement of [GLC1] Conjecture 1.6.7
+    The work stopped before the first goal was reached. The first goal: the statement. Every definition that the statement of [GLC1] Conjecture 1.6.7
     uses is replaced by a real, fully proved definition; until then some are placeholders, marked
     `@[placeholder]` in GLCinLean/Statement/. The proof of the main theorem is the second goal.
     STATUS.md gives the current state and the number of placeholders left.

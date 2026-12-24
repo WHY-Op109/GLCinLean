@@ -1,6 +1,6 @@
 # GLCinLean
 
-> **Status:** This project is being closed, and its goal is not reached: the main theorem uses 28 placeholders, so it says nothing yet. The code is agent-generated and has not undergone expert review.
+> **Status:** The work on this project's goal has stopped, and the goal is not reached: the main theorem uses 28 placeholders, so it says nothing yet. The code is agent-generated and has not undergone expert review.
 
 An unfinished Lean 4 formalisation of a faithful statement of the global unramified de Rham geometric Langlands conjecture, with the supporting definitions it needs: GLC I (Gaitsgory–Raskin, [arXiv 2405.03599v3](https://arxiv.org/abs/2405.03599v3)), Conjecture 1.6.7. The proof was the second goal.
 
@@ -8,7 +8,7 @@ An unfinished Lean 4 formalisation of a faithful statement of the global unramif
 
 The statement is in `GLCinLean/Statement/`. Its main theorem says that a functor with the two properties of [GLC1] Cor. 1.6.5 exists, and that every such functor is an equivalence. Objects that no library has yet (DG categories, D-modules on `Bun_G`, `IndCoh_Nilp(LS_Ǧ)`, …) are placeholders. The plan in `plans/` lists every object the statement uses, down to Mathlib and Tau Ceti. [`STATUS.md`](STATUS.md) has the details.
 
-**Why it ends.** The Lean library [quantum-topology](https://github.com/formal-math-library/quantum-topology) states the same conjecture and gives a proof. By our reading its statement is faithful to the paper; we did not check its proof with Lean. [`STATUS.md`](STATUS.md#why-the-project-ends) compares the two statements.
+**Why it stopped.** The Lean library [quantum-topology](https://github.com/formal-math-library/quantum-topology) states the same conjecture and gives a proof. By our reading its statement is faithful to the paper; we did not check its proof with Lean. [`STATUS.md`](STATUS.md#why-the-project-ends) compares the two statements.
 
 ## What can be reused
 
@@ -52,7 +52,7 @@ The module documentation in [`GLCinLean.lean`](GLCinLean.lean) records known dis
 
 ## Contributing
 
-The project takes no new work. We welcome [reports of mathematical errors and discrepancies](CONTRIBUTING.md#reporting-errors).
+The formalisation here takes no new work. We welcome [reports of mathematical errors and discrepancies](CONTRIBUTING.md#reporting-errors).
 
 See the [contribution guidelines](CONTRIBUTING.md) for the development workflow, review procedures and repository layout.
 

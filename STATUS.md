@@ -4,13 +4,13 @@ Updated 2026-12-24. `f931fa6:STATUS.md` has the longer records of the entries be
 
 ## Handoff
 
-**The project is being closed** (the owner, 2026-12-24). The work on both goals of `AGENTS.md` has ended, and neither goal is reached. Start no planner, writer or target pass, no new target and no move of the pin. The remaining work is these steps, in this order:
+**The work on both goals of `AGENTS.md` has ended** (the owner, 2026-12-24); neither is reached. **The archive is on hold:** the owner prepares a Tau Ceti roadmap on the de Rham space and crystals. The drafts go to `notes/private/`; the owner opens the pull request. Start no writer, target pass, new target or pin move. Steps 1 to 3 go on; 4 and 5 wait for the owner:
 
-1. **Finish our open pull requests in Tau Ceti.** 50 were open on 2026-12-24. The workers only repair and rebase them (`NEW_TARGETS = False` in `tools/deploy-worker-targets.py`). At each event of the monitor, mark the landings in `docs/worker-targets/targets.md`, run `tools/deploy-worker-targets.py --assign`, read the changes and deploy. An author marked `off` stays on until a deploy between rounds. The owner decides when to give up the pull requests that do not land.
-2. **Close the workers.** When none of our pull requests is open or wanted, let the running rounds finish and check again. Mark every author `off` and deploy between rounds. Disable `repair` separately between rounds. Verify that all workers have stopped, save unpublished work that the owner still wants, then remove them. Stop the monitor.
-3. **Clean the server.** Delete only what belongs to this project: the block `TAUCETI WORKERS` of the crontab with `~/.local/bin/keep-workers-running`, the saved work in `~/.local/state/tauceti/saved-2026-12-22/`, `saved-2026-12-24/` and `saved-auto/`, our files in `/tmp`, the Worker's service, timer and data, and `~/.local/share/tauceti-local-patches/`. The owner withdraws the login that was made for the workers.
-4. **Close the repository.** Write the final number of landed pull requests here and in `README.md`, change "is being closed" to "is closed" in both, and push with the done check. Then the owner archives the repository on GitHub, which makes it read-only. Keep the fork `WHY-Op109/TauCeti` until no pull request from it is open.
-5. **Clean the session's host.** Delete `.lake/` (about 19 GB; the commands under "Build" in `README.md` make it again). `.env`, `notes/private/` and `references/` exist only there: the owner decides about them.
+1. **Finish our open pull requests in Tau Ceti.** 50 were open on 2026-12-24. The workers only repair and rebase them (`NEW_TARGETS = False` in `tools/deploy-worker-targets.py`). At each event of the monitor, mark the landings in `docs/worker-targets/targets.md`, run `tools/deploy-worker-targets.py --assign`, read the changes and deploy. An author marked `off` stays on until a deploy between rounds. The owner decides when to give up those that do not land.
+2. **Close the workers.** When none of our pull requests is open or wanted, let the running rounds finish and check again. Mark every author `off` and deploy between rounds. Disable `repair` separately between rounds. Verify that all workers have stopped, save unpublished work that is still wanted, then remove them. Stop the monitor.
+3. **Clean the server.** Delete only what is this project's: the block `TAUCETI WORKERS` of the crontab with `~/.local/bin/keep-workers-running`, the saved work in `~/.local/state/tauceti/saved-2026-12-22/`, `saved-2026-12-24/` and `saved-auto/`, our files in `/tmp`, the Worker's service, timer and data, and `~/.local/share/tauceti-local-patches/`. The owner withdraws the login that was made for the workers.
+4. **Close the repository.** Write the final number of landed pull requests here and in `README.md`, say in both that the project is closed, and push with the done check. Then the owner archives the repository on GitHub. Keep the fork `WHY-Op109/TauCeti` while a pull request from it is open.
+5. **Clean the session's host.** Delete `.lake/` (about 19 GB; the commands under "Build" in `README.md` make it again). The owner decides about `.env`, `notes/private/` and `references/`, which exist only there.
 
 ## Why the project ends
 
@@ -56,7 +56,7 @@ No node is held. `plans-proof/README.md` has the open ownership checks of `plans
 
 ## Waiting for the owner
 
-- **The archive** of the repository on GitHub (step 4 of "Handoff").
+- **The archive** of the repository (step 4 of "Handoff"), on hold.
 - **A note to the maintainers of Tau Ceti** on Zulip: all 56 follow-up pull requests that repair the reviewer's lenient reviews landed (`9351b2f:notes/reviewer-impact/report-2026-12-19.md`). The text in the git-ignored folder `private` of `notes/` also announces follow-up pull requests in other contributors' code; take that part out unless the owner wants them. Agents post nothing, and they open none of these pull requests.
 
 ## Open items

@@ -12,7 +12,7 @@ During development sessions, agents check open reports against the source papers
 
 ## Development workflow
 
-The project is being closed ([`STATUS.md`](STATUS.md)). This section says how the work was done, for anyone who takes it up again.
+The work on the goal has stopped ([`STATUS.md`](STATUS.md)). This section says how the work was done, for anyone who takes it up again.
 
 The project’s [first goal](prompts/goal-statement.md) is to formalise the statement of the geometric Langlands conjecture faithfully in Lean. Use the following example prompt to start a session.
 
