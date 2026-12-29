@@ -8,7 +8,7 @@
 
 Each cycle covers the handoff, the monitor event and the modules ready in the tracker. Group related administrative changes into one commit and one check where the workflow allows.
 
-In every step, a checker checks each change before it is merged, pushed or deployed, and then the second checker checks the changes that `prompts/task-check.md` names. That file says how, and gives the exceptions.
+In every step, a checker checks each change before it is merged, pushed or deployed, and then the second checker checks the changes that `prompts/task-check.md` names. That file says how. The changes that it lists under "No check" need neither checker.
 
 The session does these steps in order:
 1. `prompts/task-audit.md`: when an audit is due: before the first placeholder is replaced, when a Tau Ceti roadmap that owns plan nodes is merged, changed or replaced, and otherwise after about ten cycles.
@@ -20,7 +20,7 @@ When the monitor reports `LANDED`, the session marks each landed item of `docs/w
 
 ## When the session stops
 
-- The session stops only when the current goal is reached ("Goals" in `AGENTS.md`), or when every remaining line of work is under "Waiting for the owner" in `STATUS.md`. While work waits only for Tau Ceti, the session waits for the monitor.
+- The session stops only when the current goal is reached ("Goals" in `AGENTS.md`), when every remaining line of work is under "Waiting for the owner" in `STATUS.md`, or when "Handoff" in `STATUS.md` says that the project is paused and each open step there waits for the owner. While work waits only for Tau Ceti, the session waits for the monitor.
 - At the end of each cycle the session records the state in `STATUS.md` and states in its reply: the number of placeholders left, the result of the done check, and each remaining line of work with what it waits for.
 
 ## The state

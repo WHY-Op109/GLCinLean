@@ -16,7 +16,7 @@ The work on the goal has stopped ([`STATUS.md`](STATUS.md)). This section says h
 
 The project’s [first goal](prompts/goal-statement.md) is to formalise the statement of the geometric Langlands conjecture faithfully in Lean. Use the following example prompt to start a session.
 
-    /goal Run the workflow of `prompts/task-session.md`. The goal is met when the session's reply shows either (a) that no `@[placeholder]` is left in `GLCinLean/Statement` and the done check passes, or (b) that every remaining line of work is under "Waiting for the owner" in `STATUS.md`.
+    /goal Run the workflow of `prompts/task-session.md`. The goal is met when the session's reply shows either (a) that no `@[placeholder]` is left in `GLCinLean/Statement` and the done check passes, (b) that every remaining line of work is under "Waiting for the owner" in `STATUS.md`, or (c) that "Handoff" in `STATUS.md` says that the project is paused and each open step there waits for the owner.
 
 [`AGENTS.md`](AGENTS.md) describes the project goals, development guidelines and sources of code. It also provides an index of the instructions in [`prompts/`](prompts/). Each agent’s role definition specifies which instructions apply to its tasks.
 
