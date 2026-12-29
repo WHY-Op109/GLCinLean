@@ -74,7 +74,7 @@ CLAUDE_EFFORT = "high"
 CODEX_MODEL = "gpt-6.2-sol"
 CODEX_EFFORT = "high"
 LEAN_THREADS = "1"
-# Faster builds, in steps (the entry "Faster builds" of STATUS.md): the builds of all workers together run
+# Faster builds, in steps (the entry "Builds of the workers" of STATUS.md): the builds of all workers together run
 # at most LEAN_PLACES Lean processes, by the shared limit of the Worker's Lean starter (`scripts/lean`,
 # TAUCETI_LEAN_SLOTS), and one build of an author in WIDE_BUILDS starts up to WIDE_THREADS. The starter does not
 # wait at all when the files of the limit are missing, so each deploy writes them first.
