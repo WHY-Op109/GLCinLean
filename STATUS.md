@@ -48,7 +48,7 @@ The library [`formal-math-library/quantum-topology`](https://github.com/formal-m
 - **Plan of the proof.** `plans-proof/` has 229 nodes. When the proof starts, update its references to `Stacks.groupTorsor` (5) and `Infinity.moduleCategory` (18) to the pinned declarations in `docs/blueprint-providers.md`; for a specified acting category keep the full pullback along the nerve of `Assoc.toLM`.
 - **Shorter chains.** `87ed747:notes/plan-shorter-chains-2026-12-24.md` studies how to shorten the longest chain. "Decisions taken" says which proposals were carried out.
 - **At the next move of the pin.** Look at Forgejo #19478 (`637c705060`) and GitHub #67389 (`fe957c849c`) of Tau Ceti, which change files that we import. When the pin has #67151, its `ProjectiveResolution.ofShortExact` replaces our private `augmentedResolution` (`GLCinLean/CategoryTheory/Abelian/LeftDerived.lean`).
-- **The first targets of the longest chain** wait for the open #59088, #59095 and #59123 of another contributor, and for #59138, #59154 and #61110, which were closed unmerged on 27 and 28 December; their branches stay.
+- **The first targets of the longest chain** wait for #59088, #59095, #59123, #59138, #59154 and #61110 of another contributor. Tau Ceti closed all six unmerged between 27 and 29 December, for being inactive for over nine days; their branches stay. So the items in `docs/worker-targets/targets.md` that are held until one of them is closed can be released when the work is taken up again.
 - **Problems in other contributors' code.** `f931fa6:notes/reviewer-impact/check-2026-12-23.md` lists 16 that are worth a fix.
 
 ## Held
