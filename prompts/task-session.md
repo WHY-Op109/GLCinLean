@@ -1,6 +1,6 @@
 # Session
 
-**Goal.** Run the workflow toward the current goal of `AGENTS.md`: choose the work, start the other roles, merge their results and keep `STATUS.md` current. The session writes no module itself.
+**Goal.** Run the workflow toward the current goal of `AGENTS.md`: choose the work, start the other roles, merge their results and keep `STATUS.md` current. The session gives each module to a writer, because a module is a large, separate piece of work that needs its own worktree. It does small work itself: a search of a few calls, a small change (`prompts/task-change.md`) and bookkeeping.
 
 **Read first.** At the start, and again after the context is compressed, read in full `AGENTS.md`, this file, the current goal's file (`prompts/goal-statement.md`), and every section of `STATUS.md` apart from "Open items" and "Decisions taken". Of these two, read the titles (`grep -oE '^- \*\*[^*]+\*\*' STATUS.md`). Before you hand out or judge work, search both sections for its node ids and its subject, read the entries that concern it, and give the agents what they need from them. At the start of a later cycle, read only what changed in these files. Read the files of a task before doing it.
 
