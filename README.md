@@ -13,7 +13,7 @@ The statement is in `GLCinLean/Statement/`. Its main theorem says that a functor
 ## What can be reused
 
 - **Errors and gaps in the papers.** The module documentation of [`GLCinLean.lean`](GLCinLean.lean) lists false claims, missing proofs and misprints in the papers on geometric Langlands, with repairs. [`GLCinLean/Counterexamples/`](GLCinLean/Counterexamples/) proves four counterexamples in Lean.
-- **Results in Tau Ceti.** 431 pull requests of this project have landed in Tau Ceti (29 December 2026), where they are maintained.
+- **Results in Tau Ceti.** 432 pull requests of this project have landed in Tau Ceti (30 December 2026), where they are maintained.
 - **The plan.** [`plans/`](plans/) lists the definitions and theorems that the statement needs, with their sources and dependencies.
 
 ## Mathlib and Tau Ceti

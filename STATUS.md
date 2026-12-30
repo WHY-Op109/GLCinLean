@@ -4,13 +4,10 @@ Updated 2026-12-29. `f931fa6:STATUS.md` has the longer records of the entries be
 
 ## Handoff
 
-**The project is paused** (the owner, 2026-12-29). The work on both goals of `AGENTS.md` ended on 2026-12-24, and neither is reached. Start no writer, target pass, new target or pin move until the owner says so. Two things of the owner are open: the Tau Ceti roadmap on the de Rham space and crystals, and the note on Zulip ("Waiting for the owner"). Steps 1 to 3 go on; 4 and 5 wait for the owner:
+**The project is paused** (the owner, 2026-12-29). The work on both goals of `AGENTS.md` ended on 2026-12-24, and neither is reached. Start no writer, target pass, new target or pin move until the owner says so. Two things of the owner are open: the Tau Ceti roadmap on the de Rham space and crystals, and the note on Zulip ("Waiting for the owner"). Our last open pull request in Tau Ceti, #66811, landed on 2026-12-30; then the last worker was closed and this project's files were deleted from the server. Two steps wait for the owner:
 
-1. **Finish our last open pull request in Tau Ceti,** #66811 (`stable-homotopy-category-additive`). The worker `repair` repairs and rebases it; no other worker is left. When it lands or closes, mark it in `docs/worker-targets/targets.md`.
-2. **Close the worker** as soon as this is safe; the owner approved it on 2026-12-25, so do not ask again. It is safe when #66811 is landed, closed or given up by the owner, and no round runs. Disable `repair` between rounds, verify that it has stopped, save unpublished work that is still wanted, then remove it. Stop the monitor.
-3. **Clean the server.** Delete only what is this project's: a copy of the saved work is in the git-ignored folder `private` of `notes/` on the session's host. The list: the block `TAUCETI WORKERS` of the crontab with `~/.local/bin/keep-workers-running`, the saved work in `~/.local/state/tauceti/saved-2026-12-22/`, `saved-2026-12-24/` and `saved-auto/`, our files in `/tmp`, the Worker's service, timer and data, and `~/.local/share/tauceti-local-patches/`. The owner withdraws the login that was made for the workers.
-4. **Close the repository.** Write the final number of landed pull requests here and in `README.md`, say in both that the project is closed, and push with the done check. Then the owner archives the repository on GitHub. Keep the fork `WHY-Op109/TauCeti` while a pull request from it is open.
-5. **Clean the session's host.** Delete `.lake/` (about 19 GB; the commands under "Build" in `README.md` make it again). The owner decides about `.env`, `notes/private/` and `references/`, which exist only there.
+1. **Close the repository.** Write the final number of landed pull requests here and in `README.md`, say in both that the project is closed, and push with the done check. Then the owner archives the repository on GitHub. Keep the fork `WHY-Op109/TauCeti` while a pull request from it is open.
+2. **Clean the session's host.** Delete `.lake/` (about 19 GB; the commands under "Build" in `README.md` make it again). The owner decides about `.env`, `notes/private/` and `references/`, which exist only there.
 
 ## Why the project ends
 
@@ -27,17 +24,15 @@ The library [`formal-math-library/quantum-topology`](https://github.com/formal-m
 - **Placeholders.** 28 declarations are `@[placeholder]`, and none is replaced: 21 are `opaque` constants and 7 are built over them. So the main theorem says nothing yet.
 - **Library.** 15 planned declarations outside the statement are proved (`lake exe tracker status`). No placeholder depends only on them.
 - **Plan.** `plans/` has 388 planned declarations: 304 written here (31 are the statement) and 84 of seventeen Tau Ceti roadmaps. None of the 258 open nodes written here outside the statement has all its inputs: each depends on roadmap work. The longest chain of open nodes below the statement has 34 nodes (`lake exe tracker graph`).
-- **Contribution to Tau Ceti.** 431 of our 498 pull requests have landed on its `main` (2026-12-29), 1 is open, and 66 are closed without landing. `docs/worker-targets/targets.md` lists them. #66536 (`lattice-affine-line-gluing`) was closed on 2026-12-27 because Claude's service refused the workers' agents for a time, not because of its content; its item says what the last review asked for.
+- **Contribution to Tau Ceti.** 432 of our 498 pull requests have landed on its `main` (2026-12-30), none is open, and 66 are closed without landing. `docs/worker-targets/targets.md` lists them. #66536 (`lattice-affine-line-gluing`) was closed on 2026-12-27 because Claude's service refused the workers' agents for a time, not because of its content; its item says what the last review asked for.
 - **Errors in the papers.** "Errors and gaps found in the sources" in the module doc comment of `GLCinLean.lean` lists them, with counterexamples and repairs. Four counterexamples are proved in `GLCinLean/Counterexamples/`.
 - **Checks.** Checked commits: statement `7bfd76b` and `fb4137f`, pin `c688a2c`, line-bundle duality `f4510cd`, plan `e933281`, `e701bb0`, `eaf87e2` and `b19d419`. Audit: `7e35a39` (`f931fa6:notes/audit-2026-12-21.md`), at Tau Ceti main `0325f1d9` and TauCetiRoadmap `8c9484b1`. The done check passes, and so do all 165 cases of `tools/test-checks.sh`. The 61 plan warnings are the superseded `desc` and `deps` of statement declarations (`plans/README.md`).
 - **Pins.** Lean `v4.38.0-rc2`, Tau Ceti `ab545a05a8f149e6a5c012f878b38163c490dc31` (tag `main-2026-12-23`) and Mathlib `3b556f815b813d7d43e156c4ffc2c07abb413ce0` (tag `v4.38.0-rc2`).
-- **Workers.** Worker `de966bd8` with one local correction ("Where the author workers run"), TauCetiTools `b46fc0ea`. One worker is on, `repair`; the authors are removed. It runs on Claude with `ignore_quota = true`, without pacing, and on Codex only while Claude's week is used up (the owner, 2026-12-23; "Quota" in `docs/worker-targets/README.md`). `docs/worker-targets/workers.tsv` lists the author workers, none now, and the target list has our pull requests (`in flight: #N`).
-  - Since 2026-12-28 the manager runs under cron, outside `tauceti-workers.service` and its memory limit, because the server ran out of memory. The service is stopped, so that it does not try to start a second manager every six seconds.
-  - Copies of the workers' unpublished work, which the server makes every 30 minutes, are in `~/.local/state/tauceti/saved-auto/<worker>/`.
+- **Workers.** None. The Worker, its data and its services are removed from the server. To run workers again, install the Worker there (it was at `de966bd8` with one local correction, and TauCetiTools at `b46fc0ea`), and follow "Where the author workers run" and "What keeps the workers running" in `docs/worker-targets/README.md`. The monitor `tools/monitor.sh` is off.
+  - The unpublished work of the workers is in `saved-workers` in the git-ignored folder `private` of `notes/`: drafts, and a git bundle of 148 local branches that were never pushed.
   - #66615 (`semisimple-rank-one`) was closed after six fix rounds, with one reuse point open; its branch stays.
   - Tau Ceti lands a pull request as a commit on its `main`, and GitHub closes it hours later with the title `[Merged by Bors] - …`. Check the interface before removing a roadmap node, even when every item that serves it is done.
 - **Builds of the workers.** At most 10 Lean processes for all workers together and one for each build, in the memory limit of 48 GiB; the memory of the server allows about 18 workers (faults 7 and 14 in `docs/worker-targets/README.md`). A test with 11 processes published 4.8 repairs an hour instead of 3.7, but lost 5.2 hours an hour in rounds without a result instead of 3.7.
-- **Monitor.** Run `tools/monitor.sh` with the variables of `.env` (`set -a; . ./.env; set +a`) and `RESET_AT=1799161200`, the end of the present Claude week (5 January 2027, 15:00 UTC). Its events `TAG` and `IDLE` need no action, and `KILL` and `STALL` never come while the manager runs under cron ("What keeps the workers running" in `docs/worker-targets/README.md`).
 
 ## If the work is taken up again
 
@@ -58,7 +53,7 @@ No node is held. `plans-proof/README.md` has the open ownership checks of `plans
 ## Waiting for the owner
 
 - **The roadmap pull request.** The final draft and the text of the pull request are in `roadmap-de-rham-spaces` in the git-ignored folder `private` of `notes/`. On 2026-12-29 the draft still fitted the roadmap repository: no accepted roadmap or open proposal covers it. The owner reads it, adds a sentence on what they checked, and opens it.
-- **The archive** of the repository (step 4 of "Handoff"), on hold.
+- **The archive** of the repository (step 1 of "Handoff"), on hold.
 - **A note to the maintainers of Tau Ceti** on Zulip: all 56 follow-up pull requests that repair the reviewer's lenient reviews landed (`9351b2f:notes/reviewer-impact/report-2026-12-19.md`). The text is in the git-ignored folder `private` of `notes/` and announces no pull request in other contributors' code. Agents post nothing.
 
 ## Open items
